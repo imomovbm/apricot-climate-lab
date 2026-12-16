@@ -1,0 +1,96 @@
+# Machine-readable counterpart of docs/ANALYSIS_PLAN.md (DRAFT v0.1, 2026-12-16).
+# Thresholds and windows live in config/agro_thresholds.yaml and are referenced by key.
+# Changing this file after the plan is frozen requires an entry in the plan's deviations log.
+
+plan_version: "0.1-draft"
+seed: 20261216
+
+panel:
+  source: siat_apricot
+  years: [2017, 2024]
+  exclude_soato: [1700]          # national total duplicates the regions
+  normal_period: [1991, 2020]
+
+outcomes:
+  primary: log_production
+  co_reported: [detrended_log_production]
+  optional_if_available: [log_yield]
+  complementary_national: national_log_yield_faostat
+
+features:
+  core:
+    - bloom_frost_days
+    - bloom_mean_t_anomaly
+    - winter_chill_portions
+    - mar_may_precip_anomaly_chirps
+    - fruitdev_heat_days
+    - prev_summer_t_anomaly
+  core_monthly_fallbacks:
+    bloom_frost_days: bloom_min_monthly_mean_t
+    winter_chill_portions: winter_mean_t
+    fruitdev_heat_days: fruitdev_mean_t
+  lags: [0, 1]
+
+baselines: [region_mean, region_mean_trend, persistence]
+loro_baselines: [grand_mean, grand_mean_trend]
+
+models:
+  statistical: [ols_fe_trend, twoway_fe, ridge, lasso, elastic_net, mixed_random_intercept]
+  ml: [knn, random_forest, xgboost, svr, mlp]
+  complexity_order: [baselines, ols_fe_trend, ridge, lasso, elastic_net, mixed_random_intercept,
+                     knn, svr, random_forest, xgboost, mlp]
+  grids:
+    penalty_log10: {start: -3, stop: 3, num: 30}
+    elastic_net_l1_ratio: [0.1, 0.5, 0.9]
+    knn_k: [3, 5, 7, 9]
+    rf: {max_depth: [2, 3, 4], min_samples_leaf: [3, 5], n_estimators: 300}
+    xgb: {max_depth: [1, 2, 3], learning_rate: [0.03, 0.1], early_stopping_rounds: 20,
+          max_rounds: 400}
+    svr: {C: [0.1, 1, 10], epsilon: [0.05, 0.1]}
+    mlp: {hidden_layer_sizes: [[4], [8]], alpha: [0.001, 0.01, 0.1]}
+
+validation:
+  primary: loyo_nested
+  secondary: [loro_nested, forward_chaining]
+  forward_chaining_test_years: [2020, 2024]
+  min_train_years: 3
+
+metrics: [rmse, mae, r2_oos, spearman, skill_vs_best_baseline]
+bootstrap:
+  resamples: 2000
+  cluster: outer_fold
+ci_level: 0.95
+
+model_selection: one_standard_error
+
+permutation_test:
+  scheme: within_region_across_years
+  statistic: max_skill_over_models
+  permutations_all_models: 199
+  permutations_primary_ridge: 999
+  secondary_loro_scheme: across_regions_whole_histories
+  alpha: 0.05
+
+correlation:
+  methods: [pearson, spearman, kendall]
+  fdr: {method: benjamini_hochberg, q: 0.05}
+  bootstrap_resamples: 2000
+
+decision_rule:
+  loyo_skill_ci_excludes_zero: true
+  permutation_significant_under: [loyo, loro]
+
+sensitivity:
+  - drop_regions: [tashkent_city, karakalpakstan]
+  - drop_each_year
+  - drop_region_year: {region: bukhara, year: 2021}
+  - outcome_raw_vs_detrended
+  - with_without_lags
+  - era5_only_vs_era5_plus_daily
+  - precip_era5_vs_chirps
+  - daily_source_primary_vs_secondary
+  - frost_threshold_grid
+  - heat_threshold_grid
+  - bloom_window_shift: {start: "02-15", end: "04-30"}
+  - fruit_area_covariate
+  - masked_vs_unmasked_aggregation

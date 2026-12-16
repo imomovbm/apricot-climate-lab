@@ -169,6 +169,16 @@ def fetch(
     if sha256 and hexdigest != sha256:
         part.unlink(missing_ok=True)
         raise ChecksumError(f"{url}: downloaded sha256 {hexdigest} != pinned {sha256}")
+    recorded = manifest.get(rel, {}).get("sha256")
+    if not sha256 and recorded and hexdigest != recorded:
+        part.unlink(missing_ok=True)
+        raise ChecksumError(
+            f"{rel}: the upstream file changed since it was recorded on "
+            f"{manifest[rel]['retrieved_at_utc']} "
+            f"(sha256 {recorded[:12]}... -> {hexdigest[:12]}...). "
+            "Results would silently change. To accept the new version, delete its row from "
+            "data/reference/raw_manifest.csv and note the change in docs/DATA_SOURCES.md."
+        )
     part.rename(dest)
     manifest[rel] = {
         "path": rel,

@@ -1,0 +1,177 @@
+{
+  "siat_apricot": {
+    "region_years": 112,
+    "years": [
+      2017,
+      2024
+    ],
+    "missing": 0,
+    "zeros": 0,
+    "max_abs_sum_minus_national_kt": 0.0,
+    "flagged_jumps": [
+      {
+        "region": "Bukhara region",
+        "year": 2021,
+        "dlog": -1.363
+      },
+      {
+        "region": "Bukhara region",
+        "year": 2022,
+        "dlog": 1.003
+      },
+      {
+        "region": "Navoi region",
+        "year": 2018,
+        "dlog": 0.568
+      },
+      {
+        "region": "Tashkent city",
+        "year": 2021,
+        "dlog": -0.693
+      }
+    ],
+    "top3_share_pct": 66.3
+  },
+  "siat_siblings": {
+    "apricot_share_of_stone_fruit_pct": [
+      39.0,
+      50.2
+    ],
+    "fruit_area_breaks": [
+      {
+        "region": "Surkhandarya region",
+        "year": 2018
+      },
+      {
+        "region": "Tashkent city",
+        "year": 2021
+      },
+      {
+        "region": "Tashkent city",
+        "year": 2022
+      }
+    ],
+    "fruit_production_2025_jump_pct": 26.1
+  },
+  "faostat": {
+    "years": [
+      1992,
+      2024
+    ],
+    "production_flags": {
+      "X": 22,
+      "A": 10,
+      "E": 1
+    },
+    "official_from": 2017
+  },
+  "climate": {
+    "era5_cells": 2993,
+    "era5_months": 1027,
+    "era5_period": [
+      "1940-01",
+      "2025-07"
+    ],
+    "era5_precip_is_monthly_total_mm": true,
+    "era5_pressure_is_surface_pressure": true,
+    "era5_vs_chirps_median_ratio": 1.326,
+    "era5_vs_chirps_spearman": 0.859,
+    "chirps_final_end": "2026-03-21",
+    "chirps_versions": {
+      "final": 320913,
+      "prelim": 591,
+      "forecast": 197
+    },
+    "july_warmer_than_january_all_regions": true
+  },
+  "boundaries": {
+    "codab_valid": true,
+    "regions": 14
+  },
+  "daily_probes": {
+    "probes": {
+      "open_meteo_era5": {
+        "grid_point": [
+          40.5,
+          71.75
+        ],
+        "elevation_m": 556.0,
+        "days": 61,
+        "variables_returned": [
+          "temperature_2m_max",
+          "temperature_2m_min",
+          "temperature_2m_mean",
+          "precipitation_sum",
+          "shortwave_radiation_sum",
+          "et0_fao_evapotranspiration",
+          "soil_moisture_0_to_7cm_mean",
+          "soil_moisture_7_to_28cm_mean",
+          "soil_moisture_28_to_100cm_mean"
+        ],
+        "all_null": [],
+        "tmin_min": -0.4,
+        "tmax_max": 35.3,
+        "units": {
+          "time": "iso8601",
+          "temperature_2m_max": "\u00b0C",
+          "temperature_2m_min": "\u00b0C",
+          "temperature_2m_mean": "\u00b0C",
+          "precipitation_sum": "mm",
+          "shortwave_radiation_sum": "MJ/m\u00b2",
+          "et0_fao_evapotranspiration": "mm",
+          "soil_moisture_0_to_7cm_mean": "m\u00b3/m\u00b3",
+          "soil_moisture_7_to_28cm_mean": "m\u00b3/m\u00b3",
+          "soil_moisture_28_to_100cm_mean": "m\u00b3/m\u00b3"
+        }
+      },
+      "era5_land_s3": {
+        "grid_point": [
+          40.4,
+          71.8
+        ],
+        "hours": 1464,
+        "missing": 0,
+        "days": 61,
+        "tmin_min": -0.05,
+        "tmax_max": 33.25
+      },
+      "nasa_power": {
+        "grid_point": [
+          71.75,
+          40.4,
+          718.68
+        ],
+        "days": 61,
+        "variables_returned": [
+          "T2M_MIN",
+          "T2M_MAX",
+          "T2M",
+          "PRECTOTCORR",
+          "ALLSKY_SFC_SW_DWN",
+          "RH2M"
+        ],
+        "fill_values": 0,
+        "tmin_min": -3.04,
+        "tmax_max": 33.95,
+        "sources": [
+          "MERRA2",
+          "SYN1DEG",
+          "POWER"
+        ],
+        "units": {
+          "T2M_MIN": "C",
+          "T2M_MAX": "C",
+          "T2M": "C",
+          "PRECTOTCORR": "mm/day",
+          "ALLSKY_SFC_SW_DWN": "MJ/m^2/day",
+          "RH2M": "%"
+        }
+      }
+    },
+    "frost_days_spring_2021_fergana": {
+      "Open-Meteo ERA5": 2,
+      "ERA5-Land (S3)": 1,
+      "NASA POWER": 4
+    }
+  }
+}

@@ -17,6 +17,7 @@ dependencies = [
   "pyogrio>=0.10",
   "omfiles>=1.2.0",
   "s3fs>=2026.9.0",
+  "scipy>=1.18.1",
 ]
 
 [dependency-groups]
@@ -46,6 +47,8 @@ ignore = ["ANN401"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["ANN"]
+# Markdown report templates: table rows cannot be wrapped.
+"lab/audit/**" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

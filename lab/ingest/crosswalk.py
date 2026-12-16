@@ -69,16 +69,21 @@ def wfp_pcode_from_soato(soato: int) -> str:
     return f"UZ{soato % 100:02d}"
 
 
+def _clean(name: str) -> str:
+    """Collapse repeated whitespace (SIAT has e.g. a double space in the Fergana label)."""
+    return " ".join(name.split())
+
+
 def _siat_names() -> pd.DataFrame:
     src = config.source("siat_apricot")
     raw = json.loads((ROOT / src["dest"]).read_text(encoding="utf-8"))[0]["data"]
     rows: list[dict[str, Any]] = [
         {
             "soato": int(r["Code"]),
-            "name_uz": r["Klassifikator"],
-            "name_uz_cyrl": r["Klassifikator_uzc"],
-            "name_ru": r["Klassifikator_ru"],
-            "name_en": r["Klassifikator_en"],
+            "name_uz": _clean(r["Klassifikator"]),
+            "name_uz_cyrl": _clean(r["Klassifikator_uzc"]),
+            "name_ru": _clean(r["Klassifikator_ru"]),
+            "name_en": _clean(r["Klassifikator_en"]),
         }
         for r in raw
     ]
