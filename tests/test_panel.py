@@ -85,4 +85,5 @@ def test_csv_copy_matches_parquet(panel):
     csv = pd.read_csv(PROCESSED / "panel.csv")
     assert list(csv.columns) == list(panel.columns)
     num = panel.select_dtypes("number").columns
-    np.testing.assert_allclose(csv[num].to_numpy(float), panel[num].to_numpy(float), rtol=1e-5)  # CSV keeps 6 significant digits
+    # The CSV copy keeps 6 significant digits.
+    np.testing.assert_allclose(csv[num].to_numpy(float), panel[num].to_numpy(float), rtol=1e-5)
