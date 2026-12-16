@@ -1,0 +1,276 @@
+{
+  "$defs": {
+    "GroupImportance": {
+      "additionalProperties": false,
+      "properties": {
+        "mean_increase_mse": {
+          "title": "Mean Increase Mse",
+          "type": "number"
+        },
+        "sd": {
+          "title": "Sd",
+          "type": "number"
+        },
+        "share_positive": {
+          "title": "Share Positive",
+          "type": "number"
+        }
+      },
+      "required": [
+        "mean_increase_mse",
+        "sd",
+        "share_positive"
+      ],
+      "title": "GroupImportance",
+      "type": "object"
+    },
+    "PartialDependence": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "items": {
+            "type": "number"
+          },
+          "title": "X",
+          "type": "array"
+        },
+        "x_scaled": {
+          "items": {
+            "type": "number"
+          },
+          "title": "X Scaled",
+          "type": "array"
+        },
+        "pd": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Pd",
+          "type": "array"
+        }
+      },
+      "required": [
+        "x",
+        "x_scaled",
+        "pd"
+      ],
+      "title": "PartialDependence",
+      "type": "object"
+    },
+    "ShapModel": {
+      "additionalProperties": false,
+      "properties": {
+        "params": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "features": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Features",
+          "type": "array"
+        },
+        "mean_abs": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Mean Abs",
+          "type": "array"
+        },
+        "values": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "feature_values": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Feature Values",
+          "type": "array"
+        },
+        "partial_dependence": {
+          "additionalProperties": {
+            "$ref": "#/$defs/PartialDependence"
+          },
+          "title": "Partial Dependence",
+          "type": "object"
+        }
+      },
+      "required": [
+        "params",
+        "features",
+        "mean_abs",
+        "values",
+        "feature_values",
+        "partial_dependence"
+      ],
+      "title": "ShapModel",
+      "type": "object"
+    },
+    "Table": {
+      "additionalProperties": false,
+      "description": "Column-oriented table: column names once, then one array per row.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "data": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "title": "Data",
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns",
+        "data"
+      ],
+      "title": "Table",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scheme": {
+      "enum": [
+        "loyo",
+        "loro",
+        "forward"
+      ],
+      "title": "Scheme",
+      "type": "string"
+    },
+    "groups": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Groups",
+      "type": "object"
+    },
+    "importance": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "$ref": "#/$defs/GroupImportance"
+        },
+        "type": "object"
+      },
+      "title": "Importance",
+      "type": "object"
+    },
+    "shap": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ShapModel"
+      },
+      "title": "Shap",
+      "type": "object"
+    },
+    "rows": {
+      "$ref": "#/$defs/Table"
+    },
+    "twoway_fe": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "items": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            },
+            "type": "array"
+          }
+        ]
+      },
+      "title": "Twoway Fe",
+      "type": "object"
+    }
+  },
+  "required": [
+    "scheme",
+    "groups",
+    "importance",
+    "shap",
+    "rows",
+    "twoway_fe"
+  ],
+  "title": "Explain",
+  "type": "object"
+}

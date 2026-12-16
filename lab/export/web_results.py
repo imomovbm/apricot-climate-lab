@@ -1,16 +1,197 @@
-"""Result-derived web artifacts (overview, evaluations, permutation tests, ...).
-
-Filled in as the Phase 2 results land; each builder reads results/v1/*.json and is skipped
-when its inputs do not exist yet.
+"""Result-derived web artifacts: overview (verdict), evaluations, permutation tests,
+correlations and explanations. Each reads results/v1/*.json written by lab.run; an artifact
+whose inputs are missing is skipped (the permutation tests take hours).
 """
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 from pathlib import Path
 
+import pandas as pd
+
+from lab import config
+from lab.export import schemas as sch
+from lab.methods.models import complexity_order, specs
+from lab.paths import PROCESSED, RESULTS
+from lab.report import decide
+
+V1 = RESULTS / "v1"
 Writer = Callable[..., Path]
+PERMUTATION_TESTS = [
+    "loyo_all",
+    "loro_all",
+    "loro_hist",
+    "loyo_ridge",
+    "loro_ridge",
+    "c1_ridge",
+    "c2_ridge",
+]
+
+
+def load(name: str) -> dict | None:
+    path = V1 / f"{name}.json"
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data.pop("provenance", None)
+    return data
+
+
+def _table(records: list[dict], columns: list[str] | None = None) -> dict:
+    df = pd.DataFrame(records)
+    if columns:
+        df = df[columns]
+    return {"columns": list(df.columns), "data": df.to_numpy(dtype=object).tolist()}
+
+
+def evaluation(name: str) -> dict | None:
+    ev = load(f"evaluation_{name}")
+    if ev is None:
+        return None
+    ev["predictions"] = _table(ev["predictions"])
+    return ev
+
+
+def evaluation_artifact() -> dict | None:
+    schemes = [e for e in (evaluation(s) for s in ("loyo", "loro", "forward")) if e is not None]
+    if not schemes:
+        return None
+    return {"complexity_order": complexity_order(), "schemes": schemes}
+
+
+def permutation_artifact() -> dict | None:
+    tests = []
+    for name in PERMUTATION_TESTS:
+        t = load(f"permutation_{name}")
+        if t is None:
+            continue
+        tests.append(
+            {
+                k: t[k]
+                for k in (
+                    "name",
+                    "scheme",
+                    "shuffle",
+                    "models",
+                    "n_permutations",
+                    "statistic",
+                    "observed_statistic",
+                    "observed_skill_by_model",
+                    "null_statistic",
+                    "p_value",
+                    "best_baseline",
+                )
+            }
+        )
+    if not tests:
+        return None
+    alpha = float(config.load("analysis")["permutation_test"]["alpha"])
+    return {"alpha": alpha, "tests": tests}
+
+
+def _best_model(ev: dict) -> dict:
+    models = [m for m in ev["models"] if m["kind"] != "baseline"]
+    return min(models, key=lambda m: m["mse"])
+
+
+def overview_artifact() -> dict | None:
+    loyo = load("evaluation_loyo")
+    corr = load("correlations")
+    if loyo is None or corr is None:
+        return None
+    d = decide()
+    best = _best_model(loyo)
+    p_loyo, p_loro = load("permutation_loyo_all"), load("permutation_loro_all")
+    sets = config.load("analysis")["features"]
+    panel = pd.read_parquet(PROCESSED / "panel.parquet")
+    hist = pd.read_parquet(PROCESSED / "climate_history.parquet")
+    loro, fwd = load("evaluation_loro"), load("evaluation_forward")
+    q = [r["q_bh"] for r in corr["rows"] if r["q_bh"] is not None]
+    return {
+        "plan_version": str(config.load("analysis")["plan_version"]),
+        "coverage": {
+            "regions": int(panel["region_key"].nunique()),
+            "years": [int(panel["year"].min()), int(panel["year"].max())],
+            "rows": len(panel),
+            "climate_years": [1991, int(hist["year"].max())],
+            "features_full": len(sets["full"]),
+            "features_core": len(sets["core"]),
+            "models": len(specs()),
+            "baselines": sum(m["kind"] == "baseline" for m in loyo["models"]),
+        },
+        "verdict": {
+            "label": d["label"],
+            "alpha": d["alpha"],
+            "selected_model": d["selected_model"],
+            "selected_skill": d["selected_skill"],
+            "selected_skill_ci": d["selected_skill_ci"],
+            "best_model": best["name"],
+            "best_model_skill": best["skill"],
+            "best_model_skill_ci": best["skill_ci"],
+            "best_baseline": d["best_baseline"],
+            "baseline_within_1se_of_best": d["baseline_within_1se_of_best"],
+            "condition_skill_ci_excludes_zero": d["condition_skill_ci_excludes_zero"],
+            "permutation_p_loyo": d["permutation_p_loyo"],
+            "permutation_p_loro": d["permutation_p_loro"],
+            "permutation_n_loyo": None if p_loyo is None else p_loyo["n_permutations"],
+            "permutation_n_loro": None if p_loro is None else p_loro["n_permutations"],
+            "condition_permutation_loyo": d["condition_permutation_loyo"],
+            "condition_permutation_loro": d["condition_permutation_loro"],
+        },
+        "correlations_tested": corr["n_tests"],
+        "correlations_significant_fdr": sum(bool(r["significant_fdr"]) for r in corr["rows"]),
+        "correlations_min_q": min(q) if q else None,
+        "fdr_q": corr["fdr_q"],
+        "loro_best_skill": None if loro is None else _best_model(loro)["skill"],
+        "forward_best_skill": None if fwd is None else _best_model(fwd)["skill"],
+    }
+
+
+def correlations_artifact() -> dict | None:
+    corr = load("correlations")
+    if corr is None:
+        return None
+    return {
+        "outcome": corr["outcome"],
+        "fdr_q": corr["fdr_q"],
+        "n_tests": corr["n_tests"],
+        "permutations": int(config.load("analysis")["correlation"]["permutations"]),
+        "rows": _table(corr["rows"]),
+    }
+
+
+def explain_artifact() -> dict | None:
+    ex, fe = load("explain_loyo"), load("twoway_fe")
+    if ex is None or fe is None:
+        return None
+    panel = pd.read_parquet(PROCESSED / "panel.parquet")
+    return {
+        "scheme": "loyo",
+        "groups": ex["groups"],
+        "importance": ex["importance"],
+        "shap": ex["shap"],
+        "rows": _table(
+            panel[["region_key", "year"]].rename(columns={"region_key": "unit"}).to_dict("records")
+        ),
+        "twoway_fe": fe,
+    }
+
+
+BUILDERS: list[tuple[str, type, Callable[[], dict | None]]] = [
+    ("overview.json", sch.Overview, overview_artifact),
+    ("evaluation.json", sch.EvaluationArtifact, evaluation_artifact),
+    ("permutation.json", sch.PermutationArtifact, permutation_artifact),
+    ("correlations.json", sch.Correlations, correlations_artifact),
+    ("explain.json", sch.Explain, explain_artifact),
+]
 
 
 def build(write: Writer) -> list[Path]:
-    return []
+    out = []
+    for name, model, fn in BUILDERS:
+        payload = fn()
+        if payload is not None:
+            out.append(write(name, model, payload))
+    return out

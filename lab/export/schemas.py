@@ -121,8 +121,182 @@ class RegionsGeo(Strict):
     features: list[Feature]
 
 
+# --- evaluation -----------------------------------------------------------------------------
+
+Scheme = Literal["loyo", "loro", "forward"]
+
+
+class TTest(Strict):
+    mean_diff: Num
+    t: Num
+    p: Num
+
+
+class ModelResult(Strict):
+    name: str
+    kind: Literal["baseline", "statistical", "ml"]
+    feature_set: str | None = None
+    n: int
+    mse: float
+    rmse: float
+    rmse_ci: list[Num]
+    mae: float
+    r2_oos: Num
+    spearman: Num
+    skill: float
+    skill_ci: list[Num] | None = None
+    p_skill_le_0: Num = None
+    t_test_vs_best_baseline: TTest | None = None
+    params_by_fold: list[dict[str, float | int | str | list[int] | None]] | None = None
+
+
+class Selection(Strict):
+    selected: str
+    best: str
+    best_mean: float
+    se: float
+    baseline_within_1se_of_best: bool
+    overall_selected: str
+
+
+class Evaluation(Strict):
+    scheme: Scheme
+    outcome: str
+    target: Literal["Y1", "Y2"]
+    n_rows: int
+    folds: list[str]
+    best_baseline: str
+    mse_bar: float
+    models: list[ModelResult]
+    selection: Selection
+    fold_mse: dict[str, list[Num]]
+    predictions: Table
+
+
+class EvaluationArtifact(Strict):
+    complexity_order: list[str]
+    schemes: list[Evaluation]
+
+
+# --- permutation tests ----------------------------------------------------------------------
+
+
+class PermutationTest(Strict):
+    name: str
+    scheme: Scheme
+    shuffle: str
+    models: list[str]
+    n_permutations: int
+    statistic: str
+    observed_statistic: float
+    observed_skill_by_model: dict[str, float]
+    null_statistic: list[float]
+    p_value: float
+    best_baseline: str
+
+
+class PermutationArtifact(Strict):
+    alpha: float
+    tests: list[PermutationTest]
+
+
+# --- verdict --------------------------------------------------------------------------------
+
+
+class Verdict(Strict):
+    label: Literal["detected", "not_detected", "pending"]
+    alpha: float
+    selected_model: str
+    selected_skill: float
+    selected_skill_ci: list[Num]
+    best_model: str
+    best_model_skill: float
+    best_model_skill_ci: list[Num]
+    best_baseline: str
+    baseline_within_1se_of_best: bool
+    condition_skill_ci_excludes_zero: bool
+    permutation_p_loyo: Num
+    permutation_p_loro: Num
+    permutation_n_loyo: int | None
+    permutation_n_loro: int | None
+    condition_permutation_loyo: bool | None
+    condition_permutation_loro: bool | None
+
+
+class Coverage(Strict):
+    regions: int
+    years: list[int]
+    rows: int
+    climate_years: list[int]
+    features_full: int
+    features_core: int
+    models: int
+    baselines: int
+
+
+class Overview(Strict):
+    plan_version: str
+    coverage: Coverage
+    verdict: Verdict
+    correlations_tested: int
+    correlations_significant_fdr: int
+    correlations_min_q: Num
+    fdr_q: float
+    loro_best_skill: Num
+    forward_best_skill: Num
+
+
+# --- correlations ---------------------------------------------------------------------------
+
+
+class Correlations(Strict):
+    outcome: str
+    fdr_q: float
+    n_tests: int
+    permutations: int
+    rows: Table
+
+
+# --- explanations ---------------------------------------------------------------------------
+
+
+class GroupImportance(Strict):
+    mean_increase_mse: float
+    sd: float
+    share_positive: float
+
+
+class PartialDependence(Strict):
+    x: list[float]
+    x_scaled: list[float]
+    pd: list[float]
+
+
+class ShapModel(Strict):
+    params: dict[str, float | int | str | list[int] | None]
+    features: list[str]
+    mean_abs: list[float]
+    values: list[list[float]]
+    feature_values: list[list[float]]
+    partial_dependence: dict[str, PartialDependence]
+
+
+class Explain(Strict):
+    scheme: Scheme
+    groups: dict[str, list[str]]
+    importance: dict[str, dict[str, GroupImportance]]
+    shap: dict[str, ShapModel]
+    rows: Table  # unit and year of each SHAP row (panel order)
+    twoway_fe: dict[str, float | int | str | list[dict[str, float | str | None]]]
+
+
 ARTIFACTS: dict[str, type[BaseModel]] = {
     "manifest.json": Manifest,
     "panel.json": PanelArtifact,
     "regions.geo.json": RegionsGeo,
+    "overview.json": Overview,
+    "evaluation.json": EvaluationArtifact,
+    "permutation.json": PermutationArtifact,
+    "correlations.json": Correlations,
+    "explain.json": Explain,
 }

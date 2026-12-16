@@ -1,0 +1,291 @@
+{
+  "$defs": {
+    "Coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "regions": {
+          "title": "Regions",
+          "type": "integer"
+        },
+        "years": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Years",
+          "type": "array"
+        },
+        "rows": {
+          "title": "Rows",
+          "type": "integer"
+        },
+        "climate_years": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Climate Years",
+          "type": "array"
+        },
+        "features_full": {
+          "title": "Features Full",
+          "type": "integer"
+        },
+        "features_core": {
+          "title": "Features Core",
+          "type": "integer"
+        },
+        "models": {
+          "title": "Models",
+          "type": "integer"
+        },
+        "baselines": {
+          "title": "Baselines",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "regions",
+        "years",
+        "rows",
+        "climate_years",
+        "features_full",
+        "features_core",
+        "models",
+        "baselines"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "Verdict": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "enum": [
+            "detected",
+            "not_detected",
+            "pending"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "alpha": {
+          "title": "Alpha",
+          "type": "number"
+        },
+        "selected_model": {
+          "title": "Selected Model",
+          "type": "string"
+        },
+        "selected_skill": {
+          "title": "Selected Skill",
+          "type": "number"
+        },
+        "selected_skill_ci": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Selected Skill Ci",
+          "type": "array"
+        },
+        "best_model": {
+          "title": "Best Model",
+          "type": "string"
+        },
+        "best_model_skill": {
+          "title": "Best Model Skill",
+          "type": "number"
+        },
+        "best_model_skill_ci": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Best Model Skill Ci",
+          "type": "array"
+        },
+        "best_baseline": {
+          "title": "Best Baseline",
+          "type": "string"
+        },
+        "baseline_within_1se_of_best": {
+          "title": "Baseline Within 1Se Of Best",
+          "type": "boolean"
+        },
+        "condition_skill_ci_excludes_zero": {
+          "title": "Condition Skill Ci Excludes Zero",
+          "type": "boolean"
+        },
+        "permutation_p_loyo": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Permutation P Loyo"
+        },
+        "permutation_p_loro": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Permutation P Loro"
+        },
+        "permutation_n_loyo": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Permutation N Loyo"
+        },
+        "permutation_n_loro": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Permutation N Loro"
+        },
+        "condition_permutation_loyo": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Condition Permutation Loyo"
+        },
+        "condition_permutation_loro": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Condition Permutation Loro"
+        }
+      },
+      "required": [
+        "label",
+        "alpha",
+        "selected_model",
+        "selected_skill",
+        "selected_skill_ci",
+        "best_model",
+        "best_model_skill",
+        "best_model_skill_ci",
+        "best_baseline",
+        "baseline_within_1se_of_best",
+        "condition_skill_ci_excludes_zero",
+        "permutation_p_loyo",
+        "permutation_p_loro",
+        "permutation_n_loyo",
+        "permutation_n_loro",
+        "condition_permutation_loyo",
+        "condition_permutation_loro"
+      ],
+      "title": "Verdict",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "plan_version": {
+      "title": "Plan Version",
+      "type": "string"
+    },
+    "coverage": {
+      "$ref": "#/$defs/Coverage"
+    },
+    "verdict": {
+      "$ref": "#/$defs/Verdict"
+    },
+    "correlations_tested": {
+      "title": "Correlations Tested",
+      "type": "integer"
+    },
+    "correlations_significant_fdr": {
+      "title": "Correlations Significant Fdr",
+      "type": "integer"
+    },
+    "correlations_min_q": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Correlations Min Q"
+    },
+    "fdr_q": {
+      "title": "Fdr Q",
+      "type": "number"
+    },
+    "loro_best_skill": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Loro Best Skill"
+    },
+    "forward_best_skill": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Forward Best Skill"
+    }
+  },
+  "required": [
+    "plan_version",
+    "coverage",
+    "verdict",
+    "correlations_tested",
+    "correlations_significant_fdr",
+    "correlations_min_q",
+    "fdr_q",
+    "loro_best_skill",
+    "forward_best_skill"
+  ],
+  "title": "Overview",
+  "type": "object"
+}

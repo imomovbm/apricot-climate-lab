@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "Table": {
+      "additionalProperties": false,
+      "description": "Column-oriented table: column names once, then one array per row.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "data": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "title": "Data",
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns",
+        "data"
+      ],
+      "title": "Table",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "outcome": {
+      "title": "Outcome",
+      "type": "string"
+    },
+    "fdr_q": {
+      "title": "Fdr Q",
+      "type": "number"
+    },
+    "n_tests": {
+      "title": "N Tests",
+      "type": "integer"
+    },
+    "permutations": {
+      "title": "Permutations",
+      "type": "integer"
+    },
+    "rows": {
+      "$ref": "#/$defs/Table"
+    }
+  },
+  "required": [
+    "outcome",
+    "fdr_q",
+    "n_tests",
+    "permutations",
+    "rows"
+  ],
+  "title": "Correlations",
+  "type": "object"
+}

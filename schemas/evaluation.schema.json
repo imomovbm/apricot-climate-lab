@@ -1,0 +1,428 @@
+{
+  "$defs": {
+    "Evaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "scheme": {
+          "enum": [
+            "loyo",
+            "loro",
+            "forward"
+          ],
+          "title": "Scheme",
+          "type": "string"
+        },
+        "outcome": {
+          "title": "Outcome",
+          "type": "string"
+        },
+        "target": {
+          "enum": [
+            "Y1",
+            "Y2"
+          ],
+          "title": "Target",
+          "type": "string"
+        },
+        "n_rows": {
+          "title": "N Rows",
+          "type": "integer"
+        },
+        "folds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Folds",
+          "type": "array"
+        },
+        "best_baseline": {
+          "title": "Best Baseline",
+          "type": "string"
+        },
+        "mse_bar": {
+          "title": "Mse Bar",
+          "type": "number"
+        },
+        "models": {
+          "items": {
+            "$ref": "#/$defs/ModelResult"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "selection": {
+          "$ref": "#/$defs/Selection"
+        },
+        "fold_mse": {
+          "additionalProperties": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "title": "Fold Mse",
+          "type": "object"
+        },
+        "predictions": {
+          "$ref": "#/$defs/Table"
+        }
+      },
+      "required": [
+        "scheme",
+        "outcome",
+        "target",
+        "n_rows",
+        "folds",
+        "best_baseline",
+        "mse_bar",
+        "models",
+        "selection",
+        "fold_mse",
+        "predictions"
+      ],
+      "title": "Evaluation",
+      "type": "object"
+    },
+    "ModelResult": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "baseline",
+            "statistical",
+            "ml"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "feature_set": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feature Set"
+        },
+        "n": {
+          "title": "N",
+          "type": "integer"
+        },
+        "mse": {
+          "title": "Mse",
+          "type": "number"
+        },
+        "rmse": {
+          "title": "Rmse",
+          "type": "number"
+        },
+        "rmse_ci": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Rmse Ci",
+          "type": "array"
+        },
+        "mae": {
+          "title": "Mae",
+          "type": "number"
+        },
+        "r2_oos": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "R2 Oos"
+        },
+        "spearman": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Spearman"
+        },
+        "skill": {
+          "title": "Skill",
+          "type": "number"
+        },
+        "skill_ci": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Skill Ci"
+        },
+        "p_skill_le_0": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P Skill Le 0"
+        },
+        "t_test_vs_best_baseline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TTest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "params_by_fold": {
+          "anyOf": [
+            {
+              "items": {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "items": {
+                        "type": "integer"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Params By Fold"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "n",
+        "mse",
+        "rmse",
+        "rmse_ci",
+        "mae",
+        "r2_oos",
+        "spearman",
+        "skill"
+      ],
+      "title": "ModelResult",
+      "type": "object"
+    },
+    "Selection": {
+      "additionalProperties": false,
+      "properties": {
+        "selected": {
+          "title": "Selected",
+          "type": "string"
+        },
+        "best": {
+          "title": "Best",
+          "type": "string"
+        },
+        "best_mean": {
+          "title": "Best Mean",
+          "type": "number"
+        },
+        "se": {
+          "title": "Se",
+          "type": "number"
+        },
+        "baseline_within_1se_of_best": {
+          "title": "Baseline Within 1Se Of Best",
+          "type": "boolean"
+        },
+        "overall_selected": {
+          "title": "Overall Selected",
+          "type": "string"
+        }
+      },
+      "required": [
+        "selected",
+        "best",
+        "best_mean",
+        "se",
+        "baseline_within_1se_of_best",
+        "overall_selected"
+      ],
+      "title": "Selection",
+      "type": "object"
+    },
+    "TTest": {
+      "additionalProperties": false,
+      "properties": {
+        "mean_diff": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mean Diff"
+        },
+        "t": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "T"
+        },
+        "p": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P"
+        }
+      },
+      "required": [
+        "mean_diff",
+        "t",
+        "p"
+      ],
+      "title": "TTest",
+      "type": "object"
+    },
+    "Table": {
+      "additionalProperties": false,
+      "description": "Column-oriented table: column names once, then one array per row.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "data": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "title": "Data",
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns",
+        "data"
+      ],
+      "title": "Table",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "complexity_order": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Complexity Order",
+      "type": "array"
+    },
+    "schemes": {
+      "items": {
+        "$ref": "#/$defs/Evaluation"
+      },
+      "title": "Schemes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "complexity_order",
+    "schemes"
+  ],
+  "title": "EvaluationArtifact",
+  "type": "object"
+}

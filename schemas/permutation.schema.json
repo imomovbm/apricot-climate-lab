@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "PermutationTest": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "scheme": {
+          "enum": [
+            "loyo",
+            "loro",
+            "forward"
+          ],
+          "title": "Scheme",
+          "type": "string"
+        },
+        "shuffle": {
+          "title": "Shuffle",
+          "type": "string"
+        },
+        "models": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "n_permutations": {
+          "title": "N Permutations",
+          "type": "integer"
+        },
+        "statistic": {
+          "title": "Statistic",
+          "type": "string"
+        },
+        "observed_statistic": {
+          "title": "Observed Statistic",
+          "type": "number"
+        },
+        "observed_skill_by_model": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Observed Skill By Model",
+          "type": "object"
+        },
+        "null_statistic": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Null Statistic",
+          "type": "array"
+        },
+        "p_value": {
+          "title": "P Value",
+          "type": "number"
+        },
+        "best_baseline": {
+          "title": "Best Baseline",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "scheme",
+        "shuffle",
+        "models",
+        "n_permutations",
+        "statistic",
+        "observed_statistic",
+        "observed_skill_by_model",
+        "null_statistic",
+        "p_value",
+        "best_baseline"
+      ],
+      "title": "PermutationTest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "alpha": {
+      "title": "Alpha",
+      "type": "number"
+    },
+    "tests": {
+      "items": {
+        "$ref": "#/$defs/PermutationTest"
+      },
+      "title": "Tests",
+      "type": "array"
+    }
+  },
+  "required": [
+    "alpha",
+    "tests"
+  ],
+  "title": "PermutationArtifact",
+  "type": "object"
+}
