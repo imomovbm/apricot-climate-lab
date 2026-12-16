@@ -35,5 +35,23 @@ sources disagree by ~3 deg C on frost nights.
 3. Region x year panel `data/processed/panel.parquet` + data dictionary; features by window.
 4. Tests for crosswalk, units, windows, no-leakage helpers.
 
-### Open questions (for Bekzod)
-See the open-decisions list posted in the project thread and `docs/DATA_GAPS.md`.
+### Open decisions (for Bekzod; none blocks Phase 1)
+From the brief (section 12):
+1. Can you provide regional apricot area and yield, and any longer regional history?
+   (FAOSTAT has official national apricot area for 2017-2024, so regional figures likely exist.)
+2. Confirm or correct the windows and thresholds in `config/agro_thresholds.yaml`. The heat-day
+   threshold (35 deg C) has no apricot-specific source yet.
+3. UI languages: Uzbek (Latin, default) + English now, Russian scaffolded. Correct?
+4. Research-only, or possibly commercial later? (The Open-Meteo free API is non-commercial; the
+   recommended ERA5-Land open-data route is CC BY 4.0 and not affected.)
+5. Hosting target for the later deployment.
+
+Raised by the audit:
+6. Approve ERA5-Land hourly (Open-Meteo AWS open data) as the primary daily source and NASA POWER
+   as the second source (ADR 0005)?
+7. Weight regional climate by SIAT district fruit-and-berry area (194 districts) as the orchard
+   proxy, with unweighted means as a sensitivity analysis?
+8. Bukhara 2021 (-74%): treat as a real frost shock (kept, plus a sensitivity run without it),
+   unless the Statistics Committee says otherwise?
+9. Add the 15-year SIAT stone-fruit series (2010-2024) and the 33-year FAOSTAT national series as
+   companion analyses?
