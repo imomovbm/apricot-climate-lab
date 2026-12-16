@@ -94,12 +94,22 @@ def _rel(path: Path) -> str:
     return path.resolve().relative_to(ROOT).as_posix()
 
 
-def record(path: Path, url: str) -> RawFile:
-    """Register a raw file written by a reader (e.g. an S3 range-read extract) in the manifest."""
+def record(path: Path, url: str, *, replace: bool = False) -> RawFile:
+    """Register a raw file written by a reader (e.g. an S3 range-read extract) in the manifest.
+
+    If the manifest already lists the file with another checksum, the upstream data have changed
+    since they were recorded: raise ``ChecksumError`` unless ``replace`` is set deliberately.
+    """
     path = path.resolve()
     manifest = _read_manifest()
     digest = sha256_of(path)
     rel = _rel(path)
+    known = manifest.get(rel)
+    if known is not None and known["sha256"] != digest and not replace:
+        raise ChecksumError(
+            f"{rel}: checksum {digest[:12]}... differs from the recorded "
+            f"{known['sha256'][:12]}...; upstream data changed since they were recorded"
+        )
     manifest[rel] = {
         "path": rel,
         "url": url,

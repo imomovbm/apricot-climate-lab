@@ -5,31 +5,38 @@ Access date for everything below: **2026-12-16** (per-file timestamps and SHA-25
 "Status" says how each source is used: **use**, **companion** (secondary or sensitivity analysis),
 **candidate** (evaluated, decision pending), **rejected**.
 
-| # | Source | What we take | Licence (as stated by the provider) | Status |
-|---|---|---|---|---|
-| 1 | SIAT, National Statistics Committee of Uzbekistan, indicator 1.03.03.0052 | Apricot production by region, thousand t, 2017-2024 | Public open-data portal; no licence text in the file | use |
-| 2 | SIAT 1.03.03.0020 / 0048 / 0043 | Fruit and berry area (ha, regions + districts), stone-fruit and fruit production, 2010-2024/25 | As above | companion |
-| 3 | FAOSTAT QCL, item 526 Apricots, Uzbekistan | National area harvested, yield, production, 1992-2024, with flags | CC BY 4.0 plus FAO statistical database terms | companion |
-| 4 | ERA5-derived monthly grid, Hugging Face `NaaVrug/weather-geo-era5` @ `e784637` | Monthly 2 m temperature, dewpoint, precipitation (and surface pressure), 0.25 deg, 1940-01 to 2025-07 | CC BY 4.0 (dataset card); underlying ERA5 under the Copernicus licence | use |
-| 5 | WFP CHIRPS rainfall indicators by admin unit (HDX `uzb-rainfall-subnational`), Hugging Face copy `electricsheepasia/asia-climate-uzbekistan-rainfall-subnational` @ `671a653` | Dekadal rainfall per region, 1981 to 2026-03 (final) | CC BY 4.0 on HF; HDX lists `cc-by` | use |
-| 6 | OCHA COD-AB Uzbekistan (HDX `cod-ab-uzb`, 2026 edition) | Admin-1 polygons for maps and climate aggregation | CC BY-IGO | use |
-| 7 | geoBoundaries gbOpen UZB ADM1 | Cross-check of region polygons only | ODbL 1.0 (OpenStreetMap-derived) | companion |
-| 8 | Open-Meteo open data on AWS (`s3://openmeteo`, us-west-2), ERA5-Land hourly | Hourly 2 m temperature (and dewpoint, soil moisture) at 0.1 deg | CC BY 4.0 (AWS Registry of Open Data listing); underlying ERA5-Land under the Copernicus licence | candidate (recommended primary daily source) |
-| 9 | Open-Meteo Historical Weather API | Daily Tmin/Tmax, radiation, ET0, soil moisture | CC BY 4.0; **free tier is non-commercial only**, 10,000 calls/day | candidate (quota-limited from cloud IPs) |
-| 10 | NASA POWER daily point API | Daily T2M_MIN/T2M_MAX/PRECTOTCORR/radiation/RH, 0.5 x 0.625 deg, from 1981 | No explicit licence; NASA asks for acknowledgement and a reference | candidate (recommended second daily source) |
-| 11 | ESA WorldCover 10 m 2021 v200 (AWS `esa-worldcover`) | Land-cover mask to keep agricultural pixels | CC BY 4.0 | candidate (class definition for orchards to verify) |
-| 12 | `electricsheepasia/asia-climate-hdx-hapi-uzbekistan` | Humanitarian displacement statistics, not climate | - | rejected |
-| 13 | `wangdx25/asia_uzbekistan_rainfall` (TsFile) | Same CHIRPS data in a format the Python SDK cannot read | - | rejected (use #5) |
+| # | Source | What we take | Licence (as stated by the provider) | Commercial use | Status |
+|---|---|---|---|---|---|
+| 1 | SIAT, National Statistics Committee of Uzbekistan, indicator 1.03.03.0052 | Apricot production by region, thousand t, 2017-2024 | Public open-data portal; no licence text in the file or on the pages checked. The 2023 ODIN profile rates the statistics website's licensing as "Open" without naming a licence | **Unclear: get written confirmation from the Statistics Agency before a commercial release** | use |
+| 2 | SIAT 1.03.03.0020 / 0048 / 0043 | Fruit and berry area (ha, regions + 194 districts), stone-fruit and fruit production, 2010-2024/25 | As above | As above | use (district fruit area = orchard weights, ADR 0009); companion (stone fruit, ADR 0010) |
+| 3 | FAOSTAT QCL, item 526 Apricots, Uzbekistan | National area harvested, yield, production, 1992-2024, with flags | CC BY 4.0 under the FAO Statistical Database Terms of Use | Allowed with the FAO citation, but the terms say the data "shall not be used for or in conjunction with the promotion of a commercial enterprise" and must not imply FAO endorsement | companion (ADR 0010) |
+| 4 | ERA5-derived monthly grid, Hugging Face `NaaVrug/weather-geo-era5` @ `e784637` | Monthly 2 m temperature, dewpoint, precipitation (and surface pressure), 0.25 deg, 1940-01 to 2025-07 | CC BY 4.0 (dataset card); Copernicus data-store products have been under CC BY 4.0 since 2 July 2025 (they were under the Licence to use Copernicus Products before) | Allowed with attribution | use |
+| 5 | WFP CHIRPS rainfall indicators by admin unit (HDX `uzb-rainfall-subnational`), Hugging Face copy `electricsheepasia/asia-climate-uzbekistan-rainfall-subnational` @ `671a653` | Dekadal rainfall per region and district, 1981 to 2026-03 (final) | CC BY 4.0 on HF; HDX lists `cc-by`. CHIRPS itself is public domain (copyright waived by its author, per the Climate Hazards Center) | Allowed with attribution | use |
+| 6 | OCHA COD-AB Uzbekistan (HDX `cod-ab-uzb`, 2026 edition) | Admin-1 and admin-2 polygons for maps and climate aggregation | CC BY-IGO | Allowed with attribution | use |
+| 7 | geoBoundaries gbOpen UZB ADM1 | Cross-check of region polygons only; not shipped | ODbL 1.0 (OpenStreetMap-derived) | Allowed, but a shipped derived database would be share-alike; not shipped | companion (check only) |
+| 8 | Open-Meteo open data on AWS (`s3://openmeteo`, us-west-2), ERA5-Land hourly | Hourly 2 m temperature at 0.1 deg for 5,257 cells over Uzbekistan | CC BY 4.0 (AWS Registry of Open Data listing); underlying ERA5-Land from the Copernicus Climate Data Store (CC BY 4.0 since 2 July 2025) | Allowed with attribution | **use: primary daily source** (ADR 0005) |
+| 9 | Open-Meteo Historical Weather API | Daily Tmin/Tmax, radiation, ET0, soil moisture | CC BY 4.0 data; **free API tier is non-commercial only**, 10,000 calls/day | **No** on the free tier (a paid plan would be needed) | rejected (ADR 0007) |
+| 10 | NASA POWER daily point API | Daily T2M_MIN/T2M_MAX/PRECTOTCORR/radiation/RH, 0.5 x 0.625 deg, from 1981 | No licence text found; NASA asks for a reference with service name, version and access date, a copy of resulting publications, and notification when POWER data are passed to others | No restriction found; follow the referencing request | **use: second daily source** (ADR 0005) |
+| 11 | ESA WorldCover 10 m 2021 v200 (AWS `esa-worldcover`) | Land-cover mask to keep agricultural pixels | CC BY 4.0 | Allowed with attribution | candidate (not used in v1; ADR 0009) |
+| 12 | `electricsheepasia/asia-climate-hdx-hapi-uzbekistan` | Humanitarian displacement statistics, not climate | - | - | rejected |
+| 13 | `wangdx25/asia_uzbekistan_rainfall` (TsFile) | Same CHIRPS data in a format the Python SDK cannot read | - | - | rejected (use #5) |
+
+Commercial use (Bekzod, 2026-12-16: the app may become commercial). Every source the app ships
+must allow commercial use; see ADR 0007. Two items need action before a commercial launch: written
+confirmation from the Statistics Agency for SIAT data (#1, #2), and keeping FAOSTAT figures (#3)
+out of any promotional material. Code dependencies and fonts must also carry permissive licences
+(MIT, BSD, Apache-2.0, ISC, SIL OFL); Phase 5 adds a dependency licence report.
 
 ## Attribution text (shown in the app footer and on the Methods page)
 
 - **Copernicus / ERA5, ERA5-Land**: "Contains modified Copernicus Climate Change Service information
   [year]. Neither the European Commission nor ECMWF is responsible for any use that may be made of
   the Copernicus information or data it contains." ERA5 DOI: 10.24381/cds.adbb2d47 (as given on the
-  Hugging Face card).
+  Hugging Face card); ERA5-Land DOI: 10.24381/cds.e2161bac (as given on ECMWF's ERA5-Land page).
+  Licence: CC BY 4.0.
 - **CHIRPS / WFP via HDX**: "Rainfall indicators: World Food Programme (WFP), based on CHIRPS v2
   (Climate Hazards Center, UC Santa Barbara; Funk et al. 2015, Scientific Data 2:150066), via the
-  Humanitarian Data Exchange."
+  Humanitarian Data Exchange. Licence: CC BY 4.0."
 - **National Statistics Committee of the Republic of Uzbekistan**: "Source: National Statistics
   Committee of the Republic of Uzbekistan (SIAT, siat.stat.uz), indicator 1.03.03.0052."
 - **FAOSTAT**: "FAO. 2025. FAOSTAT: Crops and livestock products. Accessed 2026-12-16.
@@ -39,11 +46,11 @@ Access date for everything below: **2026-12-16** (per-file timestamps and SHA-25
   Boundaries (COD-AB), via HDX, CC BY-IGO."
 - **geoBoundaries** (if shown): "geoBoundaries (Runfola et al. 2020); © OpenStreetMap
   contributors, ODbL."
-- **Open-Meteo open data** (if used): "Open-Meteo Weather API Database was accessed on [date] from
-  https://registry.opendata.aws/open-meteo." plus the Copernicus line above.
-- **NASA POWER** (if used): "The data was obtained from the National Aeronautics and Space
+- **Open-Meteo open data**: "Open-Meteo Weather API Database was accessed on [date] from
+  https://registry.opendata.aws/open-meteo." plus the Copernicus line above. Licence: CC BY 4.0.
+- **NASA POWER**: "The data was obtained from the National Aeronautics and Space
   Administration (NASA) Langley Research Center's Prediction Of Worldwide Energy Resources (POWER)
-  Project", with service name, version and access date.
+  Project", with service name, version and access date (POWER referencing page).
 - **ESA WorldCover** (if used): "ESA WorldCover 10 m 2021 v200, Zanaga et al. 2022,
   doi:10.5281/zenodo.7254221, CC BY 4.0."
 
@@ -63,12 +70,26 @@ Access date for everything below: **2026-12-16** (per-file timestamps and SHA-25
    columns use a +5 mm offset; latest dekads are preliminary/forecast; one admin-2 pcode duplicated.
 6. **COD-AB**: pcodes changed in the 2026 edition (`UZB.001` ...) and differ from WFP pcodes;
    Karakalpakstan polygon is larger than the WFP unit (Aral Sea basin).
-7. **Open-Meteo API**: non-commercial free tier; shared cloud IPs exhaust the daily quota.
-   Open data on AWS avoids the quota but files are large (ERA5-Land temperature ~9.5 GB per year,
-   read by byte ranges).
+7. **Open-Meteo API**: non-commercial free tier (so excluded, ADR 0007); shared cloud IPs exhaust
+   the daily quota. Open data on AWS avoids both, but files are large (ERA5-Land temperature
+   ~9.5 GB per year, read by byte ranges: about 4 minutes per year for the 5,257 cells over
+   Uzbekistan).
 8. **NASA POWER**: coarse (0.5 x 0.625 deg); MERRA-2 based; respect rate guidance (one region at
    a time, cache results, no repeated identical requests).
 9. **Daily sources in general**: the same frost night differs by about 3 deg C between sources
    (Phase 0 probe), so frost features are source-sensitive.
 10. **WorldCover**: a single year (2021); whether orchards map to "Cropland" or "Tree cover" must be
     checked in the Product User Manual before it is used as an orchard mask.
+
+## Licence references (checked 2026-12-16)
+
+- FAO Statistical Database Terms of Use: https://www.fao.org/contact-us/terms/db-terms-of-use
+- Copernicus data stores move to CC BY on 2 July 2025 (ECMWF forum announcement):
+  https://forum.ecmwf.int/t/cc-by-licence-to-replace-licence-to-use-copernicus-products-on-02-july-2025/13464
+  and the data-store licence page https://ewds.climate.copernicus.eu/licences/cc-by
+- CHIRPS licence statement: https://chc.ucsb.edu/data/chirps
+- NASA POWER referencing: https://power.larc.nasa.gov/docs/referencing/
+- Open-Meteo on the AWS Registry of Open Data: https://registry.opendata.aws/open-meteo ; API
+  terms (free tier non-commercial): https://open-meteo.com/en/terms
+- Uzbekistan ODIN 2023 profile (licence rated "Open"):
+  https://dgov.uz/media/files/2023_Uzbekistan_ODIN_Profile.pdf

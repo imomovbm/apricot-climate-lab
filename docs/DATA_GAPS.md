@@ -16,6 +16,7 @@ statistical power or validity. "Who" says whether Bekzod or the pipeline can clo
 | 9 | **Explain the 2025 jump in national fruit-and-berry production (+26%)** | Signals a methodology change that may also affect apricot series later. | SIAT metadata or the Committee | Low | Bekzod |
 | 10 | **Disease incidence** | Needed for any disease-risk model (future module). | None available; only rule-based agroclimatic indicators until labelled data exist | Later | - |
 | 11 | **Climate projections (CMIP6)** | Needed for scenarios (future module). | NEX-GDDP-CMIP6 or ISIMIP; licences to check | Later | pipeline |
+| 12 | **Permission to reuse SIAT data commercially** | The app may become commercial (ADR 0007); SIAT publishes no licence text. | Written confirmation from the Statistics Agency | Before a commercial release | Bekzod |
 
 ## What changes if gaps 1 and 2 are closed
 

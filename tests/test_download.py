@@ -86,3 +86,16 @@ def test_size_limit_is_enforced(sandbox, monkeypatch):
     monkeypatch.setattr(download, "_get_with_backoff", lambda u, **kw: _FakeResponse(b"x" * 100, u))
     with pytest.raises(RuntimeError, match="exceeds limit"):
         download.fetch("https://example.invalid/c.bin", sandbox / "raw" / "c.bin", max_bytes=10)
+
+
+def test_record_refuses_changed_checksum_unless_replaced(sandbox):
+    p = sandbox / "raw" / "extract.bin"
+    p.parent.mkdir()
+    p.write_bytes(b"first")
+    download.record(p, "s3://bucket/file")
+    download.record(p, "s3://bucket/file")  # same content: fine
+    p.write_bytes(b"second")
+    with pytest.raises(download.ChecksumError):
+        download.record(p, "s3://bucket/file")
+    res = download.record(p, "s3://bucket/file", replace=True)
+    assert res.sha256 == hashlib.sha256(b"second").hexdigest()

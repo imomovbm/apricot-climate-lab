@@ -3,7 +3,43 @@
 Resume rule: a new session reads this file first and continues from the first unfinished item
 under "Next".
 
-## Phase 0: Recon and data audit (complete 2026-12-16, awaiting Bekzod's review)
+## Decisions (Bekzod, 2026-12-16)
+1. Regional apricot area and yield: maybe later, not now. The primary outcome stays log
+   production (ANALYSIS_PLAN section 3).
+2. Windows and thresholds: not yet confirmed, so every threshold stays `provisional` and the app
+   says so.
+3. UI languages: Uzbek (Latin, default) and English now, Russian scaffolded. Confirmed.
+4. The app may become commercial: ADR 0007 (licences; Open-Meteo API excluded; SIAT confirmation
+   needed before a commercial release).
+5. Hosting: a server or shared hosting, to be decided: ADR 0008 (static-first build, FastAPI
+   optional, Docker for a server).
+6. ERA5-Land hourly primary, NASA POWER second: ADR 0005 accepted.
+7. Orchard weighting left to Claude: district fruit-and-berry area, ADR 0009.
+8. Bukhara 2021 kept as a real frost shock, with a sensitivity run without it: ADR 0011.
+9. Companion analyses left to Claude: stone fruit by region 2010-2024 and FAOSTAT national
+   1992-2024, ADR 0010.
+
+## Phase 1: Data pipeline, features, panel (in progress)
+
+### Done
+- Licence register updated for commercial use (`docs/DATA_SOURCES.md`), ADRs 0007-0011.
+- District crosswalk: 194 SIAT districts matched to COD-AB admin 2 within each region
+  (`lab/ingest/districts.py`, `data/reference/district_crosswalk.csv`): 187 matched, the 12
+  matches below 0.9 checked by hand, 7 unmatched (at most 2.4% of a region's fruit area).
+- Hourly ERA5-Land reader (`lab/ingest/era5land.py`): 5,257 cells over Uzbekistan at 0.1 deg,
+  about 3.5 minutes per year; extracts are byte-reproducible and the manifest refuses a changed
+  checksum.
+
+### Next
+1. Finish the hourly pull: 2016-2024, then 2009-2015 (companion C1), then 1991-2008 (C2).
+2. Orchard weights per grid cell (0.1 and 0.25 deg) and per CHIRPS district.
+3. Daily features from hourly data (local time): bloom frost days and minimum Tmin, heat days,
+   GDD, Dynamic Model chill portions; monthly ERA5 window anomalies; CHIRPS rainfall anomalies.
+4. NASA POWER daily for the main orchard districts (second source for frost and heat).
+5. `data/processed/panel.parquet` (2017-2024) and the companion panels; generated
+   `docs/DATA_DICTIONARY.md`; tests; commit.
+
+## Phase 0: Recon and data audit (complete, approved by Bekzod 2026-12-16)
 
 ### Done
 - Repo scaffold (layout from the brief), uv + ruff + pytest, pre-commit, GitHub Actions CI
@@ -28,30 +64,3 @@ yield; FAOSTAT has national area/yield/production for 33 years (official from 20
 is complete but wetter than CHIRPS everywhere (median x1.33) and its `pressure_hpa` is surface
 pressure. Daily temperatures can come from ERA5-Land hourly (AWS open data) without API quotas;
 sources disagree by ~3 deg C on frost nights.
-
-### Next (Phase 1, only after approval)
-1. Implement the ERA5-Land hourly reader (ADR 0005) and NASA POWER regional pull.
-2. Spatial aggregation (district fruit-area weighting if approved; WorldCover check).
-3. Region x year panel `data/processed/panel.parquet` + data dictionary; features by window.
-4. Tests for crosswalk, units, windows, no-leakage helpers.
-
-### Open decisions (for Bekzod; none blocks Phase 1)
-From the brief (section 12):
-1. Can you provide regional apricot area and yield, and any longer regional history?
-   (FAOSTAT has official national apricot area for 2017-2024, so regional figures likely exist.)
-2. Confirm or correct the windows and thresholds in `config/agro_thresholds.yaml`. The heat-day
-   threshold (35 deg C) has no apricot-specific source yet.
-3. UI languages: Uzbek (Latin, default) + English now, Russian scaffolded. Correct?
-4. Research-only, or possibly commercial later? (The Open-Meteo free API is non-commercial; the
-   recommended ERA5-Land open-data route is CC BY 4.0 and not affected.)
-5. Hosting target for the later deployment.
-
-Raised by the audit:
-6. Approve ERA5-Land hourly (Open-Meteo AWS open data) as the primary daily source and NASA POWER
-   as the second source (ADR 0005)?
-7. Weight regional climate by SIAT district fruit-and-berry area (194 districts) as the orchard
-   proxy, with unweighted means as a sensitivity analysis?
-8. Bukhara 2021 (-74%): treat as a real frost shock (kept, plus a sensitivity run without it),
-   unless the Statistics Committee says otherwise?
-9. Add the 15-year SIAT stone-fruit series (2010-2024) and the 33-year FAOSTAT national series as
-   companion analyses?
