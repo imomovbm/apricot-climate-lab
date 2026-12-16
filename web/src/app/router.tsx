@@ -1,0 +1,24 @@
+import { createBrowserRouter } from "react-router";
+import { Layout } from "../components/layout/Layout";
+import { NotFound } from "../pages/NotFound";
+
+/** Pages are split into chunks so the first load stays small. */
+export const router = createBrowserRouter(
+  [
+    {
+      element: <Layout />,
+      children: [
+        {
+          index: true,
+          lazy: async () => ({ Component: (await import("../pages/Overview")).Overview }),
+        },
+        {
+          path: "styleguide",
+          lazy: async () => ({ Component: (await import("../pages/Styleguide")).Styleguide }),
+        },
+        { path: "*", element: <NotFound /> },
+      ],
+    },
+  ],
+  { basename: import.meta.env.BASE_URL.replace(/\/$/, "") || "/" },
+);

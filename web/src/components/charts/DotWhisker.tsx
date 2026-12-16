@@ -1,0 +1,160 @@
+import { scaleBand, scaleLinear } from "d3-scale";
+import type { SeriesStyle } from "../../design/tokens";
+import { AxisBottom, BandAxisLeft } from "./Axis";
+import { Marker } from "./Marker";
+import { useWidth } from "./useSize";
+
+export interface DotWhiskerRow {
+  id: string;
+  label: string;
+  value: number | null;
+  low?: number | null;
+  high?: number | null;
+  style: SeriesStyle;
+  /** Highlight (e.g. the model chosen by the one-SE rule). */
+  note?: string;
+}
+
+export interface DotWhiskerProps {
+  rows: DotWhiskerRow[];
+  xLabel: string;
+  format: (v: number) => string;
+  reference?: number;
+  referenceLabel?: string;
+  /** Clamp the axis so one wild interval does not squash the rest; clipped ends get arrows. */
+  domain?: [number, number];
+  ariaLabel: string;
+  rowHeight?: number;
+  labelWidth?: number;
+}
+
+/** Leaderboard: point estimate with its interval per row, model colour and marker. */
+export function DotWhisker({
+  rows,
+  xLabel,
+  format,
+  reference = 0,
+  referenceLabel,
+  domain,
+  ariaLabel,
+  rowHeight = 26,
+  labelWidth = 168,
+}: DotWhiskerProps) {
+  const [ref, width] = useWidth<HTMLDivElement>();
+  const m = { top: referenceLabel ? 20 : 8, right: 64, bottom: 40, left: labelWidth };
+  const height = m.top + m.bottom + rows.length * rowHeight;
+  const values = rows
+    .flatMap((r) => [r.value, r.low, r.high])
+    .filter((v): v is number => v != null);
+  const lo = domain?.[0] ?? Math.min(reference, ...values);
+  const hi = domain?.[1] ?? Math.max(reference, ...values);
+  const x = scaleLinear()
+    .domain([lo, hi])
+    .nice()
+    .range([m.left, Math.max(m.left + 40, width - m.right)])
+    .clamp(true);
+  const [d0, d1] = x.domain() as [number, number];
+  const y = scaleBand<string>()
+    .domain(rows.map((r) => r.id))
+    .range([m.top, height - m.bottom])
+    .padding(0.3);
+  const labelOf = new Map(rows.map((r) => [r.id, r.label]));
+
+  return (
+    <div ref={ref} className="w-full">
+      <svg width={width} height={height} role="img" aria-label={ariaLabel}>
+        <title>{ariaLabel}</title>
+        <AxisBottom
+          scale={x}
+          y={height - m.bottom}
+          format={format}
+          label={xLabel}
+          grid={{ top: m.top }}
+        />
+        <line
+          x1={x(reference)}
+          x2={x(reference)}
+          y1={m.top - 4}
+          y2={height - m.bottom}
+          stroke="var(--text-2)"
+          strokeWidth={1}
+          aria-hidden="true"
+        />
+        {referenceLabel && (
+          <text
+            x={x(reference)}
+            y={m.top - 8}
+            textAnchor="middle"
+            fontSize={11}
+            fill="var(--text-2)"
+          >
+            {referenceLabel}
+          </text>
+        )}
+        <BandAxisLeft scale={y} x={m.left} label={(id) => labelOf.get(id) ?? id} />
+        {rows.map((r) => {
+          const cy = (y(r.id) ?? 0) + y.bandwidth() / 2;
+          const clippedLow = r.low != null && r.low < d0;
+          const clippedHigh = r.high != null && r.high > d1;
+          return (
+            <g key={r.id}>
+              {r.low != null && r.high != null && (
+                <>
+                  <line
+                    x1={x(r.low)}
+                    x2={x(r.high)}
+                    y1={cy}
+                    y2={cy}
+                    stroke={r.style.color}
+                    strokeWidth={2}
+                    strokeDasharray={r.style.dashed ? "4 2" : undefined}
+                  />
+                  {r.style.outline && (
+                    <line
+                      x1={x(r.low)}
+                      x2={x(r.high)}
+                      y1={cy}
+                      y2={cy}
+                      stroke="var(--mark-outline)"
+                      strokeWidth={0.5}
+                    />
+                  )}
+                  {clippedLow && <path d={`M${x(d0)},${cy}l6,-4v8z`} fill={r.style.color} />}
+                  {clippedHigh && <path d={`M${x(d1)},${cy}l-6,-4v8z`} fill={r.style.color} />}
+                </>
+              )}
+              {r.value != null && (
+                <Marker
+                  x={x(r.value)}
+                  y={cy}
+                  r={5}
+                  style={r.style}
+                  title={`${r.label}: ${format(r.value)}${
+                    r.low != null && r.high != null ? ` [${format(r.low)}; ${format(r.high)}]` : ""
+                  }`}
+                />
+              )}
+              {r.value != null && (
+                <text
+                  x={width - m.right + 8}
+                  y={cy}
+                  dy="0.32em"
+                  fontSize={12}
+                  className="tabular"
+                  fill="var(--text-2)"
+                >
+                  {format(r.value)}
+                </text>
+              )}
+              {r.note && (
+                <text x={m.left + 4} y={cy - 9} fontSize={10} fill="var(--accent)">
+                  {r.note}
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}

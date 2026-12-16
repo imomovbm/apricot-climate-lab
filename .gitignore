@@ -41,3 +41,6 @@ Thumbs.db
 data/reference/raw_manifest.lock
 logs/
 results/*/permutation_checkpoints/
+
+# Web data is copied from results/*/web at build time (npm run sync-data)
+web/public/data/

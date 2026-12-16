@@ -1,0 +1,98 @@
+/*
+ * Design tokens (brief section 8). Every colour, size and duration used by the app comes from
+ * here; components use the Tailwind utilities generated from the @theme block in index.css.
+ * Contrast (WCAG 2.2): text-1/2/3 and accent pass AA (4.5:1) on bg, surface and subtle in both
+ * themes; border-strong passes 3:1 for UI component boundaries. Checked by src/design/contrast.test.ts.
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces: warm neutrals, no gradients. */
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --subtle: #f0eeea;
+  --border: #ddd9d2;
+  --border-strong: #8c877f;
+  --grid: #e7e4de;
+
+  /* Text. */
+  --text-1: #1b1a18;
+  --text-2: #46433f;
+  --text-3: #66625c;
+
+  /* One restrained accent: muted apricot / terracotta. */
+  --accent: #9a4a26;
+  --accent-ui: #b8653a;
+  --accent-soft: #f6e7dc;
+  --on-accent: #ffffff;
+  --focus: #0072b2;
+
+  /* Okabe-Ito categorical set (colour-blind safe). "Black" is the neutral ink of the theme. */
+  --oi-black: #1b1a18;
+  --oi-orange: #e69f00;
+  --oi-skyblue: #56b4e9;
+  --oi-green: #009e73;
+  --oi-yellow: #f0e442;
+  --oi-blue: #0072b2;
+  --oi-vermillion: #d55e00;
+  --oi-purple: #cc79a7;
+  /* Light marks (orange, sky blue, yellow) are drawn with this outline to reach 3:1. */
+  --mark-outline: rgb(27 26 24 / 0.55);
+  --baseline: #8c877f;
+
+  /* Diverging scale end points (blue = cold / below, vermillion = warm / above). */
+  --div-low: #2b6a99;
+  --div-mid: #f4f2ee;
+  --div-high: #b5532a;
+  /* Sequential scale (production). */
+  --seq-low: #f6ede4;
+  --seq-high: #7a3419;
+  --missing: #d9d6d0;
+
+  --shadow-card: 0 1px 2px rgb(27 26 24 / 0.06);
+  --shadow-pop: 0 4px 16px rgb(27 26 24 / 0.12);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #121211;
+  --surface: #1a1a19;
+  --subtle: #232321;
+  --border: #33322f;
+  --border-strong: #77726a;
+  --grid: #2a2927;
+
+  --text-1: #edebe6;
+  --text-2: #c4c0b8;
+  --text-3: #a09b93;
+
+  --accent: #e9a274;
+  --accent-ui: #d98a5a;
+  --accent-soft: #3a2a20;
+  --on-accent: #1b1a18;
+  --focus: #56b4e9;
+
+  --oi-black: #e6e3dd;
+  --oi-orange: #e69f00;
+  --oi-skyblue: #56b4e9;
+  --oi-green: #009e73;
+  --oi-yellow: #f0e442;
+  --oi-blue: #0072b2;
+  --oi-vermillion: #d55e00;
+  --oi-purple: #cc79a7;
+  --mark-outline: rgb(0 0 0 / 0.5);
+  --baseline: #8f8a82;
+
+  --div-low: #5b9bd0;
+  --div-mid: #2a2927;
+  --div-high: #e07a4a;
+  --seq-low: #2b2521;
+  --seq-high: #f0b080;
+  --missing: #3a3936;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-pop: 0 4px 16px rgb(0 0 0 / 0.5);
+}

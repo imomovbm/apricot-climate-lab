@@ -1,0 +1,21 @@
+export interface NavItem {
+  to: string;
+  label: string;
+}
+
+export interface NavGroup {
+  label: string;
+  items: NavItem[];
+}
+
+/** Pages appear here only once they are built (no placeholders in shipped views). */
+export const NAV_GROUPS: NavGroup[] = [
+  {
+    label: "nav.groupAnalysis",
+    items: [{ to: "/", label: "nav.overview" }],
+  },
+  {
+    label: "nav.groupReference",
+    items: [{ to: "/styleguide", label: "nav.styleguide" }],
+  },
+];
