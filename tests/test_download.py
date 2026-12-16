@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import hashlib
+import os
+import time
 
 import pytest
 
@@ -99,3 +101,30 @@ def test_record_refuses_changed_checksum_unless_replaced(sandbox):
         download.record(p, "s3://bucket/file")
     res = download.record(p, "s3://bucket/file", replace=True)
     assert res.sha256 == hashlib.sha256(b"second").hexdigest()
+
+
+def test_parallel_records_keep_every_row(sandbox):
+    """Downloaders run in parallel processes; the manifest lock must not lose rows."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    files = []
+    for k in range(12):
+        f = sandbox / f"part_{k}.bin"
+        f.write_bytes(bytes([k]) * 64)
+        files.append(f)
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        list(pool.map(lambda f: download.record(f, f"s3://bucket/{f.name}"), files))
+    rows = download._read_manifest()
+    assert sorted(rows) == sorted(f"part_{k}.bin" for k in range(12))
+    assert not (sandbox / "manifest.lock").exists()
+
+
+def test_stale_lock_is_removed(sandbox):
+    lock = sandbox / "manifest.lock"
+    lock.write_text("")
+    old = time.time() - 600
+    os.utime(lock, (old, old))
+    f = sandbox / "a.bin"
+    f.write_bytes(b"a")
+    download.record(f, "s3://bucket/a.bin")
+    assert "a.bin" in download._read_manifest()

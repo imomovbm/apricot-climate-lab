@@ -11,7 +11,10 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import os
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -94,6 +97,40 @@ def _rel(path: Path) -> str:
     return path.resolve().relative_to(ROOT).as_posix()
 
 
+@contextmanager
+def _manifest_lock(timeout_s: float = 120.0) -> Iterator[None]:
+    """Cross-process lock around a manifest read-modify-write (parallel downloaders)."""
+    lock = RAW_MANIFEST.with_suffix(".lock")
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    deadline = time.monotonic() + timeout_s
+    while True:
+        try:
+            fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            break
+        except FileExistsError:
+            try:
+                age = time.time() - lock.stat().st_mtime
+            except FileNotFoundError:
+                continue  # released between our open and stat: try again at once
+            if age > timeout_s:
+                lock.unlink(missing_ok=True)  # left behind by a killed process
+            elif time.monotonic() > deadline:
+                raise TimeoutError(f"manifest lock {lock} held too long") from None
+            time.sleep(0.1)
+    try:
+        yield
+    finally:
+        os.close(fd)
+        lock.unlink(missing_ok=True)
+
+
+def _update_manifest(rel: str, row: dict[str, str]) -> None:
+    with _manifest_lock():
+        manifest = _read_manifest()
+        manifest[rel] = row
+        _write_manifest(manifest)
+
+
 def record(path: Path, url: str, *, replace: bool = False) -> RawFile:
     """Register a raw file written by a reader (e.g. an S3 range-read extract) in the manifest.
 
@@ -101,23 +138,24 @@ def record(path: Path, url: str, *, replace: bool = False) -> RawFile:
     since they were recorded: raise ``ChecksumError`` unless ``replace`` is set deliberately.
     """
     path = path.resolve()
-    manifest = _read_manifest()
     digest = sha256_of(path)
     rel = _rel(path)
-    known = manifest.get(rel)
-    if known is not None and known["sha256"] != digest and not replace:
-        raise ChecksumError(
-            f"{rel}: checksum {digest[:12]}... differs from the recorded "
-            f"{known['sha256'][:12]}...; upstream data changed since they were recorded"
-        )
-    manifest[rel] = {
-        "path": rel,
-        "url": url,
-        "sha256": digest,
-        "bytes": str(path.stat().st_size),
-        "retrieved_at_utc": datetime.now(UTC).isoformat(timespec="seconds"),
-    }
-    _write_manifest(manifest)
+    with _manifest_lock():
+        manifest = _read_manifest()
+        known = manifest.get(rel)
+        if known is not None and known["sha256"] != digest and not replace:
+            raise ChecksumError(
+                f"{rel}: checksum {digest[:12]}... differs from the recorded "
+                f"{known['sha256'][:12]}...; upstream data changed since they were recorded"
+            )
+        manifest[rel] = {
+            "path": rel,
+            "url": url,
+            "sha256": digest,
+            "bytes": str(path.stat().st_size),
+            "retrieved_at_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+        }
+        _write_manifest(manifest)
     return RawFile(path, digest, path.stat().st_size, url, downloaded=True)
 
 
@@ -146,16 +184,18 @@ def fetch(
         if expected and digest != expected:
             raise ChecksumError(f"{rel}: on-disk sha256 {digest} != expected {expected}")
         if rel not in manifest:
-            manifest[rel] = {
-                "path": rel,
-                "url": url,
-                "sha256": digest,
-                "bytes": str(dest.stat().st_size),
-                "retrieved_at_utc": datetime.fromtimestamp(dest.stat().st_mtime, UTC).isoformat(
-                    timespec="seconds"
-                ),
-            }
-            _write_manifest(manifest)
+            _update_manifest(
+                rel,
+                {
+                    "path": rel,
+                    "url": url,
+                    "sha256": digest,
+                    "bytes": str(dest.stat().st_size),
+                    "retrieved_at_utc": datetime.fromtimestamp(dest.stat().st_mtime, UTC).isoformat(
+                        timespec="seconds"
+                    ),
+                },
+            )
         return RawFile(dest, digest, dest.stat().st_size, url, downloaded=False)
 
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -190,13 +230,15 @@ def fetch(
             "data/reference/raw_manifest.csv and note the change in docs/DATA_SOURCES.md."
         )
     part.rename(dest)
-    manifest[rel] = {
-        "path": rel,
-        "url": resp.url if params else url,
-        "sha256": hexdigest,
-        "bytes": str(size),
-        "retrieved_at_utc": datetime.now(UTC).isoformat(timespec="seconds"),
-    }
-    _write_manifest(manifest)
+    _update_manifest(
+        rel,
+        {
+            "path": rel,
+            "url": resp.url if params else url,
+            "sha256": hexdigest,
+            "bytes": str(size),
+            "retrieved_at_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+        },
+    )
     time.sleep(pause_s)  # be polite to public servers
     return RawFile(dest, hexdigest, size, url, downloaded=True)

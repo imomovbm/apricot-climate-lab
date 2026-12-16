@@ -38,3 +38,4 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+data/reference/raw_manifest.lock
