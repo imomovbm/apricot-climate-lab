@@ -36,6 +36,10 @@ phenological_windows:
     value: {use_previous_year: true}
     source: "Project brief (flower-bud formation in the previous summer)."
     status: provisional
+  previous_summer:
+    value: {start_month: 6, end_month: 8, year_offset_start: -1, year_offset_end: -1}
+    source: "Project brief (flower-bud formation in the previous summer). The June-August span was chosen by Claude as the summer of the previous calendar year; no apricot-specific source checked."
+    status: provisional
 
 # Critical temperatures for spring frost injury by bud stage, apricot.
 # 10% / 90% kill = temperature (held ~30 min) expected to kill 10% / 90% of buds at that stage.
@@ -126,4 +130,8 @@ humidity_proxy:
   method:
     value: "relative humidity from monthly mean temperature and dewpoint (Magnus formula)"
     source: "Standard meteorological approximation; non-linear, so monthly-mean inputs bias RH. Disease-risk use requires daily/hourly data and verified thresholds (brief section 11)."
+    status: provisional
+  magnus_constants:
+    value: {a: 17.625, b_deg_c: 243.04}
+    source: "Alduchov, O. A. and Eskridge, R. E. (1996), Improved Magnus form approximation of saturation vapor pressure, Journal of Applied Meteorology 35(4):601-609."
     status: provisional

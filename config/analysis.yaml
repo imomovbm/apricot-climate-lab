@@ -1,8 +1,8 @@
-# Machine-readable counterpart of docs/ANALYSIS_PLAN.md (DRAFT v0.1, 2026-12-16).
+# Machine-readable counterpart of docs/ANALYSIS_PLAN.md (v1.0, frozen 2026-12-16).
 # Thresholds and windows live in config/agro_thresholds.yaml and are referenced by key.
 # Changing this file after the plan is frozen requires an entry in the plan's deviations log.
 
-plan_version: "0.1-draft"
+plan_version: "1.0"
 seed: 20261216
 
 panel:
@@ -26,9 +26,53 @@ features:
     - fruitdev_heat_days
     - prev_summer_t_anomaly
   core_monthly_fallbacks:
-    bloom_frost_days: bloom_min_monthly_mean_t
-    winter_chill_portions: winter_mean_t
-    fruitdev_heat_days: fruitdev_mean_t
+    bloom_frost_days: era5m_bloom_min_monthly_mean_t
+    winter_chill_portions: era5m_winter_mean_t
+    fruitdev_heat_days: era5m_fruitdev_mean_t
+  # Full set F: ML models, penalised regressions and the correlation suite. Lags only for the
+  # six core features, to keep the number of features well below the number of rows.
+  full:
+    - bloom_frost_days
+    - bloom_min_tmin
+    - bloom_mean_t_anomaly
+    - gdd0_to_bloom_end
+    - winter_mean_t_anomaly
+    - winter_chill_portions
+    - fruitdev_heat_days
+    - fruitdev_mean_t_anomaly
+    - preharvest_heat_days
+    - prev_summer_t_anomaly
+    - prev_summer_heat_days
+    - mar_may_precip_anomaly_chirps
+    - winter_precip_anomaly_chirps
+    - era5m_mar_may_precip_anomaly
+    - era5m_winter_precip_anomaly
+    - era5m_bloom_rh
+    - bloom_frost_days_lag1
+    - bloom_mean_t_anomaly_lag1
+    - winter_chill_portions_lag1
+    - mar_may_precip_anomaly_chirps_lag1
+    - fruitdev_heat_days_lag1
+    - prev_summer_t_anomaly_lag1
+  # ERA5 monthly + CHIRPS only (sensitivity "era5_only_vs_era5_plus_daily").
+  era5_only_core:
+    - era5m_bloom_min_monthly_mean_t
+    - era5m_bloom_mean_t_anomaly
+    - era5m_winter_mean_t
+    - mar_may_precip_anomaly_chirps
+    - era5m_fruitdev_mean_t
+    - era5m_prev_summer_t_anomaly
+  era5_only_full:
+    - era5m_bloom_min_monthly_mean_t
+    - era5m_bloom_mean_t_anomaly
+    - era5m_winter_mean_t_anomaly
+    - era5m_fruitdev_mean_t_anomaly
+    - era5m_prev_summer_t_anomaly
+    - era5m_mar_may_precip_anomaly
+    - era5m_winter_precip_anomaly
+    - era5m_bloom_rh
+    - mar_may_precip_anomaly_chirps
+    - winter_precip_anomaly_chirps
   lags: [0, 1]
 
 baselines: [region_mean, region_mean_trend, persistence]
@@ -54,6 +98,8 @@ validation:
   secondary: [loro_nested, forward_chaining]
   forward_chaining_test_years: [2020, 2024]
   min_train_years: 3
+  # Inner loop of leave-one-region-out: 5 folds of whole regions (compute budget, plan v1.0).
+  loro_inner_k: 5
 
 metrics: [rmse, mae, r2_oos, spearman, skill_vs_best_baseline]
 bootstrap:
@@ -66,15 +112,37 @@ model_selection: one_standard_error
 permutation_test:
   scheme: within_region_across_years
   statistic: max_skill_over_models
-  permutations_all_models: 199
+  permutations_all_models: {loyo: 199, loro: 99}
   permutations_primary_ridge: 999
-  secondary_loro_scheme: across_regions_whole_histories
+  secondary_loro_scheme: region_histories
+  permutations_secondary_loro: 99
   alpha: 0.05
 
 correlation:
   methods: [pearson, spearman, kendall]
   fdr: {method: benjamini_hochberg, q: 0.05}
   bootstrap_resamples: 2000
+  permutations: 1999
+
+explain:
+  importance_repeats: 20
+  shap_models: [random_forest, xgboost, mlp]
+  partial_dependence_top: 3
+
+companions:
+  c1_stone_fruit:
+    panel: panel_c1_stone_fruit
+    outcome: log_stone_fruit
+    scheme: loyo
+    permutation: {model: ridge, n: 199}
+  c2_national:
+    panel: panel_c2_national
+    outcome: log_yield
+    co_reported: [log_production]
+    scheme: forward
+    forward_chaining_test_years: [2002, 2024]
+    min_train_years: 10
+    permutation: {model: ridge, n: 999, shuffle: years}
 
 decision_rule:
   loyo_skill_ci_excludes_zero: true
