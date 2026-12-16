@@ -1,0 +1,206 @@
+{
+  "$defs": {
+    "Region": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "soato": {
+          "title": "Soato",
+          "type": "integer"
+        },
+        "name_uz": {
+          "title": "Name Uz",
+          "type": "string"
+        },
+        "name_en": {
+          "title": "Name En",
+          "type": "string"
+        },
+        "name_ru": {
+          "title": "Name Ru",
+          "type": "string"
+        },
+        "iso": {
+          "title": "Iso",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "soato",
+        "name_uz",
+        "name_en",
+        "name_ru",
+        "iso"
+      ],
+      "title": "Region",
+      "type": "object"
+    },
+    "Table": {
+      "additionalProperties": false,
+      "description": "Column-oriented table: column names once, then one array per row.",
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "data": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "title": "Data",
+          "type": "array"
+        }
+      },
+      "required": [
+        "columns",
+        "data"
+      ],
+      "title": "Table",
+      "type": "object"
+    },
+    "Variable": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "group": {
+          "enum": [
+            "outcome",
+            "covariate",
+            "frost",
+            "temperature",
+            "chill",
+            "heat",
+            "precipitation",
+            "humidity"
+          ],
+          "title": "Group",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "level",
+            "anomaly",
+            "count",
+            "index"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "decimals": {
+          "title": "Decimals",
+          "type": "integer"
+        },
+        "lag": {
+          "default": false,
+          "title": "Lag",
+          "type": "boolean"
+        },
+        "description": {
+          "description": "English description from the data dictionary",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "group",
+        "unit",
+        "kind",
+        "source",
+        "decimals",
+        "description"
+      ],
+      "title": "Variable",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Region-year values for the Data explorer (primary panel) and climate context series.",
+  "properties": {
+    "regions": {
+      "items": {
+        "$ref": "#/$defs/Region"
+      },
+      "title": "Regions",
+      "type": "array"
+    },
+    "years": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Years",
+      "type": "array"
+    },
+    "variables": {
+      "items": {
+        "$ref": "#/$defs/Variable"
+      },
+      "title": "Variables",
+      "type": "array"
+    },
+    "rows": {
+      "$ref": "#/$defs/Table"
+    },
+    "history_years": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "History Years",
+      "type": "array"
+    },
+    "history": {
+      "$ref": "#/$defs/Table"
+    },
+    "national_production": {
+      "$ref": "#/$defs/Table"
+    }
+  },
+  "required": [
+    "regions",
+    "years",
+    "variables",
+    "rows",
+    "history_years",
+    "history",
+    "national_production"
+  ],
+  "title": "PanelArtifact",
+  "type": "object"
+}

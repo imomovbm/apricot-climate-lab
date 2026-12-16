@@ -39,3 +39,5 @@ Thumbs.db
 .vscode/
 *.swp
 data/reference/raw_manifest.lock
+logs/
+results/*/permutation_checkpoints/

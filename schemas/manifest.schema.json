@@ -1,0 +1,125 @@
+{
+  "$defs": {
+    "ArtifactFile": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "bytes": {
+          "title": "Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "sha256",
+        "bytes"
+      ],
+      "title": "ArtifactFile",
+      "type": "object"
+    },
+    "Attribution": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "Source id from config/sources.yaml or the licence register",
+          "title": "Source",
+          "type": "string"
+        },
+        "short": {
+          "description": "Short credit for the footer",
+          "title": "Short",
+          "type": "string"
+        },
+        "text": {
+          "description": "Full attribution text as required by the licence",
+          "title": "Text",
+          "type": "string"
+        },
+        "licence": {
+          "title": "Licence",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "short",
+        "text",
+        "licence",
+        "url"
+      ],
+      "title": "Attribution",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "generated_at": {
+      "description": "UTC timestamp, ISO 8601",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "git_sha": {
+      "title": "Git Sha",
+      "type": "string"
+    },
+    "git_dirty": {
+      "title": "Git Dirty",
+      "type": "boolean"
+    },
+    "plan_version": {
+      "title": "Plan Version",
+      "type": "string"
+    },
+    "config_sha256": {
+      "title": "Config Sha256",
+      "type": "string"
+    },
+    "panel_sha256": {
+      "title": "Panel Sha256",
+      "type": "string"
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/ArtifactFile"
+      },
+      "title": "Files",
+      "type": "array"
+    },
+    "attributions": {
+      "items": {
+        "$ref": "#/$defs/Attribution"
+      },
+      "title": "Attributions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "generated_at",
+    "git_sha",
+    "git_dirty",
+    "plan_version",
+    "config_sha256",
+    "panel_sha256",
+    "files",
+    "attributions"
+  ],
+  "title": "Manifest",
+  "type": "object"
+}

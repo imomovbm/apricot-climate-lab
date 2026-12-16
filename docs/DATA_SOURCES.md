@@ -29,6 +29,9 @@ out of any promotional material. Code dependencies and fonts must also carry per
 
 ## Attribution text (shown in the app footer and on the Methods page)
 
+The app reads these from `config/attributions.yaml`; a test checks that every entry there
+matches this list.
+
 - **Copernicus / ERA5, ERA5-Land**: "Contains modified Copernicus Climate Change Service information
   [year]. Neither the European Commission nor ECMWF is responsible for any use that may be made of
   the Copernicus information or data it contains." ERA5 DOI: 10.24381/cds.adbb2d47 (as given on the
