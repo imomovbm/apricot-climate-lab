@@ -3,7 +3,8 @@ import { scaleLinear } from "d3-scale";
 import { line } from "d3-shape";
 import { useMemo } from "react";
 import { chart } from "../../design/tokens";
-import { AxisBottom, AxisLeft } from "./Axis";
+import { useTranslation } from "react-i18next";
+import { AxisBottom, AxisLeft, tickFormatter } from "./Axis";
 import { useWidth } from "./useSize";
 
 export interface LinePoint {
@@ -22,6 +23,10 @@ export interface LineSeries {
   /** Points to draw hollow (e.g. unofficial estimates). */
   hollow?: (p: LinePoint) => boolean;
   emphasis?: boolean;
+  /** Direct label at the line end (default true); context lines usually set false. */
+  labelled?: boolean;
+  /** Line width override, e.g. thin context lines. */
+  width?: number;
 }
 
 export interface Band {
@@ -36,7 +41,9 @@ export interface LineChartProps {
   xLabel?: string;
   yLabel?: string;
   formatX?: (v: number) => string;
+  /** Values in tooltips; the y axis uses `formatAxisY` or step-based decimals. */
   formatY?: (v: number) => string;
+  formatAxisY?: (v: number) => string;
   /** Horizontal reference line (e.g. 0 for anomalies). */
   reference?: number;
   /** Shaded x-range, e.g. the years with apricot data. */
@@ -53,16 +60,17 @@ export function LineChart({
   yLabel,
   formatX = (v) => String(v),
   formatY,
+  formatAxisY,
   reference,
   band,
   ariaLabel,
   directLabels = true,
 }: LineChartProps) {
   const [ref, width] = useWidth<HTMLDivElement>();
+  const { i18n } = useTranslation();
   const labelSpace = directLabels ? 112 : 0;
-  const m = { ...chart.margin, left: yLabel ? 56 : 44, right: chart.margin.right + labelSpace };
 
-  const { x, y } = useMemo(() => {
+  const { x, y, m, axisY } = useMemo(() => {
     const xs = series.flatMap((s) => s.points.map((p) => p.x));
     const ys = series.flatMap((s) => s.points.flatMap((p) => (p.y === null ? [] : [p.y])));
     if (reference !== undefined) ys.push(reference);
@@ -70,16 +78,24 @@ export function LineChart({
     const lo = min(ys) ?? 0;
     const hi = max(ys) ?? 1;
     const pad = (hi - lo) * 0.06 || 1;
+    const yDomain = scaleLinear()
+      .domain([lo - pad, hi + pad])
+      .nice();
+    const ticks = yDomain.ticks(5);
+    const axisY = formatAxisY ?? tickFormatter(ticks, i18n.language);
+    // Left margin fits the widest tick label (about 6.6 px per character at 11 px).
+    const widest = Math.max(...ticks.map((v) => axisY(v).length), 1);
+    const left = Math.ceil(widest * 6.6) + (yLabel ? 30 : 14);
+    const m = { ...chart.margin, left, right: chart.margin.right + labelSpace };
     return {
+      m,
+      axisY,
       x: scaleLinear()
         .domain([x0 ?? 0, x1 ?? 1])
         .range([m.left, Math.max(m.left + 10, width - m.right)]),
-      y: scaleLinear()
-        .domain([lo - pad, hi + pad])
-        .nice()
-        .range([height - m.bottom, m.top]),
+      y: yDomain.copy().range([height - m.bottom, m.top]),
     };
-  }, [series, reference, width, height, m.left, m.right, m.bottom, m.top]);
+  }, [series, reference, width, height, yLabel, labelSpace, formatAxisY, i18n.language]);
 
   const path = line<LinePoint>()
     .defined((p) => p.y !== null)
@@ -89,6 +105,7 @@ export function LineChart({
   // Direct labels: last defined point of each series, nudged apart vertically.
   const labels = directLabels
     ? series
+        .filter((s) => s.labelled !== false)
         .map((s) => {
           const last = [...s.points].reverse().find((p) => p.y !== null);
           return last ? { s, y: y(last.y ?? 0) } : null;
@@ -123,7 +140,8 @@ export function LineChart({
         <AxisLeft
           scale={y}
           x={m.left}
-          format={formatY}
+          format={axisY}
+          labelOffset={m.left - 14}
           label={yLabel}
           grid={{ right: width - m.right }}
         />
@@ -145,7 +163,7 @@ export function LineChart({
               d={path(s.points) ?? undefined}
               fill="none"
               stroke={s.color}
-              strokeWidth={s.emphasis ? 2.25 : chart.stroke}
+              strokeWidth={s.width ?? (s.emphasis ? 2.25 : chart.stroke)}
               strokeDasharray={s.dashed ? "5 3" : undefined}
               opacity={s.emphasis === false ? 0.45 : 1}
             />

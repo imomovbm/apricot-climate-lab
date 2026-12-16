@@ -9,6 +9,7 @@ import { ChartCard, PageHeader } from "../components/ui/Card";
 import { EmptyState, ErrorState, InsufficientData, Skeleton } from "../components/ui/States";
 import { modelStyle, styleFor } from "../design/tokens";
 import { ArtifactError, useArtifact } from "../lib/data";
+import { useFacts } from "../lib/labels";
 import { num, records, usePanel, useRegionName } from "../lib/artifacts";
 import { fixed, signed } from "../lib/format";
 import { useTheme } from "../lib/theme";
@@ -47,6 +48,7 @@ export function Styleguide() {
   const panel = usePanel();
   const geo = useArtifact<RegionsGeo>("regions.geo.json");
   const regionName = useRegionName(panel.data?.regions);
+  const facts = useFacts();
 
   // Scales read colour tokens, so rebuild them when the theme changes.
   const div = useMemo(() => divergingScale(3), [theme]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -67,6 +69,9 @@ export function Styleguide() {
         .filter((r) => r.unit === "uzbekistan")
         .map((r) => ({ x: Number(r.year), y: num(r.bloom_mean_t_anomaly) }))
     : [];
+
+  const hy = panel.data?.history_years ?? [];
+  const lineTitle = t("styleguide.lineExample", { from: hy[0], to: hy[hy.length - 1] });
 
   return (
     <div className="space-y-12">
@@ -188,13 +193,16 @@ export function Styleguide() {
           </div>
           <ErrorState error={new ArtifactError("example.json", 404)} />
           <EmptyState />
-          <InsufficientData needed={20} have={8} />
+          <InsufficientData />
         </div>
       </Section>
 
       <Section title={t("styleguide.charts")}>
         {national.length > 0 && (
-          <ChartCard title={t("styleguide.lineExample")} subtitle="ERA5-Land, 1991–2020 = 0">
+          <ChartCard
+            title={lineTitle}
+            subtitle={`ERA5-Land, ${facts?.normal_period.join("\u2013") ?? ""} = 0`}
+          >
             <LineChart
               series={[
                 {
@@ -208,7 +216,7 @@ export function Styleguide() {
               reference={0}
               yLabel={t("units.deg C")}
               formatY={(v) => signed(v, lang, 1)}
-              ariaLabel={t("styleguide.lineExample")}
+              ariaLabel={lineTitle}
             />
           </ChartCard>
         )}

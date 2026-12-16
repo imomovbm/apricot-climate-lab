@@ -49,12 +49,16 @@ export function EmptyState({ message }: { message?: string }) {
   );
 }
 
-export function InsufficientData({ needed, have }: { needed: number; have: number }) {
+export function InsufficientData({ needed, have }: { needed?: number; have?: number }) {
   const { t } = useTranslation();
   return (
     <div className="rounded-md border border-dashed border-line-strong p-4 text-sm">
       <p className="font-medium text-ink-1">{t("state.insufficientTitle")}</p>
-      <p className="mt-1 text-ink-2">{t("state.insufficientBody", { n: needed, k: have })}</p>
+      <p className="mt-1 text-ink-2">
+        {needed !== undefined && have !== undefined
+          ? t("state.insufficientBody", { n: needed, k: have })
+          : t("state.insufficientGeneric")}
+      </p>
     </div>
   );
 }

@@ -12,7 +12,10 @@ export interface NavGroup {
 export const NAV_GROUPS: NavGroup[] = [
   {
     label: "nav.groupAnalysis",
-    items: [{ to: "/", label: "nav.overview" }],
+    items: [
+      { to: "/", label: "nav.overview" },
+      { to: "/data", label: "nav.data" },
+    ],
   },
   {
     label: "nav.groupReference",

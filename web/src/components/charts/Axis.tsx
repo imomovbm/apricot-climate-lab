@@ -1,7 +1,22 @@
+import { precisionFixed } from "d3-format";
 import type { ScaleBand, ScaleLinear } from "d3-scale";
+import { useTranslation } from "react-i18next";
 import { chart } from "../../design/tokens";
+import { fixed } from "../../lib/format";
 
 type Linear = ScaleLinear<number, number>;
+
+/** Tick labels in the current language with just enough decimals for the tick step. */
+export function tickFormatter(values: number[], lang: string): (v: number) => string {
+  const step = values.length > 1 ? Math.abs(values[1]! - values[0]!) : Math.abs(values[0] ?? 1);
+  const digits = step > 0 ? Math.min(4, precisionFixed(step)) : 0;
+  return (v) => fixed(v, lang, digits);
+}
+
+function useTickFormat(values: number[], format?: (v: number) => string) {
+  const { i18n } = useTranslation();
+  return format ?? tickFormatter(values, i18n.language);
+}
 
 /** Shared axis style: hairline domain, short ticks, tabular numerals, gridlines optional. */
 export function AxisBottom({
@@ -20,6 +35,7 @@ export function AxisBottom({
   grid?: { top: number };
 }) {
   const values = scale.ticks(ticks);
+  const fmt = useTickFormat(values, format);
   const [x0, x1] = scale.range() as [number, number];
   return (
     <g aria-hidden="true" className="tabular" fontSize={chart.font}>
@@ -39,7 +55,7 @@ export function AxisBottom({
         <g key={v} transform={`translate(${scale(v)},${y})`}>
           <line y2={chart.tick} stroke="var(--border-strong)" />
           <text y={chart.tick + 12} textAnchor="middle" fill="var(--text-3)">
-            {format ? format(v) : String(v)}
+            {fmt(v)}
           </text>
         </g>
       ))}
@@ -58,6 +74,7 @@ export function AxisLeft({
   ticks = 5,
   format,
   label,
+  labelOffset = 40,
   grid,
 }: {
   scale: Linear;
@@ -65,9 +82,12 @@ export function AxisLeft({
   ticks?: number;
   format?: (v: number) => string;
   label?: string;
+  /** Distance from the axis line to the rotated label's baseline. */
+  labelOffset?: number;
   grid?: { right: number };
 }) {
   const values = scale.ticks(ticks);
+  const fmt = useTickFormat(values, format);
   const [y0, y1] = scale.range() as [number, number];
   return (
     <g aria-hidden="true" className="tabular" fontSize={chart.font}>
@@ -87,13 +107,13 @@ export function AxisLeft({
         <g key={v} transform={`translate(${x},${scale(v)})`}>
           <line x2={-chart.tick} stroke="var(--border-strong)" />
           <text x={-chart.tick - 4} dy="0.32em" textAnchor="end" fill="var(--text-3)">
-            {format ? format(v) : String(v)}
+            {fmt(v)}
           </text>
         </g>
       ))}
       {label && (
         <text
-          transform={`translate(${x - 40},${(y0 + y1) / 2}) rotate(-90)`}
+          transform={`translate(${x - labelOffset},${(y0 + y1) / 2}) rotate(-90)`}
           textAnchor="middle"
           fill="var(--text-2)"
         >

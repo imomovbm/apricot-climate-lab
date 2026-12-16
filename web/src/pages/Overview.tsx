@@ -7,8 +7,10 @@ import { ChartCard, PageHeader } from "../components/ui/Card";
 import { ErrorState, Skeleton } from "../components/ui/States";
 import { styleFor } from "../design/tokens";
 import { useArtifact } from "../lib/data";
-import { num, records, usePanel } from "../lib/artifacts";
-import { fixed, formatNumber, pValue, signed } from "../lib/format";
+import { num, records, usePanel, useRegionName } from "../lib/artifacts";
+import { useCredits } from "../lib/credits";
+import { useLabels } from "../lib/labels";
+import { fixed, formatNumber, percent, pValue, signed } from "../lib/format";
 import type { EvaluationArtifact, Overview as OverviewData, Verdict } from "../types/artifacts";
 
 function Condition({ ok, label, detail }: { ok: boolean | null; label: string; detail?: string }) {
@@ -202,6 +204,7 @@ function SkillChart({ ev }: { ev: EvaluationArtifact }) {
 function NationalChart() {
   const { t, i18n } = useTranslation();
   const { data } = usePanel();
+  const credits = useCredits(["faostat"]);
   if (!data) return <Skeleton />;
   const rows = records(data.national_production);
   const pts = rows.map((r) => ({
@@ -223,7 +226,7 @@ function NationalChart() {
     <ChartCard
       title={title}
       subtitle={t("overview.nationalSubtitle")}
-      footnote={`${t("common.source")}: FAOSTAT (CC BY 4.0)`}
+      footnote={credits}
       download={{ name: "national-production", rows }}
       howToRead={<p>{t("overview.nationalHow")}</p>}
     >
@@ -253,6 +256,55 @@ function NationalChart() {
   );
 }
 
+/** Limits of the data; every figure in these sentences comes from the overview artifact. */
+function Limitations({ o }: { o: OverviewData }) {
+  const { t, i18n } = useTranslation();
+  const { span } = useLabels();
+  const { data: panel } = usePanel();
+  const regionName = useRegionName(panel?.regions);
+  const lang = i18n.language;
+  const f = o.facts;
+  const frost = f.thresholds.find((x) => x.key === "bloom_frost_day");
+  const [from, to] = o.coverage.years as [number, number];
+  const items = [
+    t("overview.limit1", { n: to - from + 1, from, to }),
+    t("overview.limit2"),
+    t("overview.limit3"),
+    t(
+      f.thresholds.some((x) => x.status === "provisional") ||
+        f.windows.some((x) => x.status === "provisional")
+        ? "overview.limit4"
+        : "overview.limit4Verified",
+      { frost: fixed(frost?.value, lang, 1), window: span("bloom") },
+    ),
+    t("overview.limit5", {
+      gap: fixed(f.source_gap.bloom_min_tmin_median_abs_diff, lang, 1),
+      n: f.source_gap.n,
+      ratio: fixed(f.source_gap.bloom_frost_days_ratio, lang, 1),
+    }),
+    t(f.shock.largest_fall ? "overview.limit6" : "overview.limit6Other", {
+      region: regionName(f.shock.region_key),
+      year: f.shock.year,
+      change: percent(f.shock.change, lang, 0),
+    }),
+  ];
+  return (
+    <section
+      aria-labelledby="limits-title"
+      className="rounded-lg border border-line bg-surface p-5"
+    >
+      <h2 id="limits-title" className="text-base font-semibold text-ink-1">
+        {t("overview.limitsHeading")}
+      </h2>
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-ink-2">
+        {items.map((text) => (
+          <li key={text}>{text}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function Overview() {
   const { t } = useTranslation();
   const overview = useArtifact<OverviewData>("overview.json");
@@ -272,19 +324,7 @@ export function Overview() {
         </div>
         <div className="space-y-6 lg:col-span-5">
           <Coverage o={o} />
-          <section
-            aria-labelledby="limits-title"
-            className="rounded-lg border border-line bg-surface p-5"
-          >
-            <h2 id="limits-title" className="text-base font-semibold text-ink-1">
-              {t("overview.limitsHeading")}
-            </h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-ink-2">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <li key={i}>{t(`overview.limit${i}`)}</li>
-              ))}
-            </ul>
-          </section>
+          <Limitations o={o} />
         </div>
       </div>
       {evaluation.data ? (

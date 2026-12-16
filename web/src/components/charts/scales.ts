@@ -1,5 +1,5 @@
 import { interpolateLab } from "d3-interpolate";
-import { scaleDiverging, scaleSequential } from "d3-scale";
+import { scaleDiverging, scaleSequential, scaleSequentialSqrt } from "d3-scale";
 
 /** Read a colour token at render time so scales follow the active theme. */
 export function token(name: string): string {
@@ -13,15 +13,16 @@ export function token(name: string): string {
 export function divergingScale(maxAbs: number, mid = 0) {
   const lo = interpolateLab(token("div-low"), token("div-mid"));
   const hi = interpolateLab(token("div-mid"), token("div-high"));
-  return scaleDiverging((t: number) => (t < 0.5 ? lo(t * 2) : hi((t - 0.5) * 2))).domain([
-    mid - maxAbs,
-    mid,
-    mid + maxAbs,
-  ]);
+  return scaleDiverging((t: number) => (t < 0.5 ? lo(t * 2) : hi((t - 0.5) * 2)))
+    .domain([mid - maxAbs, mid, mid + maxAbs])
+    .clamp(true);
 }
 
-export function sequentialScale(domain: [number, number]) {
-  return scaleSequential(interpolateLab(token("seq-low"), token("seq-high"))).domain(domain);
+export function sequentialScale(domain: [number, number], transform: "linear" | "sqrt" = "linear") {
+  const ramp = interpolateLab(token("seq-low"), token("seq-high"));
+  return (transform === "sqrt" ? scaleSequentialSqrt(ramp) : scaleSequential(ramp))
+    .domain(domain)
+    .clamp(true);
 }
 
 /** Text colour with enough contrast on a fill colour. */

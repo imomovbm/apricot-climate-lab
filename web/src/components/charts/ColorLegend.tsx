@@ -36,12 +36,12 @@ export function ColorLegend({
             fill={color(v)}
           />
         ))}
-        {ticks.map((v) => (
+        {ticks.map((v, i) => (
           <text
             key={v}
             x={8 + ((v - lo) / (hi - lo || 1)) * width}
             y={38}
-            textAnchor="middle"
+            textAnchor={i === 0 ? "start" : i === ticks.length - 1 ? "end" : "middle"}
             fontSize={11}
             className="tabular"
             fill="var(--text-3)"
