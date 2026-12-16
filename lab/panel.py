@@ -239,6 +239,9 @@ def build() -> dict[str, pd.DataFrame]:
     panels["panel_c2_national"] = panels["panel_c2_national"][
         panels["panel_c2_national"]["year"] >= c2_first
     ].reset_index(drop=True)
+    order = list(panels["panel"].columns)
+    for name in ("panel_orchard_unmasked", "panel_area", "panel_power"):
+        panels[name] = panels[name][order]  # same column order as the primary panel
     check_primary(panels["panel"])
     return panels
 
