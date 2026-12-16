@@ -201,6 +201,18 @@ def _round_coords(coords: object, nd: int = 3) -> object:
     return coords
 
 
+def _clockwise(geom: object) -> object:
+    """d3-geo reads rings on the sphere: exterior rings must run clockwise (unlike RFC 7946)."""
+    from shapely.geometry import MultiPolygon, Polygon
+    from shapely.geometry.polygon import orient
+
+    if isinstance(geom, Polygon):
+        return orient(geom, sign=-1.0)
+    if isinstance(geom, MultiPolygon):
+        return MultiPolygon([orient(g, sign=-1.0) for g in geom.geoms])
+    return geom
+
+
 def regions_geo(tolerance_m: float = 1500.0) -> dict:
     """COD-AB admin 1, simplified in an equal-area projection, rounded to about 100 m."""
     from shapely.geometry import mapping
@@ -211,7 +223,7 @@ def regions_geo(tolerance_m: float = 1500.0) -> dict:
     simple = g.to_crs(6933).simplify(tolerance_m, preserve_topology=True).to_crs(4326)
     features = []
     for key, geom in zip(g["region_key"], simple, strict=True):
-        m = mapping(geom)
+        m = mapping(_clockwise(geom))
         features.append(
             {
                 "type": "Feature",
