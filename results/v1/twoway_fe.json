@@ -1,0 +1,71 @@
+{
+ "provenance": {
+  "created_utc": "2026-12-16T19:41:35+00:00",
+  "config_sha256": "bdce4b86d4d068de0b995c61cd88284419162241cab2346e89ecb2a6f45aad3b",
+  "panel_sha256": "61810263201ac829a304ff5e74eeede41b1ad23f8850435eac19202b616d7488",
+  "git": {
+   "sha": "62c19eabf16efbd05845607aed8bdd0b027586ce",
+   "dirty": false
+  },
+  "seed": 20261216,
+  "versions": {
+   "python": "3.13.18",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.10.0",
+   "xgboost": "3.4.1",
+   "statsmodels": "0.15.0",
+   "shap": "0.54.1",
+   "pyarrow": "26.0.1"
+  }
+ },
+ "model": "two-way fixed effects (region + year), core features standardised, standard errors clustered by region; in-sample only",
+ "n": 112,
+ "r2_within_note": "R2 includes the fixed effects",
+ "r2": 0.9827348767,
+ "coefficients": [
+  {
+   "feature": "bloom_frost_days",
+   "coef_per_sd": -0.0621597515,
+   "ci_low": -0.2498165315,
+   "ci_high": 0.1254970285,
+   "p": 0.5161950168
+  },
+  {
+   "feature": "bloom_mean_t_anomaly",
+   "coef_per_sd": -0.0011058608,
+   "ci_low": -0.23110359,
+   "ci_high": 0.2288918684,
+   "p": 0.992481025
+  },
+  {
+   "feature": "winter_chill_portions",
+   "coef_per_sd": 0.1010302906,
+   "ci_low": -0.0743724525,
+   "ci_high": 0.2764330336,
+   "p": 0.2589314238
+  },
+  {
+   "feature": "mar_may_precip_anomaly_chirps",
+   "coef_per_sd": -0.0247701746,
+   "ci_low": -0.0880839701,
+   "ci_high": 0.0385436208,
+   "p": 0.4432038942
+  },
+  {
+   "feature": "fruitdev_heat_days",
+   "coef_per_sd": -0.0129821613,
+   "ci_low": -0.1366476403,
+   "ci_high": 0.1106833177,
+   "p": 0.8369836966
+  },
+  {
+   "feature": "prev_summer_t_anomaly",
+   "coef_per_sd": 0.0174183394,
+   "ci_low": -0.0702365403,
+   "ci_high": 0.1050732191,
+   "p": 0.6969253609
+  }
+ ]
+}
