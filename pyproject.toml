@@ -18,6 +18,12 @@ dependencies = [
   "omfiles>=1.2.0",
   "s3fs>=2026.9.0",
   "scipy>=1.18.1",
+  "rasterio>=1.5.2",
+  "scikit-learn>=1.10.0",
+  "xgboost>=3.4.1",
+  "statsmodels>=0.15.0",
+  "shap>=0.54.1",
+  "joblib>=1.6.0",
 ]
 
 [dependency-groups]
@@ -43,12 +49,14 @@ extend-exclude = ["data", "results", "web"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "ANN", "N", "RUF"]
-ignore = ["ANN401"]
+ignore = ["ANN401", "N803", "N806"]  # X, A: matrix names as in the statistics literature
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["ANN"]
 # Markdown report templates: table rows cannot be wrapped.
 "lab/audit/**" = ["E501"]
+"lab/dictionary.py" = ["E501"]
+"lab/features/catalog.py" = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
