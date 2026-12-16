@@ -8,9 +8,12 @@ import re
 import pytest
 import yaml
 
+from lab import config
 from lab.export import schemas as sch
 from lab.export import web
 from lab.paths import CONFIG, ROOT
+
+WEB = web.OUT
 
 
 @pytest.mark.parametrize("name", sorted(sch.ARTIFACTS))
@@ -61,3 +64,32 @@ def test_themes_cover_every_explorer_variable():
     for key in web.explorer_columns():
         assert web.theme_of(key)
         assert web.variable(key)["unit"]
+
+
+def test_every_variable_credits_known_sources():
+    known = {e["source"] for e in web.attributions()}
+    panel = json.loads((WEB / "panel.json").read_text(encoding="utf-8"))
+    for v in panel["variables"]:
+        assert v["attributions"], v["key"]
+        assert set(v["attributions"]) <= known, v["key"]
+
+
+def test_overview_facts_follow_the_config():
+    overview = json.loads((WEB / "overview.json").read_text(encoding="utf-8"))
+    facts = overview["facts"]
+    agro = config.load("agro_thresholds")
+    frost = next(t for t in facts["thresholds"] if t["key"] == "bloom_frost_day")
+    assert frost["value"] == agro["frost_day_thresholds"]["bloom_frost_day"]["value"]
+    bloom = next(w for w in facts["windows"] if w["key"] == "bloom")
+    assert bloom["start_month"] == agro["phenological_windows"]["bloom"]["value"]["start_month"]
+    assert -1 < facts["shock"]["change"] < 0
+
+
+def test_climate_trends_are_complete():
+    panel = json.loads((WEB / "panel.json").read_text(encoding="utf-8"))
+    trends = panel["trends"]
+    rows = [dict(zip(trends["columns"], r, strict=True)) for r in trends["data"]]
+    units = {r["unit"] for r in rows}
+    assert "uzbekistan" in units and len(units) == len(panel["regions"]) + 1
+    for r in rows:
+        assert r["low"] <= r["slope_per_decade"] <= r["high"], r

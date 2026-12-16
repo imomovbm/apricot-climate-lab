@@ -136,6 +136,14 @@
           "description": "English description from the data dictionary",
           "title": "Description",
           "type": "string"
+        },
+        "attributions": {
+          "description": "Attribution ids (manifest.attributions)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Attributions",
+          "type": "array"
         }
       },
       "required": [
@@ -145,7 +153,8 @@
         "kind",
         "source",
         "decimals",
-        "description"
+        "description",
+        "attributions"
       ],
       "title": "Variable",
       "type": "object"
@@ -188,6 +197,9 @@
     "history": {
       "$ref": "#/$defs/Table"
     },
+    "trends": {
+      "$ref": "#/$defs/Table"
+    },
     "national_production": {
       "$ref": "#/$defs/Table"
     }
@@ -199,6 +211,7 @@
     "rows",
     "history_years",
     "history",
+    "trends",
     "national_production"
   ],
   "title": "PanelArtifact",

@@ -141,6 +141,25 @@ def explorer_columns() -> list[str]:
     return outcome + full + [c for c in levels if c not in full]
 
 
+# Source text of a variable -> attribution ids in config/attributions.yaml (order kept).
+CREDITS: list[tuple[str, list[str]]] = [
+    (r"SIAT|^derived$", ["siat"]),
+    (r"ERA5-Land", ["copernicus", "open_meteo_aws"]),
+    (r"ERA5 monthly", ["copernicus"]),
+    (r"CHIRPS", ["chirps_wfp"]),
+    (r"NASA POWER", ["nasa_power"]),
+    (r"orchard-weighted", ["worldcover"]),
+    (r"district fruit-area", ["siat", "codab"]),
+]
+
+
+def credits_of(source: str) -> list[str]:
+    keys = [k for pattern, ks in CREDITS if re.search(pattern, source) for k in ks]
+    if not keys:
+        raise ValueError(f"no attribution for source {source!r}")
+    return list(dict.fromkeys(keys))
+
+
 def variable(key: str) -> dict:
     d = catalog.describe(key)
     if d is None:
@@ -156,6 +175,7 @@ def variable(key: str) -> dict:
         "decimals": decimals_of(key, unit),
         "lag": key.endswith("_lag1"),
         "description": d.description,
+        "attributions": credits_of((base or d).source),
     }
 
 
@@ -186,8 +206,45 @@ def panel_artifact() -> dict:
         "rows": rows,
         "history_years": sorted(int(y) for y in hist["year"].unique()),
         "history": table(hist, variables),
+        "trends": table(climate_trends(hist)),
         "national_production": nat,
     }
+
+
+def climate_trends(hist: pd.DataFrame) -> pd.DataFrame:
+    """Descriptive trend of each climate series: Theil-Sen slope per decade with its 95% interval.
+
+    Context only, not part of the pre-registered analysis: the interval assumes independent
+    years and the slopes are not corrected for testing many series.
+    """
+    from scipy.stats import theilslopes
+
+    out = []
+    for (unit,), g in hist.groupby(["unit"], sort=True):
+        g = g.sort_values("year")
+        for col in (c for c in hist.columns if c not in ("unit", "year")):
+            y = g[col].to_numpy(dtype=float)
+            x = g["year"].to_numpy(dtype=float)
+            ok = np.isfinite(y)
+            if ok.sum() < 10:
+                continue
+            slope, intercept, low, high = theilslopes(y[ok], x[ok], alpha=0.95)
+            x0, x1 = float(x[ok].min()), float(x[ok].max())
+            out.append(
+                {
+                    "unit": unit,
+                    "variable": col,
+                    "slope_per_decade": round(float(slope) * 10, 4),
+                    "low": round(float(low) * 10, 4),
+                    "high": round(float(high) * 10, 4),
+                    "n": int(ok.sum()),
+                    "first_year": int(x0),
+                    "last_year": int(x1),
+                    "fit_first": round(float(intercept + slope * x0), 4),
+                    "fit_last": round(float(intercept + slope * x1), 4),
+                }
+            )
+    return pd.DataFrame(out)
 
 
 # --- geography ------------------------------------------------------------------------------

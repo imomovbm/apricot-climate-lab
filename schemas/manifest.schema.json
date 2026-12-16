@@ -47,6 +47,11 @@
           "title": "Licence",
           "type": "string"
         },
+        "licence_short": {
+          "description": "Licence in a few words, for chart footnotes",
+          "title": "Licence Short",
+          "type": "string"
+        },
         "url": {
           "title": "Url",
           "type": "string"
@@ -57,6 +62,7 @@
         "short",
         "text",
         "licence",
+        "licence_short",
         "url"
       ],
       "title": "Attribution",

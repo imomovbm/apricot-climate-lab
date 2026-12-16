@@ -28,6 +28,7 @@ class Attribution(Strict):
     short: str = Field(description="Short credit for the footer")
     text: str = Field(description="Full attribution text as required by the licence")
     licence: str
+    licence_short: str = Field(description="Licence in a few words, for chart footnotes")
     url: str
 
 
@@ -75,6 +76,7 @@ class Variable(Strict):
     decimals: int
     lag: bool = False
     description: str = Field(description="English description from the data dictionary")
+    attributions: list[str] = Field(description="Attribution ids (manifest.attributions)")
 
 
 class Table(Strict):
@@ -94,6 +96,8 @@ class PanelArtifact(Strict):
     history_years: list[int]
     # Climate series 1992-2024 per unit (regions and 'uzbekistan'), not modelled.
     history: Table
+    # Theil-Sen slope per decade of each history series with 95% interval (descriptive).
+    trends: Table
     # FAOSTAT national apricot production, area and yield, with flags.
     national_production: Table
 
@@ -234,9 +238,59 @@ class Coverage(Strict):
     baselines: int
 
 
+class Threshold(Strict):
+    key: str
+    value: float
+    status: Literal["provisional", "verified"]
+    source: str
+
+
+class Window(Strict):
+    key: str
+    start_month: int
+    end_month: int
+    status: Literal["provisional", "verified"]
+
+
+class Shock(Strict):
+    """The region-year the plan treats as a known shock (sensitivity case drop_region_year)."""
+
+    region_key: str
+    year: int
+    production_kt: float
+    change: float
+    largest_fall: bool
+
+
+class SourceGap(Strict):
+    """ERA5-Land (primary) against NASA POWER (secondary) on the same region-years."""
+
+    n: int
+    bloom_min_tmin_median_abs_diff: float
+    bloom_min_tmin_mean_diff: float
+    bloom_frost_days_ratio: float
+
+
+class Period(Strict):
+    """Day-of-year span written MM-DD; `start` falls in the previous year when after `end`."""
+
+    start: str
+    end: str
+
+
+class Facts(Strict):
+    normal_period: list[int]
+    chill_period: Period
+    thresholds: list[Threshold]
+    windows: list[Window]
+    shock: Shock
+    source_gap: SourceGap
+
+
 class Overview(Strict):
     plan_version: str
     coverage: Coverage
+    facts: Facts
     verdict: Verdict
     correlations_tested: int
     correlations_significant_fdr: int

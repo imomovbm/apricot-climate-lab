@@ -147,12 +147,17 @@ short: string
  */
 text: string
 licence: string
+/**
+ * Licence in a few words, for chart footnotes
+ */
+licence_short: string
 url: string
 }
 
 export interface Overview {
 plan_version: string
 coverage: Coverage
+facts: Facts
 verdict: Verdict
 correlations_tested: number
 correlations_significant_fdr: number
@@ -170,6 +175,52 @@ features_full: number
 features_core: number
 models: number
 baselines: number
+}
+export interface Facts {
+normal_period: number[]
+chill_period: Period
+thresholds: Threshold[]
+windows: Window[]
+shock: Shock
+source_gap: SourceGap
+}
+/**
+ * Day-of-year span written MM-DD; `start` falls in the previous year when after `end`.
+ */
+export interface Period {
+start: string
+end: string
+}
+export interface Threshold {
+key: string
+value: number
+status: ("provisional" | "verified")
+source: string
+}
+export interface Window {
+key: string
+start_month: number
+end_month: number
+status: ("provisional" | "verified")
+}
+/**
+ * The region-year the plan treats as a known shock (sensitivity case drop_region_year).
+ */
+export interface Shock {
+region_key: string
+year: number
+production_kt: number
+change: number
+largest_fall: boolean
+}
+/**
+ * ERA5-Land (primary) against NASA POWER (secondary) on the same region-years.
+ */
+export interface SourceGap {
+n: number
+bloom_min_tmin_median_abs_diff: number
+bloom_min_tmin_mean_diff: number
+bloom_frost_days_ratio: number
 }
 export interface Verdict {
 label: ("detected" | "not_detected" | "pending")
@@ -201,6 +252,7 @@ variables: Variable[]
 rows: Table
 history_years: number[]
 history: Table
+trends: Table
 national_production: Table
 }
 export interface Region {
@@ -223,6 +275,10 @@ lag?: boolean
  * English description from the data dictionary
  */
 description: string
+/**
+ * Attribution ids (manifest.attributions)
+ */
+attributions: string[]
 }
 /**
  * Column-oriented table: column names once, then one array per row.

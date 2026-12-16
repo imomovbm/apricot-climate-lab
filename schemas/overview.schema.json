@@ -55,6 +55,169 @@
       "title": "Coverage",
       "type": "object"
     },
+    "Facts": {
+      "additionalProperties": false,
+      "properties": {
+        "normal_period": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Normal Period",
+          "type": "array"
+        },
+        "chill_period": {
+          "$ref": "#/$defs/Period"
+        },
+        "thresholds": {
+          "items": {
+            "$ref": "#/$defs/Threshold"
+          },
+          "title": "Thresholds",
+          "type": "array"
+        },
+        "windows": {
+          "items": {
+            "$ref": "#/$defs/Window"
+          },
+          "title": "Windows",
+          "type": "array"
+        },
+        "shock": {
+          "$ref": "#/$defs/Shock"
+        },
+        "source_gap": {
+          "$ref": "#/$defs/SourceGap"
+        }
+      },
+      "required": [
+        "normal_period",
+        "chill_period",
+        "thresholds",
+        "windows",
+        "shock",
+        "source_gap"
+      ],
+      "title": "Facts",
+      "type": "object"
+    },
+    "Period": {
+      "additionalProperties": false,
+      "description": "Day-of-year span written MM-DD; `start` falls in the previous year when after `end`.",
+      "properties": {
+        "start": {
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "title": "End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "Period",
+      "type": "object"
+    },
+    "Shock": {
+      "additionalProperties": false,
+      "description": "The region-year the plan treats as a known shock (sensitivity case drop_region_year).",
+      "properties": {
+        "region_key": {
+          "title": "Region Key",
+          "type": "string"
+        },
+        "year": {
+          "title": "Year",
+          "type": "integer"
+        },
+        "production_kt": {
+          "title": "Production Kt",
+          "type": "number"
+        },
+        "change": {
+          "title": "Change",
+          "type": "number"
+        },
+        "largest_fall": {
+          "title": "Largest Fall",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "region_key",
+        "year",
+        "production_kt",
+        "change",
+        "largest_fall"
+      ],
+      "title": "Shock",
+      "type": "object"
+    },
+    "SourceGap": {
+      "additionalProperties": false,
+      "description": "ERA5-Land (primary) against NASA POWER (secondary) on the same region-years.",
+      "properties": {
+        "n": {
+          "title": "N",
+          "type": "integer"
+        },
+        "bloom_min_tmin_median_abs_diff": {
+          "title": "Bloom Min Tmin Median Abs Diff",
+          "type": "number"
+        },
+        "bloom_min_tmin_mean_diff": {
+          "title": "Bloom Min Tmin Mean Diff",
+          "type": "number"
+        },
+        "bloom_frost_days_ratio": {
+          "title": "Bloom Frost Days Ratio",
+          "type": "number"
+        }
+      },
+      "required": [
+        "n",
+        "bloom_min_tmin_median_abs_diff",
+        "bloom_min_tmin_mean_diff",
+        "bloom_frost_days_ratio"
+      ],
+      "title": "SourceGap",
+      "type": "object"
+    },
+    "Threshold": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "provisional",
+            "verified"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "value",
+        "status",
+        "source"
+      ],
+      "title": "Threshold",
+      "type": "object"
+    },
     "Verdict": {
       "additionalProperties": false,
       "properties": {
@@ -215,6 +378,39 @@
       ],
       "title": "Verdict",
       "type": "object"
+    },
+    "Window": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "start_month": {
+          "title": "Start Month",
+          "type": "integer"
+        },
+        "end_month": {
+          "title": "End Month",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "provisional",
+            "verified"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "start_month",
+        "end_month",
+        "status"
+      ],
+      "title": "Window",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -225,6 +421,9 @@
     },
     "coverage": {
       "$ref": "#/$defs/Coverage"
+    },
+    "facts": {
+      "$ref": "#/$defs/Facts"
     },
     "verdict": {
       "$ref": "#/$defs/Verdict"
@@ -278,6 +477,7 @@
   "required": [
     "plan_version",
     "coverage",
+    "facts",
     "verdict",
     "correlations_tested",
     "correlations_significant_fdr",

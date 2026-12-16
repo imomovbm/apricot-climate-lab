@@ -96,6 +96,78 @@ def _best_model(ev: dict) -> dict:
     return min(models, key=lambda m: m["mse"])
 
 
+WINDOWS = ("winter_dormancy", "bloom", "fruit_development", "harvest_preharvest", "previous_summer")
+
+
+def facts(panel: pd.DataFrame) -> dict:
+    """Figures quoted in the app's text, so no number is typed into a translation string."""
+    agro = config.load("agro_thresholds")
+    frost = agro["frost_day_thresholds"]["bloom_frost_day"]
+    heat = agro["heat"]["heat_day"]
+    thresholds = [
+        {
+            "key": "bloom_frost_day",
+            "value": frost["value"],
+            "status": frost["status"],
+            "source": frost["source"],
+        },
+        {
+            "key": "heat_day",
+            "value": heat["value"],
+            "status": heat["status"],
+            "source": heat["source"],
+        },
+    ]
+    windows = []
+    for key in WINDOWS:
+        w = agro["phenological_windows"][key]
+        windows.append(
+            {
+                "key": key,
+                "start_month": w["value"]["start_month"],
+                "end_month": w["value"]["end_month"],
+                "status": w["status"],
+            }
+        )
+
+    case = next(
+        c["drop_region_year"]
+        for c in config.load("analysis")["sensitivity"]
+        if isinstance(c, dict) and "drop_region_year" in c
+    )
+    prod = panel.sort_values(["region_key", "year"]).copy()
+    prod["change"] = prod.groupby("region_key")["production_kt"].pct_change()
+    row = prod[(prod["region_key"] == case["region"]) & (prod["year"] == case["year"])].iloc[0]
+    shock = {
+        "region_key": case["region"],
+        "year": int(case["year"]),
+        "production_kt": float(row["production_kt"]),
+        "change": round(float(row["change"]), 4),
+        "largest_fall": bool(row["change"] <= prod["change"].min()),
+    }
+
+    power = pd.read_parquet(PROCESSED / "panel_power.parquet")
+    both = panel.merge(power, on=["region_key", "year"], suffixes=("", "_power"))
+    diff = both["bloom_min_tmin_power"] - both["bloom_min_tmin"]
+    gap = {
+        "n": len(both),
+        "bloom_min_tmin_median_abs_diff": round(float(diff.abs().median()), 3),
+        "bloom_min_tmin_mean_diff": round(float(diff.mean()), 3),
+        "bloom_frost_days_ratio": round(
+            float(both["bloom_frost_days_power"].mean() / both["bloom_frost_days"].mean()), 3
+        ),
+    }
+    chill = agro["chilling"]["accumulation_period"]["value"]
+    return {
+        "normal_period": [int(y) for y in config.load("analysis")["panel"]["normal_period"]],
+        "chill_period": {"start": chill["start"], "end": chill["end"]},
+        "thresholds": thresholds,
+        "windows": windows,
+        "shock": shock,
+        "source_gap": gap,
+    }
+
+
 def overview_artifact() -> dict | None:
     loyo = load("evaluation_loyo")
     corr = load("correlations")
@@ -121,6 +193,7 @@ def overview_artifact() -> dict | None:
             "models": len(specs()),
             "baselines": sum(m["kind"] == "baseline" for m in loyo["models"]),
         },
+        "facts": facts(panel),
         "verdict": {
             "label": d["label"],
             "alpha": d["alpha"],
