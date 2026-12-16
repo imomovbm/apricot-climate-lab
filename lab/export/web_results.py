@@ -9,6 +9,7 @@ import json
 from collections.abc import Callable
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from lab import config
@@ -222,16 +223,96 @@ def overview_artifact() -> dict | None:
     }
 
 
+def _r(v: float, nd: int = 4) -> float:
+    return round(float(v), nd)
+
+
+def correlation_scatter(
+    pairs: list[str], outcome: str, n_boot: int, seed: int, grid: int = 25
+) -> tuple[dict, dict]:
+    """Points and least-squares lines behind each correlation, for the scatter view.
+
+    Uses the suite's own transformation (lab.methods.correlation.residualise) on the same rows.
+    The band is the 95% range of lines refitted on whole-region resamples, matching the
+    correlation intervals; it describes the fit, it is not a test.
+    """
+    from lab.methods.correlation import residualise
+
+    panel = pd.read_parquet(PROCESSED / "panel.parquet")
+    reg = panel["region_key"].to_numpy()
+    yr = panel["year"].to_numpy()
+    y = panel[outcome].to_numpy(dtype=float)
+    cols = {c: panel[c].to_numpy(dtype=float) for c in pairs}
+    if not np.isfinite(y).all() or not all(np.isfinite(v).all() for v in cols.values()):
+        raise ValueError("scatter export assumes complete pairs, as in the v1 panel")
+
+    views = {
+        "pooled": (y, cols),
+        "within": (
+            residualise(y, reg, yr),
+            {c: residualise(v, reg, yr) for c, v in cols.items()},
+        ),
+    }
+    point_rows, fit_rows = [], []
+    rng = np.random.default_rng(seed)
+    uniq = np.unique(reg)
+    boot = rng.choice(uniq, size=(n_boot, len(uniq)), replace=True)
+    index = {g: np.flatnonzero(reg == g) for g in uniq}
+    for view, (yv, xs) in views.items():
+        for i in range(len(panel)):
+            point_rows.append(
+                {"region_key": reg[i], "year": int(yr[i]), "view": view, "outcome": _r(yv[i])}
+                | {c: _r(xs[c][i]) for c in pairs}
+            )
+        for c in pairs:
+            x = xs[c]
+            slope, intercept = np.polyfit(x, yv, 1)
+            gx = np.linspace(x.min(), x.max(), grid)
+            lines = np.empty((n_boot, grid))
+            for b, sample in enumerate(boot):
+                idx = np.concatenate([index[g] for g in sample])
+                if np.std(x[idx]) < 1e-12:
+                    lines[b] = np.nan
+                    continue
+                bs, bi = np.polyfit(x[idx], yv[idx], 1)
+                lines[b] = bi + bs * gx
+            lo, hi = np.nanquantile(lines, [0.025, 0.975], axis=0)
+            for k in range(grid):
+                fit_rows.append(
+                    {
+                        "column": c,
+                        "view": view,
+                        "x": _r(gx[k]),
+                        "fit": _r(intercept + slope * gx[k]),
+                        "low": _r(lo[k]),
+                        "high": _r(hi[k]),
+                    }
+                )
+    return _table(point_rows), _table(fit_rows)
+
+
 def correlations_artifact() -> dict | None:
     corr = load("correlations")
     if corr is None:
         return None
+    cc = config.load("analysis")["correlation"]
+    pairs = list(
+        dict.fromkeys(
+            r["feature"] if r["lag"] == 0 else f"{r['feature']}_lag1" for r in corr["rows"]
+        )
+    )
+    points, fits = correlation_scatter(
+        pairs, corr["outcome"], int(cc["bootstrap_resamples"]), int(config.load("analysis")["seed"])
+    )
     return {
         "outcome": corr["outcome"],
         "fdr_q": corr["fdr_q"],
         "n_tests": corr["n_tests"],
-        "permutations": int(config.load("analysis")["correlation"]["permutations"]),
+        "permutations": int(cc["permutations"]),
+        "bootstrap_resamples": int(cc["bootstrap_resamples"]),
         "rows": _table(corr["rows"]),
+        "points": points,
+        "fits": fits,
     }
 
 

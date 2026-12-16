@@ -64,7 +64,17 @@
       "title": "Permutations",
       "type": "integer"
     },
+    "bootstrap_resamples": {
+      "title": "Bootstrap Resamples",
+      "type": "integer"
+    },
     "rows": {
+      "$ref": "#/$defs/Table"
+    },
+    "points": {
+      "$ref": "#/$defs/Table"
+    },
+    "fits": {
       "$ref": "#/$defs/Table"
     }
   },
@@ -73,7 +83,10 @@
     "fdr_q",
     "n_tests",
     "permutations",
-    "rows"
+    "bootstrap_resamples",
+    "rows",
+    "points",
+    "fits"
   ],
   "title": "Correlations",
   "type": "object"

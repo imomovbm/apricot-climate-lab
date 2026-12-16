@@ -308,7 +308,12 @@ class Correlations(Strict):
     fdr_q: float
     n_tests: int
     permutations: int
+    bootstrap_resamples: int
     rows: Table
+    # Values each correlation used: one row per region-year and view (pooled, within).
+    points: Table
+    # Least-squares line per column and view with its 95% region-bootstrap band.
+    fits: Table
 
 
 # --- explanations ---------------------------------------------------------------------------

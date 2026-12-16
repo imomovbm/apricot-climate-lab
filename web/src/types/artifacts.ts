@@ -5,7 +5,10 @@ outcome: string
 fdr_q: number
 n_tests: number
 permutations: number
+bootstrap_resamples: number
 rows: Table
+points: Table
+fits: Table
 }
 /**
  * Column-oriented table: column names once, then one array per row.
