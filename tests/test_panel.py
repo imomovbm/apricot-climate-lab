@@ -87,3 +87,10 @@ def test_csv_copy_matches_parquet(panel):
     num = panel.select_dtypes("number").columns
     # The CSV copy keeps 6 significant digits.
     np.testing.assert_allclose(csv[num].to_numpy(float), panel[num].to_numpy(float), rtol=1e-5)
+
+
+def test_climate_history_covers_regions_and_nation():
+    h = pd.read_parquet(PROCESSED / "climate_history.parquet")
+    assert h["unit"].nunique() == 15 and "uzbekistan" in set(h["unit"])
+    assert sorted(h["year"].unique()) == list(range(1992, 2025))
+    assert not h.drop(columns=["unit", "year"]).isna().any().any()

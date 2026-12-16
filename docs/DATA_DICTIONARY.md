@@ -17,6 +17,7 @@ smoothed away first. Days are local calendar days (UTC+5).
 | data/processed/panel_power.parquet | 112 | 14 | 2017-2024 | 67 | Sensitivity: daily temperature features from NASA POWER points; chill stays from ERA5-Land (POWER has no hourly data here). |
 | data/processed/panel_c1_stone_fruit.parquet | 203 | 14 | 2010-2024 | 66 | Companion C1 (ADR 0010): stone-fruit production by region, primary climate features. Tashkent city 2010-2016 (reported as 0) left out. |
 | data/processed/panel_c2_national.parquet | 33 | 1 | 1992-2024 | 68 | Companion C2 (ADR 0010): FAOSTAT national apricot series; climate = fruit-area-weighted mean of the regions. |
+| data/processed/climate_history.parquet | 495 | 15 | 1992-2024 | 21 | Context only, not modelled: primary-weighted climate series for the 14 regions and the nation (unit `uzbekistan`), 1992-2024, for the app's time-series charts. |
 
 ## Columns of the primary panel
 

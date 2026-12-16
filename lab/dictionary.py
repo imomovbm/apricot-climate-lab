@@ -16,6 +16,7 @@ PANEL_NOTES = {
     "panel_power": "Sensitivity: daily temperature features from NASA POWER points; chill stays from ERA5-Land (POWER has no hourly data here).",
     "panel_c1_stone_fruit": "Companion C1 (ADR 0010): stone-fruit production by region, primary climate features. Tashkent city 2010-2016 (reported as 0) left out.",
     "panel_c2_national": "Companion C2 (ADR 0010): FAOSTAT national apricot series; climate = fruit-area-weighted mean of the regions.",
+    "climate_history": "Context only, not modelled: primary-weighted climate series for the 14 regions and the nation (unit `uzbekistan`), 1992-2024, for the app's time-series charts.",
 }
 
 

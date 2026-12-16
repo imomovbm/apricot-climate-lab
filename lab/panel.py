@@ -223,6 +223,38 @@ def check_primary(panel: pd.DataFrame) -> None:
         raise ValueError(f"core features missing in the primary panel: {missing[missing > 0]}")
 
 
+# Climate context series for the app (not modelled): primary weighting, regions and nation.
+HISTORY_FIRST = 1992  # first harvest year with a complete chill season (autumn 1991 onward)
+HISTORY_COLUMNS = [
+    "bloom_frost_days",
+    "bloom_min_tmin",
+    "bloom_mean_t",
+    "bloom_mean_t_anomaly",
+    "gdd0_to_bloom_end",
+    "winter_mean_t",
+    "winter_mean_t_anomaly",
+    "winter_chill_portions",
+    "winter_chill_hours",
+    "fruitdev_heat_days",
+    "fruitdev_mean_t",
+    "fruitdev_mean_t_anomaly",
+    "fruitdev_max_tmax",
+    "prev_summer_mean_t",
+    "prev_summer_t_anomaly",
+    "mar_may_precip_chirps_mm",
+    "mar_may_precip_anomaly_chirps",
+    "winter_precip_chirps_mm",
+    "winter_precip_anomaly_chirps",
+]
+
+
+def climate_history(feats: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Regional and national climate series 1992-2024 (primary weighting) for context charts."""
+    clim = climate_table(feats, "primary").reset_index()
+    out = clim.loc[clim["year"] >= HISTORY_FIRST, ["unit", "year", *HISTORY_COLUMNS]]
+    return out.sort_values(["unit", "year"], ignore_index=True)
+
+
 def build() -> dict[str, pd.DataFrame]:
     feats = features()
     panels = {
@@ -243,6 +275,7 @@ def build() -> dict[str, pd.DataFrame]:
     for name in ("panel_orchard_unmasked", "panel_area", "panel_power"):
         panels[name] = panels[name][order]  # same column order as the primary panel
     check_primary(panels["panel"])
+    panels["climate_history"] = climate_history(feats)
     return panels
 
 
