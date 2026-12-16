@@ -425,7 +425,8 @@
       "lead": "How each method works, shown step by step with this study's own data, and what it found here.",
       "pager": "Other methods",
       "open": "Open",
-      "illustrative": "Illustrative two-feature view: the full model uses {{n}} features."
+      "illustrative": "Illustrative two-feature view: the full model uses {{n}} features.",
+      "illustrativeOne": "Illustrative one-feature view: the full model uses {{n}} features."
     },
     "hyper": {
       "setup": "Uses {{features}}; {{within}}; {{scaled}}.",
@@ -512,6 +513,123 @@
         "With only {{years}} years, each test year is a single draw of weather: one unusual year can swing the average.",
         "Leaving out a region asks a harder question (a place the model has never seen), so its skill is not comparable with the other schemes.",
         "Folds share regions and neighbouring years, so their errors are not fully independent; intervals therefore resample whole folds."
+      ]
+    },
+    "regression": {
+      "title": "Linear regression",
+      "short": "A straight-line effect of each climate feature, after region levels and trends.",
+      "idea": "Linear regression draws the straight line (with several features, a flat plane) that sits closest to the points. Here each region first gets its own level and trend, so the line explains what is left over: whether years with more {{feature}} had lower production than the region's trend predicts.",
+      "animTitle": "Gradient descent walks the line to the least-squares fit",
+      "animSubtitle": "{{n}} region-years. Each step moves the line downhill on the mean squared error (step size {{rate}}); the squares are the squared residuals that least squares makes as small as possible in total.",
+      "howToRead": "Each dot is a region-year: {{feature}} and production, both relative to the region's own trend. The blue line is the current fit; each square's side is one residual, so its area is that region-year's squared error. {{example}} (residual {{exampleResidual}}) has the largest square: squaring lets one extreme year weigh as much as many ordinary ones. The right panel tracks the mean squared error by iteration.",
+      "xLabel": "{{feature}}, relative to the region's trend",
+      "yLabel": "Log production minus region mean and trend",
+      "iteration": "Iteration",
+      "mseLabel": "Mean squared error",
+      "scrubber": "Iteration",
+      "step": "Iteration {{iteration}}: slope {{slope}}, mean squared error {{mse}}.",
+      "stepLast": "Iteration {{iteration}}: the line has reached the least-squares fit (slope {{slope}}); the mean squared error, {{mse}}, cannot get any smaller.",
+      "frameLabel": "Scatter plot with the fitted line. {{caption}}",
+      "coefTitle": "Coefficients of the core features, refitted without each year in turn",
+      "coefSubtitle": "Regression with region effects and trends on the {{p}} core features. Dot: all {{n}} region-years; line: range over the {{folds}} leave-one-year-out fits.",
+      "coefNote": "Standardised: the change in log production for one standard deviation of the feature, relative to the region's trend. Associational, not causal; correlated features share credit.",
+      "coefAxis": "Standardised coefficient",
+      "math1": "Log production in region r and year t: a region level αᵣ, a region trend βᵣt, climate features x with coefficients γ, and an error ε.",
+      "math2": "Least squares on the within-transformed data (tilde: region mean and trend removed) gives the same γ as the full equation.",
+      "math3": "Gradient descent: each step moves γ against the slope of the mean squared error, with step size η.",
+      "assumptions": [
+        "Each feature's effect is a straight line: one more unit of {{feature}} changes log production by the same amount, whether it is the first or the fifth.",
+        "Region levels and linear trends capture everything that changes slowly (orchard area, prices, varieties), so the swings around the trend carry the climate signal.",
+        "Errors average out: no single region-year dominates, and the errors are not tied to the features."
+      ],
+      "strengths": [
+        "Easy to read: in the one-feature view, one more unit of {{feature}} goes with {{effect}} production, relative to the trend.",
+        "Only {{p}} coefficients for {{n}} region-years, so the model has little room to overfit.",
+        "The estimate can be checked fold by fold: the chart shows how far each coefficient moves when a year is left out."
+      ],
+      "weaknesses": [
+        "Straight lines miss thresholds: a frost that kills the blossom does more than twice the harm of a mild one.",
+        "Squared errors let one extreme year, such as {{example}}, pull the line strongly.",
+        "Correlated features (frost days and bloom temperature) share credit unstably, so one coefficient is hard to read on its own."
+      ]
+    },
+    "penalized": {
+      "title": "Ridge and lasso",
+      "short": "Regression with a penalty that shrinks the coefficients, so many features do not overfit.",
+      "idea": "With {{p}} features and few years, an ordinary regression can fit noise. Ridge and lasso add a penalty α on the size of the coefficients. Ridge shrinks them all smoothly; lasso pushes some exactly to zero, which removes those features. The penalty is chosen by cross-validation inside each fold.",
+      "animTitle_ridge": "Ridge: a stronger penalty shrinks every coefficient towards zero",
+      "animTitle_lasso": "Lasso: a stronger penalty removes features one by one",
+      "animSubtitle": "{{p}} features, {{alphas}} penalties from {{from}} to {{to}}, all region-years. Left: coefficients at the current penalty. Right: their paths, and the leave-one-year-out error for each penalty.",
+      "howToRead": "Bars are standardised coefficients; crossed-out labels are exactly zero. In the upper right panel each line is one feature's coefficient as the penalty grows from left to right; the red line marks the current penalty. The lower panel shows the cross-validated error for each penalty, with the region-trend baseline dashed and the lowest error circled.",
+      "scrubber": "Penalty α",
+      "step_ridge": "α = {{alpha}}: all {{p}} coefficients shrink together. Cross-validated error {{cv}}; baseline {{base}}.",
+      "step_lasso": "α = {{alpha}}: {{k}} of {{p}} features keep a coefficient, the rest are exactly zero. Cross-validated error {{cv}}; baseline {{base}}.",
+      "frameLabel": "Coefficient bars and paths. {{caption}}",
+      "coefAxis": "Standardised coefficient",
+      "pathAxis": "Coefficient",
+      "cvAxis": "CV error (MSE)",
+      "alphaAxis": "Penalty α (log scale)",
+      "baseline": "baseline",
+      "kept": "{{k}} of {{p}} features non-zero",
+      "resultsLead": "On all region-years, the lowest cross-validated error is at α = {{ridgeAlpha}} for ridge ({{ridgeCv}}) and at α = {{lassoAlpha}} for lasso, which then keeps {{lassoKeep}} of {{p}} features ({{lassoCv}}). The region-trend baseline scores {{base}}.",
+      "math1": "Ridge adds the sum of squared coefficients, weighted by α.",
+      "math2": "Lasso adds the sum of absolute coefficients; the corners of this penalty set coefficients exactly to zero.",
+      "math3": "Elastic net mixes both penalties with the L1 share ρ.",
+      "assumptions": [
+        "Features are standardised on the training rows, so a single penalty treats them all alike.",
+        "Most features have a small effect or none; the penalty bets on that.",
+        "Effects are linear once each region's mean and trend are removed, as in plain regression."
+      ],
+      "strengths": [
+        "Handles {{p}} correlated features without the unstable coefficients of plain regression.",
+        "The lasso path shows which features survive the strongest penalties, a transparent form of feature selection.",
+        "The penalty is tuned inside each fold, so its choice never sees the test year."
+      ],
+      "weaknesses": [
+        "When the signal is weak, the best penalty shrinks the model towards the baseline and leaves little to interpret.",
+        "Lasso picks one of several correlated features almost at random; small changes in the data can swap it.",
+        "Shrinkage pulls coefficients towards zero, so their sizes understate real effects."
+      ]
+    },
+    "knn": {
+      "title": "K nearest neighbours",
+      "short": "Predicts a region-year from the most similar past seasons.",
+      "idea": "K nearest neighbours does not fit an equation. To predict a region-year it finds the K training region-years whose climate features are closest, and averages how far their production fell above or below their own region's trend. A small K follows single seasons closely; a large K averages towards the baseline.",
+      "animTitle": "The circle grows until it holds K neighbours; their average is the prediction",
+      "animSubtitle": "Predicting {{example}} in the {{fold}} fold from {{train}} training region-years. Colour: each region-year's residual (production relative to its region's trend).",
+      "howToRead": "Each dot is a training region-year placed by two standardised features, {{f0}} and {{f1}}; the star is {{example}}. Dots inside the circle are its neighbours. The triangle in the upper right panel is their average residual, the KNN estimate; the star there is what actually happened. The lower right panel shows the leave-one-year-out error for each fixed K, for the full model (solid) and for this two-feature view (dotted); the vertical dashed line is the K chosen most often by tuning.",
+      "axis": "{{name}} (standardised)",
+      "scrubber": "Neighbours K",
+      "step": "K = {{k}}: the {{k}} nearest training region-years lie within {{d}} of {{example}}; their mean residual is {{pred}}, against an actual residual of {{actual}}.",
+      "frameLabel": "Neighbours of the example in two features. {{caption}}",
+      "estimateTitle": "Estimate for {{example}} (residual)",
+      "trendMark": "region trend",
+      "curveTitle": "Leave-one-year-out error by K",
+      "kAxis": "Neighbours K",
+      "mseAxis": "MSE",
+      "legendQuery": "{{example}} (to predict)",
+      "legendEstimate": "KNN estimate",
+      "legendFull": "full model, {{n}} features",
+      "legendTwo": "two-feature view",
+      "legendBaseline": "region-trend baseline",
+      "fullTitle": "In the full model, the {{chosen}} nearest neighbours of {{example}}",
+      "fullSubtitle": "Distance over all {{n}} standardised features; residuals relative to each region's trend. Their average, {{predFull}}, is the full model's estimate; the actual residual was {{actual}}.",
+      "math1": "Distance between two region-years over the p standardised features.",
+      "math2": "Prediction: the region's trend for that year plus the average residual of the K nearest training region-years, N_K.",
+      "assumptions": [
+        "Seasons with similar climate features have similar deviations from their region's trend.",
+        "Every standardised feature counts equally in the distance; irrelevant ones add noise.",
+        "The training set holds seasons like the one to predict; extreme years have few true neighbours."
+      ],
+      "strengths": [
+        "No equation to assume: it can follow any shape of response, thresholds included.",
+        "Every prediction can be explained by naming the past seasons it borrows from.",
+        "One hyperparameter (K), tuned inside each fold."
+      ],
+      "weaknesses": [
+        "With {{n}} features and only {{train}} training rows, every point is far from every other (the curse of dimensionality), so neighbours are only loosely alike.",
+        "Unusual years such as {{example}} have no comparable past season, so averaging pulls the estimate back towards the trend.",
+        "Irrelevant features weigh as much as relevant ones in the distance."
       ]
     }
   }

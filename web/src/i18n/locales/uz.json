@@ -425,7 +425,8 @@
       "lead": "Har bir usul qanday ishlashi ushbu tadqiqotning oʻz maʼlumotlarida qadamma-qadam koʻrsatilgan, shuningdek u bu yerda nimani topgani.",
       "pager": "Boshqa usullar",
       "open": "Ochish",
-      "illustrative": "Tasviriy ikki belgili koʻrinish: toʻliq model {{n}} ta belgidan foydalanadi."
+      "illustrative": "Tasviriy ikki belgili koʻrinish: toʻliq model {{n}} ta belgidan foydalanadi.",
+      "illustrativeOne": "Tasviriy bir belgili koʻrinish: toʻliq model {{n}} ta belgidan foydalanadi."
     },
     "hyper": {
       "setup": "Foydalanadi: {{features}}; {{within}}; {{scaled}}.",
@@ -512,6 +513,123 @@
         "Atigi {{years}} yil boʻlgani uchun har bir sinov yili ob-havoning bitta namunasi: bitta gʻayrioddiy yil oʻrtachani keskin oʻzgartirishi mumkin.",
         "Hududni chetda qoldirish qiyinroq savol beradi (model hech koʻrmagan joy), shuning uchun uning yaxshilanishini boshqa sxemalar bilan taqqoslab boʻlmaydi.",
         "Foldlar hududlar va qoʻshni yillarni baham koʻradi, shuning uchun ularning xatolari toʻliq mustaqil emas; shu sababli oraliqlar butun foldlarni qayta tanlab hisoblanadi."
+      ]
+    },
+    "regression": {
+      "title": "Chiziqli regressiya",
+      "short": "Hudud darajalari va trendlaridan keyin har bir iqlim belgisining toʻgʻri chiziqli taʼsiri.",
+      "idea": "Chiziqli regressiya nuqtalarga eng yaqin turgan toʻgʻri chiziqni (bir nechta belgi boʻlsa, tekislikni) chizadi. Bu yerda har bir hudud avval oʻz darajasi va trendini oladi, shuning uchun chiziq qolgan qismni tushuntiradi: {{feature}} koʻproq boʻlgan yillarda yetishtirish hudud trendi kutganidan pastroq boʻlganmi.",
+      "animTitle": "Gradiyent tushish chiziqni eng kichik kvadratlar yechimiga olib boradi",
+      "animSubtitle": "{{n}} ta hudud-yil. Har bir qadam chiziqni oʻrtacha kvadratik xato boʻyicha pastga siljitadi (qadam kattaligi {{rate}}); kvadratlar — eng kichik kvadratlar usuli jami boʻyicha imkon qadar kichraytiradigan kvadrat qoldiqlar.",
+      "howToRead": "Har bir nuqta — hudud-yil: {{feature}} va yetishtirish, ikkalasi ham hududning oʻz trendiga nisbatan. Koʻk chiziq — joriy moslama; har bir kvadratning tomoni bitta qoldiq, yuzasi esa oʻsha hudud-yilning kvadrat xatosi. {{example}} (qoldiq {{exampleResidual}}) eng katta kvadratga ega: kvadratga oshirish bitta keskin yilni koʻplab oddiy yillar bilan teng ogʻirlikka keltiradi. Oʻngdagi panel iteratsiyalar boʻyicha oʻrtacha kvadratik xatoni kuzatadi.",
+      "xLabel": "{{feature}}, hudud trendiga nisbatan",
+      "yLabel": "Log yetishtirish, hudud oʻrtachasi va trendisiz",
+      "iteration": "Iteratsiya",
+      "mseLabel": "Oʻrtacha kvadratik xato",
+      "scrubber": "Iteratsiya",
+      "step": "Iteratsiya {{iteration}}: qiyalik {{slope}}, oʻrtacha kvadratik xato {{mse}}.",
+      "stepLast": "Iteratsiya {{iteration}}: chiziq eng kichik kvadratlar yechimiga yetdi (qiyalik {{slope}}); oʻrtacha kvadratik xato {{mse}} bundan kichik boʻla olmaydi.",
+      "frameLabel": "Moslangan chiziqli tarqalish grafigi. {{caption}}",
+      "coefTitle": "Asosiy belgilar koeffitsiyentlari, har bir yilni navbat bilan chiqarib qayta moslangan",
+      "coefSubtitle": "{{p}} ta asosiy belgi boʻyicha hudud effektlari va trendlari bilan regressiya. Nuqta: barcha {{n}} ta hudud-yil; chiziq: bir yilni chetda qoldirishdagi {{folds}} ta moslama oraligʻi.",
+      "coefNote": "Standartlashtirilgan: belgi hudud trendiga nisbatan bir standart ogʻishga oʻzgarganda log yetishtirishning oʻzgarishi. Bogʻliqlik, sabab emas; oʻzaro bogʻliq belgilar hissani boʻlishadi.",
+      "coefAxis": "Standartlashtirilgan koeffitsiyent",
+      "math1": "r hudud va t yildagi log yetishtirish: hudud darajasi αᵣ, hudud trendi βᵣt, γ koeffitsiyentli iqlim belgilari x va xato ε.",
+      "math2": "Ichki oʻzgartirilgan maʼlumotlarda (tilda: hudud oʻrtachasi va trendi olib tashlangan) eng kichik kvadratlar toʻliq tenglama bilan bir xil γ ni beradi.",
+      "math3": "Gradiyent tushish: har bir qadam γ ni oʻrtacha kvadratik xato qiyaligiga qarshi, η qadam kattaligi bilan siljitadi.",
+      "assumptions": [
+        "Har bir belgining taʼsiri toʻgʻri chiziq: {{feature}} bir birlikka oshishi birinchi boʻladimi yoki beshinchi, log yetishtirishni bir xil miqdorda oʻzgartiradi.",
+        "Hudud darajalari va chiziqli trendlar sekin oʻzgaradigan hamma narsani (bogʻ maydoni, narxlar, navlar) qamrab oladi, shuning uchun trend atrofidagi tebranishlar iqlim signalini olib yuradi.",
+        "Xatolar oʻrtacha holda yoʻqoladi: hech bir hudud-yil ustunlik qilmaydi va xatolar belgilarga bogʻliq emas."
+      ],
+      "strengths": [
+        "Oson oʻqiladi: bir belgili koʻrinishda {{feature}} bir birlikka oshishi trendga nisbatan {{effect}} yetishtirish bilan bogʻliq.",
+        "{{n}} ta hudud-yil uchun atigi {{p}} ta koeffitsiyent, shuning uchun model haddan tashqari moslashishga kam imkon topadi.",
+        "Bahoni fold boʻyicha tekshirish mumkin: grafik bir yil chetda qoldirilganda har bir koeffitsiyent qanchalik siljishini koʻrsatadi."
+      ],
+      "weaknesses": [
+        "Toʻgʻri chiziqlar chegaralarni sezmaydi: gulni nobud qiladigan sovuq yengil sovuqdan ikki baravardan ham koʻproq zarar keltiradi.",
+        "Kvadrat xatolar {{example}} kabi bitta keskin yilga chiziqni kuchli tortishga imkon beradi.",
+        "Oʻzaro bogʻliq belgilar (sovuq kunlari va gullash harorati) hissani beqaror boʻlishadi, shuning uchun bitta koeffitsiyentni alohida oʻqish qiyin."
+      ]
+    },
+    "penalized": {
+      "title": "Ridge va lasso",
+      "short": "Koeffitsiyentlarni kichraytiradigan jarimali regressiya: koʻp belgilar haddan tashqari moslashmaydi.",
+      "idea": "{{p}} ta belgi va oz sonli yillar bilan oddiy regressiya shovqinga moslashib qolishi mumkin. Ridge va lasso koeffitsiyentlar kattaligiga α jarima qoʻshadi. Ridge ularning barchasini silliq kichraytiradi; lasso esa baʼzilarini aynan nolga tushiradi va shu belgilarni olib tashlaydi. Jarima har bir fold ichida kross-validatsiya orqali tanlanadi.",
+      "animTitle_ridge": "Ridge: kuchliroq jarima har bir koeffitsiyentni nolga tomon kichraytiradi",
+      "animTitle_lasso": "Lasso: kuchliroq jarima belgilarni birma-bir olib tashlaydi",
+      "animSubtitle": "{{p}} ta belgi, {{from}} dan {{to}} gacha {{alphas}} ta jarima, barcha hudud-yillar. Chapda: joriy jarimadagi koeffitsiyentlar. Oʻngda: ularning yoʻllari va har bir jarima uchun bir yilni chetda qoldirish xatosi.",
+      "howToRead": "Ustunlar — standartlashtirilgan koeffitsiyentlar; ustidan chizilgan nomlar aynan nolga teng. Yuqori oʻng panelda har bir chiziq jarima chapdan oʻngga oshgani sari bitta belgining koeffitsiyenti; qizil chiziq joriy jarimani belgilaydi. Pastki panel har bir jarima uchun kross-validatsiya xatosini koʻrsatadi: hudud trendi bazaviy modeli uzuq chiziqda, eng kichik xato aylana ichida.",
+      "scrubber": "Jarima α",
+      "step_ridge": "α = {{alpha}}: barcha {{p}} ta koeffitsiyent birga kichrayadi. Kross-validatsiya xatosi {{cv}}; bazaviy model {{base}}.",
+      "step_lasso": "α = {{alpha}}: {{p}} ta belgidan {{k}} tasida koeffitsiyent qoladi, qolganlari aynan nol. Kross-validatsiya xatosi {{cv}}; bazaviy model {{base}}.",
+      "frameLabel": "Koeffitsiyent ustunlari va yoʻllari. {{caption}}",
+      "coefAxis": "Standartlashtirilgan koeffitsiyent",
+      "pathAxis": "Koeffitsiyent",
+      "cvAxis": "KV xatosi (MSE)",
+      "alphaAxis": "Jarima α (log shkala)",
+      "baseline": "bazaviy model",
+      "kept": "{{p}} ta belgidan {{k}} tasi noldan farqli",
+      "resultsLead": "Barcha hudud-yillarda kross-validatsiyaning eng kichik xatosi ridge uchun α = {{ridgeAlpha}} da ({{ridgeCv}}), lasso uchun esa α = {{lassoAlpha}} da boʻladi; bunda lasso {{p}} ta belgidan {{lassoKeep}} tasini saqlaydi ({{lassoCv}}). Hudud trendi bazaviy modelining natijasi {{base}}.",
+      "math1": "Ridge α bilan tortilgan koeffitsiyentlar kvadratlari yigʻindisini qoʻshadi.",
+      "math2": "Lasso koeffitsiyentlar absolyut qiymatlari yigʻindisini qoʻshadi; bu jarimaning burchaklari koeffitsiyentlarni aynan nolga tushiradi.",
+      "math3": "Elastik toʻr ikkala jarimani L1 ulushi ρ bilan aralashtiradi.",
+      "assumptions": [
+        "Belgilar oʻquv qatorlarida standartlashtiriladi, shuning uchun bitta jarima ularning barchasiga bir xil munosabatda boʻladi.",
+        "Koʻp belgilarning taʼsiri kichik yoki umuman yoʻq; jarima aynan shunga tikadi.",
+        "Har bir hududning oʻrtachasi va trendi olib tashlangach, taʼsirlar chiziqli, xuddi oddiy regressiyadagidek."
+      ],
+      "strengths": [
+        "{{p}} ta oʻzaro bogʻliq belgini oddiy regressiyaning beqaror koeffitsiyentlarisiz qayta ishlaydi.",
+        "Lasso yoʻli eng kuchli jarimalarda qaysi belgilar saqlanib qolishini koʻrsatadi: bu belgilarni tanlashning shaffof usuli.",
+        "Jarima har bir fold ichida tanlanadi, shuning uchun uning tanlovi sinov yilini hech qachon koʻrmaydi."
+      ],
+      "weaknesses": [
+        "Signal kuchsiz boʻlsa, eng yaxshi jarima modelni bazaviy modelga tomon kichraytiradi va talqin qilish uchun deyarli hech narsa qoldirmaydi.",
+        "Lasso bir nechta oʻzaro bogʻliq belgidan birini deyarli tasodifan tanlaydi; maʼlumotlardagi kichik oʻzgarish uni almashtirib qoʻyishi mumkin.",
+        "Kichraytirish koeffitsiyentlarni nolga tomon tortadi, shuning uchun ularning kattaligi haqiqiy taʼsirlarni kamaytirib koʻrsatadi."
+      ]
+    },
+    "knn": {
+      "title": "K eng yaqin qoʻshni",
+      "short": "Hudud-yilni eng oʻxshash oʻtgan mavsumlar asosida bashorat qiladi.",
+      "idea": "K eng yaqin qoʻshni usuli tenglama moslamaydi. Hudud-yilni bashorat qilish uchun u iqlim belgilari eng yaqin boʻlgan K ta oʻquv hudud-yilini topadi va ularning yetishtirishi oʻz hududi trendidan qanchalik yuqori yoki past boʻlganini oʻrtachalaydi. Kichik K alohida mavsumlarga yaqindan ergashadi; katta K esa bazaviy modelga tomon oʻrtachalaydi.",
+      "animTitle": "Aylana K ta qoʻshnini qamraguncha kattalashadi; ularning oʻrtachasi — bashorat",
+      "animSubtitle": "{{fold}} foldida {{example}} {{train}} ta oʻquv hudud-yili asosida bashorat qilinmoqda. Rang: har bir hudud-yilning qoldigʻi (yetishtirish hudud trendiga nisbatan).",
+      "howToRead": "Har bir nuqta — ikki standartlashtirilgan belgi, {{f0}} va {{f1}} boʻyicha joylashtirilgan oʻquv hudud-yili; yulduzcha — {{example}}. Aylana ichidagi nuqtalar uning qoʻshnilari. Yuqori oʻng paneldagi uchburchak ularning oʻrtacha qoldigʻi, yaʼni KNN bahosi; u yerdagi yulduzcha haqiqatda nima boʻlganini koʻrsatadi. Pastki oʻng panel har bir qatʼiy K uchun bir yilni chetda qoldirish xatosini koʻrsatadi: toʻliq model (toʻliq chiziq) va ushbu ikki belgili koʻrinish (nuqtali chiziq); vertikal uzuq chiziq — tanlashda eng koʻp tanlangan K.",
+      "axis": "{{name}} (standartlashtirilgan)",
+      "scrubber": "Qoʻshnilar soni K",
+      "step": "K = {{k}}: eng yaqin {{k}} ta oʻquv hudud-yili {{example}} dan {{d}} masofa ichida; ularning oʻrtacha qoldigʻi {{pred}}, haqiqiy qoldiq esa {{actual}}.",
+      "frameLabel": "Misolning ikki belgi boʻyicha qoʻshnilari. {{caption}}",
+      "estimateTitle": "{{example}} uchun baho (qoldiq)",
+      "trendMark": "hudud trendi",
+      "curveTitle": "K boʻyicha bir yilni chetda qoldirish xatosi",
+      "kAxis": "Qoʻshnilar soni K",
+      "mseAxis": "MSE",
+      "legendQuery": "{{example}} (bashorat qilinadi)",
+      "legendEstimate": "KNN bahosi",
+      "legendFull": "toʻliq model, {{n}} ta belgi",
+      "legendTwo": "ikki belgili koʻrinish",
+      "legendBaseline": "hudud trendi bazaviy modeli",
+      "fullTitle": "Toʻliq modelda {{example}} uchun eng yaqin {{chosen}} ta qoʻshni",
+      "fullSubtitle": "Masofa barcha {{n}} ta standartlashtirilgan belgi boʻyicha; qoldiqlar har bir hududning trendiga nisbatan. Ularning oʻrtachasi {{predFull}} — toʻliq model bahosi; haqiqiy qoldiq {{actual}} edi.",
+      "math1": "p ta standartlashtirilgan belgi boʻyicha ikki hudud-yil orasidagi masofa.",
+      "math2": "Bashorat: oʻsha yil uchun hudud trendi va eng yaqin K ta oʻquv hudud-yili N_K ning oʻrtacha qoldigʻi yigʻindisi.",
+      "assumptions": [
+        "Iqlim belgilari oʻxshash mavsumlarning oʻz hududi trendidan ogʻishlari ham oʻxshash.",
+        "Masofada barcha standartlashtirilgan belgilar teng hisoblanadi; keraksizlari shovqin qoʻshadi.",
+        "Oʻquv toʻplamida bashorat qilinadigan mavsumga oʻxshash mavsumlar bor; keskin yillarning haqiqiy qoʻshnilari kam."
+      ],
+      "strengths": [
+        "Oldindan tenglama taxmin qilinmaydi: u har qanday shakldagi javobga, jumladan chegaralarga ham ergasha oladi.",
+        "Har bir bashoratni u tayangan oʻtgan mavsumlarni nomlab tushuntirish mumkin.",
+        "Bitta giperparametr (K), har bir fold ichida tanlanadi."
+      ],
+      "weaknesses": [
+        "{{n}} ta belgi va atigi {{train}} ta oʻquv qatori bilan har bir nuqta qolganlaridan uzoq (oʻlchamlar laʼnati), shuning uchun qoʻshnilar faqat taxminan oʻxshash.",
+        "{{example}} kabi gʻayrioddiy yillarning taqqoslanadigan oʻtgan mavsumi yoʻq, shuning uchun oʻrtachalash bahoni trendga tomon qaytaradi.",
+        "Masofada keraksiz belgilar muhimlari bilan teng ogʻirlikka ega."
       ]
     }
   }

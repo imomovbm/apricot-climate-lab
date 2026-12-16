@@ -14,7 +14,7 @@ export const ALL_METHODS = [
 export type MethodSlug = (typeof ALL_METHODS)[number];
 
 /** Methods whose pages are built; only these are linked (no placeholders in shipped views). */
-export const METHODS: MethodSlug[] = ["cv"];
+export const METHODS: MethodSlug[] = ["cv", "regression", "penalized", "knn"];
 
 /** i18n key of a method (dashes are not used in keys). */
 export function methodKey(slug: MethodSlug): string {
