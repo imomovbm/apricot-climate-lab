@@ -41,7 +41,9 @@ export function Heatmap({
   showValues = true,
 }: HeatmapProps) {
   const [ref, width] = useWidth<HTMLDivElement>();
-  const headerHeight = 34;
+  // Column labels may hold "\n" for a second line.
+  const headerLines = Math.max(1, ...cols.map((c) => colLabel(c).split("\n").length));
+  const headerHeight = 20 + 14 * headerLines;
   const height = headerHeight + rows.length * cellHeight + 4;
   const x = scaleBand<string>()
     .domain(cols)
@@ -65,12 +67,18 @@ export function Heatmap({
             <text
               key={c}
               x={(x(c) ?? 0) + x.bandwidth() / 2}
-              y={headerHeight - 10}
+              y={headerHeight - 10 - 14 * (colLabel(c).split("\n").length - 1)}
               textAnchor="middle"
               fontSize={12}
               fill="var(--text-2)"
             >
-              {colLabel(c)}
+              {colLabel(c)
+                .split("\n")
+                .map((line, i) => (
+                  <tspan key={i} x={(x(c) ?? 0) + x.bandwidth() / 2} dy={i === 0 ? 0 : 14}>
+                    {line}
+                  </tspan>
+                ))}
             </text>
           ))}
         </g>
@@ -91,7 +99,9 @@ export function Heatmap({
               const v = value(r, c);
               const fill = v === null ? "var(--missing)" : color(v);
               const isSel = selected?.row === r && selected?.col === c;
-              const label = `${rowLabel(r)}, ${colLabel(c)}: ${v === null ? "\u2013" : format(v)}`;
+              const label = `${rowLabel(r)}, ${colLabel(c).replace("\n", " ")}: ${
+                v === null ? "\u2013" : format(v)
+              }${marked?.(r, c) ? " *" : ""}`;
               return (
                 <g
                   key={c}
@@ -136,6 +146,7 @@ export function Heatmap({
                       pointerEvents="none"
                     >
                       {format(v)}
+                      {marked?.(r, c) ? "*" : ""}
                     </text>
                   )}
                 </g>
