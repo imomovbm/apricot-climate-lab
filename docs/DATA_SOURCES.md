@@ -17,7 +17,7 @@ Access date for everything below: **2026-12-16** (per-file timestamps and SHA-25
 | 8 | Open-Meteo open data on AWS (`s3://openmeteo`, us-west-2), ERA5-Land hourly | Hourly 2 m temperature at 0.1 deg for 5,257 cells over Uzbekistan | CC BY 4.0 (AWS Registry of Open Data listing); underlying ERA5-Land from the Copernicus Climate Data Store (CC BY 4.0 since 2 July 2025) | Allowed with attribution | **use: primary daily source** (ADR 0005) |
 | 9 | Open-Meteo Historical Weather API | Daily Tmin/Tmax, radiation, ET0, soil moisture | CC BY 4.0 data; **free API tier is non-commercial only**, 10,000 calls/day | **No** on the free tier (a paid plan would be needed) | rejected (ADR 0007) |
 | 10 | NASA POWER daily point API | Daily T2M_MIN/T2M_MAX/PRECTOTCORR/radiation/RH, 0.5 x 0.625 deg, from 1981 | No licence text found; NASA asks for a reference with service name, version and access date, a copy of resulting publications, and notification when POWER data are passed to others | No restriction found; follow the referencing request | **use: second daily source** (ADR 0005) |
-| 11 | ESA WorldCover 10 m 2021 v200 (AWS `esa-worldcover`) | Land-cover mask to keep agricultural pixels | CC BY 4.0 | Allowed with attribution | candidate (not used in v1; ADR 0009) |
+| 11 | ESA WorldCover 10 m 2021 v200 (AWS `esa-worldcover`, 32x overviews read over HTTPS) | Share of farmed land (tree cover + cropland) in each climate grid cell, used to spread district fruit area over cells | CC BY 4.0 | Allowed with attribution | **use: farmland share for orchard weights** (ADR 0009) |
 | 12 | `electricsheepasia/asia-climate-hdx-hapi-uzbekistan` | Humanitarian displacement statistics, not climate | - | - | rejected |
 | 13 | `wangdx25/asia_uzbekistan_rainfall` (TsFile) | Same CHIRPS data in a format the Python SDK cannot read | - | - | rejected (use #5) |
 
@@ -51,7 +51,7 @@ out of any promotional material. Code dependencies and fonts must also carry per
 - **NASA POWER**: "The data was obtained from the National Aeronautics and Space
   Administration (NASA) Langley Research Center's Prediction Of Worldwide Energy Resources (POWER)
   Project", with service name, version and access date (POWER referencing page).
-- **ESA WorldCover** (if used): "ESA WorldCover 10 m 2021 v200, Zanaga et al. 2022,
+- **ESA WorldCover**: "ESA WorldCover 10 m 2021 v200, Zanaga et al. 2022,
   doi:10.5281/zenodo.7254221, CC BY 4.0."
 
 ## Known limits per source
@@ -78,8 +78,10 @@ out of any promotional material. Code dependencies and fonts must also carry per
    a time, cache results, no repeated identical requests).
 9. **Daily sources in general**: the same frost night differs by about 3 deg C between sources
    (Phase 0 probe), so frost features are source-sensitive.
-10. **WorldCover**: a single year (2021); whether orchards map to "Cropland" or "Tree cover" must be
-    checked in the Product User Manual before it is used as an orchard mask.
+10. **WorldCover**: a single year (2021) and no orchard class. Orchards can fall in tree cover or
+    in cropland (young or sparse orchards), so both are counted as farmed land; the share also counts
+    mountain forest and annual crops. Shares come from the 32x overviews (about 300 m pixels), not
+    the 10 m pixels, which is ample for 0.1 deg (about 10 km) cells.
 
 ## Licence references (checked 2026-12-16)
 
