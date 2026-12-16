@@ -24,6 +24,9 @@ dependencies = [
   "statsmodels>=0.15.0",
   "shap>=0.54.1",
   "joblib>=1.6.0",
+  "pydantic>=2.13",
+  "fastapi>=0.160",
+  "uvicorn>=0.50",
 ]
 
 [dependency-groups]
@@ -33,6 +36,7 @@ dev = [
   "ruff>=0.8",
   "pip-audit>=2.7",
   "pre-commit>=4.0",
+  "httpx>=0.28",
 ]
 
 [build-system]

@@ -496,6 +496,7 @@ def main() -> None:
     parser.add_argument("name", nargs="?")
     parser.add_argument("--jobs", type=int, default=3)
     args = parser.parse_args()
+    provenance.git_state()  # record the commit this run starts from
     if args.stage == "main":
         stage_main()
     elif args.stage == "sensitivity":

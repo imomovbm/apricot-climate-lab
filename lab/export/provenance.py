@@ -7,6 +7,7 @@ import hashlib
 import platform
 import subprocess
 from datetime import UTC, datetime
+from functools import cache
 from importlib import metadata
 
 import pandas as pd
@@ -39,7 +40,14 @@ def data_hash(df: pd.DataFrame) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+@cache
 def git_state() -> dict[str, object]:
+    """Commit and cleanliness of the code, captured once per process.
+
+    Runners call this at start-up, so a commit made while a long run is going does not end up
+    in that run's provenance.
+    """
+
     def run(*args: str) -> str:
         return subprocess.run(
             ["git", *args], cwd=ROOT, capture_output=True, text=True, check=False
@@ -66,7 +74,7 @@ def block(panel: pd.DataFrame, seed: int, extra: dict | None = None) -> dict[str
         "created_utc": datetime.now(UTC).isoformat(timespec="seconds"),
         "config_sha256": config_hash(),
         "panel_sha256": data_hash(panel),
-        "git": git_state(),
+        "git": dict(git_state()),
         "seed": seed,
         "versions": versions(),
         **(extra or {}),
