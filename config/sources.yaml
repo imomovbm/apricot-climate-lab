@@ -59,3 +59,20 @@ sources:
     description: SIAT 1.03.03.0048, stone fruit production, total, all categories of farms
     url: https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_350.json
     dest: data/raw/siat/sdmx_data_350.json
+
+  codab_boundaries:
+    description: OCHA COD-AB administrative boundaries for Uzbekistan (admin 0-2), GeoJSON in a zip, via HDX
+    url: https://data.humdata.org/dataset/66f56d39-3f19-4798-a0df-a0ed9a4836ea/resource/6f72890d-1dde-4f90-ae76-b441d76b6846/download/uzb_admin_boundaries.geojson.zip
+    landing_page: https://data.humdata.org/dataset/cod-ab-uzb
+    dest: data/raw/boundaries/uzb_admin_boundaries.geojson.zip
+
+  geoboundaries_adm1:
+    description: geoBoundaries gbOpen UZB ADM1 (OpenStreetMap-derived), used only as a cross-check of COD-AB
+    url: https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/UZB/ADM1/geoBoundaries-UZB-ADM1_simplified.geojson
+    dest: data/raw/boundaries/geoBoundaries-UZB-ADM1_simplified.geojson
+
+  faostat_qcl_asia:
+    description: FAOSTAT Production (Crops and livestock products, QCL), Asia bulk file (wide format)
+    url: https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_Asia.zip
+    landing_page: https://www.fao.org/faostat/en/#data/QCL
+    dest: data/raw/faostat/Production_Crops_Livestock_E_Asia.zip

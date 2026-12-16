@@ -1,0 +1,15 @@
+region_key,soato,wfp_pcode,codab_pcode,iso_3166_2,name_uz,name_uz_cyrl,name_ru,name_en,codab_name,codab_area_km2,chirps_n_pixels,chirps_area_km2,area_ratio,centroid_lat,centroid_lon
+andijan,1703,UZ03,UZB.001,UZ-AN,Andijon viloyati,Aндижон вилояти,Андижанская область,Andijan region,Andizhan,4308.0,178.0,4169.7,0.968,40.7263,72.3025
+bukhara,1706,UZ06,UZB.002,UZ-BU,Buxoro viloyati,Бухоро вилояти,Бухарская область,Bukhara region,Bukhara,38762.8,1615.0,38146.5,0.984,40.1697,63.6231
+jizzakh,1708,UZ08,UZB.003,UZ-JI,Jizzax viloyati,Жиззах вилояти,Джизакская область,Jizzakh region,Dzhizak,21024.3,921.0,21697.3,1.032,40.3467,67.5382
+kashkadarya,1710,UZ10,UZB.005,UZ-QA,Qashqadaryo viloyati,Қашқадарё вилояти,Кашкадарьинская область,Kashkadarya region,Kashkadarya,27865.8,1159.0,27942.5,1.003,38.7434,66.1444
+navoi,1712,UZ12,UZB.008,UZ-NW,Navoiy viloyati,Навоий вилояти,Навоийская область,Navoi region,Navoi,114295.6,5026.0,116291.7,1.017,41.5359,64.2654
+namangan,1714,UZ14,UZB.007,UZ-NG,Namangan viloyati,Наманган вилояти,Наманганская область,Namangan region,Namangan,7461.0,314.0,7315.1,0.98,41.0911,71.3242
+samarkand,1718,UZ18,UZB.010,UZ-SA,Samarqand viloyati,Самарқанд вилояти,Самаркандская область,Samarkand region,Samarkand,16519.1,690.0,16351.6,0.99,39.9456,66.4839
+surkhandarya,1722,UZ22,UZB.011,UZ-SU,Surxondaryo viloyati,Сурхондарё вилояти,Сурхандарьинская область,Surkhandarya region,Surkhandarya,19507.6,796.0,19363.0,0.993,38.0984,67.5707
+syrdarya,1724,UZ24,UZB.012,UZ-SI,Sirdaryo viloyati,Сирдарё вилояти,Сырдарьинская область,Syrdarya region,Syrdarya,4207.2,177.0,4155.0,0.988,40.5865,68.842
+tashkent_city,1726,UZ26,UZB.014,UZ-TK,Toshkent shahri,Тошкент шаҳри,город Ташкент,Tashkent city,Tashkent City,343.8,15.0,348.6,1.014,41.2505,69.2176
+tashkent_region,1727,UZ27,UZB.013,UZ-TO,Toshkent viloyati,Тошкент вилояти,Ташкентская область,Tashkent region,Tashkent,15333.7,649.0,15086.8,0.984,41.2326,69.8815
+fergana,1730,UZ30,UZB.004,UZ-FA,Farg‘ona  viloyati,Фарғона вилояти,Ферганская область,Fergana region,Fergana,6805.3,282.0,6632.8,0.975,40.4545,71.2058
+khorezm,1733,UZ33,UZB.006,UZ-XO,Xorazm viloyati,Хоразм вилояти,Хорезмская область,Khorezm region,Khorezm,5222.2,225.0,5229.1,1.001,41.2492,60.5424
+karakalpakstan,1735,UZ35,UZB.009,UZ-QR,Qoraqalpog‘iston Respublikasi,Қорақалпоғистон Республикаси,Республика Каракалпакстан,Republic of Karakalpakstan,Republic Of Karakalpakstan,167269.6,5902.0,132759.0,0.794,43.3059,59.0581

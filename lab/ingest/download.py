@@ -52,6 +52,28 @@ def session() -> requests.Session:
     return s
 
 
+def _get_with_backoff(
+    url: str,
+    *,
+    params: dict[str, str] | None,
+    timeout: float,
+    attempts: int = 4,
+    base_wait_s: float = 15.0,
+) -> requests.Response:
+    """GET with a few slow retries on HTTP 429/503 (honours Retry-After when given)."""
+    for attempt in range(1, attempts + 1):
+        resp = session().get(url, params=params, stream=True, timeout=timeout)
+        if resp.status_code not in (429, 503) or attempt == attempts:
+            resp.raise_for_status()
+            return resp
+        retry_after = resp.headers.get("Retry-After", "")
+        wait = float(retry_after) if retry_after.isdigit() else base_wait_s * attempt
+        resp.close()
+        print(f"HTTP {resp.status_code} from {url}; waiting {wait:.0f}s (attempt {attempt})")
+        time.sleep(wait)
+    raise AssertionError("unreachable")
+
+
 def _read_manifest() -> dict[str, dict[str, str]]:
     if not RAW_MANIFEST.exists():
         return {}
@@ -70,6 +92,23 @@ def _write_manifest(rows: dict[str, dict[str, str]]) -> None:
 
 def _rel(path: Path) -> str:
     return path.resolve().relative_to(ROOT).as_posix()
+
+
+def record(path: Path, url: str) -> RawFile:
+    """Register a raw file written by a reader (e.g. an S3 range-read extract) in the manifest."""
+    path = path.resolve()
+    manifest = _read_manifest()
+    digest = sha256_of(path)
+    rel = _rel(path)
+    manifest[rel] = {
+        "path": rel,
+        "url": url,
+        "sha256": digest,
+        "bytes": str(path.stat().st_size),
+        "retrieved_at_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+    }
+    _write_manifest(manifest)
+    return RawFile(path, digest, path.stat().st_size, url, downloaded=True)
 
 
 def fetch(
@@ -113,8 +152,7 @@ def fetch(
     part = dest.with_suffix(dest.suffix + ".part")
     digest = hashlib.sha256()
     size = 0
-    with session().get(url, params=params, stream=True, timeout=timeout) as resp:
-        resp.raise_for_status()
+    with _get_with_backoff(url, params=params, timeout=timeout) as resp:
         declared = resp.headers.get("Content-Length")
         if max_bytes is not None and declared is not None and int(declared) > max_bytes:
             raise RuntimeError(f"{url}: Content-Length {declared} exceeds limit {max_bytes}")
