@@ -1,0 +1,303 @@
+{
+  "$defs": {
+    "AnimExample": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "year": {
+          "title": "Year",
+          "type": "integer"
+        },
+        "row": {
+          "description": "Index of the example region-year in panel order",
+          "title": "Row",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "unit",
+        "year",
+        "row"
+      ],
+      "title": "AnimExample",
+      "type": "object"
+    },
+    "AnimMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Versions",
+          "type": "object"
+        },
+        "example": {
+          "$ref": "#/$defs/AnimExample"
+        },
+        "illustrative_features": {
+          "description": "The two features refitted in two-feature views (first two core features)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Illustrative Features",
+          "type": "array"
+        },
+        "n_features_full": {
+          "title": "N Features Full",
+          "type": "integer"
+        },
+        "n_features_core": {
+          "title": "N Features Core",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seed",
+        "versions",
+        "example",
+        "illustrative_features",
+        "n_features_full",
+        "n_features_core"
+      ],
+      "title": "AnimMeta",
+      "type": "object"
+    },
+    "Backprop": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "title": "Error",
+          "type": "number"
+        },
+        "grad_w2": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Grad W2",
+          "type": "array"
+        },
+        "grad_b2": {
+          "title": "Grad B2",
+          "type": "number"
+        },
+        "grad_w1": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Grad W1",
+          "type": "array"
+        },
+        "grad_b1": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Grad B1",
+          "type": "array"
+        }
+      },
+      "required": [
+        "error",
+        "grad_w2",
+        "grad_b2",
+        "grad_w1",
+        "grad_b1"
+      ],
+      "title": "Backprop",
+      "type": "object"
+    },
+    "LossPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "iteration": {
+          "title": "Iteration",
+          "type": "integer"
+        },
+        "loss": {
+          "title": "Loss",
+          "type": "number"
+        },
+        "mse": {
+          "title": "Mse",
+          "type": "number"
+        }
+      },
+      "required": [
+        "iteration",
+        "loss",
+        "mse"
+      ],
+      "title": "LossPoint",
+      "type": "object"
+    },
+    "MlpWeights": {
+      "additionalProperties": false,
+      "properties": {
+        "w1": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "W1",
+          "type": "array"
+        },
+        "b1": {
+          "items": {
+            "type": "number"
+          },
+          "title": "B1",
+          "type": "array"
+        },
+        "w2": {
+          "items": {
+            "type": "number"
+          },
+          "title": "W2",
+          "type": "array"
+        },
+        "b2": {
+          "title": "B2",
+          "type": "number"
+        }
+      },
+      "required": [
+        "w1",
+        "b1",
+        "w2",
+        "b2"
+      ],
+      "title": "MlpWeights",
+      "type": "object"
+    },
+    "Rows": {
+      "additionalProperties": false,
+      "description": "Unit and year of each panel row, in panel order.",
+      "properties": {
+        "unit": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unit",
+          "type": "array"
+        },
+        "year": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Year",
+          "type": "array"
+        }
+      },
+      "required": [
+        "unit",
+        "year"
+      ],
+      "title": "Rows",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/AnimMeta"
+    },
+    "rows": {
+      "$ref": "#/$defs/Rows"
+    },
+    "params": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        ]
+      },
+      "title": "Params",
+      "type": "object"
+    },
+    "features": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Features",
+      "type": "array"
+    },
+    "x": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "title": "X",
+      "type": "array"
+    },
+    "target": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Target",
+      "type": "array"
+    },
+    "prediction": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Prediction",
+      "type": "array"
+    },
+    "weights": {
+      "$ref": "#/$defs/MlpWeights"
+    },
+    "n_iter": {
+      "title": "N Iter",
+      "type": "integer"
+    },
+    "loss_curve": {
+      "items": {
+        "$ref": "#/$defs/LossPoint"
+      },
+      "title": "Loss Curve",
+      "type": "array"
+    },
+    "example_backprop": {
+      "$ref": "#/$defs/Backprop"
+    }
+  },
+  "required": [
+    "meta",
+    "rows",
+    "params",
+    "features",
+    "x",
+    "target",
+    "prediction",
+    "weights",
+    "n_iter",
+    "loss_curve",
+    "example_backprop"
+  ],
+  "title": "AnimMlp",
+  "type": "object"
+}

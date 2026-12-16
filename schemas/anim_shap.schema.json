@@ -1,0 +1,166 @@
+{
+  "$defs": {
+    "AnimExample": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "year": {
+          "title": "Year",
+          "type": "integer"
+        },
+        "row": {
+          "description": "Index of the example region-year in panel order",
+          "title": "Row",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "unit",
+        "year",
+        "row"
+      ],
+      "title": "AnimExample",
+      "type": "object"
+    },
+    "AnimMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Versions",
+          "type": "object"
+        },
+        "example": {
+          "$ref": "#/$defs/AnimExample"
+        },
+        "illustrative_features": {
+          "description": "The two features refitted in two-feature views (first two core features)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Illustrative Features",
+          "type": "array"
+        },
+        "n_features_full": {
+          "title": "N Features Full",
+          "type": "integer"
+        },
+        "n_features_core": {
+          "title": "N Features Core",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seed",
+        "versions",
+        "example",
+        "illustrative_features",
+        "n_features_full",
+        "n_features_core"
+      ],
+      "title": "AnimMeta",
+      "type": "object"
+    },
+    "Rows": {
+      "additionalProperties": false,
+      "description": "Unit and year of each panel row, in panel order.",
+      "properties": {
+        "unit": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unit",
+          "type": "array"
+        },
+        "year": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Year",
+          "type": "array"
+        }
+      },
+      "required": [
+        "unit",
+        "year"
+      ],
+      "title": "Rows",
+      "type": "object"
+    },
+    "ShapBase": {
+      "additionalProperties": false,
+      "properties": {
+        "base_value": {
+          "title": "Base Value",
+          "type": "number"
+        },
+        "prediction": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Prediction",
+          "type": "array"
+        },
+        "additivity_gap": {
+          "title": "Additivity Gap",
+          "type": "number"
+        }
+      },
+      "required": [
+        "base_value",
+        "prediction",
+        "additivity_gap"
+      ],
+      "title": "ShapBase",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/AnimMeta"
+    },
+    "rows": {
+      "$ref": "#/$defs/Rows"
+    },
+    "observed": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Observed",
+      "type": "array"
+    },
+    "region_trend": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Region Trend",
+      "type": "array"
+    },
+    "models": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ShapBase"
+      },
+      "title": "Models",
+      "type": "object"
+    }
+  },
+  "required": [
+    "meta",
+    "rows",
+    "observed",
+    "region_trend",
+    "models"
+  ],
+  "title": "AnimShap",
+  "type": "object"
+}

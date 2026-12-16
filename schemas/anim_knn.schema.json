@@ -1,0 +1,246 @@
+{
+  "$defs": {
+    "AnimExample": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "year": {
+          "title": "Year",
+          "type": "integer"
+        },
+        "row": {
+          "description": "Index of the example region-year in panel order",
+          "title": "Row",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "unit",
+        "year",
+        "row"
+      ],
+      "title": "AnimExample",
+      "type": "object"
+    },
+    "AnimMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Versions",
+          "type": "object"
+        },
+        "example": {
+          "$ref": "#/$defs/AnimExample"
+        },
+        "illustrative_features": {
+          "description": "The two features refitted in two-feature views (first two core features)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Illustrative Features",
+          "type": "array"
+        },
+        "n_features_full": {
+          "title": "N Features Full",
+          "type": "integer"
+        },
+        "n_features_core": {
+          "title": "N Features Core",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seed",
+        "versions",
+        "example",
+        "illustrative_features",
+        "n_features_full",
+        "n_features_core"
+      ],
+      "title": "AnimMeta",
+      "type": "object"
+    },
+    "KnnScene": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "description": "Indices into train_rows, nearest first",
+          "items": {
+            "type": "integer"
+          },
+          "title": "Order",
+          "type": "array"
+        },
+        "distance": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Distance",
+          "type": "array"
+        },
+        "prediction": {
+          "description": "Mean residual of the K nearest, K = 1..k_max",
+          "items": {
+            "type": "number"
+          },
+          "title": "Prediction",
+          "type": "array"
+        },
+        "k_curve": {
+          "description": "Leave-one-year-out MSE with K fixed, K = 1..k_max",
+          "items": {
+            "type": "number"
+          },
+          "title": "K Curve",
+          "type": "array"
+        },
+        "train_x": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Train X"
+        },
+        "query_x": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Query X"
+        },
+        "train_target": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Train Target",
+          "type": "array"
+        },
+        "query_target": {
+          "title": "Query Target",
+          "type": "number"
+        },
+        "query_base": {
+          "title": "Query Base",
+          "type": "number"
+        }
+      },
+      "required": [
+        "order",
+        "distance",
+        "prediction",
+        "k_curve",
+        "train_target",
+        "query_target",
+        "query_base"
+      ],
+      "title": "KnnScene",
+      "type": "object"
+    },
+    "Rows": {
+      "additionalProperties": false,
+      "description": "Unit and year of each panel row, in panel order.",
+      "properties": {
+        "unit": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unit",
+          "type": "array"
+        },
+        "year": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Year",
+          "type": "array"
+        }
+      },
+      "required": [
+        "unit",
+        "year"
+      ],
+      "title": "Rows",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/AnimMeta"
+    },
+    "rows": {
+      "$ref": "#/$defs/Rows"
+    },
+    "fold": {
+      "title": "Fold",
+      "type": "string"
+    },
+    "train_rows": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Train Rows",
+      "type": "array"
+    },
+    "k_max": {
+      "title": "K Max",
+      "type": "integer"
+    },
+    "chosen_k": {
+      "title": "Chosen K",
+      "type": "integer"
+    },
+    "baseline_mse": {
+      "title": "Baseline Mse",
+      "type": "number"
+    },
+    "two": {
+      "$ref": "#/$defs/KnnScene"
+    },
+    "full": {
+      "$ref": "#/$defs/KnnScene"
+    }
+  },
+  "required": [
+    "meta",
+    "rows",
+    "fold",
+    "train_rows",
+    "k_max",
+    "chosen_k",
+    "baseline_mse",
+    "two",
+    "full"
+  ],
+  "title": "AnimKnn",
+  "type": "object"
+}

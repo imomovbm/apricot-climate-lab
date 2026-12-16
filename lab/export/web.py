@@ -331,13 +331,14 @@ def write_schemas() -> None:
 
 
 def build() -> list[Path]:
-    from lab.export import web_results
+    from lab.export import animations, web_results
 
     written = [
         write("panel.json", sch.PanelArtifact, panel_artifact()),
         write("regions.geo.json", sch.RegionsGeo, regions_geo()),
     ]
     written += web_results.build(write)
+    written += animations.build(write)
     written.append(write("manifest.json", sch.Manifest, manifest(written)))
     return written
 

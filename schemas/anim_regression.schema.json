@@ -1,0 +1,261 @@
+{
+  "$defs": {
+    "AnimExample": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "year": {
+          "title": "Year",
+          "type": "integer"
+        },
+        "row": {
+          "description": "Index of the example region-year in panel order",
+          "title": "Row",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "unit",
+        "year",
+        "row"
+      ],
+      "title": "AnimExample",
+      "type": "object"
+    },
+    "AnimMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Versions",
+          "type": "object"
+        },
+        "example": {
+          "$ref": "#/$defs/AnimExample"
+        },
+        "illustrative_features": {
+          "description": "The two features refitted in two-feature views (first two core features)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Illustrative Features",
+          "type": "array"
+        },
+        "n_features_full": {
+          "title": "N Features Full",
+          "type": "integer"
+        },
+        "n_features_core": {
+          "title": "N Features Core",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seed",
+        "versions",
+        "example",
+        "illustrative_features",
+        "n_features_full",
+        "n_features_core"
+      ],
+      "title": "AnimMeta",
+      "type": "object"
+    },
+    "CoefficientTable": {
+      "additionalProperties": false,
+      "properties": {
+        "features": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Features",
+          "type": "array"
+        },
+        "all_rows": {
+          "items": {
+            "type": "number"
+          },
+          "title": "All Rows",
+          "type": "array"
+        },
+        "by_fold": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "By Fold",
+          "type": "array"
+        },
+        "folds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Folds",
+          "type": "array"
+        }
+      },
+      "required": [
+        "features",
+        "all_rows",
+        "by_fold",
+        "folds"
+      ],
+      "title": "CoefficientTable",
+      "type": "object"
+    },
+    "GdStep": {
+      "additionalProperties": false,
+      "properties": {
+        "step": {
+          "title": "Step",
+          "type": "integer"
+        },
+        "w": {
+          "title": "W",
+          "type": "number"
+        },
+        "b": {
+          "title": "B",
+          "type": "number"
+        },
+        "mse": {
+          "title": "Mse",
+          "type": "number"
+        },
+        "slope": {
+          "title": "Slope",
+          "type": "number"
+        },
+        "intercept": {
+          "title": "Intercept",
+          "type": "number"
+        }
+      },
+      "required": [
+        "step",
+        "w",
+        "b",
+        "mse",
+        "slope",
+        "intercept"
+      ],
+      "title": "GdStep",
+      "type": "object"
+    },
+    "Line": {
+      "additionalProperties": false,
+      "properties": {
+        "slope": {
+          "title": "Slope",
+          "type": "number"
+        },
+        "intercept": {
+          "title": "Intercept",
+          "type": "number"
+        }
+      },
+      "required": [
+        "slope",
+        "intercept"
+      ],
+      "title": "Line",
+      "type": "object"
+    },
+    "Rows": {
+      "additionalProperties": false,
+      "description": "Unit and year of each panel row, in panel order.",
+      "properties": {
+        "unit": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unit",
+          "type": "array"
+        },
+        "year": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Year",
+          "type": "array"
+        }
+      },
+      "required": [
+        "unit",
+        "year"
+      ],
+      "title": "Rows",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/AnimMeta"
+    },
+    "rows": {
+      "$ref": "#/$defs/Rows"
+    },
+    "feature": {
+      "title": "Feature",
+      "type": "string"
+    },
+    "x": {
+      "description": "Feature minus its region trend (within transformation)",
+      "items": {
+        "type": "number"
+      },
+      "title": "X",
+      "type": "array"
+    },
+    "y": {
+      "description": "Log production minus region mean and trend",
+      "items": {
+        "type": "number"
+      },
+      "title": "Y",
+      "type": "array"
+    },
+    "path": {
+      "items": {
+        "$ref": "#/$defs/GdStep"
+      },
+      "title": "Path",
+      "type": "array"
+    },
+    "ols": {
+      "$ref": "#/$defs/Line"
+    },
+    "rate": {
+      "title": "Rate",
+      "type": "number"
+    },
+    "coefficients": {
+      "$ref": "#/$defs/CoefficientTable"
+    }
+  },
+  "required": [
+    "meta",
+    "rows",
+    "feature",
+    "x",
+    "y",
+    "path",
+    "ols",
+    "rate",
+    "coefficients"
+  ],
+  "title": "AnimRegression",
+  "type": "object"
+}

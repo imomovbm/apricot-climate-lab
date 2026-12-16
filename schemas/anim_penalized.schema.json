@@ -1,0 +1,156 @@
+{
+  "$defs": {
+    "AnimExample": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "year": {
+          "title": "Year",
+          "type": "integer"
+        },
+        "row": {
+          "description": "Index of the example region-year in panel order",
+          "title": "Row",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "unit",
+        "year",
+        "row"
+      ],
+      "title": "AnimExample",
+      "type": "object"
+    },
+    "AnimMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Versions",
+          "type": "object"
+        },
+        "example": {
+          "$ref": "#/$defs/AnimExample"
+        },
+        "illustrative_features": {
+          "description": "The two features refitted in two-feature views (first two core features)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Illustrative Features",
+          "type": "array"
+        },
+        "n_features_full": {
+          "title": "N Features Full",
+          "type": "integer"
+        },
+        "n_features_core": {
+          "title": "N Features Core",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seed",
+        "versions",
+        "example",
+        "illustrative_features",
+        "n_features_full",
+        "n_features_core"
+      ],
+      "title": "AnimMeta",
+      "type": "object"
+    },
+    "PenaltyPath": {
+      "additionalProperties": false,
+      "properties": {
+        "coefficients": {
+          "description": "One row per penalty, one column per feature",
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Coefficients",
+          "type": "array"
+        },
+        "nonzero": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Nonzero",
+          "type": "array"
+        },
+        "cv_mse": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Cv Mse",
+          "type": "array"
+        },
+        "best_alpha_index": {
+          "title": "Best Alpha Index",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "coefficients",
+        "nonzero",
+        "cv_mse",
+        "best_alpha_index"
+      ],
+      "title": "PenaltyPath",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/AnimMeta"
+    },
+    "features": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Features",
+      "type": "array"
+    },
+    "alphas": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Alphas",
+      "type": "array"
+    },
+    "baseline_cv_mse": {
+      "title": "Baseline Cv Mse",
+      "type": "number"
+    },
+    "ridge": {
+      "$ref": "#/$defs/PenaltyPath"
+    },
+    "lasso": {
+      "$ref": "#/$defs/PenaltyPath"
+    }
+  },
+  "required": [
+    "meta",
+    "features",
+    "alphas",
+    "baseline_cv_mse",
+    "ridge",
+    "lasso"
+  ],
+  "title": "AnimPenalized",
+  "type": "object"
+}

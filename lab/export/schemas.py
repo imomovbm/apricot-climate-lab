@@ -349,6 +349,274 @@ class Explain(Strict):
     twoway_fe: dict[str, float | int | str | list[dict[str, float | str | None]]]
 
 
+# --- teaching animations (lab.export.animations) --------------------------------------------
+
+Params = dict[str, float | int | list[int]]
+
+
+class AnimExample(Strict):
+    unit: str
+    year: int
+    row: int = Field(description="Index of the example region-year in panel order")
+
+
+class AnimMeta(Strict):
+    seed: int
+    versions: dict[str, str]
+    example: AnimExample
+    illustrative_features: list[str] = Field(
+        description="The two features refitted in two-feature views (first two core features)"
+    )
+    n_features_full: int
+    n_features_core: int
+
+
+class Rows(Strict):
+    """Unit and year of each panel row, in panel order."""
+
+    unit: list[str]
+    year: list[int]
+
+
+class FoldCells(Strict):
+    name: str
+    cells: str = Field(pattern=r"^[012]+$", description="Per panel row: 0 unused, 1 train, 2 test")
+
+
+class CvScheme(Strict):
+    scheme: Scheme
+    folds: list[FoldCells]
+    inner_of: str = Field(description="Outer fold whose inner (tuning) folds are listed")
+    inner: list[FoldCells]
+    same_year_in_train: float = Field(description="Mean training rows sharing a test row's year")
+    same_region_in_train: float
+
+
+class LeakSkill(Strict):
+    model: str
+    params: Params
+    loyo_skill: float
+    random_skill_mean: float
+    random_skill_min: float
+    random_skill_max: float
+
+
+class RandomKFold(Strict):
+    """Random K-fold, shown only to explain why the analysis never uses it."""
+
+    k: int
+    repeats: int
+    folds: list[FoldCells]
+    same_year_in_train: float
+    same_region_in_train: float
+    skill: list[LeakSkill]
+
+
+class AnimCv(Strict):
+    meta: AnimMeta
+    rows: Rows
+    schemes: list[CvScheme]
+    random_kfold: RandomKFold
+
+
+class GdStep(Strict):
+    step: int
+    w: float
+    b: float
+    mse: float
+    slope: float
+    intercept: float
+
+
+class Line(Strict):
+    slope: float
+    intercept: float
+
+
+class CoefficientTable(Strict):
+    features: list[str]
+    all_rows: list[float]
+    by_fold: list[list[float]]
+    folds: list[str]
+
+
+class AnimRegression(Strict):
+    meta: AnimMeta
+    rows: Rows
+    feature: str
+    x: list[float] = Field(description="Feature minus its region trend (within transformation)")
+    y: list[float] = Field(description="Log production minus region mean and trend")
+    path: list[GdStep]
+    ols: Line
+    rate: float
+    coefficients: CoefficientTable
+
+
+class PenaltyPath(Strict):
+    coefficients: list[list[float]] = Field(
+        description="One row per penalty, one column per feature"
+    )
+    nonzero: list[int]
+    cv_mse: list[float]
+    best_alpha_index: int
+
+
+class AnimPenalized(Strict):
+    meta: AnimMeta
+    features: list[str]
+    alphas: list[float]
+    baseline_cv_mse: float
+    ridge: PenaltyPath
+    lasso: PenaltyPath
+
+
+class KnnScene(Strict):
+    order: list[int] = Field(description="Indices into train_rows, nearest first")
+    distance: list[float]
+    prediction: list[float] = Field(description="Mean residual of the K nearest, K = 1..k_max")
+    k_curve: list[float] = Field(description="Leave-one-year-out MSE with K fixed, K = 1..k_max")
+    train_x: list[list[float]] | None = None
+    query_x: list[float] | None = None
+    train_target: list[float]
+    query_target: float
+    query_base: float
+
+
+class AnimKnn(Strict):
+    meta: AnimMeta
+    rows: Rows
+    fold: str
+    train_rows: list[int]
+    k_max: int
+    chosen_k: int
+    baseline_mse: float
+    two: KnnScene
+    full: KnnScene
+
+
+class TreeNode(Strict):
+    id: int
+    parent: int
+    depth: int
+    feature: int
+    threshold: float | None
+    value: float
+    n: int
+    box: list[float] = Field(description="x0, x1, y0, y1 of the node's region")
+
+
+class ForestTree(Strict):
+    counts: list[int] = Field(description="Times each row was drawn in the bootstrap sample")
+    nodes: list[TreeNode]
+
+
+class Surface(Strict):
+    nx: int
+    ny: int
+    values: list[float]
+
+
+class OobCurve(Strict):
+    oob_mse: list[float]
+    coverage: list[float]
+    in_sample_mse: float
+
+
+class AnimForest(Strict):
+    meta: AnimMeta
+    rows: Rows
+    params: Params
+    x: list[list[float]]
+    y: list[float]
+    bounds: list[float]
+    trees: list[ForestTree]
+    votes: list[float]
+    in_bag: list[int]
+    forest_prediction: float
+    surface: Surface
+    oob_two: OobCurve
+    oob_full: OobCurve
+
+
+class ResidualSnapshot(Strict):
+    round: int
+    train: list[float]
+    validation: list[float]
+
+
+class BoostingRun(Strict):
+    learning_rate: float
+    in_plan_grid: bool
+    train_rmse: list[float] = Field(description="Entry i: RMSE after i + 1 trees")
+    validation_rmse: list[float]
+    best_round: int
+    stopped_at: int
+    base_score: float
+    snapshots: list[ResidualSnapshot]
+
+
+class AnimXgboost(Strict):
+    meta: AnimMeta
+    rows: Rows
+    params: Params
+    outer_fold: str
+    validation_year: str
+    train_rows: list[int]
+    validation_rows: list[int]
+    patience: int
+    max_rounds: int
+    runs: list[BoostingRun]
+
+
+class MlpWeights(Strict):
+    w1: list[list[float]]
+    b1: list[float]
+    w2: list[float]
+    b2: float
+
+
+class LossPoint(Strict):
+    iteration: int
+    loss: float
+    mse: float
+
+
+class Backprop(Strict):
+    error: float
+    grad_w2: list[float]
+    grad_b2: float
+    grad_w1: list[list[float]]
+    grad_b1: list[float]
+
+
+class AnimMlp(Strict):
+    meta: AnimMeta
+    rows: Rows
+    params: Params
+    features: list[str]
+    x: list[list[float]]
+    target: list[float]
+    prediction: list[float]
+    weights: MlpWeights
+    n_iter: int
+    loss_curve: list[LossPoint]
+    example_backprop: Backprop
+
+
+class ShapBase(Strict):
+    base_value: float
+    prediction: list[float]
+    additivity_gap: float
+
+
+class AnimShap(Strict):
+    meta: AnimMeta
+    rows: Rows
+    observed: list[float]
+    region_trend: list[float]
+    models: dict[str, ShapBase]
+
+
 ARTIFACTS: dict[str, type[BaseModel]] = {
     "manifest.json": Manifest,
     "panel.json": PanelArtifact,
@@ -358,4 +626,12 @@ ARTIFACTS: dict[str, type[BaseModel]] = {
     "permutation.json": PermutationArtifact,
     "correlations.json": Correlations,
     "explain.json": Explain,
+    "anim_cv.json": AnimCv,
+    "anim_regression.json": AnimRegression,
+    "anim_penalized.json": AnimPenalized,
+    "anim_knn.json": AnimKnn,
+    "anim_forest.json": AnimForest,
+    "anim_xgboost.json": AnimXgboost,
+    "anim_mlp.json": AnimMlp,
+    "anim_shap.json": AnimShap,
 }
