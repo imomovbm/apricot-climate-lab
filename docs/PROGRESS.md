@@ -19,7 +19,36 @@ under "Next".
 9. Companion analyses left to Claude: stone fruit by region 2010-2024 and FAOSTAT national
    1992-2024, ADR 0010.
 
-## Phase 2: Methods lab (in progress)
+## Phase 3: API and first app pages (complete 2026-12-16)
+
+### Done
+- Typed artifact contract: Pydantic models (`lab/export/schemas.py`) -> `schemas/*.schema.json`
+  -> generated TypeScript types; the export validates before writing; CI checks all three agree.
+- Export (`lab/export/web.py`, `web_results.py`): panel with climate history and descriptive
+  Theil-Sen trends, region outlines, overview with the verdict and quoted facts, evaluations,
+  permutation tests, correlations with their points and fitted lines, explanations, manifest
+  with hashes and attributions.
+- Web app (`web/`): React + TypeScript strict + Vite + Tailwind tokens, light and dark themes,
+  Okabe-Ito model styles (ADR 0012), Uzbek default and English (Russian scaffolded), explicit
+  number formatting and an apostrophe font fix (ADR 0013), chart kit, chart cards with finding
+  titles, sources, downloads and reading guides; loading, empty, error and insufficient-data
+  states; style guide.
+- Pages: Overview (verdict, coverage, limits, skill leaderboard, national series), Data explorer
+  (map with year player, ranking, regional series with trends, provenance and quality panel),
+  Correlation lab (method, raw or detrended and FDR switches, intervals, scatter with band, lag
+  explorer, Benjamini-Hochberg ladder).
+- Read-only FastAPI service (`api/`, 22 tests): validated inputs, ETags, closed CORS by default,
+  security headers, optional serving of the built app. Apache `.htaccess` for shared hosting
+  with a strict Content-Security-Policy.
+- CI: Python job (lint, format, schema check, tests, pip-audit) and web job (types match schemas,
+  type check, ESLint, Prettier, unit tests, build, npm audit); both green.
+
+### Summary
+Every number on the three pages comes from `results/v1/web`; thresholds, windows and quality
+figures in sentences are placeholders filled from the export. The app builds to a static site
+for shared hosting; the API is optional.
+
+## Phase 2: Methods lab (results in, long runs computing)
 
 ### Done
 - `docs/ANALYSIS_PLAN.md` frozen at v1.0 and committed before any climate-production association
@@ -28,13 +57,28 @@ under "Next".
   t-test, one-SE rule, max-statistic permutation test with checkpoints, correlation suite with
   BH-FDR, grouped permutation importance, SHAP, partial dependence, provenance block, runner
   (`lab/run.py`) and report renderer (`lab/report.py`).
+- Main run (`lab.run main`): LOYO, LORO and forward evaluations, correlations, explanations and
+  the two-way fixed-effects table in `results/v1/`.
+- Companions (`lab.run companions`): C1 stone fruit and C2 national FAOSTAT (log yield, and
+  official years only).
+
+### Results so far
+- LOYO: best baseline is each region's mean and trend. The one-SE rule selects ridge (skill
+  -0.08, 95% interval -0.30 to +0.01); the best model is SVR (+0.10, -0.00 to +0.21); a baseline
+  is within one SE of the best model. Condition 1 of the decision rule fails, so no climate
+  signal can be declared whatever the permutation tests show.
+- LORO: every model's skill is near zero; forward chaining: every model is worse than
+  persistence.
+- Correlations: 23 of 132 tests have p < 0.05 before correction, none after BH-FDR at q = 0.05
+  (smallest q 0.14).
+- Companions: in C1 and C2 a baseline is within one SE of the best model as well.
 
 ### Next
-1. `uv run python -m lab.run main` (LOYO, LORO, forward; correlations; explanations; two-way FE).
-2. Permutation tests in the background: `lab.run perm loyo_all|loro_all|loro_hist|loyo_ridge|
-   loro_ridge|c1_ridge|c2_ridge` (checkpointed; rerunning resumes).
-3. `lab.run companions`, `lab.run sensitivity`, then `lab.run report` for `results/v1/decision.json`
-   and `docs/RESULTS_V1.md`; write `docs/REVIEW_NOTES.md`.
+1. Permutation tests (checkpointed; rerun resumes): `lab.run perm loyo_all` (running), then
+   `loro_all`, `loyo_ridge`, `loro_ridge`, `c1_ridge`, `c2_ridge`, `loro_hist`.
+2. `lab.run sensitivity` (queued after the companions), then `lab.run report` for
+   `results/v1/decision.json` and `docs/RESULTS_V1.md`; finish `docs/REVIEW_NOTES.md`;
+   re-export the app artifacts.
 
 ## Phase 1: Data pipeline, features, panel (complete 2026-12-16)
 

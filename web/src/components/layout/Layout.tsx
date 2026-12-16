@@ -60,6 +60,13 @@ export function Layout() {
     mainRef.current?.focus({ preventScroll: true });
   }, [pathname]);
 
+  // Page title in the current language: "<page> · <app>" for pages in the navigation.
+  useEffect(() => {
+    const item = NAV_GROUPS.flatMap((g) => g.items).find((i) => i.to === pathname);
+    document.title =
+      item && item.to !== "/" ? `${t(item.label)} · ${t("app.title")}` : t("app.title");
+  }, [pathname, t]);
+
   return (
     <div className="min-h-screen bg-bg">
       <a
