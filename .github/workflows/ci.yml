@@ -19,9 +19,11 @@ jobs:
       - name: Install (locked)
         run: uv sync --locked
       - name: Lint
-        run: uv run ruff check lab tests
+        run: uv run ruff check lab api tests web/scripts
       - name: Format check
-        run: uv run ruff format --check lab tests
+        run: uv run ruff format --check lab api tests web/scripts
+      - name: Result artifacts match their JSON schemas
+        run: uv run pytest tests/test_export.py
       - name: Tests (raw-data tests skip when data is absent)
         run: uv run pytest
       - name: Dependency audit
@@ -38,3 +40,32 @@ jobs:
           assert man["sha256"].str.fullmatch(r"[0-9a-f]{64}").all()
           print("reference data ok")
           PY
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install (locked)
+        run: npm ci
+      - name: TypeScript types match the JSON schemas
+        run: npm run types && git diff --exit-code src/types/artifacts.ts
+      - name: Type check
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Format check
+        run: npm run format:check
+      - name: Unit tests
+        run: npm test
+      - name: Build (copies results/v1/web into the app)
+        run: npm run build
+      - name: Dependency audit
+        run: npm audit --audit-level=moderate
