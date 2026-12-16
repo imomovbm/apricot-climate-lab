@@ -1,0 +1,8 @@
+path,url,sha256,bytes,retrieved_at_utc
+data/raw/chirps_hf/test-00000-of-00001.parquet,https://huggingface.co/datasets/electricsheepasia/asia-climate-uzbekistan-rainfall-subnational/resolve/671a653da54a692345bdf89309ca1c5fac507ed6/data/test-00000-of-00001.parquet,bbac2a4136aa6454db5885e3770c331eab4f6d099043ac7d2503a2eb4f5f937a,5735246,2026-12-16T17:31:33+00:00
+data/raw/chirps_hf/train-00000-of-00001.parquet,https://huggingface.co/datasets/electricsheepasia/asia-climate-uzbekistan-rainfall-subnational/resolve/671a653da54a692345bdf89309ca1c5fac507ed6/data/train-00000-of-00001.parquet,2299e9e104dcd18baba0b59ffd0613e0a8062ccbe993fff8204615ba9e01e4a1,22927897,2026-12-16T17:31:31+00:00
+data/raw/era5/lat_p30_p60__lon_045_090.parquet,https://huggingface.co/datasets/NaaVrug/weather-geo-era5/resolve/e784637a9b1741cbc365c6166959fbb8a3374adc/tiles/lat_p30_p60__lon_045_090.parquet,934fa4a3f9e1253ed8d35de5f6975da155c6e89a6a7c8bce446291f5de6fc252,390281924,2026-12-16T17:32:00+00:00
+data/raw/siat/sdmx_data_2043.json,https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_2043.json,0667c06a29bee11d69c8f97dc7703bfcc6c3cdb816d9c32c97d7e2e64af84b1b,85869,2026-12-16T17:33:29+00:00
+data/raw/siat/sdmx_data_341.json,https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_341.json,467be9cb41bd719c76d074ee1a5bdd945bf501b26228d3f0efb7d82bda2889c4,20866,2026-12-16T17:33:31+00:00
+data/raw/siat/sdmx_data_350.json,https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_350.json,40c063a0a34e9c09456c71351aea1bd64143dd903aa260f42cbc089fbac47393,19487,2026-12-16T17:33:34+00:00
+data/raw/siat/sdmx_data_369.json,https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_369.json,dd9e4941c1dcc06ff35db9643a8b1ffb7e31007b838970fc546b0938e5e5a402,18178,2026-12-16T17:30:55+00:00
