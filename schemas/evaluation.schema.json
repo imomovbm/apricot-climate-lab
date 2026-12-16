@@ -90,6 +90,84 @@
       "title": "Evaluation",
       "type": "object"
     },
+    "ModelInfo": {
+      "additionalProperties": false,
+      "description": "How a model is set up in the plan: features, transformation and tuning grid.",
+      "properties": {
+        "family": {
+          "enum": [
+            "statistical",
+            "ml"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "feature_set": {
+          "title": "Feature Set",
+          "type": "string"
+        },
+        "within": {
+          "description": "Features have each region's mean and trend removed",
+          "title": "Within",
+          "type": "boolean"
+        },
+        "scaled": {
+          "title": "Scaled",
+          "type": "boolean"
+        },
+        "grid": {
+          "additionalProperties": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "title": "Grid",
+          "type": "object"
+        },
+        "grid_size": {
+          "title": "Grid Size",
+          "type": "integer"
+        },
+        "extra": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "title": "Extra",
+          "type": "object"
+        }
+      },
+      "required": [
+        "family",
+        "feature_set",
+        "within",
+        "scaled",
+        "grid",
+        "grid_size"
+      ],
+      "title": "ModelInfo",
+      "type": "object"
+    },
     "ModelResult": {
       "additionalProperties": false,
       "properties": {
@@ -411,6 +489,13 @@
       "title": "Complexity Order",
       "type": "array"
     },
+    "models": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ModelInfo"
+      },
+      "title": "Models",
+      "type": "object"
+    },
     "schemes": {
       "items": {
         "$ref": "#/$defs/Evaluation"
@@ -421,6 +506,7 @@
   },
   "required": [
     "complexity_order",
+    "models",
     "schemes"
   ],
   "title": "EvaluationArtifact",

@@ -23,6 +23,14 @@ export const router = createBrowserRouter(
           }),
         },
         {
+          path: "methods",
+          lazy: async () => ({ Component: (await import("../pages/Methods")).MethodsIndex }),
+        },
+        {
+          path: "methods/:slug",
+          lazy: async () => ({ Component: (await import("../pages/Methods")).MethodRoute }),
+        },
+        {
           path: "styleguide",
           lazy: async () => ({ Component: (await import("../pages/Styleguide")).Styleguide }),
         },

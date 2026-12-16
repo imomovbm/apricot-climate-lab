@@ -313,7 +313,29 @@ data: (number | string | boolean | null)[][]
 
 export interface EvaluationArtifact {
 complexity_order: string[]
+models: {
+[k: string]: ModelInfo
+}
 schemes: Evaluation[]
+}
+/**
+ * How a model is set up in the plan: features, transformation and tuning grid.
+ */
+export interface ModelInfo {
+family: ("statistical" | "ml")
+feature_set: string
+/**
+ * Features have each region's mean and trend removed
+ */
+within: boolean
+scaled: boolean
+grid: {
+[k: string]: (number | number[])[]
+}
+grid_size: number
+extra?: {
+[k: string]: number
+}
 }
 export interface Evaluation {
 scheme: ("loyo" | "loro" | "forward")

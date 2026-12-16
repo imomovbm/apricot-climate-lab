@@ -55,11 +55,41 @@ def evaluation(name: str) -> dict | None:
     return ev
 
 
+def model_info() -> dict[str, dict]:
+    """Each model's set-up from lab.methods.models, for the method pages."""
+    out = {}
+    for name, spec in specs().items():
+        grid: dict[str, list] = {}
+        for params in spec.grid:
+            for key, value in params.items():
+                values = grid.setdefault(key, [])
+                if value not in values:
+                    values.append(value)
+        out[name] = {
+            "family": spec.family,
+            "feature_set": spec.feature_set,
+            "within": spec.within,
+            "scaled": spec.scale,
+            "grid": {k: [_plain(v) for v in vs] for k, vs in grid.items()},
+            "grid_size": len(spec.grid) if spec.grid != [{}] else 0,
+            "extra": dict(spec.extra),
+        }
+    return out
+
+
+def _plain(v: object) -> object:
+    if isinstance(v, np.floating | float):
+        return float(round(float(v), 10))
+    if isinstance(v, tuple):
+        return list(v)
+    return v
+
+
 def evaluation_artifact() -> dict | None:
     schemes = [e for e in (evaluation(s) for s in ("loyo", "loro", "forward")) if e is not None]
     if not schemes:
         return None
-    return {"complexity_order": complexity_order(), "schemes": schemes}
+    return {"complexity_order": complexity_order(), "models": model_info(), "schemes": schemes}
 
 
 def permutation_artifact() -> dict | None:

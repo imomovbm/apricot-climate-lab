@@ -9,7 +9,7 @@
     "overview": "Overview",
     "data": "Data explorer",
     "correlations": "Correlation lab",
-    "methods": "Methods",
+    "methods": "Methods lab",
     "models": "Model comparison",
     "drivers": "Climate drivers",
     "about": "Methods and limitations",
@@ -399,5 +399,120 @@
     "ladderLine": "BH line, q = {{q}}",
     "ladderAlpha": "p = {{alpha}}",
     "ladderAria": "Sorted permutation p-values against the Benjamini–Hochberg line"
+  },
+  "player": {
+    "role": "animation",
+    "position": "Step {{i}} of {{n}}",
+    "back": "Previous step",
+    "forward": "Next step",
+    "play": "Play",
+    "pause": "Pause",
+    "scrubber": "Step",
+    "speed": "Speed",
+    "reducedMotion": "Motion is off because your system asks for reduced motion. Step through with the buttons, the slider or the arrow keys."
+  },
+  "methods": {
+    "sections": {
+      "math": "The maths",
+      "assumptions": "Assumptions",
+      "hyperparameters": "Settings and tuning",
+      "strengths": "Strengths for this data",
+      "weaknesses": "Weaknesses for this data",
+      "results": "Results in this study"
+    },
+    "index": {
+      "title": "Methods lab",
+      "lead": "How each method works, shown step by step with this study's own data, and what it found here.",
+      "pager": "Other methods",
+      "open": "Open",
+      "illustrative": "Illustrative two-feature view: the full model uses {{n}} features."
+    },
+    "hyper": {
+      "setup": "Uses {{features}}; {{within}}; {{scaled}}.",
+      "set_core": "the core climate features",
+      "set_full": "the full set of climate features",
+      "within": "each region's mean and trend are removed from the features",
+      "notWithin": "features enter as measured",
+      "scaled": "features are standardised on the training rows of each fold",
+      "notScaled": "features are not rescaled",
+      "none": "Nothing to tune: the model has no hyperparameters.",
+      "grid": "Values tried by the inner loop ({{n}} combinations):",
+      "range": "{{n}} values from {{from}} to {{to}}, evenly spaced on a log scale",
+      "chosen": "Chosen in each leave-one-year-out fold by the inner loop:"
+    },
+    "params": {
+      "alpha": "Penalty α",
+      "l1_ratio": "L1 share",
+      "k": "Neighbours K",
+      "C": "Cost C",
+      "epsilon": "Margin ε",
+      "max_depth": "Tree depth",
+      "min_samples_leaf": "Rows per leaf (min.)",
+      "n_estimators": "Trees",
+      "learning_rate": "Learning rate",
+      "hidden": "Hidden units"
+    },
+    "results": {
+      "caption": "Skill of the models under each validation scheme",
+      "selected": "one-SE choice",
+      "note": "Skill = 1 − model error ÷ error of the best baseline, with its 95% interval from resampling folds. Best baselines: {{loyo}} (leave one year out), {{loro}} (leave one region out), {{forward}} (forward chaining). Above zero means better than the baseline."
+    },
+    "cv": {
+      "title": "Cross-validation",
+      "short": "How every model is tested on region-years it has not seen.",
+      "idea": "A model is useful only if it predicts years and places it has not seen. Cross-validation hides part of the {{n}} region-years, trains on the rest and checks the predictions on the hidden part, fold after fold. The main scheme leaves out a whole year at a time, so a year's weather never helps to predict that same year.",
+      "animTitle": "Each fold hides a whole year, or a whole region, from the model",
+      "animSubtitle": "{{regions}} regions × {{years}} harvest years = {{n}} region-years. Margins count the training cells that share a test cell's year (bottom) or region (right).",
+      "howToRead": "Each square is one region-year. Blue squares train the model; outlined vermillion squares are predicted. Hatched squares are not used in that fold; while hyperparameters are tuned, the outer test cells are locked away. A zero in a margin means nothing from that year or region was seen in training; a red number means it was.",
+      "viewLabel": "Scheme",
+      "view_random": "Random K-fold (not used)",
+      "scrubber": "Fold",
+      "group": "group {{i}}",
+      "stepLoyo": "Test year {{year}}: the model learns from the {{train}} region-years of the other years and predicts all {{test}} regions of {{year}} at once.",
+      "stepLoro": "Test region {{region}}: the model learns from the other regions in every year ({{train}} region-years) and predicts this region in all {{test}} years.",
+      "stepForward": "Test year {{year}}: the model learns only from earlier years ({{from}}–{{to}}, {{train}} region-years), as a forecaster at the time would have.",
+      "stepInner": "Tuning inside the fold for {{outer}}: the training rows are split again and inner fold {{fold}} ({{test}} region-years) is held out to choose the hyperparameters. The outer test cells stay locked away.",
+      "stepRandom": "Random fold {{i}} of {{k}}: {{test}} region-years drawn at random from {{years}} different years. Every test year also sits in the training set, so the model has already seen that year's weather and harvest in other regions.",
+      "frameLabel": "Grid of region-years. {{caption}}",
+      "sameYearShort": "same year",
+      "sameRegionShort": "same region",
+      "kind1": "training",
+      "kind2": "test (predicted)",
+      "kind0": "not used",
+      "kind3": "locked away while tuning",
+      "folds_loyo": "{{outer}} outer folds, one per year; hyperparameters are tuned by leaving out each remaining year in turn ({{inner}} inner folds).",
+      "folds_loro": "{{outer}} outer folds, one per region; tuning uses {{inner}} inner folds made of whole regions.",
+      "folds_forward": "{{outer}} outer folds, one per test year; tuning leaves out each earlier year in turn ({{inner}} inner folds in the first outer fold).",
+      "resultsCaption": "Validation schemes compared",
+      "colScheme": "Scheme",
+      "colSameYear": "Training rows from the test year (mean)",
+      "colSameRegion": "Training rows from the test region (mean)",
+      "colBaseline": "Best baseline",
+      "colSelected": "One-SE choice among models and baselines",
+      "notUsed": "not used in this study",
+      "leakTitle": "What random K-fold would have reported",
+      "leakLead": "Two models with fixed hyperparameters, scored once by leaving out each year and once by random {{k}}-fold ({{repeats}} random splits). Skill is measured against the region mean + trend baseline on the same folds.",
+      "randomMean": "Random {{k}}-fold, mean",
+      "randomRange": "Range over splits",
+      "leakNote": "Random folds put rows from the test year into training. In this panel the apparent gain is largest for {{model}} ({{gain}} skill). The study never uses random folds for its results.",
+      "math1": "The prediction for region r in year t comes from a model fitted without year t (leave one year out).",
+      "math2": "Mean squared error over all predicted region-years.",
+      "math3": "Skill compares a model with the best simple baseline on the same folds: 0 means no better, above 0 means better.",
+      "assumptions": [
+        "Leaving out a whole year removes that year's shared weather and market shocks from training, so test years are close to independent of the training data.",
+        "Years in the {{years}}-year panel are comparable: a model tuned on some of them is a fair guess for the others.",
+        "The baseline is refitted in every fold on training rows only, exactly like the models, so the comparison is like for like."
+      ],
+      "strengths": [
+        "Every number on the results pages is out of sample: each region-year is predicted by a model that never saw it.",
+        "Tuning happens inside each fold (nested cross-validation), so the chosen hyperparameters cannot peek at the test year.",
+        "Three schemes answer three questions: other years (leave one year out), other places (leave one region out) and the future (forward chaining)."
+      ],
+      "weaknesses": [
+        "With only {{years}} years, each test year is a single draw of weather: one unusual year can swing the average.",
+        "Leaving out a region asks a harder question (a place the model has never seen), so its skill is not comparable with the other schemes.",
+        "Folds share regions and neighbouring years, so their errors are not fully independent; intervals therefore resample whole folds."
+      ]
+    }
   }
 }

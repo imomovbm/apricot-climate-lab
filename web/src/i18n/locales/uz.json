@@ -9,7 +9,7 @@
     "overview": "Umumiy koʻrinish",
     "data": "Maʼlumotlar",
     "correlations": "Korrelyatsiyalar",
-    "methods": "Usullar",
+    "methods": "Usullar laboratoriyasi",
     "models": "Modellarni taqqoslash",
     "drivers": "Iqlim omillari",
     "about": "Usullar va cheklovlar",
@@ -399,5 +399,120 @@
     "ladderLine": "BH chizigʻi, q = {{q}}",
     "ladderAlpha": "p = {{alpha}}",
     "ladderAria": "Tartiblangan permutatsiya p-qiymatlari Benjamini–Xoxberg chizigʻiga nisbatan"
+  },
+  "player": {
+    "role": "animatsiya",
+    "position": "Qadam {{i}} / {{n}}",
+    "back": "Oldingi qadam",
+    "forward": "Keyingi qadam",
+    "play": "Ijro etish",
+    "pause": "Pauza",
+    "scrubber": "Qadam",
+    "speed": "Tezlik",
+    "reducedMotion": "Tizimingiz harakatni kamaytirishni soʻragani uchun animatsiya oʻchirilgan. Qadamlarni tugmalar, surgich yoki strelka tugmalari bilan almashtiring."
+  },
+  "methods": {
+    "sections": {
+      "math": "Matematika",
+      "assumptions": "Farazlar",
+      "hyperparameters": "Sozlamalar va tanlash",
+      "strengths": "Bu maʼlumotlar uchun kuchli tomonlari",
+      "weaknesses": "Bu maʼlumotlar uchun zaif tomonlari",
+      "results": "Ushbu tadqiqotdagi natijalar"
+    },
+    "index": {
+      "title": "Usullar laboratoriyasi",
+      "lead": "Har bir usul qanday ishlashi ushbu tadqiqotning oʻz maʼlumotlarida qadamma-qadam koʻrsatilgan, shuningdek u bu yerda nimani topgani.",
+      "pager": "Boshqa usullar",
+      "open": "Ochish",
+      "illustrative": "Tasviriy ikki belgili koʻrinish: toʻliq model {{n}} ta belgidan foydalanadi."
+    },
+    "hyper": {
+      "setup": "Foydalanadi: {{features}}; {{within}}; {{scaled}}.",
+      "set_core": "asosiy iqlim belgilari",
+      "set_full": "iqlim belgilarining toʻliq toʻplami",
+      "within": "belgilardan har bir hududning oʻrtachasi va trendi olib tashlanadi",
+      "notWithin": "belgilar oʻlchangan holida kiradi",
+      "scaled": "belgilar har bir foldning oʻquv qatorlarida standartlashtiriladi",
+      "notScaled": "belgilar masshtablanmaydi",
+      "none": "Tanlanadigan narsa yoʻq: modelda giperparametrlar yoʻq.",
+      "grid": "Ichki sikl sinab koʻrgan qiymatlar ({{n}} ta kombinatsiya):",
+      "range": "{{from}} dan {{to}} gacha {{n}} ta qiymat, logarifmik shkalada teng oraliqda",
+      "chosen": "Bir yilni chetda qoldirishning har bir foldida ichki sikl tanlagan qiymatlar:"
+    },
+    "params": {
+      "alpha": "Jarima α",
+      "l1_ratio": "L1 ulushi",
+      "k": "Qoʻshnilar soni K",
+      "C": "Narx C",
+      "epsilon": "Chegara ε",
+      "max_depth": "Daraxt chuqurligi",
+      "min_samples_leaf": "Bargdagi qatorlar (kamida)",
+      "n_estimators": "Daraxtlar",
+      "learning_rate": "Oʻrganish tezligi",
+      "hidden": "Yashirin neyronlar"
+    },
+    "results": {
+      "caption": "Har bir validatsiya sxemasida modellarning yaxshilanishi",
+      "selected": "bir-SE tanlovi",
+      "note": "Yaxshilanish = 1 − model xatosi ÷ eng yaxshi bazaviy model xatosi; foldlarni qayta tanlash orqali olingan 95% oraligʻi bilan. Eng yaxshi bazaviy modellar: {{loyo}} (bir yilni chetda qoldirish), {{loro}} (bir hududni chetda qoldirish), {{forward}} (vaqt boʻyicha ketma-ket tekshirish). Noldan yuqori — bazaviy modeldan yaxshiroq."
+    },
+    "cv": {
+      "title": "Kross-validatsiya",
+      "short": "Har bir model u koʻrmagan hudud-yillarda qanday sinalishi.",
+      "idea": "Model faqat u koʻrmagan yillar va joylarni bashorat qila olsagina foydali. Kross-validatsiya {{n}} ta hudud-yilning bir qismini yashiradi, qolganida modelni oʻqitadi va yashirilgan qismdagi bashoratlarni tekshiradi, fold ketidan fold. Asosiy sxema har safar butun bir yilni chetda qoldiradi, shuning uchun bir yilning ob-havosi aynan oʻsha yilni bashorat qilishga hech qachon yordam bermaydi.",
+      "animTitle": "Har bir fold modeldan butun bir yilni yoki butun bir hududni yashiradi",
+      "animSubtitle": "{{regions}} ta hudud × {{years}} ta hosil yili = {{n}} ta hudud-yil. Chetdagi sonlar sinov katagi bilan bir yildagi (pastda) yoki bir hududdagi (oʻngda) oʻquv kataklarini sanaydi.",
+      "howToRead": "Har bir katak — bitta hudud-yil. Koʻk kataklar modelni oʻqitadi; hoshiyali qizil-toʻq sariq kataklar bashorat qilinadi. Shtrixlangan kataklar bu foldda ishlatilmaydi; giperparametrlar tanlanayotganda tashqi sinov kataklari yopib qoʻyiladi. Chetdagi nol oʻqitishda oʻsha yil yoki hududdan hech narsa koʻrilmaganini bildiradi; qizil son esa koʻrilganini.",
+      "viewLabel": "Sxema",
+      "view_random": "Tasodifiy K-fold (ishlatilmaydi)",
+      "scrubber": "Fold",
+      "group": "{{i}}-guruh",
+      "stepLoyo": "Sinov yili {{year}}: model qolgan yillarning {{train}} ta hudud-yilidan oʻrganadi va {{year}} yilning barcha {{test}} ta hududini birdaniga bashorat qiladi.",
+      "stepLoro": "Sinov hududi — {{region}}: model har yildagi boshqa hududlardan ({{train}} ta hudud-yil) oʻrganadi va bu hududni barcha {{test}} yil uchun bashorat qiladi.",
+      "stepForward": "Sinov yili {{year}}: model faqat oldingi yillardan ({{from}}–{{to}}, {{train}} ta hudud-yil) oʻrganadi, xuddi oʻsha paytdagi prognozchi kabi.",
+      "stepInner": "{{outer}} foldi ichida tanlash: oʻquv qatorlari yana boʻlinadi va giperparametrlarni tanlash uchun {{fold}} ichki foldi ({{test}} ta hudud-yil) chetga olinadi. Tashqi sinov kataklari yopiqligicha qoladi.",
+      "stepRandom": "Tasodifiy fold {{i}} / {{k}}: {{years}} xil yildan tasodifan olingan {{test}} ta hudud-yil. Har bir sinov yili oʻquv toʻplamida ham bor, yaʼni model oʻsha yilning ob-havosi va hosilini boshqa hududlarda allaqachon koʻrgan.",
+      "frameLabel": "Hudud-yillar jadvali. {{caption}}",
+      "sameYearShort": "shu yil",
+      "sameRegionShort": "shu hudud",
+      "kind1": "oʻqitish",
+      "kind2": "sinov (bashorat qilinadi)",
+      "kind0": "ishlatilmaydi",
+      "kind3": "tanlash paytida yopiq",
+      "folds_loyo": "{{outer}} ta tashqi fold, har yilga bittadan; giperparametrlar qolgan yillarni navbat bilan chetda qoldirib tanlanadi ({{inner}} ta ichki fold).",
+      "folds_loro": "{{outer}} ta tashqi fold, har hududga bittadan; tanlash butun hududlardan tuzilgan {{inner}} ta ichki folddan foydalanadi.",
+      "folds_forward": "{{outer}} ta tashqi fold, har sinov yiliga bittadan; tanlash har bir oldingi yilni navbat bilan chetda qoldiradi (birinchi tashqi foldda {{inner}} ta ichki fold).",
+      "resultsCaption": "Validatsiya sxemalarining taqqoslanishi",
+      "colScheme": "Sxema",
+      "colSameYear": "Sinov yilidan oʻquv qatorlari (oʻrtacha)",
+      "colSameRegion": "Sinov hududidan oʻquv qatorlari (oʻrtacha)",
+      "colBaseline": "Eng yaxshi bazaviy model",
+      "colSelected": "Modellar va bazaviy modellar orasida bir-SE tanlovi",
+      "notUsed": "bu tadqiqotda ishlatilmaydi",
+      "leakTitle": "Tasodifiy K-fold nimani koʻrsatgan boʻlardi",
+      "leakLead": "Giperparametrlari qatʼiy belgilangan ikki model bir marta har bir yilni chetda qoldirib, bir marta tasodifiy {{k}}-fold ({{repeats}} ta tasodifiy boʻlinish) bilan baholandi. Yaxshilanish oʻsha foldlardagi hudud oʻrtachasi + trend bazaviy modeliga nisbatan oʻlchanadi.",
+      "randomMean": "Tasodifiy {{k}}-fold, oʻrtacha",
+      "randomRange": "Boʻlinishlar boʻyicha oraliq",
+      "leakNote": "Tasodifiy foldlar sinov yilining qatorlarini oʻqitishga qoʻshib yuboradi. Bu panelda koʻrinadigan ortish {{model}} uchun eng katta ({{gain}} yaxshilanish). Tadqiqot oʻz natijalari uchun tasodifiy foldlardan hech qachon foydalanmaydi.",
+      "math1": "r hudud uchun t yildagi bashorat t yilisiz moslangan modeldan olinadi (bir yilni chetda qoldirish).",
+      "math2": "Barcha bashorat qilingan hudud-yillar boʻyicha oʻrtacha kvadratik xato.",
+      "math3": "Yaxshilanish modelni oʻsha foldlardagi eng yaxshi oddiy bazaviy model bilan taqqoslaydi: 0 — yaxshiroq emas, noldan yuqori — yaxshiroq.",
+      "assumptions": [
+        "Butun yilni chetda qoldirish oʻsha yilning umumiy ob-havo va bozor zarbalarini oʻqitishdan olib tashlaydi, shuning uchun sinov yillari oʻquv maʼlumotlaridan deyarli mustaqil.",
+        "{{years}} yillik paneldagi yillar oʻzaro taqqoslanadigan: ularning bir qismida tanlangan model qolganlari uchun ham oqilona taxmin.",
+        "Bazaviy model ham xuddi modellar kabi har bir foldda faqat oʻquv qatorlarida qayta moslanadi, shuning uchun taqqoslash teng sharoitda."
+      ],
+      "strengths": [
+        "Natijalar sahifalaridagi har bir son tanlanmadan tashqari: har bir hudud-yilni uni hech qachon koʻrmagan model bashorat qiladi.",
+        "Tanlash har bir fold ichida boʻladi (ichma-ich kross-validatsiya), shuning uchun tanlangan giperparametrlar sinov yiliga moʻralay olmaydi.",
+        "Uchta sxema uchta savolga javob beradi: boshqa yillar (bir yilni chetda qoldirish), boshqa joylar (bir hududni chetda qoldirish) va kelajak (vaqt boʻyicha ketma-ket tekshirish)."
+      ],
+      "weaknesses": [
+        "Atigi {{years}} yil boʻlgani uchun har bir sinov yili ob-havoning bitta namunasi: bitta gʻayrioddiy yil oʻrtachani keskin oʻzgartirishi mumkin.",
+        "Hududni chetda qoldirish qiyinroq savol beradi (model hech koʻrmagan joy), shuning uchun uning yaxshilanishini boshqa sxemalar bilan taqqoslab boʻlmaydi.",
+        "Foldlar hududlar va qoʻshni yillarni baham koʻradi, shuning uchun ularning xatolari toʻliq mustaqil emas; shu sababli oraliqlar butun foldlarni qayta tanlab hisoblanadi."
+      ]
+    }
   }
 }

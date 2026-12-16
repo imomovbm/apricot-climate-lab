@@ -177,8 +177,21 @@ class Evaluation(Strict):
     predictions: Table
 
 
+class ModelInfo(Strict):
+    """How a model is set up in the plan: features, transformation and tuning grid."""
+
+    family: Literal["statistical", "ml"]
+    feature_set: str
+    within: bool = Field(description="Features have each region's mean and trend removed")
+    scaled: bool
+    grid: dict[str, list[float | int | list[int]]]
+    grid_size: int
+    extra: dict[str, int | float] = Field(default_factory=dict)
+
+
 class EvaluationArtifact(Strict):
     complexity_order: list[str]
+    models: dict[str, ModelInfo]
     schemes: list[Evaluation]
 
 
