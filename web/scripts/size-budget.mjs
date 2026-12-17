@@ -15,6 +15,7 @@ const BUDGET = {
   initialCss: 22,
   locale: 40, // one language file, fetched on demand
   lazyChunk: 95, // largest page chunk (method pages carry KaTeX)
+  three: 160, // the 3D engine (three.js), fetched only by pages with a 3D view (ADR 0018)
 };
 
 const gz = (file) => gzipSync(readFileSync(file), { level: 6 }).length / 1024;
@@ -33,12 +34,21 @@ const initialJs = [
 const initialCss = refs(/<link rel="stylesheet"[^>]*href="([^"]+)"/g);
 const files = readdirSync(assets);
 const locales = files.filter((f) => /^(uz|en|ru)-[\w-]+\.js$/.test(f));
+const three = files.filter((f) => /^three-[\w-]+\.js$/.test(f));
 const lazy = files.filter(
-  (f) => f.endsWith(".js") && !locales.includes(f) && !initialJs.includes(join(assets, f)),
+  (f) =>
+    f.endsWith(".js") &&
+    !locales.includes(f) &&
+    !three.includes(f) &&
+    !initialJs.includes(join(assets, f)),
 );
 
-if (initialJs.length === 0 || !locales.some((f) => f.startsWith("uz-"))) {
-  console.error("size budget: could not find the entry chunk or the Uzbek locale chunk");
+if (initialJs.length === 0 || !locales.some((f) => f.startsWith("uz-")) || three.length !== 1) {
+  console.error("size budget: could not find the entry chunk, the Uzbek locale or the 3D chunk");
+  process.exit(1);
+}
+if (initialJs.includes(join(assets, three[0]))) {
+  console.error("size budget: the 3D chunk is part of the first load; it must stay lazy");
   process.exit(1);
 }
 
@@ -54,6 +64,7 @@ const rows = [
   ["initial CSS", sum(initialCss), BUDGET.initialCss, count(initialCss)],
   ["largest locale", biggestLocale.kb, BUDGET.locale, biggestLocale.f],
   ["largest page chunk", biggestLazy.kb, BUDGET.lazyChunk, biggestLazy.f],
+  ["3D engine", gz(join(assets, three[0])), BUDGET.three, three[0]],
 ];
 
 let failed = false;

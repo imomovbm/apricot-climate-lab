@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { NAV_GROUPS } from "../app/nav";
 import { DotWhisker, type DotWhiskerRow } from "../components/charts/DotWhisker";
 import { LineChart } from "../components/charts/LineChart";
+import { labelWidthFor } from "../components/charts/text";
 import { Apricot3D } from "../components/three/Apricot3D";
 import { ChartCard, PageHeader, Panel, StatCard } from "../components/ui/Card";
 import { Icon } from "../components/ui/Icon";
@@ -82,8 +83,8 @@ function Hero({ o }: { o: OverviewData }) {
           <p className="text-lg">
             <span className="card-title">{t("overview.verdictHeading")}</span>
             <span className="card-title-qualifier">
-              {" "}
-              | {t("overview.verdictQ", { plan: o.plan_version })}
+              {"\u00a0| "}
+              {t("overview.verdictQ", { plan: o.plan_version })}
             </span>
           </p>
           <h2 id="verdict-title" className="mt-2 text-2xl font-bold text-heading">
@@ -272,7 +273,7 @@ function SkillChart({ ev }: { ev: EvaluationArtifact }) {
         domain={[-1, 0.5]}
         referenceLabel={t(`models.${loyo.best_baseline}`)}
         ariaLabel={title}
-        labelWidth={210}
+        labelWidth={labelWidthFor(rows.map((r) => r.label))}
       />
     </ChartCard>
   );

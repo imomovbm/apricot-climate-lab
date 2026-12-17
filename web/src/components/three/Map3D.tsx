@@ -88,6 +88,7 @@ export function Map3D({
       canvasRef={canvasRef}
       ariaLabel={ariaLabel}
       height={height}
+      maxVw={72}
       rotating={rotating}
       onRotate={() => {
         sceneRef.current?.setAutoRotate(!rotating);

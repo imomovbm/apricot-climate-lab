@@ -199,7 +199,7 @@ export function Styleguide() {
           <p className="text-3xl font-semibold text-heading">{t("styleguide.typeSample")}</p>
           <p className="text-2xl font-semibold text-ink-1">{t("styleguide.typeSample")}</p>
           <p className="text-xl font-semibold text-ink-1">{t("styleguide.typeSample")}</p>
-          <p className="text-base text-ink-1">{t("overview.limit1")}</p>
+          <p className="measure text-base text-ink-1">{t("evidence.lead")}</p>
           <p className="text-sm text-ink-2">{t("overview.limit2")}</p>
           <p className="text-xs text-ink-3">{t("footer.associational")}</p>
           <p className="tabular text-sm text-ink-1">{t("styleguide.numbers")}</p>

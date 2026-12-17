@@ -8,9 +8,10 @@ import { DotWhisker, type DotWhiskerRow } from "../components/charts/DotWhisker"
 import { Heatmap } from "../components/charts/Heatmap";
 import { Scatter } from "../components/charts/Scatter";
 import { divergingScale } from "../components/charts/scales";
-import { charWidth } from "../components/charts/text";
+import { charWidth, labelWidthFor } from "../components/charts/text";
 import { ChartCard, PageHeader } from "../components/ui/Card";
 import { Segmented } from "../components/ui/Segmented";
+import { TableToggle } from "../components/ui/TableToggle";
 import { Select } from "../components/ui/Select";
 import { ErrorState, Skeleton } from "../components/ui/States";
 import { styleFor } from "../design/tokens";
@@ -163,7 +164,7 @@ function Leaderboard({ c, footnote }: { c: Choice; footnote: string }) {
         ticks={5}
         referenceLabel={baseline}
         ariaLabel={title}
-        labelWidth={210}
+        labelWidth={labelWidthFor(rows.map((r) => r.label))}
         highlight={c.model}
       />
     </ChartCard>
@@ -233,7 +234,7 @@ function OneSePanel({ c, footnote }: { c: Choice; footnote: string }) {
         domain={[0, hi]}
         ticks={4}
         ariaLabel={title}
-        labelWidth={210}
+        labelWidth={labelWidthFor(rows.map((r) => r.label))}
         highlight={c.model}
       />
       <div className="measure mt-3 space-y-1.5 text-sm text-ink-2">
@@ -643,7 +644,10 @@ function ModelSummary({ c }: { c: Choice }) {
           <span className="card-title">
             {t("compare.chosenTitle", { model: t(`models.${c.model}`) })}
           </span>
-          <span className="card-title-qualifier"> | {t(`schemes.${c.scheme}`)}</span>
+          <span className="card-title-qualifier">
+            {"\u00a0| "}
+            {t(`schemes.${c.scheme}`)}
+          </span>
         </h2>
         <span className="rounded-sm bg-subtle px-1.5 py-0.5 text-xs font-semibold text-ink-2">
           {t(`families.${m.kind}`)}
@@ -822,6 +826,7 @@ function SkillLandscape({
         height={480}
         fallback={table}
       />
+      <TableToggle>{table}</TableToggle>
     </ChartCard>
   );
 }

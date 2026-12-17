@@ -1,6 +1,7 @@
 import { geoConicEqualArea, geoPath } from "d3-geo";
 import type { Feature, FeatureCollection, Geometry, MultiPolygon, Polygon } from "geojson";
 import {
+  Box3,
   BufferGeometry,
   DirectionalLight,
   ExtrudeGeometry,
@@ -94,9 +95,8 @@ export function createMap(
       maxPolar: 1.3,
       minAzimuth: -1.1,
       maxAzimuth: 1.1,
-      zoom: true,
-      minDistance: 6,
-      maxDistance: 18,
+      // No wheel zoom: the wheel keeps scrolling the page.
+      zoom: false,
     },
     shadows: true,
     reducedMotion,
@@ -138,6 +138,16 @@ export function createMap(
     const p = projection([lon, lat]) ?? [cx, cy];
     return new Vector2((p[0] - cx) * k, -(p[1] - cy) * k);
   };
+
+  // Frame the country at its tallest, below the rotate and reset buttons, at any canvas size.
+  const halfDepth = ((y1 - y0) * k) / 2;
+  stage.fit(
+    new Box3(
+      new Vector3(-WIDTH / 2, 0, -halfDepth),
+      new Vector3(WIDTH / 2, BASE + TALL + 0.12, halfDepth),
+    ),
+    { left: 14, right: 14, top: 44, bottom: 14 },
+  );
 
   const group = new Group();
   group.rotation.x = -Math.PI / 2; // shape plane XY -> ground XZ, extrusion along +Y
@@ -277,7 +287,9 @@ export function createMap(
       const lift = r.key === hovered ? 0.1 : r.key === props.selected ? 0.06 : 0;
       const h = reducedMotion ? r.target : approach(r.height, r.target, dt, 5.5);
       const l = reducedMotion ? lift : approach(r.lift, lift, dt, 12);
-      if (h !== r.height || l !== r.lift) moving = true;
+      // Keep going until settled, not until a frame changes nothing: a frame can run with
+      // dt = 0 (right after the view scrolls back on screen) and must not end the animation.
+      if (h !== r.target || l !== lift) moving = true;
       r.height = h;
       r.lift = l;
       r.mesh.scale.z = Math.max(0.001, h);

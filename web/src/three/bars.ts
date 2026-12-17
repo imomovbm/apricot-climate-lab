@@ -1,4 +1,5 @@
 import {
+  Box3,
   BoxGeometry,
   BufferGeometry,
   DirectionalLight,
@@ -14,7 +15,7 @@ import {
   PlaneGeometry,
   Vector3,
 } from "three";
-import { approach, colorOf, Stage, type ScreenPoint } from "./stage";
+import { approach, colorOf, Stage, type FitPadding, type ScreenPoint } from "./stage";
 
 /** Spacing of the grid in world units. */
 const COL = 1.15;
@@ -23,14 +24,16 @@ const BAR_W = 0.72;
 const BAR_D = 0.62;
 /** World height of the whole value domain. */
 const SPAN = 3.6;
+/** How far other rows fade toward the background when one row is highlighted. */
+const DIM = 0.5;
 
 export interface BarsTheme {
   /** Zero plane and grid lines. */
   plane: string;
   grid: string;
-  /** Ring around the highlighted row. */
+  /** Band under the highlighted row. */
   highlight: string;
-  /** Thin band that marks a bar cut at the edge of the domain. */
+  /** Background: dimmed rows fade toward it, and it marks a bar cut at the edge of the domain. */
   cut: string;
 }
 
@@ -45,7 +48,7 @@ export interface BarsProps {
   domain: [number, number];
   /** Values for horizontal guide lines on the back wall. */
   ticks: number[];
-  /** Row drawn at full strength; the others are dimmed a little. */
+  /** Row drawn at full strength; the others fade toward the background. */
   highlightRow?: string | null;
   theme: BarsTheme;
 }
@@ -57,7 +60,7 @@ export interface BarsEvents {
 
 export interface BarsScene {
   update(props: BarsProps): void;
-  /** HTML labels: rows on the left edge, columns along the front, ticks on the back wall. */
+  /** HTML labels: rows on the left edge, columns along the front, ticks at the right edge. */
   setLabels(labels: { rows: HTMLElement[]; cols: HTMLElement[]; ticks: HTMLElement[] }): void;
   setAutoRotate(on: boolean): void;
   resetView(): void;
@@ -88,23 +91,17 @@ export function createBars(
 ): BarsScene {
   const nRows = initial.rows.length;
   const nCols = initial.cols.length;
-  const width = nCols * COL;
   const depth = nRows * ROW;
-  const radius = Math.max(width, depth);
+  // A few columns against many rows would draw a thin strip: widen the columns (and the bars)
+  // so the grid is at least about two thirds as wide as it is deep.
+  const colW = Math.max(COL, (depth * 0.7) / Math.max(1, nCols));
+  const width = nCols * colW;
   const stage = new Stage({
     canvas,
-    camera: {
-      position: [-radius * 0.62, radius * 0.58, radius * 0.98],
-      target: [0, 0.2, 0],
-      fov: 34,
-    },
-    orbit: {
-      minPolar: 0.2,
-      maxPolar: 1.45,
-      zoom: true,
-      minDistance: radius * 0.6,
-      maxDistance: radius * 2.6,
-    },
+    // Only the viewing direction matters: fit() below sets the distance for the canvas size.
+    camera: { position: [-0.45, 1.15, 1], target: [0, 0, 0], fov: 34 },
+    // No wheel zoom: the wheel keeps scrolling the page.
+    orbit: { minPolar: 0.2, maxPolar: 1.45, zoom: false },
     reducedMotion,
   });
   const { scene } = stage;
@@ -116,8 +113,11 @@ export function createBars(
   back.position.set(6, 4, -6);
   scene.add(back);
 
-  const x = (col: number) => (col - (nCols - 1) / 2) * COL;
+  const x = (col: number) => (col - (nCols - 1) / 2) * colW;
   const z = (row: number) => (row - (nRows - 1) / 2) * ROW;
+  /** z of the back wall and of the front edge of the grid. */
+  const BACK = -depth / 2 - 0.25;
+  const FRONT = depth / 2 + 0.25;
 
   let props = initial;
   const perUnit = () => SPAN / Math.max(1e-9, props.domain[1] - props.domain[0]);
@@ -134,15 +134,18 @@ export function createBars(
     }),
   );
   plane.rotation.x = -Math.PI / 2;
+  // A hair above zero: the tops of bars hanging under the plane sit at exactly zero, and
+  // coplanar faces flicker in stripes (z-fighting).
+  plane.position.y = 0.004;
   scene.add(plane);
   const gridPts: number[] = [];
   for (let c = 0; c <= nCols; c++) {
-    const gx = (c - nCols / 2) * COL;
-    gridPts.push(gx, 0.001, -depth / 2 - 0.2, gx, 0.001, depth / 2 + 0.2);
+    const gx = (c - nCols / 2) * colW;
+    gridPts.push(gx, 0.006, -depth / 2 - 0.2, gx, 0.006, depth / 2 + 0.2);
   }
   for (let r = 0; r <= nRows; r++) {
     const gz = (r - nRows / 2) * ROW;
-    gridPts.push(-width / 2 - 0.2, 0.001, gz, width / 2 + 0.2, 0.001, gz);
+    gridPts.push(-width / 2 - 0.2, 0.006, gz, width / 2 + 0.2, 0.006, gz);
   }
   const gridMaterial = new LineBasicMaterial({ transparent: true, opacity: 0.55 });
   const grid = new LineSegments(
@@ -150,6 +153,22 @@ export function createBars(
     gridMaterial,
   );
   scene.add(grid);
+
+  // Band on the zero plane under the highlighted row.
+  const strip = new Mesh(
+    new PlaneGeometry(width + 0.4, ROW * 0.92),
+    new MeshBasicMaterial({
+      transparent: true,
+      opacity: 0.22,
+      side: DoubleSide,
+      depthWrite: false,
+    }),
+  );
+  strip.rotation.x = -Math.PI / 2;
+  strip.position.y = 0.008;
+  strip.renderOrder = 1;
+  strip.visible = false;
+  scene.add(strip);
 
   // Back wall guide lines at the tick values (rebuilt when the domain changes).
   const wall = new Group();
@@ -162,13 +181,21 @@ export function createBars(
     wallKey = key;
     wall.children.forEach((c) => (c as LineSegments).geometry.dispose());
     wall.clear();
+    // The value axis stands at the right edge of the grid: from zero up at the back corner,
+    // where guide lines run along the back wall, and from zero down at the front corner, where
+    // bars hanging under the plane are seen. The left side belongs to the row labels.
     const pts: number[] = [];
-    const zb = -depth / 2 - 0.25;
     const xl = -width / 2 - 0.25;
+    const xr = width / 2 + 0.25;
+    const u = perUnit();
+    const top = Math.max(0, props.domain[1]) * u;
+    const bottom = Math.min(0, props.domain[0]) * u;
+    if (top > 0) pts.push(xr, 0, BACK, xr, top, BACK);
+    if (bottom < 0) pts.push(xr, 0, FRONT, xr, bottom, FRONT);
     for (const t of props.ticks) {
-      const y = clampV(t) * perUnit();
-      pts.push(xl, y, zb, width / 2 + 0.25, y, zb);
-      pts.push(xl, y, zb, xl, y, depth / 2 + 0.25);
+      const y = clampV(t) * u;
+      if (t >= 0) pts.push(xl, y, BACK, xr, y, BACK);
+      if (t <= 0) pts.push(xr, y, FRONT, xr + 0.25, y, FRONT);
     }
     wall.add(
       new LineSegments(
@@ -178,19 +205,16 @@ export function createBars(
     );
   }
 
-  const unit = new BoxGeometry(BAR_W, 1, BAR_D);
+  const barW = BAR_W * (colW / COL);
+  const unit = new BoxGeometry(barW, 1, BAR_D);
   unit.translate(0, 0.5, 0);
-  const band = new BoxGeometry(BAR_W * 1.04, 0.05, BAR_D * 1.04);
+  const band = new BoxGeometry(barW * 1.04, 0.05, BAR_D * 1.04);
   const bars: Bar[] = [];
   const pickable: Mesh[] = [];
   const cutMaterial = new MeshBasicMaterial();
   for (let r = 0; r < nRows; r++) {
     for (let c = 0; c < nCols; c++) {
-      const material = new MeshStandardMaterial({
-        roughness: 0.5,
-        metalness: 0.02,
-        transparent: true,
-      });
+      const material = new MeshStandardMaterial({ roughness: 0.5, metalness: 0.02 });
       const mesh = new Mesh(unit, material);
       mesh.position.set(x(c), 0, z(r));
       mesh.userData.cell = { row: r, col: c };
@@ -205,13 +229,36 @@ export function createBars(
 
   let hovered: { row: number; col: number } | null = null;
 
+  // Frame the grid, the value range and the label anchors; padding leaves room for the HTML
+  // labels (rows on the left, ticks on the right, columns below) and the buttons at the top.
+  const fitBox = new Box3();
+  let pad: FitPadding = { left: 110, right: 24, top: 40, bottom: 18 };
+  let fitKey = "";
+  function floorY(): number {
+    return Math.min(0, props.domain[0] * perUnit());
+  }
+  function refit(): void {
+    const key = `${props.domain.join(",")}|${pad.left},${pad.right},${pad.top},${pad.bottom}`;
+    if (key === fitKey) return;
+    fitKey = key;
+    fitBox.min.set(-width / 2 - 0.35, floorY(), -depth / 2 - 0.25);
+    fitBox.max.set(width / 2 + 0.55, Math.max(0, props.domain[1] * perUnit()), depth / 2 + 0.55);
+    stage.fit(fitBox, pad);
+  }
+
   function apply(): void {
     const theme = props.theme;
     (plane.material as MeshBasicMaterial).color.copy(colorOf(theme.plane));
     gridMaterial.color.copy(colorOf(theme.grid));
     wallMaterial.color.copy(colorOf(theme.grid));
-    cutMaterial.color.copy(colorOf(theme.cut));
+    const background = colorOf(theme.cut);
+    cutMaterial.color.copy(background);
     const hiRow = props.highlightRow ? props.rows.indexOf(props.highlightRow) : -1;
+    strip.visible = hiRow >= 0;
+    if (hiRow >= 0) {
+      strip.position.z = z(hiRow);
+      (strip.material as MeshBasicMaterial).color.copy(colorOf(theme.highlight));
+    }
     for (const b of bars) {
       const v = props.values[b.row]?.[b.col];
       b.present = typeof v === "number" && Number.isFinite(v);
@@ -219,16 +266,17 @@ export function createBars(
       if (reducedMotion) b.value = b.target;
       const isHover = hovered?.row === b.row && hovered.col === b.col;
       const base = colorOf(props.colors[b.row]?.[b.col]);
+      // Opaque fading keeps the shapes solid; see-through bars made the grid hard to read.
+      if (hiRow >= 0 && hiRow !== b.row && !isHover) base.lerp(background, DIM);
       b.material.color.copy(base);
       b.material.emissive.copy(base).multiplyScalar(isHover ? 0.3 : 0);
-      b.material.opacity = hiRow < 0 || hiRow === b.row ? 1 : 0.42;
-      b.material.depthWrite = b.material.opacity === 1;
       const cutLow = b.present && (v as number) < props.domain[0];
       const cutHigh = b.present && (v as number) > props.domain[1];
       b.cut.visible = cutLow || cutHigh;
       b.cut.userData.side = cutLow ? -1 : 1;
     }
     buildWall();
+    refit();
   }
 
   function place(b: Bar): void {
@@ -244,7 +292,8 @@ export function createBars(
     let moving = false;
     for (const b of bars) {
       const v = reducedMotion ? b.target : approach(b.value, b.target, dt, 6);
-      if (v !== b.value) moving = true;
+      // Until settled: a frame with dt = 0 changes nothing but must not end the animation.
+      if (v !== b.target) moving = true;
       b.value = v;
       place(b);
     }
@@ -259,31 +308,64 @@ export function createBars(
   };
   const pt: ScreenPoint = { x: 0, y: 0, front: true };
   const tmp = new Vector3();
-  function putLabel(
-    el: HTMLElement | undefined,
-    at: Vector3,
-    align: "right" | "center" | "left",
-  ): void {
-    if (!el) return;
+  interface Spot {
+    left: number;
+    top: number;
+    w: number;
+    h: number;
+    ok: boolean;
+  }
+  function spot(el: HTMLElement, at: Vector3, align: "right" | "center" | "left"): Spot {
     stage.toScreen(at, pt);
     const w = el.offsetWidth;
     const h = el.offsetHeight;
     const left = align === "right" ? pt.x - w : align === "center" ? pt.x - w / 2 : pt.x;
+    const top = pt.y - h / 2;
     const inside =
-      left >= -2 &&
-      pt.y - h / 2 >= -2 &&
-      left + w <= stage.width + 2 &&
-      pt.y + h / 2 <= stage.height + 2;
-    el.style.transform = `translate(${Math.round(left)}px, ${Math.round(pt.y - h / 2)}px)`;
-    el.style.opacity = pt.front && inside ? "1" : "0";
+      left >= -2 && top >= -2 && left + w <= stage.width + 2 && top + h <= stage.height + 2;
+    return { left, top, w, h, ok: pt.front && inside };
   }
+  function show(el: HTMLElement, s: Spot, visible: boolean): void {
+    el.style.transform = `translate(${Math.round(s.left)}px, ${Math.round(s.top)}px)`;
+    el.style.opacity = visible ? "1" : "0";
+  }
+  const overlaps = (a: Spot, b: Spot) =>
+    a.left < b.left + b.w - 1 &&
+    b.left < a.left + a.w - 1 &&
+    a.top < b.top + b.h - 1 &&
+    b.top < a.top + a.h - 1;
   function placeLabels(): void {
-    labels.rows.forEach((el, r) => putLabel(el, tmp.set(-width / 2 - 0.35, 0, z(r)), "right"));
-    labels.cols.forEach((el, c) => putLabel(el, tmp.set(x(c), 0, depth / 2 + 0.55), "center"));
+    // Row labels: the highlighted row first, then from the front row back; a label that would
+    // overlap one already placed is hidden (the tooltip and the table still name every row).
+    const hiRow = props.highlightRow ? props.rows.indexOf(props.highlightRow) : -1;
+    const order = labels.rows
+      .map((_, r) => r)
+      .sort((a, b) => (a === hiRow ? -1 : b === hiRow ? 1 : b - a));
+    const kept: Spot[] = [];
+    for (const r of order) {
+      const el = labels.rows[r];
+      if (!el) continue;
+      const s = spot(el, tmp.set(-width / 2 - 0.35, 0, z(r)), "right");
+      const visible = s.ok && !kept.some((k) => overlaps(k, s));
+      if (visible) kept.push(s);
+      show(el, s, visible);
+    }
+    // Column labels sit on the floor of the box, below any bar that hangs under the plane.
+    const yc = floorY();
+    labels.cols.forEach((el, c) => {
+      const s = spot(el, tmp.set(x(c), yc, depth / 2 + 0.55), "center");
+      show(el, s, s.ok);
+    });
+    const ticks: Spot[] = [];
     labels.ticks.forEach((el, i) => {
       const t = props.ticks[i];
       if (t === undefined) return;
-      putLabel(el, tmp.set(-width / 2 - 0.35, clampV(t) * perUnit(), -depth / 2 - 0.25), "right");
+      // Same corners as the axis: zero and above at the back, below zero at the front.
+      const at = tmp.set(width / 2 + 0.55, clampV(t) * perUnit(), t >= 0 ? BACK : FRONT);
+      const s = spot(el, at, "left");
+      const visible = s.ok && !ticks.some((k) => overlaps(k, s));
+      if (visible) ticks.push(s);
+      show(el, s, visible);
     });
   }
   stage.onAfterRender(placeLabels);
@@ -345,6 +427,15 @@ export function createBars(
     },
     setLabels(next) {
       labels = next;
+      const widest = (els: HTMLElement[]) => els.reduce((m, el) => Math.max(m, el.offsetWidth), 0);
+      const tallest = labels.cols.reduce((m, el) => Math.max(m, el.offsetHeight), 0);
+      pad = {
+        left: widest(labels.rows) + 10,
+        right: Math.max(16, widest(labels.cols) / 2 + 8, widest(labels.ticks) + 6),
+        top: 40,
+        bottom: tallest / 2 + 8,
+      };
+      refit();
       stage.request();
     },
     setAutoRotate: (on) => stage.setAutoRotate(on),

@@ -29,3 +29,9 @@ about 27 kB gzip (85 kB raw) on every page; for example the Overview went from 7
 242 kB gzip to 669 kB / 215 kB. A missing Uzbek or English key now shows the key instead of the
 English text, which the locale test prevents. Method pages still carry KaTeX, most of their 81 kB gzip
 shared chunk; typesetting the formulas at build time would remove it and is left for later.
+
+## Amendment (2026-12-17)
+The 3D views (ADR 0018) use three.js, which is a separate `three` chunk downloaded only by pages
+that show a 3D view. `npm run size` checks it against its own budget of 160 kB gzip (145 kB at
+the time of writing) and fails if it is ever part of the first-load JavaScript. The first-load
+budgets above are unchanged.

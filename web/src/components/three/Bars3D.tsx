@@ -114,6 +114,7 @@ export function Bars3D({
       canvasRef={canvasRef}
       ariaLabel={ariaLabel}
       height={height}
+      maxVw={88}
       rotating={rotating}
       onRotate={() => {
         sceneRef.current?.setAutoRotate(!rotating);
@@ -129,7 +130,7 @@ export function Bars3D({
               ref={(el) => {
                 if (el) rowEls.current[i] = el;
               }}
-              className={`${label} px-1 text-[11px] leading-4 ${
+              className={`${label} px-1 text-[11px] leading-[14px] ${
                 row.key === highlightRow ? "font-semibold text-accent" : "text-ink-2"
               }`}
             >

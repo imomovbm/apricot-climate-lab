@@ -102,7 +102,7 @@ export function Layout() {
 
       <header className="fixed inset-x-0 top-0 z-30 h-16 bg-surface shadow-bar">
         <div className="flex h-full items-center gap-3 px-3 sm:px-4 lg:px-5">
-          <Link to="/" className="flex min-w-0 items-center gap-2.5 lg:w-[15.5rem] lg:shrink-0">
+          <Link to="/" className="flex min-w-0 items-center gap-2.5 lg:min-w-[15.5rem] lg:shrink-0">
             <Logo size={34} />
             <span className="min-w-0 leading-tight">
               <span className="block truncate text-lg font-bold text-heading sm:text-xl">

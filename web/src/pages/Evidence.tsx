@@ -185,7 +185,10 @@ function EvidenceBody({ o }: { o: OverviewData }) {
         <div className="measure min-w-0 flex-1">
           <h2 id="evidence-verdict" className="text-lg">
             <span className="card-title">{t("evidence.verdictLabel")}</span>
-            <span className="card-title-qualifier"> | {t(`verdict.${o.verdict.label}`)}</span>
+            <span className="card-title-qualifier">
+              {"\u00a0| "}
+              {t(`verdict.${o.verdict.label}`)}
+            </span>
           </h2>
           <p className="mt-1 text-sm text-ink-2">
             {detected ? t("evidence.verdictDetected") : t("evidence.verdictNotYet", counts)}
@@ -209,8 +212,8 @@ function EvidenceBody({ o }: { o: OverviewData }) {
                   {i + 1}. {t(`evidence.claims.${c.key}.title`)}
                 </span>
                 <span className="card-title-qualifier">
-                  {" "}
-                  | {t(`evidence.claimStatus.${claimStatus(c.key, detected)}`)}
+                  {"\u00a0| "}
+                  {t(`evidence.claimStatus.${claimStatus(c.key, detected)}`)}
                 </span>
               </h2>
               <p className="measure mt-1 text-sm text-ink-2">

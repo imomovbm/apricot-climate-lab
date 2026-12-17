@@ -150,7 +150,12 @@ export function StatCard({
     <section className="rounded-lg border border-line bg-surface p-5 shadow-card">
       <h2 className="text-lg">
         <span className="card-title">{title}</span>
-        {qualifier && <span className="card-title-qualifier"> | {qualifier}</span>}
+        {qualifier && (
+          <span className="card-title-qualifier">
+            {"\u00a0| "}
+            {qualifier}
+          </span>
+        )}
       </h2>
       <div className="mt-3 flex items-center gap-4">
         <span
@@ -159,7 +164,9 @@ export function StatCard({
           <Icon name={icon} size={26} />
         </span>
         <div className="min-w-0">
-          <p className="text-3xl leading-none font-bold text-heading">{value}</p>
+          <p className="text-[1.75rem] leading-none font-bold whitespace-nowrap text-heading">
+            {value}
+          </p>
           {caption && <p className="mt-1.5 text-sm text-ink-3">{caption}</p>}
         </div>
       </div>
@@ -190,7 +197,12 @@ export function Panel({
     >
       <H id={id} className="mb-3 text-lg">
         <span className="card-title">{title}</span>
-        {qualifier && <span className="card-title-qualifier"> | {qualifier}</span>}
+        {qualifier && (
+          <span className="card-title-qualifier">
+            {"\u00a0| "}
+            {qualifier}
+          </span>
+        )}
       </H>
       {children}
     </section>

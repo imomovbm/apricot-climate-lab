@@ -586,7 +586,7 @@
       "short": "Hudud darajalari va trendlaridan keyin har bir iqlim belgisining toʻgʻri chiziqli taʼsiri.",
       "idea": "Chiziqli regressiya nuqtalarga eng yaqin turgan toʻgʻri chiziqni (bir nechta belgi boʻlsa, tekislikni) chizadi. Bu yerda har bir hudud avval oʻz darajasi va trendini oladi, shuning uchun chiziq qolgan qismni tushuntiradi: {{feature}} koʻproq boʻlgan yillarda yetishtirish hudud trendi kutganidan pastroq boʻlganmi.",
       "animTitle": "Gradiyent tushish chiziqni eng kichik kvadratlar yechimiga olib boradi",
-      "animSubtitle": "{{n}} ta hudud-yil. Har bir qadam chiziqni oʻrtacha kvadratik xato boʻyicha pastga siljitadi (qadam kattaligi {{rate}}); kvadratlar — eng kichik kvadratlar usuli jami boʻyicha imkon qadar kichraytiradigan kvadrat qoldiqlar.",
+      "animSubtitle": "{{n}} ta hudud-yil. Har bir qadam chiziqni oʻrtacha kvadratik xato boʻyicha pastga siljitadi (qadam kattaligi {{rate}}); kvadratlar — eng kichik kvadratlar usuli (EKKU) jami boʻyicha imkon qadar kichraytiradigan kvadrat qoldiqlar.",
       "howToRead": "Har bir nuqta — hudud-yil: {{feature}} va yetishtirish, ikkalasi ham hududning oʻz trendiga nisbatan. Koʻk chiziq — joriy moslama; har bir kvadratning tomoni bitta qoldiq, yuzasi esa oʻsha hudud-yilning kvadrat xatosi. {{example}} (qoldiq {{exampleResidual}}) eng katta kvadratga ega: kvadratga oshirish bitta keskin yilni koʻplab oddiy yillar bilan teng ogʻirlikka keltiradi. Oʻngdagi panel iteratsiyalar boʻyicha oʻrtacha kvadratik xatoni kuzatadi.",
       "xLabel": "{{feature}}, hudud trendiga nisbatan",
       "yLabel": "Log yetishtirish, hudud oʻrtachasi va trendisiz",

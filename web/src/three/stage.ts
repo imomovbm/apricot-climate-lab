@@ -1,4 +1,5 @@
 import {
+  type Box3,
   Color,
   type Intersection,
   Mesh,
@@ -39,6 +40,14 @@ export interface StageOptions {
   reducedMotion: boolean;
 }
 
+/** Space in CSS pixels kept free around a fitted box (for HTML labels and buttons). */
+export interface FitPadding {
+  left?: number;
+  right?: number;
+  top?: number;
+  bottom?: number;
+}
+
 export interface ScreenPoint {
   x: number;
   y: number;
@@ -67,6 +76,9 @@ export class Stage {
   private readonly home: { position: Vector3; target: Vector3 };
   private readonly observers: { disconnect(): void }[] = [];
   private envTexture: Texture | null = null;
+  private fitBox: Box3 | null = null;
+  private fitPad: FitPadding = {};
+  private userMoved = false;
   private raf = 0;
   private dirty = true;
   private onScreen = true;
@@ -121,6 +133,9 @@ export class Stage {
     if (opts.orbit?.minDistance !== undefined) controls.minDistance = opts.orbit.minDistance;
     if (opts.orbit?.maxDistance !== undefined) controls.maxDistance = opts.orbit.maxDistance;
     controls.addEventListener("change", this.request);
+    controls.addEventListener("start", () => {
+      this.userMoved = true;
+    });
     controls.update();
     this.controls = controls;
     // On touch screens a drag must scroll the page, not turn the scene: rotation is then
@@ -173,9 +188,88 @@ export class Stage {
   }
 
   resetView(): void {
+    this.userMoved = false;
     this.camera.position.copy(this.home.position);
     this.controls.target.copy(this.home.target);
     this.controls.update();
+    this.request();
+  }
+
+  /**
+   * Frames a box: the camera keeps its viewing direction and moves just far enough for the
+   * whole box to fit inside the canvas minus `pad` pixels, re-fitted on every resize. Asymmetric
+   * padding shifts the view (labels on the left get room without shrinking the scene more).
+   */
+  fit(box: Box3, pad: FitPadding = {}): void {
+    this.fitBox = box.clone();
+    this.fitPad = pad;
+    this.applyFit();
+  }
+
+  private applyFit(): void {
+    const box = this.fitBox;
+    if (!box || this.width < 2 || this.height < 2) return;
+    const W = this.width;
+    const H = this.height;
+    const { left = 12, right = 12, top = 12, bottom = 12 } = this.fitPad;
+    const x0 = Math.min(left, W * 0.45);
+    const x1 = W - Math.min(right, W * 0.45);
+    const y0 = Math.min(top, H * 0.45);
+    const y1 = H - Math.min(bottom, H * 0.45);
+
+    const target = box.getCenter(new Vector3());
+    const dir = this.home.position.clone().sub(this.home.target).normalize();
+    const corners: Vector3[] = [];
+    for (const x of [box.min.x, box.max.x])
+      for (const y of [box.min.y, box.max.y])
+        for (const z of [box.min.z, box.max.z]) corners.push(new Vector3(x, y, z));
+    // Measure with a centred projection; the view offset then moves the result into place.
+    const cam = this.camera.clone();
+    cam.clearViewOffset();
+    const p = new Vector3();
+    const rect = { x0: 0, x1: 0, y0: 0, y1: 0 };
+    const measure = (d: number): boolean => {
+      cam.position.copy(target).addScaledVector(dir, d);
+      cam.lookAt(target);
+      cam.updateMatrixWorld();
+      rect.x0 = rect.y0 = Infinity;
+      rect.x1 = rect.y1 = -Infinity;
+      for (const c of corners) {
+        p.copy(c).applyMatrix4(cam.matrixWorldInverse);
+        // Only "behind the camera" fails; a far-plane test would break the bisection below.
+        if (p.z > -cam.near) return false;
+        p.applyMatrix4(cam.projectionMatrix);
+        const px = ((p.x + 1) / 2) * W;
+        const py = ((1 - p.y) / 2) * H;
+        rect.x0 = Math.min(rect.x0, px);
+        rect.x1 = Math.max(rect.x1, px);
+        rect.y0 = Math.min(rect.y0, py);
+        rect.y1 = Math.max(rect.y1, py);
+      }
+      return rect.x1 - rect.x0 <= x1 - x0 && rect.y1 - rect.y0 <= y1 - y0;
+    };
+    let lo = 0.2;
+    let hi = this.camera.far * 0.6;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (measure(mid)) hi = mid;
+      else lo = mid;
+    }
+    measure(hi);
+    // Shift the picture so the box's projected rectangle sits in the middle of the free area.
+    const cx = (rect.x0 + rect.x1) / 2;
+    const cy = (rect.y0 + rect.y1) / 2;
+    this.camera.setViewOffset(W, H, cx - (x0 + x1) / 2, cy - (y0 + y1) / 2, W, H);
+
+    this.home.position.copy(target).addScaledVector(dir, hi);
+    this.home.target.copy(target);
+    this.controls.minDistance = 0;
+    this.controls.maxDistance = Infinity;
+    if (!this.userMoved) {
+      this.camera.position.copy(this.home.position);
+      this.controls.target.copy(target);
+      this.controls.update();
+    }
     this.request();
   }
 
@@ -190,6 +284,7 @@ export class Stage {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.applyFit();
     this.request();
   }
 

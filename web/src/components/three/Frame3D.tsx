@@ -12,6 +12,7 @@ export function Frame3D({
   canvasRef,
   ariaLabel,
   height,
+  maxVw,
   overlay,
   rotating,
   onRotate,
@@ -24,6 +25,8 @@ export function Frame3D({
   canvasRef: RefObject<HTMLCanvasElement | null>;
   ariaLabel: string;
   height: number;
+  /** Caps the height at this share of the viewport width, so phones get no empty band. */
+  maxVw?: number;
   overlay?: ReactNode;
   rotating?: boolean;
   onRotate?: () => void;
@@ -45,7 +48,10 @@ export function Frame3D({
     "rounded-md border border-line bg-surface/90 px-2.5 py-1 text-xs font-medium text-ink-2 shadow-card backdrop-blur-sm hover:border-accent hover:text-accent";
   return (
     <div className={className}>
-      <div className="relative w-full overflow-hidden rounded-lg" style={{ height }}>
+      <div
+        className="relative w-full overflow-hidden rounded-lg"
+        style={{ height: maxVw ? `min(${height}px, ${maxVw}vw)` : height }}
+      >
         <canvas
           ref={canvasRef}
           role="img"
@@ -75,7 +81,9 @@ export function Frame3D({
           </div>
         )}
       </div>
-      {hint && state === "ready" && <p className="mt-2 text-xs text-ink-3">{t("three.hint")}</p>}
+      {hint && state === "ready" && (
+        <p className="mt-2 text-xs text-ink-3 pointer-coarse:hidden">{t("three.hint")}</p>
+      )}
     </div>
   );
 }
