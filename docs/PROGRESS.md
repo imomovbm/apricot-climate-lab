@@ -19,6 +19,41 @@ under "Next".
 9. Companion analyses left to Claude: stone fruit by region 2010-2024 and FAOSTAT national
    1992-2024, ADR 0010.
 
+## Phase 4: Animated methods lab (complete 2026-12-17)
+
+### Done
+- Shared `StepPlayer` (steps, play/pause, scrubber, speeds, keyboard, live captions, static view
+  under reduced motion) and a common method-page layout: plain-language idea, animation, KaTeX
+  maths, assumptions, hyperparameters, strengths and weaknesses for our data, actual results,
+  sources (ADR 0014).
+- Teaching artifacts `results/v1/web/anim_*.json` (`lab/export/animations.py`), computed from the
+  real panel, folds and chosen hyperparameters; two-feature views labelled as illustrations.
+- Nine pages, in the brief's order: cross-validation (LOYO, LORO, forward, random folds, nested
+  tuning), regression, ridge/lasso (penalty path), KNN (neighbour circle, error by K), random
+  forest (bootstrap, tree votes, out-of-bag error), XGBoost (boosting rounds, early stopping at
+  three learning rates), MLP (forward pass, ReLU, error, backpropagation, loss curve; any
+  region-year), permutation test (null distribution built shuffle by shuffle; pending state
+  until the run is exported), SHAP waterfall (random forest, XGBoost, MLP; any region-year).
+- Every animation has a unit-tested state function, including checks that browser-side steps
+  reproduce the pipeline's stored outputs, and an axe check. Web tests: 17 files, 82 tests.
+- Busiest frame under 500 SVG elements (random forest), so SVG throughout.
+
+### Summary
+The method pages show, on the real data, why the climate models do not beat the regional trend:
+the random forest's out-of-bag error (0.031) is above the trend-only error (0.028); at learning
+rate 0.1 XGBoost's validation error is lowest after 18 rounds; and for Bukhara 2021, in the
+illustrative two-feature forest, the trees that never saw that row predict a residual of +0.06
+against an actual -1.05, so only fits that include the row move towards the frost loss.
+
+### Next
+1. Phase 2 long runs (see Phase 2, Next): permutation tests, then `lab.run report`,
+   `docs/REVIEW_NOTES.md`, re-export the app artifacts and check the permutation page with data.
+2. Phase 5: Model comparison page; Climate drivers page; Methods and limitations page generated
+   from the run config and data audit; SVG/PNG/CSV exports and a reproducibility bundle;
+   accessibility pass (Playwright + axe, keyboard, reduced motion; fix the header on 390 px
+   screens); performance pass (lazy-load locales, split the main chunk); Docker; README quick
+   start; `docs/FINAL_REPORT.md`.
+
 ## Phase 3: API and first app pages (complete 2026-12-16)
 
 ### Done
@@ -73,12 +108,17 @@ for shared hosting; the API is optional.
   (smallest q 0.14).
 - Companions: in C1 and C2 a baseline is within one SE of the best model as well.
 
+- Sensitivity analysis (`lab.run sensitivity`, `results/v1/sensitivity.json`): 23 cases. A
+  baseline stays the reference in every case and the one-SE choice is ridge in 17 of them; the
+  best single model reaches skill +0.13 only when 2024 is dropped.
+
 ### Next
-1. Permutation tests (checkpointed; rerun resumes): `lab.run perm loyo_all` (running), then
-   `loro_all`, `loyo_ridge`, `loro_ridge`, `c1_ridge`, `c2_ridge`, `loro_hist`.
-2. `lab.run sensitivity` (queued after the companions), then `lab.run report` for
-   `results/v1/decision.json` and `docs/RESULTS_V1.md`; finish `docs/REVIEW_NOTES.md`;
-   re-export the app artifacts.
+1. Permutation tests (checkpointed; a rerun resumes from `results/v1/permutation_checkpoints`,
+   which is git-ignored): `lab.run perm loyo_all` (running), then `loro_all`, `loyo_ridge`,
+   `loro_ridge`, `c1_ridge`, `c2_ridge`, `loro_hist`. `/tmp/perm_chain.sh` runs them in order
+   and skips finished ones.
+2. `lab.run report` for `results/v1/decision.json` and `docs/RESULTS_V1.md`; finish
+   `docs/REVIEW_NOTES.md`; re-export the app artifacts.
 
 ## Phase 1: Data pipeline, features, panel (complete 2026-12-16)
 
