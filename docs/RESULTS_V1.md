@@ -167,6 +167,7 @@ No sensitivity case changes condition 1 of the decision rule.
 - **C2 national log production (forward chaining)**: 22 test rows; bar = persistence; selected knn with skill -4.086 (95% CI -16.134 to -1.391); best skill -3.279 (xgboost).
 - **C2 national log yield, official years only (LOYO)**: 10 test rows; bar = region_mean_trend; selected ridge with skill -0.096 (95% CI -8.340 to -0.029); best skill 0.045 (xgboost).
 - **C1 ridge permutation**: observed skill -0.066, p = 1.000 (199 permutations).
+- **C2 ridge permutation**: observed skill -4.056, p = 0.745 (999 permutations).
 
 ## Provenance
 
