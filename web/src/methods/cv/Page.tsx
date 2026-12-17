@@ -37,7 +37,7 @@ export function CvPage() {
   const panel = usePanel();
   const ev = useEvaluation();
   const unitName = useShortRegionName(panel.data?.regions);
-  const credits = useCredits(["siat"]);
+  const credits = useCredits(["siat", "copernicus", "open_meteo_aws", "chirps_wfp"]);
 
   if (cv.isPending || panel.isPending || ev.isPending) return <Skeleton lines={4} />;
   if (cv.isError) return <ErrorState error={cv.error} />;

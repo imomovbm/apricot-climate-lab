@@ -29,7 +29,7 @@ export function KnnPage() {
   const panel = usePanel();
   const labels = useLabels();
   const regionName = useRegionName(panel.data?.regions);
-  const credits = useCredits(["siat", "copernicus", "open_meteo_aws"]);
+  const credits = useCredits(["siat", "copernicus", "open_meteo_aws", "chirps_wfp"]);
 
   if (knn.isPending || panel.isPending) return <Skeleton lines={4} />;
   if (knn.isError) return <ErrorState error={knn.error} />;

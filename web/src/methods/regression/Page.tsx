@@ -34,7 +34,7 @@ export function RegressionPage() {
   const panel = usePanel();
   const labels = useLabels();
   const regionName = useRegionName(panel.data?.regions);
-  const credits = useCredits(["siat", "copernicus", "open_meteo_aws"]);
+  const credits = useCredits(["siat", "copernicus", "open_meteo_aws", "chirps_wfp"]);
 
   if (reg.isPending || panel.isPending) return <Skeleton lines={4} />;
   if (reg.isError) return <ErrorState error={reg.error} />;
