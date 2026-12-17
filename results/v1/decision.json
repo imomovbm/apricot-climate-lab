@@ -1,0 +1,18 @@
+{
+ "label": "not_detected",
+ "rule": "selected climate model's LOYO skill > 0 with 95% CI excluding 0, and the max-statistic permutation test significant at alpha under both LOYO and LORO",
+ "alpha": 0.05,
+ "selected_model": "ridge",
+ "selected_skill": -0.0800653503,
+ "selected_skill_ci": [
+  -0.2959203948,
+  0.0124151559
+ ],
+ "condition_skill_ci_excludes_zero": false,
+ "permutation_p_loyo": 0.01,
+ "permutation_p_loro": 0.18,
+ "condition_permutation_loyo": true,
+ "condition_permutation_loro": false,
+ "best_baseline": "region_mean_trend",
+ "baseline_within_1se_of_best": true
+}
