@@ -43,7 +43,7 @@
     "reset": "Reset view",
     "hint": "Drag to turn the view; point at a block to see its value.",
     "loading": "Loading the 3D view",
-    "fallback": "This browser cannot draw 3D graphics (WebGL 2), so the flat version is shown."
+    "fallback": "3D views need hardware graphics (WebGL 2), which this browser does not offer, so the flat version is shown."
   },
   "state": {
     "loading": "Loading",
@@ -262,11 +262,14 @@
     "ruleTitle": "Decision rule",
     "ruleQ": "fixed before the analysis",
     "skill3d": "All schemes in 3D",
+    "skillAll": "Compare all schemes",
     "limitsQ": "read before quoting the results",
     "map3dTitle": "Apricot production by region",
     "map3dQ": "{{year}} harvest, 3D",
+    "map3dQFlat": "{{year}} harvest",
     "map3dAria": "3D map of Uzbekistan's regions. Each region is raised in proportion to its apricot production in {{year}}; the largest is {{region}}, {{value}}. The list beside the map gives every value.",
     "map3dNote": "Height shows production; the colours only tell the regions apart.",
+    "map3dNoteFlat": "Colour shows production: the darker the region, the more it grew.",
     "map3dList": "Production in {{year}}, largest first",
     "map3dUnit": "Unit: {{unit}}"
   },
@@ -322,7 +325,7 @@
     "sampleEmpty": "Empty selection",
     "sampleInsufficient": "Too few observations",
     "threeD": "3D views",
-    "threeDNote": "3D views use three.js and load only on pages that show them. Each has a flat twin that appears when the browser cannot draw WebGL 2, and values are always given as text beside them."
+    "threeDNote": "3D views use three.js and load only on pages that show them. Each has a flat twin that appears when the browser cannot draw WebGL 2 with graphics hardware, and values are always given as text beside them."
   },
   "months": {
     "m1": "January",
@@ -1073,10 +1076,13 @@
     "interval_spans": "The 95% interval of the skill includes zero: under this scheme the model cannot be told apart from {{baseline}}.",
     "pairedLine": "Paired with {{baseline}} fold by fold: difference in mean squared error {{diff}} (95% interval {{lo}} to {{hi}}); better in {{k}} of {{n}} folds; p = {{p}}.",
     "chosenHint": "Pick another model in the list above or click its bars in the 3D chart further down. Every chart on this page follows the selection; the badge marks the model that the pre-registered rule chose.",
+    "chosenHintFlat": "Pick another model in the list above. Every chart on this page follows the selection; the badge marks the model that the pre-registered rule chose.",
     "landscapeTitle": "Skill of every climate model under each validation scheme",
     "landscapeSubtitle": "Bar height: skill against the best baseline of that scheme. Bars below the plane do worse than that baseline. Click a bar to select its model.",
+    "landscapeSubtitleFlat": "Each cell: skill against the best baseline of that scheme. A negative value means the model does worse than that baseline.",
     "landscapeHow1": "Rows are the climate models from simple to complex, columns the validation schemes. The selected model's row stays bright, and the table below the chart gives every value.",
     "landscapeHow2": "Skill below {{limit}} is cut at {{limit}}; the {{cut}} cut bars show a break near their end.",
+    "landscapeHowFlat": "Rows are the climate models from simple to complex, columns the validation schemes. The selected model's row is highlighted.",
     "landscapeAria": "3D bar chart: skill of each climate model under each validation scheme"
   },
   "monthsShort": {

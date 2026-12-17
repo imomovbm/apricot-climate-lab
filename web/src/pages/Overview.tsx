@@ -10,6 +10,7 @@ import { Icon } from "../components/ui/Icon";
 import { ErrorState, Skeleton } from "../components/ui/States";
 import { styleFor } from "../design/tokens";
 import { useArtifact } from "../lib/data";
+import { webglAvailable } from "../three/support";
 import { num, records, usePanel, useRegionName } from "../lib/artifacts";
 import { useCredits } from "../lib/credits";
 import { useLabels } from "../lib/labels";
@@ -262,7 +263,7 @@ function SkillChart({ ev }: { ev: EvaluationArtifact }) {
       }
       actions={
         <Link to="/models" className="text-sm font-semibold text-accent hover:text-accent-hover">
-          {t("overview.skill3d")}
+          {t(webglAvailable() ? "overview.skill3d" : "overview.skillAll")}
         </Link>
       }
     >
@@ -395,7 +396,9 @@ function MapSection() {
   return (
     <Panel
       title={t("overview.map3dTitle")}
-      qualifier={year ? t("overview.map3dQ", { year }) : undefined}
+      qualifier={
+        year ? t(webglAvailable() ? "overview.map3dQ" : "overview.map3dQFlat", { year }) : undefined
+      }
     >
       {panel.error || geo.error ? (
         <ErrorState error={(panel.error ?? geo.error)!} />

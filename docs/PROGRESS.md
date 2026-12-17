@@ -31,8 +31,9 @@ under "Next".
 - 3D views with three.js (separate chunk, 145 kB gzip, only on pages that use it): a decorative
   apricot and a regions map on the Overview, the Data explorer map (3D by default, flat on one
   click), and on Model comparison the errors by region and year (2D stays the default) and a
-  skill landscape with a table toggle. Each has a 2D twin without WebGL 2; the camera fits the
-  canvas, overlapping labels hide, rendering pauses off screen, the wheel scrolls the page.
+  skill landscape with a table toggle. Each has a 2D twin, shown without WebGL 2 or when only a
+  software renderer is available; the camera fits the canvas, overlapping labels hide, rendering
+  pauses off screen, the wheel scrolls the page.
 - New page `/evidence`: what would show the research matters, by claim, with status, priority,
   who holds it and what the project has now; figures from `overview.json`.
 - Style guide: the "could not be loaded" text was the error-state sample; samples are now framed
@@ -41,6 +42,10 @@ under "Next".
   scrolling to it (a frame with no elapsed time ended its animation); striped bar tops at zero
   (z-fighting); chart labels overlapping the value column on phones; raw `{{n}}` placeholders in
   the style guide's sample sentence; two badge colours just under 4.5:1 contrast.
+- First CI run on the pull request: one browser check timed out (the Style guide heading took
+  over 5 s) because headless Chrome drew the 3D scenes on its software renderer and froze the
+  page for up to 1.6 s. Software renderers now get the 2D views (ADR 0018); set
+  `localStorage["acl.webgl"] = "force"` to see the 3D views in such a browser.
 - Checks: 103 web unit tests, 120 browser checks (axe on 19 pages in Uzbek and English, light and
   dark, plus 390 px), size budget including the 3D chunk, lint, format and type checks pass.
 

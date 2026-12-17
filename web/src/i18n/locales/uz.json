@@ -43,7 +43,7 @@
     "reset": "Boshlangʻich koʻrinish",
     "hint": "Koʻrinishni burish uchun sichqoncha bilan torting; qiymatni koʻrish uchun kursorni blok ustiga olib boring.",
     "loading": "3D koʻrinish yuklanmoqda",
-    "fallback": "Bu brauzer 3D grafikani (WebGL 2) chiza olmaydi, shuning uchun tekis koʻrinish koʻrsatilgan."
+    "fallback": "3D koʻrinishlar uchun grafik tezlatgich (WebGL 2) kerak, bu brauzerda u yoʻq, shuning uchun tekis koʻrinish koʻrsatilgan."
   },
   "state": {
     "loading": "Yuklanmoqda",
@@ -262,11 +262,14 @@
     "ruleTitle": "Qaror qoidasi",
     "ruleQ": "tahlildan oldin belgilangan",
     "skill3d": "Barcha sxemalar 3D koʻrinishda",
+    "skillAll": "Barcha sxemalarni solishtirish",
     "limitsQ": "natijalardan iqtibos keltirishdan oldin oʻqing",
     "map3dTitle": "Hududlar boʻyicha oʻrik yetishtirish",
     "map3dQ": "{{year}} yil hosili, 3D",
+    "map3dQFlat": "{{year}} yil hosili",
     "map3dAria": "Oʻzbekiston hududlarining 3D xaritasi. Har bir hudud {{year}} yildagi oʻrik yetishtirish hajmiga mutanosib ravishda koʻtarilgan; eng kattasi {{region}}, {{value}}. Xarita yonidagi roʻyxatda barcha qiymatlar berilgan.",
     "map3dNote": "Balandlik yetishtirish hajmini koʻrsatadi; ranglar faqat hududlarni bir-biridan ajratadi.",
+    "map3dNoteFlat": "Rang yetishtirish hajmini koʻrsatadi: hudud qanchalik toʻq boʻlsa, shuncha koʻp yetishtirilgan.",
     "map3dList": "{{year}} yilda yetishtirish, kattasidan boshlab",
     "map3dUnit": "Oʻlchov birligi: {{unit}}"
   },
@@ -322,7 +325,7 @@
     "sampleEmpty": "Boʻsh tanlov",
     "sampleInsufficient": "Kuzatuvlar juda kam",
     "threeD": "3D koʻrinishlar",
-    "threeDNote": "3D koʻrinishlar three.js kutubxonasidan foydalanadi va faqat ularni koʻrsatadigan sahifalarda yuklanadi. Brauzer WebGL 2 ni chiza olmasa, har birining oʻrnida tekis varianti koʻrinadi, qiymatlar esa doim yonida matn sifatida beriladi."
+    "threeDNote": "3D koʻrinishlar three.js kutubxonasidan foydalanadi va faqat ularni koʻrsatadigan sahifalarda yuklanadi. Brauzer WebGL 2 ni grafik tezlatgich bilan chiza olmasa, har birining oʻrnida tekis varianti koʻrinadi, qiymatlar esa doim yonida matn sifatida beriladi."
   },
   "months": {
     "m1": "yanvar",
@@ -1073,10 +1076,13 @@
     "interval_spans": "Yaxshilanishning 95% oraligʻi nolni oʻz ichiga oladi: bu sxemada modelni {{baseline}} modelidan ajratib boʻlmaydi.",
     "pairedLine": "{{baseline}} bilan qismlar boʻyicha juft solishtirish: oʻrtacha kvadratik xato farqi {{diff}} (95% oraliq {{lo}} dan {{hi}} gacha); {{n}} ta qismdan {{k}} tasida yaxshiroq; p = {{p}}.",
     "chosenHint": "Yuqoridagi roʻyxatdan boshqa modelni tanlang yoki pastroqdagi 3D grafikda uning ustunini bosing. Bu sahifadagi barcha grafiklar tanlovga mos ravishda oʻzgaradi; belgi oldindan belgilangan qoida tanlagan modelni koʻrsatadi.",
+    "chosenHintFlat": "Yuqoridagi roʻyxatdan boshqa modelni tanlang. Bu sahifadagi barcha grafiklar tanlovga mos ravishda oʻzgaradi; belgi oldindan belgilangan qoida tanlagan modelni koʻrsatadi.",
     "landscapeTitle": "Har bir iqlim modelining har bir tekshirish sxemasidagi yaxshilanishi",
     "landscapeSubtitle": "Ustun balandligi: shu sxemadagi eng yaxshi bazaviy modelga nisbatan yaxshilanish. Tekislikdan pastdagi ustunlar bazaviy modeldan yomonroq. Modelni tanlash uchun uning ustunini bosing.",
+    "landscapeSubtitleFlat": "Har bir katakda: shu sxemadagi eng yaxshi bazaviy modelga nisbatan yaxshilanish. Manfiy qiymat model shu bazaviy modeldan yomonroq ekanini bildiradi.",
     "landscapeHow1": "Qatorlar oddiydan murakkabga qarab iqlim modellari, ustunlar tekshirish sxemalari. Tanlangan model qatori yorqin qoladi, barcha qiymatlar esa grafik ostidagi jadvalda berilgan.",
     "landscapeHow2": "{{limit}} dan past yaxshilanish {{limit}} da kesilgan; kesilgan {{cut}} ta ustunning uchiga yaqin joyida uzilish bor.",
+    "landscapeHowFlat": "Qatorlar oddiydan murakkabga qarab iqlim modellari, ustunlar tekshirish sxemalari. Tanlangan model qatori ajratib koʻrsatilgan.",
     "landscapeAria": "3D ustunli grafik: har bir iqlim modelining har bir tekshirish sxemasidagi yaxshilanishi"
   },
   "monthsShort": {

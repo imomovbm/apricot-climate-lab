@@ -23,6 +23,7 @@ import { useArtifact } from "../lib/data";
 import { fixed, isoDate, percent, signed } from "../lib/format";
 import { thresholdOf, useLabels, windowOf } from "../lib/labels";
 import { useTheme } from "../lib/theme";
+import { webglAvailable } from "../three/support";
 import type { Manifest, PanelArtifact, RegionsGeo, Variable } from "../types/artifacts";
 
 const NATIONAL = "uzbekistan";
@@ -270,6 +271,8 @@ function MapCard({
   const [theme] = useTheme();
   const regionName = useRegionName(panel.regions);
   const shortName = useShortRegionName(panel.regions);
+  // Without hardware WebGL the flat map is the only view, so the switch is not offered.
+  const can3d = webglAvailable();
   const v = sel.variable;
   const unit = labels.unit(v.unit);
   const anomaly = v.kind === "anomaly";
@@ -397,24 +400,26 @@ function MapCard({
               })}
             </p>
           )}
-          <p>{t("explorer.map3dHow")}</p>
+          {can3d && <p>{t("explorer.map3dHow")}</p>}
         </>
       }
       actions={
-        <Segmented
-          label={t("compare.drawAs")}
-          value={sel.view}
-          options={[
-            { value: "3d", label: t("explorer.as3d") },
-            { value: "2d", label: t("compare.as2d") },
-          ]}
-          onChange={onView}
-        />
+        can3d ? (
+          <Segmented
+            label={t("compare.drawAs")}
+            value={sel.view}
+            options={[
+              { value: "3d", label: t("explorer.as3d") },
+              { value: "2d", label: t("compare.as2d") },
+            ]}
+            onChange={onView}
+          />
+        ) : undefined
       }
     >
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          {sel.view === "3d" ? (
+          {sel.view === "3d" && can3d ? (
             <>
               <Map3D
                 geo={geo}

@@ -33,8 +33,10 @@ template code, markup, icons or images are copied.
   on the Model comparison page the held-out errors by region and year as bars (the 2D heatmap
   stays the default) and the skill of every model under the three schemes as a bar landscape
   with a table toggle. Rules for every view:
-  - each has a 2D twin that is shown when WebGL 2 is missing or the scene fails, and the values
+  - each has a 2D twin that is shown when WebGL 2 is missing, when only a software renderer is
+    available (SwiftShader, llvmpipe, WARP and the like) or when the scene fails, and the values
     are always available as text, a list or a table; the canvas is an image with a description;
+    where 3D cannot run, the 2D/3D switches are hidden and the texts describe the flat view;
   - the camera fits the content to the canvas at any size, leaving room for the HTML labels and
     the buttons; labels that would overlap are hidden (the tooltip and table still name them);
   - rendering is on demand and pauses off screen; the mouse wheel scrolls the page (no zoom); on
@@ -62,7 +64,13 @@ template code, markup, icons or images are copied.
 
 ## Consequences
 The first visit downloads the same JavaScript as before; a page with a 3D view downloads about
-145 kB gzip more, once, and only when that page opens. Browsers without WebGL 2, and the
-automated tests in jsdom, get the 2D views. Fonts are no longer bundled for text, so the look
-depends on Times New Roman or a metric twin being installed, which is the case on Windows,
-macOS and most Linux desktops. A new 3D view must ship with its 2D twin and pass the same rules.
+145 kB gzip more, once, and only when that page opens. Browsers without WebGL 2, browsers that
+only have a software renderer, and the automated tests in jsdom get the 2D views. Software
+rendering was ruled out after the first CI run on PR #3: in headless Chrome the scenes compiled
+and drew on SwiftShader and blocked the main thread for 1.3 to 1.6 s per page, enough for a page
+heading to miss its 5 s test window on a busy runner; with the 2D views the longest task was
+about 85 ms. To look at the 3D views in such a browser (screenshots, checks), set
+`localStorage["acl.webgl"] = "force"` before the page loads (`web/src/three/support.ts`). Fonts
+are no longer bundled for text, so the look depends on Times New Roman or a metric twin being
+installed, which is the case on Windows, macOS and most Linux desktops. A new 3D view must ship
+with its 2D twin and pass the same rules.

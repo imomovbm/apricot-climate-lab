@@ -20,6 +20,7 @@ import { useCredits } from "../lib/credits";
 import { useArtifact } from "../lib/data";
 import { fixed, pValue, signed } from "../lib/format";
 import { useTheme } from "../lib/theme";
+import { webglAvailable } from "../three/support";
 import type { Evaluation, EvaluationArtifact, PanelArtifact } from "../types/artifacts";
 import {
   allModels,
@@ -485,6 +486,7 @@ function ErrorMap({
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const [theme] = useTheme();
+  const can3d = webglAvailable();
   const { s } = c;
   const model = t(`models.${c.model}`);
   const baseline = t(`models.${s.best_baseline}`);
@@ -543,7 +545,7 @@ function ErrorMap({
         <>
           <p>{t("compare.heatHow1")}</p>
           <p>{t("compare.heatHow2", { baseline })}</p>
-          <p>{t("compare.heat3dHow")}</p>
+          {can3d && <p>{t("compare.heat3dHow")}</p>}
         </>
       }
     >
@@ -557,17 +559,19 @@ function ErrorMap({
           ]}
           onChange={(v) => set({ e: v === "error" ? null : v })}
         />
-        <Segmented
-          label={t("compare.drawAs")}
-          value={c.errMode}
-          options={[
-            { value: "2d", label: t("compare.as2d") },
-            { value: "3d", label: t("compare.as3d") },
-          ]}
-          onChange={(v) => set({ d: v === "2d" ? null : v })}
-        />
+        {can3d && (
+          <Segmented
+            label={t("compare.drawAs")}
+            value={c.errMode}
+            options={[
+              { value: "2d", label: t("compare.as2d") },
+              { value: "3d", label: t("compare.as3d") },
+            ]}
+            onChange={(v) => set({ d: v === "2d" ? null : v })}
+          />
+        )}
       </div>
-      {c.errMode === "3d" ? (
+      {c.errMode === "3d" && can3d ? (
         <Bars3D
           key={`${c.scheme}-${units.length}x${years.length}`}
           rows={units.map((u) => ({ key: u, label: shortName(u) }))}
@@ -706,13 +710,18 @@ function ModelSummary({ c }: { c: Choice }) {
             })}
           </p>
         )}
-        <p className="text-xs text-ink-3">{t("compare.chosenHint")}</p>
+        <p className="text-xs text-ink-3">
+          {t(webglAvailable() ? "compare.chosenHint" : "compare.chosenHintFlat")}
+        </p>
       </div>
     </section>
   );
 }
 
-/** Skill of every climate model under the three schemes as 3D bars; click a bar to choose. */
+/**
+ * Skill of every climate model under the three schemes as 3D bars; click a bar to choose.
+ * Without 3D the table is the view, with texts that describe the table.
+ */
 function SkillLandscape({
   ev,
   c,
@@ -727,6 +736,7 @@ function SkillLandscape({
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const grid = useMemo(() => skillGrid(ev), [ev]);
+  const can3d = webglAvailable();
   const domain: [number, number] = [-1, 0.25];
   const fmt = (v: number) => fixed(v, lang, 2);
   const cut = grid.cells.flat().filter((x) => x.value !== null && x.value < domain[0]).length;
@@ -773,7 +783,7 @@ function SkillLandscape({
   return (
     <ChartCard
       title={title}
-      subtitle={t("compare.landscapeSubtitle")}
+      subtitle={t(can3d ? "compare.landscapeSubtitle" : "compare.landscapeSubtitleFlat")}
       footnote={footnote}
       download={{
         name: "skill-by-scheme",
@@ -788,10 +798,14 @@ function SkillLandscape({
         ),
       }}
       howToRead={
-        <>
-          <p>{t("compare.landscapeHow1")}</p>
-          <p>{t("compare.landscapeHow2", { cut, limit: fmt(domain[0]) })}</p>
-        </>
+        can3d ? (
+          <>
+            <p>{t("compare.landscapeHow1")}</p>
+            <p>{t("compare.landscapeHow2", { cut, limit: fmt(domain[0]) })}</p>
+          </>
+        ) : (
+          <p>{t("compare.landscapeHowFlat")}</p>
+        )
       }
     >
       <Bars3D
@@ -826,7 +840,7 @@ function SkillLandscape({
         height={480}
         fallback={table}
       />
-      <TableToggle>{table}</TableToggle>
+      {can3d && <TableToggle>{table}</TableToggle>}
     </ChartCard>
   );
 }

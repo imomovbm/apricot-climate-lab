@@ -18,6 +18,7 @@ export function Frame3D({
   onRotate,
   onReset,
   hint = true,
+  note = true,
   fallback,
   className = "",
 }: {
@@ -32,6 +33,8 @@ export function Frame3D({
   onRotate?: () => void;
   onReset?: () => void;
   hint?: boolean;
+  /** Say above the 2D twin why it replaces the 3D view (off for decoration). */
+  note?: boolean;
   fallback: ReactNode;
   className?: string;
 }) {
@@ -39,7 +42,7 @@ export function Frame3D({
   if (state === "unsupported" || state === "failed") {
     return (
       <div className={className}>
-        <p className="mb-3 text-xs text-ink-3">{t("three.fallback")}</p>
+        {note && <p className="mb-3 text-xs text-ink-3">{t("three.fallback")}</p>}
         {fallback}
       </div>
     );

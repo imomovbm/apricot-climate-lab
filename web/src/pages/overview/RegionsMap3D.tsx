@@ -6,6 +6,7 @@ import { Map3D } from "../../components/three/Map3D";
 import { regionColors } from "../../design/tokens";
 import { num, records, useRegionName, useShortRegionName } from "../../lib/artifacts";
 import { fixed } from "../../lib/format";
+import { webglAvailable } from "../../three/support";
 import type { PanelArtifact, RegionsGeo } from "../../types/artifacts";
 
 /** Production by region in one harvest year, ranked (largest first), from the panel. */
@@ -40,6 +41,8 @@ export function RegionsMap3D({ panel, geo }: { panel: PanelArtifact; geo: Region
   const fmt = (v: number | null | undefined) =>
     v === null || v === undefined ? t("explorer.missing") : `${fixed(v, lang, 1)} ${unit}`;
   const top = ranked[0];
+  // Without 3D the 2D twin colours regions by production, so the list's swatches follow it.
+  const flat = !webglAvailable();
   const aria = t("overview.map3dAria", {
     year,
     region: top ? name(top.key) : "",
@@ -75,7 +78,9 @@ export function RegionsMap3D({ panel, geo }: { panel: PanelArtifact; geo: Region
             />
           }
         />
-        <p className="mt-1 text-xs text-ink-3">{t("overview.map3dNote")}</p>
+        <p className="mt-1 text-xs text-ink-3">
+          {t(flat ? "overview.map3dNoteFlat" : "overview.map3dNote")}
+        </p>
       </div>
       <div className="xl:col-span-4">
         <h3 className="mb-2 text-sm font-semibold text-ink-2">
@@ -91,7 +96,13 @@ export function RegionsMap3D({ panel, geo }: { panel: PanelArtifact; geo: Region
               <span
                 aria-hidden="true"
                 className="h-3 w-3 rounded-sm"
-                style={{ background: regionColors[r.key] ?? "var(--missing)" }}
+                style={{
+                  background: flat
+                    ? r.value === null
+                      ? "var(--missing)"
+                      : seq(r.value)
+                    : (regionColors[r.key] ?? "var(--missing)"),
+                }}
               />
               <span className="min-w-0 truncate text-ink-1">{name(r.key)}</span>
               <span className="text-right text-ink-2 tabular">
