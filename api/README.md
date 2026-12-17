@@ -32,3 +32,7 @@ and `Content-Security-Policy: default-src 'none'`.
 | `ACL_RESULTS_DIR` | `results/v1/web` |
 | `ACL_ALLOWED_ORIGINS` | empty (same origin only) |
 | `ACL_WEB_DIST` | unset (app not served) |
+| `ACL_FEATURE_SCENARIOS` | off: `/api/v1/scenario` does not exist (on: it answers 501, planned module) |
+| `ACL_FEATURE_ASSISTANT` | off: `/api/v1/assistant` does not exist (on: it answers 501; code in `assistant/`) |
+
+The planned modules and their boundaries are described in ADR 0015.

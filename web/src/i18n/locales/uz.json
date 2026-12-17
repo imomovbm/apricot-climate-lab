@@ -16,7 +16,10 @@
     "export": "Eksport",
     "styleguide": "Uslub qoʻllanmasi",
     "groupAnalysis": "Tahlil",
-    "groupReference": "Maʼlumotnoma"
+    "groupReference": "Maʼlumotnoma",
+    "groupPlanned": "Rejada",
+    "scenarios": "Ssenariylar",
+    "assistant": "Yordamchi"
   },
   "settings": {
     "language": "Til",
@@ -1307,5 +1310,16 @@
     "size": "{{n}} KiB",
     "rows": "Qatorlar soni: {{n}}",
     "provenanceLink": "Dastur versiyalari va hisob maʼlumotlari"
+  },
+  "planned": {
+    "scenarios": {
+      "title": "Ssenariylar",
+      "body": "Rejalashtirilgan modul: iliqroq bahor yoki kamroq yogʻin kabi iqlim ssenariylarida ishlab chiqarish. Ssenariy natijalari oʻz noaniqligini koʻrsatadi, kiritilgan qiymatlar oʻqitishda koʻrilgan oraliqdan chiqsa ogohlantiradi va prognoz emas, izlanish natijasi deb belgilanadi."
+    },
+    "assistant": {
+      "title": "Tavsiyalar yordamchisi",
+      "body": "Rejalashtirilgan modul: iqtibos keltirish mumkin boʻlgan agronomik manbalarning tanlangan kutubxonasi asosida oʻrik yetishtirish haqidagi javoblar; har bir javobda manba koʻrsatiladi, manbasiz maslahat berilmaydi."
+    },
+    "flagNote": "Hali qurilmagan. Bu sahifa faqat ushbu yigʻishda uning funksiya bayrogʻi yoqilgani uchun koʻrinadi; u hech narsa hisoblamaydi."
   }
 }

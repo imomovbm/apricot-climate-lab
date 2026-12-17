@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router";
 import { Layout } from "../components/layout/Layout";
 import { NotFound } from "../pages/NotFound";
+import { FLAGS } from "./flags";
 
 /** Pages are split into chunks so the first load stays small. */
 export const router = createBrowserRouter(
@@ -50,6 +51,23 @@ export const router = createBrowserRouter(
           path: "styleguide",
           lazy: async () => ({ Component: (await import("../pages/Styleguide")).Styleguide }),
         },
+        // Planned modules (brief section 11): routes exist only when their flag is on.
+        ...(FLAGS.scenarios
+          ? [
+              {
+                path: "scenarios",
+                lazy: async () => ({ Component: (await import("../pages/Planned")).Scenarios }),
+              },
+            ]
+          : []),
+        ...(FLAGS.assistant
+          ? [
+              {
+                path: "assistant",
+                lazy: async () => ({ Component: (await import("../pages/Planned")).Assistant }),
+              },
+            ]
+          : []),
         { path: "*", element: <NotFound /> },
       ],
     },

@@ -1,6 +1,10 @@
+import { FLAGS, type Flag, type Flags } from "./flags";
+
 export interface NavItem {
   to: string;
   label: string;
+  /** Shown only when this feature flag is on (planned modules). */
+  flag?: Flag;
 }
 
 export interface NavGroup {
@@ -9,7 +13,7 @@ export interface NavGroup {
 }
 
 /** Pages appear here only once they are built (no placeholders in shipped views). */
-export const NAV_GROUPS: NavGroup[] = [
+const GROUPS: NavGroup[] = [
   {
     label: "nav.groupAnalysis",
     items: [
@@ -29,4 +33,21 @@ export const NAV_GROUPS: NavGroup[] = [
       { to: "/styleguide", label: "nav.styleguide" },
     ],
   },
+  {
+    label: "nav.groupPlanned",
+    items: [
+      { to: "/scenarios", label: "nav.scenarios", flag: "scenarios" },
+      { to: "/assistant", label: "nav.assistant", flag: "assistant" },
+    ],
+  },
 ];
+
+/** Navigation for the given flags: flagged items drop out, and so do groups left empty. */
+export function navGroups(flags: Flags = FLAGS): NavGroup[] {
+  return GROUPS.map((g) => ({
+    ...g,
+    items: g.items.filter((i) => !i.flag || flags[i.flag]),
+  })).filter((g) => g.items.length > 0);
+}
+
+export const NAV_GROUPS: NavGroup[] = navGroups();

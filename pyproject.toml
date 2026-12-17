@@ -44,7 +44,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["lab", "api"]
+packages = ["lab", "api", "assistant"]
 
 [tool.ruff]
 line-length = 100

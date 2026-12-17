@@ -19,9 +19,9 @@ jobs:
       - name: Install (locked)
         run: uv sync --locked
       - name: Lint
-        run: uv run ruff check lab api tests web/scripts
+        run: uv run ruff check lab api assistant tests web/scripts
       - name: Format check
-        run: uv run ruff format --check lab api tests web/scripts
+        run: uv run ruff format --check lab api assistant tests web/scripts
       - name: Result artifacts match their JSON schemas
         run: uv run pytest tests/test_export.py
       - name: Tests (raw-data tests skip when data is absent)

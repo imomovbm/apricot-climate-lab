@@ -16,7 +16,10 @@
     "export": "Export",
     "styleguide": "Style guide",
     "groupAnalysis": "Analysis",
-    "groupReference": "Reference"
+    "groupReference": "Reference",
+    "groupPlanned": "Planned",
+    "scenarios": "Scenarios",
+    "assistant": "Assistant"
   },
   "settings": {
     "language": "Language",
@@ -1307,5 +1310,16 @@
     "size": "{{n}} KiB",
     "rows": "Rows: {{n}}",
     "provenanceLink": "Software versions and run provenance"
+  },
+  "planned": {
+    "scenarios": {
+      "title": "Scenarios",
+      "body": "Planned module: production under climate scenarios such as warmer springs or less rain. Scenario results will show their uncertainty, warn when inputs leave the range seen in training, and be labelled exploratory, not a forecast."
+    },
+    "assistant": {
+      "title": "Recommendations assistant",
+      "body": "Planned module: answers about apricot growing drawn from a curated library of citable agronomic sources, with a citation on every answer and no uncited advice."
+    },
+    "flagNote": "Not built yet. This page is visible only because its feature flag is on in this build; it computes nothing."
   }
 }

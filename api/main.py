@@ -9,6 +9,7 @@ Settings (environment variables):
     ACL_RESULTS_DIR      artifact folder (default: results/v1/web in the repository)
     ACL_ALLOWED_ORIGINS  comma-separated origins allowed by CORS (default: none, same origin)
     ACL_WEB_DIST         built web app to serve at / (default: not served)
+    ACL_FEATURE_*        planned modules, off by default (see api/flags.py)
 """
 
 from __future__ import annotations
@@ -30,6 +31,7 @@ from pydantic import BaseModel, ConfigDict
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.types import Scope
 
+from api import flags
 from lab.export import schemas as sch
 from lab.paths import ROOT
 
@@ -229,6 +231,16 @@ def create_app() -> FastAPI:
             points=sorted(points, key=lambda p: p.year),
         )
         return _derived(request, model, a)
+
+    # Planned modules (brief section 11): mounted only when their flag is on.
+    if flags.enabled("scenarios"):
+        from api import scenario
+
+        app.include_router(scenario.router)
+    if flags.enabled("assistant"):
+        import assistant
+
+        app.include_router(assistant.router)
 
     dist = os.environ.get("ACL_WEB_DIST")
     if dist:
