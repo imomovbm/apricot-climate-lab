@@ -1,6 +1,6 @@
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import { useTranslation } from "react-i18next";
-import { LANGUAGES } from "../../i18n";
+import { LANGUAGES, type LanguageCode, setLanguage } from "../../i18n";
 
 export function LanguageSwitch() {
   const { t, i18n } = useTranslation();
@@ -8,7 +8,7 @@ export function LanguageSwitch() {
     <ToggleGroup.Root
       type="single"
       value={i18n.language}
-      onValueChange={(v) => v && void i18n.changeLanguage(v)}
+      onValueChange={(v) => v && void setLanguage(v as LanguageCode)}
       aria-label={t("settings.language")}
       className="flex rounded-md border border-line-strong p-0.5"
     >

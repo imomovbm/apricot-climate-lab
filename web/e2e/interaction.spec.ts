@@ -21,9 +21,12 @@ test("the navigation works from the keyboard", async ({ page }) => {
 
 test("language and theme switch from the keyboard", async ({ page }) => {
   await open(page, "/");
+  const english = await page.locator("h1").textContent();
   await page.getByRole("radio", { name: "O\u02bbzbekcha" }).focus();
   await page.keyboard.press("Space");
   await expect(page.locator("html")).toHaveAttribute("lang", "uz");
+  // The Uzbek strings are a separate file fetched on demand; the page must switch with them.
+  await expect(page.locator("h1")).not.toHaveText(english ?? "");
   await page.getByRole("radio", { name: "Qorong\u02bbi" }).focus();
   await page.keyboard.press("Space");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");

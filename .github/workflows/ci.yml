@@ -67,6 +67,8 @@ jobs:
         run: npm test
       - name: Build (copies results/v1/web into the app)
         run: npm run build
+      - name: Size budget (first-load JavaScript and CSS, locale and page chunks)
+        run: npm run size
       - name: Browser for the end-to-end checks
         run: npx playwright install --with-deps chromium
       - name: End-to-end, accessibility (axe), keyboard, reduced-motion and phone-width checks

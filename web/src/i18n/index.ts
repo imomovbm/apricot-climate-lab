@@ -1,8 +1,5 @@
-import i18n from "i18next";
+import i18n, { type BackendModule, type ResourceKey } from "i18next";
 import { initReactI18next } from "react-i18next";
-import en from "./locales/en.json";
-import ru from "./locales/ru.json";
-import uz from "./locales/uz.json";
 
 /** Uzbek (Latin) is the default; Russian is scaffolded and hidden until translated. */
 export const LANGUAGES = [
@@ -15,6 +12,32 @@ export type LanguageCode = (typeof LANGUAGES)[number]["code"];
 
 const STORAGE_KEY = "acl.lang";
 
+/**
+ * Each locale is its own chunk, fetched the first time it is needed, so a visitor downloads
+ * one language instead of all of them (about 100 kB of strings each).
+ */
+const LOCALES: Record<LanguageCode, () => Promise<{ default: ResourceKey }>> = {
+  uz: () => import("./locales/uz.json"),
+  en: () => import("./locales/en.json"),
+  ru: () => import("./locales/ru.json"),
+};
+
+const localeChunks: BackendModule = {
+  type: "backend",
+  init: () => undefined,
+  read(language, _namespace, callback) {
+    const load = LOCALES[language as LanguageCode] as (typeof LOCALES)[LanguageCode] | undefined;
+    if (!load) {
+      callback(new Error(`Unknown language "${language}"`), false);
+      return;
+    }
+    load().then(
+      (module) => callback(null, module.default),
+      (error: unknown) => callback(error instanceof Error ? error : String(error), false),
+    );
+  },
+};
+
 function initialLanguage(): LanguageCode {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -25,13 +48,19 @@ function initialLanguage(): LanguageCode {
   return "uz";
 }
 
-void i18n.use(initReactI18next).init({
-  resources: { uz: { translation: uz }, en: { translation: en }, ru: { translation: ru } },
-  lng: initialLanguage(),
-  fallbackLng: "en",
-  interpolation: { escapeValue: false },
-  returnNull: false,
-});
+/** Resolves once the first language has loaded; render the app after it. */
+export const i18nReady = i18n
+  .use(localeChunks)
+  .use(initReactI18next)
+  .init({
+    lng: initialLanguage(),
+    supportedLngs: LANGUAGES.map((l) => l.code),
+    // Uzbek and English carry every key (locales.test.ts), so only the partial Russian
+    // file falls back, and an Uzbek visitor never downloads the English strings.
+    fallbackLng: { ru: ["en"], default: [] },
+    interpolation: { escapeValue: false },
+    returnNull: false,
+  });
 
 i18n.on("languageChanged", (lng) => {
   document.documentElement.lang = lng;
@@ -41,7 +70,16 @@ i18n.on("languageChanged", (lng) => {
     // ignore
   }
 });
-document.documentElement.lang = i18n.language;
+document.documentElement.lang = initialLanguage();
+
+/**
+ * Switches language once its strings have arrived. If the download fails the page stays
+ * in the current language instead of showing raw keys.
+ */
+export async function setLanguage(code: LanguageCode): Promise<void> {
+  await i18n.loadLanguages(code);
+  if (i18n.hasResourceBundle(code, "translation")) await i18n.changeLanguage(code);
+}
 
 export function localeOf(code: string): string {
   return LANGUAGES.find((l) => l.code === code)?.locale ?? "en-GB";
