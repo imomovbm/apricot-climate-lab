@@ -49,7 +49,7 @@ npm run preview        # serve that build on http://localhost:4173 with the prod
 ```
 
 Shared hosting: upload everything in `web/dist/`, the hidden `.htaccess` included.
-[`docs/DEPLOY.md`](docs/DEPLOY.md) covers Docker, an own server and shared hosting.
+[`docs/DEPLOY.md`](docs/DEPLOY.md) covers Docker, an own server, shared hosting and GitHub Pages.
 
 ### 4. The API without Docker (optional)
 

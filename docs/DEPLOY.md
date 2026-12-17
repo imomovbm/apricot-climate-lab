@@ -1,13 +1,14 @@
 # Deploying the app
 
 The app is a static site built from the committed result artifacts (ADR 0008). The API is
-optional. Three ways to put it online, all with the same security headers (ADR 0017):
+optional. Four ways to put it online; the first three send the same security headers (ADR 0017):
 
 | Option | What runs | Use when |
 | --- | --- | --- |
 | Docker (`compose.yaml`) | nginx with the app, plus the API behind `/api/` | you have a server or VPS with Docker |
 | Own server without Docker | any web server with `web/dist/`, optionally `uvicorn` | you already run nginx or Apache |
 | Shared hosting | the files of `web/dist/` only | your host serves files and PHP but no Python |
+| GitHub Pages | the files of `web/dist/`, built and published by `.github/workflows/pages.yml` | a free public preview, e.g. for colleagues |
 
 Before a commercial launch, get written confirmation from the Statistics Agency that SIAT data may
 be reused commercially (ADR 0007). Attributions stay in the footer and on the Methods page.
@@ -64,6 +65,32 @@ docker compose down
    (PowerShell: `$env:VITE_BASE="/lab/"; npm run build`) and upload into that folder.
 5. Check it: `deploy/smoke-test.sh https://example.org --static-only` (Git Bash or WSL on
    Windows).
+
+## GitHub Pages
+
+The `pages` workflow builds the site and publishes it on every push to `main` (and on demand
+from the Actions tab). The address is `https://imomovbm.github.io/apricot-climate-lab/`.
+
+1. Pages is free for public repositories; a private one needs a paid plan. Making the repository
+   public shows all code, docs and committed result data (SIAT, FAOSTAT figures included) to
+   anyone. Public does not mean open licence: without a LICENSE file, reuse is not permitted.
+2. Settings > Pages > Build and deployment > Source: **GitHub Actions**. Leave it on that; the
+   workflow does the rest.
+3. Push to `main` or run the workflow by hand. Its summary shows the live address.
+
+How it differs from the other hosts:
+
+- The workflow reads the site path from Pages (`/apricot-climate-lab/`, or `/` on a custom
+  domain) and builds with it as `VITE_BASE`.
+- Pages sends no custom headers. The build puts the Content-Security-Policy and Referrer-Policy
+  into the page as meta tags instead (`VITE_META_CSP=1`). `frame-ancestors`, `X-Frame-Options`,
+  `nosniff`, COOP and Permissions-Policy cannot be set that way, so the site can be framed by
+  other pages; it has no forms or accounts, so that exposes nothing.
+- Client-side routes such as `/data` have no file on Pages, so the workflow copies the app shell
+  to `404.html`. Deep links open the right page, but the server answers them with status 404
+  (invisible to visitors, visible to crawlers and in the browser console).
+- No API: the app reads the artifact files directly, as on shared hosting.
+- The smoke test does not apply; it checks headers that Pages cannot send.
 
 ## What the smoke test checks
 

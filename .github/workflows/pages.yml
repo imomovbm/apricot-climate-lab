@@ -1,0 +1,63 @@
+name: pages
+
+# Publishes the static site (web/dist) to GitHub Pages, e.g.
+# https://imomovbm.github.io/apricot-climate-lab/. Needs a public repository (or a paid plan)
+# and Settings > Pages > Source set to "GitHub Actions". See docs/DEPLOY.md.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer push waits instead of cancelling a deploy halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Pages settings (site path)
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Install (locked)
+        run: npm ci
+      - name: Build for the Pages sub-path (copies results/v1/web into the app)
+        env:
+          # "/apricot-climate-lab" on github.io, "" on a custom domain.
+          VITE_BASE: ${{ steps.pages.outputs.base_path }}/
+          # Pages sends no custom headers, so the policy goes into the page itself.
+          VITE_META_CSP: "1"
+        run: npm run build
+      - name: Open deep links such as /data in the app (Pages serves 404.html for them)
+        run: cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          # Dotfiles (the shared-hosting .htaccess) are left out by default.
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
