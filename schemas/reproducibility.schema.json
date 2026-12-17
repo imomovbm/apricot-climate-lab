@@ -1,0 +1,223 @@
+{
+  "$defs": {
+    "ConfigFile": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "sha256",
+        "text"
+      ],
+      "title": "ConfigFile",
+      "type": "object"
+    },
+    "HashedFile": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "sha256"
+      ],
+      "title": "HashedFile",
+      "type": "object"
+    },
+    "RawFile": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "bytes": {
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "retrieved_at_utc": {
+          "title": "Retrieved At Utc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "url",
+        "sha256",
+        "bytes",
+        "retrieved_at_utc"
+      ],
+      "title": "RawFile",
+      "type": "object"
+    },
+    "ResultFile": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "git_sha": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Git Sha"
+        },
+        "created_utc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Created Utc"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Seed"
+        }
+      },
+      "required": [
+        "file",
+        "sha256",
+        "git_sha",
+        "created_utc",
+        "seed"
+      ],
+      "title": "ResultFile",
+      "type": "object"
+    },
+    "RunProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Versions",
+          "type": "object"
+        },
+        "config_sha256": {
+          "title": "Config Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "seed",
+        "versions",
+        "config_sha256"
+      ],
+      "title": "RunProvenance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "plan_version": {
+      "title": "Plan Version",
+      "type": "string"
+    },
+    "config": {
+      "items": {
+        "$ref": "#/$defs/ConfigFile"
+      },
+      "title": "Config",
+      "type": "array"
+    },
+    "raw_data": {
+      "items": {
+        "$ref": "#/$defs/RawFile"
+      },
+      "title": "Raw Data",
+      "type": "array"
+    },
+    "processed": {
+      "items": {
+        "$ref": "#/$defs/HashedFile"
+      },
+      "title": "Processed",
+      "type": "array"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/ResultFile"
+      },
+      "title": "Results",
+      "type": "array"
+    },
+    "provenance": {
+      "$ref": "#/$defs/RunProvenance"
+    },
+    "commands": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Commands",
+      "type": "array"
+    }
+  },
+  "required": [
+    "plan_version",
+    "config",
+    "raw_data",
+    "processed",
+    "results",
+    "provenance",
+    "commands"
+  ],
+  "title": "Reproducibility",
+  "type": "object"
+}
