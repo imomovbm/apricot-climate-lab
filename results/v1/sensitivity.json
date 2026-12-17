@@ -1,0 +1,3384 @@
+{
+ "provenance": {
+  "created_utc": "2026-12-16T22:55:36+00:00",
+  "config_sha256": "bdce4b86d4d068de0b995c61cd88284419162241cab2346e89ecb2a6f45aad3b",
+  "panel_sha256": "61810263201ac829a304ff5e74eeede41b1ad23f8850435eac19202b616d7488",
+  "git": {
+   "sha": "8e8cf3f24dc49ab4117ae5de567b12c283dac140",
+   "dirty": false
+  },
+  "seed": 20261216,
+  "versions": {
+   "python": "3.13.18",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.10.0",
+   "xgboost": "3.4.1",
+   "statsmodels": "0.15.0",
+   "shap": "0.54.1",
+   "pyarrow": "26.0.1"
+  }
+ },
+ "scheme": "loyo",
+ "cases": [
+  {
+   "id": "S01",
+   "label": "drop Tashkent city and Karakalpakstan",
+   "n_rows": 96,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.0643099835,
+   "selected_skill_ci": [
+    -0.3454319527,
+    0.0108801176
+   ],
+   "max_skill": -0.0223878126,
+   "max_skill_model": "lasso",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0609858678,
+     "skill": -0.1755758815,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0518774404,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0735009024,
+     "skill": -0.4168182124,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0703975562,
+     "skill": -0.3569974854,
+     "skill_ci": [
+      -1.7874039752,
+      0.1555106288
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0552136778,
+     "skill": -0.0643099835,
+     "skill_ci": [
+      -0.3454319527,
+      0.0108801176
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0530388629,
+     "skill": -0.0223878126,
+     "skill_ci": [
+      -0.2710307305,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0534863589,
+     "skill": -0.0310138363,
+     "skill_ci": [
+      -0.283771282,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0810658549,
+     "skill": -0.562641762,
+     "skill_ci": [
+      -1.7857969236,
+      -0.1614658047
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.055503898,
+     "skill": -0.0699043272,
+     "skill_ci": [
+      -0.3793588749,
+      0.0792652103
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0533438365,
+     "skill": -0.028266545,
+     "skill_ci": [
+      -0.2541198474,
+      0.0371497572
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0554632032,
+     "skill": -0.069119886,
+     "skill_ci": [
+      -0.4119000695,
+      0.0380694105
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0531235304,
+     "skill": -0.0240198814,
+     "skill_ci": [
+      -0.2811401579,
+      0.0232024305
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.1162083693,
+     "skill": -1.2400559528,
+     "skill_ci": [
+      -3.530637464,
+      -0.4391004715
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2017",
+   "label": "drop 2017",
+   "n_rows": 98,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.0013840686,
+   "selected_skill_ci": [
+    -0.2646080164,
+    0.0660429883
+   ],
+   "max_skill": 0.1087168195,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0548682999,
+     "skill": -0.1774230632,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0466003271,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0634713448,
+     "skill": -0.3620364653,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0792256728,
+     "skill": -0.7001098003,
+     "skill_ci": [
+      -1.7486462459,
+      -0.153593342
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0466648251,
+     "skill": -0.0013840686,
+     "skill_ci": [
+      -0.2646080164,
+      0.0660429883
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0477584019,
+     "skill": -0.0248512165,
+     "skill_ci": [
+      -0.2841960177,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0484190472,
+     "skill": -0.0390280548,
+     "skill_ci": [
+      -0.2956277401,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.093478388,
+     "skill": -1.0059599122,
+     "skill_ci": [
+      -2.1837469839,
+      -0.5512590363
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0469239285,
+     "skill": -0.0069441884,
+     "skill_ci": [
+      -0.3793230966,
+      0.0961415064
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0415340877,
+     "skill": 0.1087168195,
+     "skill_ci": [
+      -0.1414831393,
+      0.1858329278
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0458860908,
+     "skill": 0.0153268512,
+     "skill_ci": [
+      -0.245765929,
+      0.114172152
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0475776722,
+     "skill": -0.0209729242,
+     "skill_ci": [
+      -0.2417999026,
+      0.0688138039
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0746513166,
+     "skill": -0.6019483391,
+     "skill_ci": [
+      -2.512860496,
+      0.0441805807
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2018",
+   "label": "drop 2018",
+   "n_rows": 98,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.0864380538,
+   "selected_skill_ci": [
+    -0.469364824,
+    0.0118227563
+   ],
+   "max_skill": -0.0207074259,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0751165975,
+     "skill": -0.2120236952,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.061976179,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0825414415,
+     "skill": -0.3318252721,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0844857707,
+     "skill": -0.3631974744,
+     "skill_ci": [
+      -1.6259032668,
+      0.1089271805
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0673332793,
+     "skill": -0.0864380538,
+     "skill_ci": [
+      -0.469364824,
+      0.0118227563
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0646239772,
+     "skill": -0.042722837,
+     "skill_ci": [
+      -0.3457451299,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0639650933,
+     "skill": -0.0320915927,
+     "skill_ci": [
+      -0.3190313788,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0944530617,
+     "skill": -0.5240220214,
+     "skill_ci": [
+      -1.4681578694,
+      -0.1499390218
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.068454342,
+     "skill": -0.1045266589,
+     "skill_ci": [
+      -0.4123634655,
+      0.0402936247
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0632595462,
+     "skill": -0.0207074259,
+     "skill_ci": [
+      -0.2807424634,
+      0.0859900909
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0645255189,
+     "skill": -0.0411341884,
+     "skill_ci": [
+      -0.3226111938,
+      0.0855140655
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0632964659,
+     "skill": -0.0213031344,
+     "skill_ci": [
+      -0.3291287911,
+      0.1033505114
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0942277002,
+     "skill": -0.5203857624,
+     "skill_ci": [
+      -2.4117389887,
+      0.0826642672
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2019",
+   "label": "drop 2019",
+   "n_rows": 98,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.054586832,
+   "selected_skill_ci": [
+    -0.1776979392,
+    -0.0178903795
+   ],
+   "max_skill": 0.0320714515,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0767353906,
+     "skill": -0.3664780221,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0561555981,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0875320242,
+     "skill": -0.5587408425,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.087460757,
+     "skill": -0.5574717388,
+     "skill_ci": [
+      -1.7067305423,
+      -0.0043212703
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0592209543,
+     "skill": -0.054586832,
+     "skill_ci": [
+      -0.1776979392,
+      -0.0178903795
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0561555981,
+     "skill": 0.0,
+     "skill_ci": [
+      -0.1360727532,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0561555981,
+     "skill": 0.0,
+     "skill_ci": [
+      -0.1360727532,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.1189722457,
+     "skill": -1.1186177302,
+     "skill_ci": [
+      -2.558746432,
+      -0.3991905877
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0606123588,
+     "skill": -0.0793644963,
+     "skill_ci": [
+      -0.3181632367,
+      -0.0024736865
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0543546065,
+     "skill": 0.0320714515,
+     "skill_ci": [
+      -0.1125407989,
+      0.1040105283
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0616121413,
+     "skill": -0.0971682855,
+     "skill_ci": [
+      -0.2664556756,
+      -0.0366834852
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0586532486,
+     "skill": -0.0444773205,
+     "skill_ci": [
+      -0.1836238727,
+      -0.0169623707
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0851729107,
+     "skill": -0.5167305425,
+     "skill_ci": [
+      -1.580250912,
+      -0.1387585996
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2020",
+   "label": "drop 2020",
+   "n_rows": 98,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.1045068584,
+   "selected_skill_ci": [
+    -0.4787932717,
+    -0.0071891899
+   ],
+   "max_skill": 0.0152864865,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0773290989,
+     "skill": -0.4593644395,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0529882028,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0793932291,
+     "skill": -0.4983189626,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0778344727,
+     "skill": -0.4689019167,
+     "skill_ci": [
+      -1.5794981061,
+      0.0288821451
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0585258334,
+     "skill": -0.1045068584,
+     "skill_ci": [
+      -0.4787932717,
+      -0.0071891899
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0553002291,
+     "skill": -0.0436328488,
+     "skill_ci": [
+      -0.2823773558,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0557900921,
+     "skill": -0.0528776054,
+     "skill_ci": [
+      -0.3128134166,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.1114667865,
+     "skill": -1.1036151543,
+     "skill_ci": [
+      -2.2805465732,
+      -0.3896032451
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.060621054,
+     "skill": -0.1440481235,
+     "skill_ci": [
+      -0.4412512269,
+      -0.0426174584
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0521781994,
+     "skill": 0.0152864865,
+     "skill_ci": [
+      -0.1720830853,
+      0.0531001962
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0577420075,
+     "skill": -0.0897143975,
+     "skill_ci": [
+      -0.339396913,
+      -0.0149051013
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0582458591,
+     "skill": -0.0992231479,
+     "skill_ci": [
+      -0.3144898311,
+      -0.0105204861
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0901788498,
+     "skill": -0.701866547,
+     "skill_ci": [
+      -2.175338433,
+      -0.2740040487
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2021",
+   "label": "drop 2021",
+   "n_rows": 98,
+   "best_baseline": "region_mean_trend",
+   "selected": "lasso",
+   "selected_skill": -0.038651601,
+   "selected_skill_ci": [
+    -0.1621214484,
+    0.0
+   ],
+   "max_skill": 0.1088680797,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0595424258,
+     "skill": -0.7089540675,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.034841443,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0545388832,
+     "skill": -0.5653451293,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.061747962,
+     "skill": -0.7722561593,
+     "skill_ci": [
+      -1.8590132802,
+      -0.0012786207
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0540159541,
+     "skill": -0.550336305,
+     "skill_ci": [
+      -1.5408530349,
+      -0.0050603864
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0361881206,
+     "skill": -0.038651601,
+     "skill_ci": [
+      -0.1621214484,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0370875871,
+     "skill": -0.0644675947,
+     "skill_ci": [
+      -0.1718274264,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0989817339,
+     "skill": -1.8409194711,
+     "skill_ci": [
+      -3.3141242757,
+      -0.7051861014
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0387383373,
+     "skill": -0.111846524,
+     "skill_ci": [
+      -0.3030726286,
+      0.1223630349
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.031048322,
+     "skill": 0.1088680797,
+     "skill_ci": [
+      -0.0323053439,
+      0.2152913693
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0374021747,
+     "skill": -0.0734967156,
+     "skill_ci": [
+      -0.2281607764,
+      0.0928040673
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0392622679,
+     "skill": -0.126884091,
+     "skill_ci": [
+      -0.3125225222,
+      -0.0010157274
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.052001007,
+     "skill": -0.4925043988,
+     "skill_ci": [
+      -1.4459741942,
+      -0.0763201951
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2022",
+   "label": "drop 2022",
+   "n_rows": 98,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.0014057381,
+   "selected_skill_ci": [
+    -0.2147878482,
+    0.0507916833
+   ],
+   "max_skill": 0.0927894195,
+   "max_skill_model": "xgboost",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.075567112,
+     "skill": -0.3484047454,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0560418615,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0782699637,
+     "skill": -0.3966339021,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0735781148,
+     "skill": -0.3129134696,
+     "skill_ci": [
+      -1.3514907723,
+      0.1139107435
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0561206417,
+     "skill": -0.0014057381,
+     "skill_ci": [
+      -0.2147878482,
+      0.0507916833
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.057968236,
+     "skill": -0.03437385,
+     "skill_ci": [
+      -0.2656739352,
+      0.0460907988
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0581240217,
+     "skill": -0.0371536593,
+     "skill_ci": [
+      -0.2797511157,
+      0.0504659254
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0852242098,
+     "skill": -0.5207241072,
+     "skill_ci": [
+      -1.1877345381,
+      -0.1513452602
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0603180723,
+     "skill": -0.0763038689,
+     "skill_ci": [
+      -0.3519363187,
+      0.0978266458
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0527542766,
+     "skill": 0.05866302,
+     "skill_ci": [
+      -0.1663285071,
+      0.1903590217
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0520969413,
+     "skill": 0.0703923827,
+     "skill_ci": [
+      -0.1439510111,
+      0.17138739
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0508417697,
+     "skill": 0.0927894195,
+     "skill_ci": [
+      -0.1365705851,
+      0.1808460336
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0678408015,
+     "skill": -0.2105379755,
+     "skill_ci": [
+      -0.9392879093,
+      0.0491231139
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2023",
+   "label": "drop 2023",
+   "n_rows": 98,
+   "best_baseline": "region_mean_trend",
+   "selected": "ols_fe_trend",
+   "selected_skill": -0.1156085099,
+   "selected_skill_ci": [
+    -1.0182692826,
+    0.3025689596
+   ],
+   "max_skill": 0.0969523392,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0764773638,
+     "skill": -0.1417871869,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0669804012,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0888770747,
+     "skill": -0.3269116508,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0747239055,
+     "skill": -0.1156085099,
+     "skill_ci": [
+      -1.0182692826,
+      0.3025689596
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0724789215,
+     "skill": -0.0820914817,
+     "skill_ci": [
+      -0.556689536,
+      -0.0026627894
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0709600337,
+     "skill": -0.0594148809,
+     "skill_ci": [
+      -0.5522506748,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0711159155,
+     "skill": -0.0617421551,
+     "skill_ci": [
+      -0.5548020888,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.1063052773,
+     "skill": -0.5871101912,
+     "skill_ci": [
+      -1.2670718602,
+      -0.3437424969
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0682917634,
+     "skill": -0.0195782979,
+     "skill_ci": [
+      -0.4951425322,
+      0.0604602857
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0604864946,
+     "skill": 0.0969523392,
+     "skill_ci": [
+      -0.3900200344,
+      0.213545196
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0688302001,
+     "skill": -0.0276170185,
+     "skill_ci": [
+      -0.5155693598,
+      0.0368244202
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.068194942,
+     "skill": -0.0181327798,
+     "skill_ci": [
+      -0.4748585678,
+      0.0550802109
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.1042719104,
+     "skill": -0.5567525513,
+     "skill_ci": [
+      -1.5917544577,
+      -0.1659149032
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2024",
+   "label": "drop 2024",
+   "n_rows": 98,
+   "best_baseline": "region_mean_trend",
+   "selected": "ols_fe_trend",
+   "selected_skill": 0.1318828827,
+   "selected_skill_ci": [
+    -0.0687159002,
+    0.3321410219
+   ],
+   "max_skill": 0.1318828827,
+   "max_skill_model": "ols_fe_trend",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0774680157,
+     "skill": -0.4782833939,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0524040357,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0847105804,
+     "skill": -0.6164896337,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0454928404,
+     "skill": 0.1318828827,
+     "skill_ci": [
+      -0.0687159002,
+      0.3321410219
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0553419532,
+     "skill": -0.0560628105,
+     "skill_ci": [
+      -0.2755726943,
+      0.0266850444
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0552080599,
+     "skill": -0.0535077923,
+     "skill_ci": [
+      -0.2432914325,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0553928616,
+     "skill": -0.0570342703,
+     "skill_ci": [
+      -0.259325768,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.072228204,
+     "skill": -0.3782946884,
+     "skill_ci": [
+      -0.7512407831,
+      -0.1007864028
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0578585559,
+     "skill": -0.1040858824,
+     "skill_ci": [
+      -0.3397689603,
+      0.10497331
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0545148467,
+     "skill": -0.0402795518,
+     "skill_ci": [
+      -0.1655877972,
+      0.0835197468
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0563285713,
+     "skill": -0.0748899504,
+     "skill_ci": [
+      -0.3010078287,
+      0.0473187588
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0590545779,
+     "skill": -0.1269089703,
+     "skill_ci": [
+      -0.3613721329,
+      0.0384123752
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.1032325194,
+     "skill": -0.9699345313,
+     "skill_ci": [
+      -3.1248400168,
+      -0.0776797928
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "label": "drop Bukhara 2021",
+   "n_rows": 111,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.0988110099,
+   "selected_skill_ci": [
+    -0.2030200869,
+    0.0035489962
+   ],
+   "max_skill": 0.1232950546,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0548811631,
+     "skill": -0.6309966651,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0336488506,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0514322119,
+     "skill": -0.5284983274,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0460122774,
+     "skill": -0.3674249369,
+     "skill_ci": [
+      -1.1929156836,
+      0.0803909495
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0369737275,
+     "skill": -0.0988110099,
+     "skill_ci": [
+      -0.2030200869,
+      0.0035489962
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0342691904,
+     "skill": -0.0184356896,
+     "skill_ci": [
+      -0.1270375644,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.035428411,
+     "skill": -0.0528862169,
+     "skill_ci": [
+      -0.1562601353,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0740195421,
+     "skill": -1.1997643549,
+     "skill_ci": [
+      -2.1073022642,
+      -0.6006319205
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0373384506,
+     "skill": -0.1096501065,
+     "skill_ci": [
+      -0.2774227273,
+      0.0624559518
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0295001137,
+     "skill": 0.1232950546,
+     "skill_ci": [
+      0.0266285359,
+      0.2248187595
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0358620095,
+     "skill": -0.0657721977,
+     "skill_ci": [
+      -0.2412625911,
+      0.0620579872
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.036002807,
+     "skill": -0.0699565175,
+     "skill_ci": [
+      -0.2237953081,
+      0.036866621
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0394460584,
+     "skill": -0.1722854618,
+     "skill_ci": [
+      -0.59159541,
+      0.072337862
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "label": "without lagged features",
+   "n_rows": 112,
+   "best_baseline": "region_mean_trend",
+   "selected": "knn",
+   "selected_skill": -0.0840731615,
+   "selected_skill_ci": [
+    -0.3568117416,
+    0.0767444682
+   ],
+   "max_skill": 0.0893173896,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0701760372,
+     "skill": -0.4090508682,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0498037642,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.07684209,
+     "skill": -0.5428972318,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0668773974,
+     "skill": -0.3428181262,
+     "skill_ci": [
+      -1.2047937872,
+      0.1061057241
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0592860508,
+     "skill": -0.1903929692,
+     "skill_ci": [
+      -0.6135022973,
+      0.0094565102
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0624737014,
+     "skill": -0.2543971795,
+     "skill_ci": [
+      -0.8383021123,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0652217172,
+     "skill": -0.3095740485,
+     "skill_ci": [
+      -0.8708925841,
+      -0.0356393198
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0930246969,
+     "skill": -0.8678246176,
+     "skill_ci": [
+      -1.7858488007,
+      -0.332777132
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0539909242,
+     "skill": -0.0840731615,
+     "skill_ci": [
+      -0.3568117416,
+      0.0767444682
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.045355422,
+     "skill": 0.0893173896,
+     "skill_ci": [
+      -0.0171693294,
+      0.1910216635
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0516375842,
+     "skill": -0.0368209112,
+     "skill_ci": [
+      -0.2033679079,
+      0.0984986333
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0511410658,
+     "skill": -0.0268514155,
+     "skill_ci": [
+      -0.1495663558,
+      0.0681387449
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.1033275344,
+     "skill": -1.0746932679,
+     "skill_ci": [
+      -1.9275709795,
+      -0.7157251157
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "label": "ERA5 monthly + CHIRPS only",
+   "n_rows": 112,
+   "best_baseline": "region_mean_trend",
+   "selected": "ols_fe_trend",
+   "selected_skill": 0.0502876118,
+   "selected_skill_ci": [
+    -0.198151351,
+    0.2215220189
+   ],
+   "max_skill": 0.0502876118,
+   "max_skill_model": "ols_fe_trend",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0701760372,
+     "skill": -0.4090508682,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0498037642,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.07684209,
+     "skill": -0.5428972318,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0472992519,
+     "skill": 0.0502876118,
+     "skill_ci": [
+      -0.198151351,
+      0.2215220189
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0529586816,
+     "skill": -0.0633469654,
+     "skill_ci": [
+      -0.2058235342,
+      0.0160487809
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0557996129,
+     "skill": -0.1203894667,
+     "skill_ci": [
+      -0.3895191317,
+      -0.0331695607
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0566594612,
+     "skill": -0.1376541927,
+     "skill_ci": [
+      -0.3643440246,
+      -0.043565323
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0676081294,
+     "skill": -0.3574903509,
+     "skill_ci": [
+      -0.9074269074,
+      -0.0011203993
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0534369443,
+     "skill": -0.0729499097,
+     "skill_ci": [
+      -0.2948928303,
+      0.1003238115
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0484625123,
+     "skill": 0.0269307351,
+     "skill_ci": [
+      -0.1414220559,
+      0.1389589987
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0475628816,
+     "skill": 0.0449942426,
+     "skill_ci": [
+      -0.0697818489,
+      0.1513647028
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0583149068,
+     "skill": -0.1708935596,
+     "skill_ci": [
+      -0.9931499002,
+      0.125152626
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0576447414,
+     "skill": -0.1574374397,
+     "skill_ci": [
+      -0.4575535108,
+      0.1278050254
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "label": "ERA5 instead of CHIRPS precipitation",
+   "n_rows": 112,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.093251666,
+   "selected_skill_ci": [
+    -0.4016841313,
+    0.0201639531
+   ],
+   "max_skill": 0.0623873548,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0701760372,
+     "skill": -0.4090508682,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0498037642,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.07684209,
+     "skill": -0.5428972318,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0754729993,
+     "skill": -0.5154075281,
+     "skill_ci": [
+      -1.5403419325,
+      0.010222843
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0544480482,
+     "skill": -0.093251666,
+     "skill_ci": [
+      -0.4016841313,
+      0.0201639531
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0529169775,
+     "skill": -0.0625095982,
+     "skill_ci": [
+      -0.2928431333,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0523799365,
+     "skill": -0.0517264564,
+     "skill_ci": [
+      -0.2532304779,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.1011792377,
+     "skill": -1.0315580412,
+     "skill_ci": [
+      -2.029753384,
+      -0.4673456776
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0478059409,
+     "skill": 0.0401139016,
+     "skill_ci": [
+      -0.0946385846,
+      0.1409401582
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0466966391,
+     "skill": 0.0623873548,
+     "skill_ci": [
+      -0.0259490334,
+      0.1497241546
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0518124301,
+     "skill": -0.0403316075,
+     "skill_ci": [
+      -0.199491117,
+      0.0601026553
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0507385219,
+     "skill": -0.0187688155,
+     "skill_ci": [
+      -0.2081138988,
+      0.0716868992
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.1202387869,
+     "skill": -1.4142509849,
+     "skill_ci": [
+      -4.1008522129,
+      -0.3159781865
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "label": "NASA POWER daily temperatures",
+   "n_rows": 112,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.0514558528,
+   "selected_skill_ci": [
+    -0.1704648516,
+    0.0004650105
+   ],
+   "max_skill": 0.0152973307,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0701760372,
+     "skill": -0.4090508682,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0498037642,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.07684209,
+     "skill": -0.5428972318,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.08750289,
+     "skill": -0.7569533408,
+     "skill_ci": [
+      -2.0352093596,
+      -0.1015816105
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0523664594,
+     "skill": -0.0514558528,
+     "skill_ci": [
+      -0.1704648516,
+      0.0004650105
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0522864369,
+     "skill": -0.049849096,
+     "skill_ci": [
+      -0.2470964651,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0550000029,
+     "skill": -0.1043342562,
+     "skill_ci": [
+      -0.3023608513,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0991476844,
+     "skill": -0.9907668813,
+     "skill_ci": [
+      -1.9162199627,
+      -0.414541934
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0527940515,
+     "skill": -0.0600413898,
+     "skill_ci": [
+      -0.2748925163,
+      0.0934363455
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0490418996,
+     "skill": 0.0152973307,
+     "skill_ci": [
+      -0.0948481549,
+      0.1029696234
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0535114351,
+     "skill": -0.0744455954,
+     "skill_ci": [
+      -0.2470481979,
+      0.0202965208
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0555273871,
+     "skill": -0.1149234983,
+     "skill_ci": [
+      -0.4951687715,
+      0.04935197
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.1268794905,
+     "skill": -1.5475883686,
+     "skill_ci": [
+      -4.6033889718,
+      -0.2806237432
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S09-frost0p0",
+   "label": "frost threshold 0.0 deg C",
+   "n_rows": 112,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.0587386286,
+   "selected_skill_ci": [
+    -0.1978188104,
+    0.0113363817
+   ],
+   "max_skill": 0.0967386012,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0701760372,
+     "skill": -0.4090508682,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0498037642,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.07684209,
+     "skill": -0.5428972318,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0803842575,
+     "skill": -0.6140197176,
+     "skill_ci": [
+      -1.7706149439,
+      -0.01303323
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0527291691,
+     "skill": -0.0587386286,
+     "skill_ci": [
+      -0.1978188104,
+      0.0113363817
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0533011035,
+     "skill": -0.0702223873,
+     "skill_ci": [
+      -0.2477045527,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0551057204,
+     "skill": -0.106456937,
+     "skill_ci": [
+      -0.2930115985,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0972012868,
+     "skill": -0.9516855465,
+     "skill_ci": [
+      -1.8438543611,
+      -0.439524949
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0526447578,
+     "skill": -0.0570437511,
+     "skill_ci": [
+      -0.2471256462,
+      0.0862596658
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0449858178,
+     "skill": 0.0967386012,
+     "skill_ci": [
+      -0.0083134316,
+      0.2144510713
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0522521437,
+     "skill": -0.0491605307,
+     "skill_ci": [
+      -0.1995224238,
+      0.0389934575
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0514703917,
+     "skill": -0.0334638849,
+     "skill_ci": [
+      -0.2242687177,
+      0.0876277485
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.1362041397,
+     "skill": -1.7348161691,
+     "skill_ci": [
+      -5.0075856826,
+      -0.4614225285
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S09-frostm2p2",
+   "label": "frost threshold -2.2 deg C",
+   "n_rows": 112,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.0645094274,
+   "selected_skill_ci": [
+    -0.2403729074,
+    0.0137970814
+   ],
+   "max_skill": 0.1005467777,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0701760372,
+     "skill": -0.4090508682,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0498037642,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.07684209,
+     "skill": -0.5428972318,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.06636886,
+     "skill": -0.332607305,
+     "skill_ci": [
+      -1.1692229159,
+      0.1030736563
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0530165766,
+     "skill": -0.0645094274,
+     "skill_ci": [
+      -0.2403729074,
+      0.0137970814
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0566568934,
+     "skill": -0.1376026346,
+     "skill_ci": [
+      -0.3663562899,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.055298582,
+     "skill": -0.1103293668,
+     "skill_ci": [
+      -0.3002456955,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0903428906,
+     "skill": -0.8139771557,
+     "skill_ci": [
+      -1.6555013427,
+      -0.3250454583
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0528717969,
+     "skill": -0.0616024247,
+     "skill_ci": [
+      -0.2617022957,
+      0.0892918626
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0447961562,
+     "skill": 0.1005467777,
+     "skill_ci": [
+      -0.0021393787,
+      0.2098409001
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0519830389,
+     "skill": -0.0437572279,
+     "skill_ci": [
+      -0.1999384744,
+      0.0522925005
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0504314987,
+     "skill": -0.0126041574,
+     "skill_ci": [
+      -0.1974171322,
+      0.0829328417
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0973710648,
+     "skill": -0.9550944845,
+     "skill_ci": [
+      -2.9932806938,
+      -0.0140194481
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S09-frostm4p4",
+   "label": "frost threshold -4.4 deg C",
+   "n_rows": 112,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.0655357514,
+   "selected_skill_ci": [
+    -0.2284326095,
+    0.0105857629
+   ],
+   "max_skill": 0.0927457125,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0701760372,
+     "skill": -0.4090508682,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0498037642,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.07684209,
+     "skill": -0.5428972318,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0721192899,
+     "skill": -0.4480690562,
+     "skill_ci": [
+      -1.4562243788,
+      0.0357112306
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0530676914,
+     "skill": -0.0655357514,
+     "skill_ci": [
+      -0.2284326095,
+      0.0105857629
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0521589967,
+     "skill": -0.0472902506,
+     "skill_ci": [
+      -0.2361283454,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0554767847,
+     "skill": -0.1139074635,
+     "skill_ci": [
+      -0.32182507,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0979252599,
+     "skill": -0.9662220588,
+     "skill_ci": [
+      -2.0109888213,
+      -0.3800123815
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0537979831,
+     "skill": -0.0801991364,
+     "skill_ci": [
+      -0.2792898837,
+      0.0458553446
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0451846786,
+     "skill": 0.0927457125,
+     "skill_ci": [
+      -0.0089010241,
+      0.2233064323
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0517246541,
+     "skill": -0.0385691705,
+     "skill_ci": [
+      -0.1847499398,
+      0.0561669854
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0502338757,
+     "skill": -0.0086361232,
+     "skill_ci": [
+      -0.1459611812,
+      0.0926964568
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0802236471,
+     "skill": -0.6107948523,
+     "skill_ci": [
+      -1.2538923426,
+      -0.3032935916
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S09-heat32p0",
+   "label": "heat threshold 32.0 deg C",
+   "n_rows": 112,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.0804075243,
+   "selected_skill_ci": [
+    -0.3228683269,
+    0.0123161842
+   ],
+   "max_skill": 0.0762199546,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0701760372,
+     "skill": -0.4090508682,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0498037642,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.07684209,
+     "skill": -0.5428972318,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0618337769,
+     "skill": -0.241548262,
+     "skill_ci": [
+      -1.0437826771,
+      0.1800245973
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0538083616,
+     "skill": -0.0804075243,
+     "skill_ci": [
+      -0.3228683269,
+      0.0123161842
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0529169762,
+     "skill": -0.0625095707,
+     "skill_ci": [
+      -0.2928430045,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0553053995,
+     "skill": -0.1104662529,
+     "skill_ci": [
+      -0.3061288558,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0911488002,
+     "skill": -0.8301588555,
+     "skill_ci": [
+      -1.7338247861,
+      -0.3096534513
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0553484602,
+     "skill": -0.1113308602,
+     "skill_ci": [
+      -0.3833609207,
+      0.0571620704
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0460077236,
+     "skill": 0.0762199546,
+     "skill_ci": [
+      -0.0242798495,
+      0.1771433007
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.052694758,
+     "skill": -0.0580476966,
+     "skill_ci": [
+      -0.2294687277,
+      0.058421896
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0523682202,
+     "skill": -0.0514912069,
+     "skill_ci": [
+      -0.206368689,
+      0.0400094618
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.1493058605,
+     "skill": -1.9978830479,
+     "skill_ci": [
+      -5.0850592086,
+      -0.6124013357
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S09-heat38p0",
+   "label": "heat threshold 38.0 deg C",
+   "n_rows": 112,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.0554860407,
+   "selected_skill_ci": [
+    -0.2090920435,
+    0.0306329855
+   ],
+   "max_skill": 0.1093826795,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0701760372,
+     "skill": -0.4090508682,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0498037642,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.07684209,
+     "skill": -0.5428972318,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0737383975,
+     "skill": -0.4805788003,
+     "skill_ci": [
+      -1.3714387315,
+      -0.0475929202
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0525671779,
+     "skill": -0.0554860407,
+     "skill_ci": [
+      -0.2090920435,
+      0.0306329855
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.050020411,
+     "skill": -0.0043500078,
+     "skill_ci": [
+      -0.1098674805,
+      0.0768303498
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0491689691,
+     "skill": 0.0127459277,
+     "skill_ci": [
+      -0.0840265217,
+      0.0940705289
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0912734278,
+     "skill": -0.8326612286,
+     "skill_ci": [
+      -1.6694496557,
+      -0.3490778107
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0548362795,
+     "skill": -0.1010468859,
+     "skill_ci": [
+      -0.3271385882,
+      0.0540379803
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0443560951,
+     "skill": 0.1093826795,
+     "skill_ci": [
+      0.0003410414,
+      0.2330673662
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0513810411,
+     "skill": -0.0316698316,
+     "skill_ci": [
+      -0.1925295261,
+      0.0642114195
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0632134516,
+     "skill": -0.269250479,
+     "skill_ci": [
+      -1.0539452416,
+      -0.0067259789
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0905734256,
+     "skill": -0.8186060223,
+     "skill_ci": [
+      -1.977713341,
+      -0.3044569976
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "label": "bloom window from 15 Feb (frost days)",
+   "n_rows": 112,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.0731593516,
+   "selected_skill_ci": [
+    -0.273554498,
+    0.005420192
+   ],
+   "max_skill": 0.09524349,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0701760372,
+     "skill": -0.4090508682,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0498037642,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.07684209,
+     "skill": -0.5428972318,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0732650227,
+     "skill": -0.4710739999,
+     "skill_ci": [
+      -1.5001678212,
+      0.0320064332
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0534473753,
+     "skill": -0.0731593516,
+     "skill_ci": [
+      -0.273554498,
+      0.005420192
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0521098741,
+     "skill": -0.046303926,
+     "skill_ci": [
+      -0.2312034575,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0515202223,
+     "skill": -0.0344644246,
+     "skill_ci": [
+      -0.1856143629,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0997253252,
+     "skill": -1.0023652165,
+     "skill_ci": [
+      -2.0710925131,
+      -0.3807715798
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0535853082,
+     "skill": -0.0759288788,
+     "skill_ci": [
+      -0.2835651052,
+      0.0557518298
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0450602799,
+     "skill": 0.09524349,
+     "skill_ci": [
+      -0.0149865756,
+      0.2246613654
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0513820145,
+     "skill": -0.0316893779,
+     "skill_ci": [
+      -0.1800193886,
+      0.0610299313
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0489819404,
+     "skill": 0.0165012401,
+     "skill_ci": [
+      -0.122395705,
+      0.1128666222
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0880289132,
+     "skill": -0.7675152575,
+     "skill_ci": [
+      -2.4194691484,
+      -0.0849232819
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "label": "fruit-area covariate",
+   "n_rows": 112,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.0856418463,
+   "selected_skill_ci": [
+    -0.2970492327,
+    0.0186045182
+   ],
+   "max_skill": 0.0652629214,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0701760372,
+     "skill": -0.4090508682,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0498037642,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.07684209,
+     "skill": -0.5428972318,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0676154317,
+     "skill": -0.3576369719,
+     "skill_ci": [
+      -1.1590315633,
+      0.0374697715
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0540690506,
+     "skill": -0.0856418463,
+     "skill_ci": [
+      -0.2970492327,
+      0.0186045182
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0573808103,
+     "skill": -0.1521380187,
+     "skill_ci": [
+      -0.3974598457,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0576246257,
+     "skill": -0.1570335412,
+     "skill_ci": [
+      -0.3953016531,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.097868954,
+     "skill": -0.9650915054,
+     "skill_ci": [
+      -1.8423308231,
+      -0.462814541
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0538660871,
+     "skill": -0.0815665824,
+     "skill_ci": [
+      -0.3680395662,
+      0.074330962
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0465534251,
+     "skill": 0.0652629214,
+     "skill_ci": [
+      -0.0261934111,
+      0.1740863317
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0518148213,
+     "skill": -0.04037962,
+     "skill_ci": [
+      -0.1963065549,
+      0.0656846148
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.051506018,
+     "skill": -0.0341792191,
+     "skill_ci": [
+      -0.1602274348,
+      0.0363896903
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.1364770328,
+     "skill": -1.7402955354,
+     "skill_ci": [
+      -4.2957357674,
+      -0.479262923
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S12a",
+   "label": "orchard weights without farmland mask",
+   "n_rows": 112,
+   "best_baseline": "region_mean_trend",
+   "selected": "ridge",
+   "selected_skill": -0.0622251634,
+   "selected_skill_ci": [
+    -0.2357265324,
+    0.0163967569
+   ],
+   "max_skill": 0.0687988167,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0701760372,
+     "skill": -0.4090508682,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0498037642,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.07684209,
+     "skill": -0.5428972318,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0614099517,
+     "skill": -0.233038358,
+     "skill_ci": [
+      -0.8825664885,
+      0.1073222444
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0529028116,
+     "skill": -0.0622251634,
+     "skill_ci": [
+      -0.2357265324,
+      0.0163967569
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0522917724,
+     "skill": -0.0499562264,
+     "skill_ci": [
+      -0.2475453546,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0549607834,
+     "skill": -0.1035467756,
+     "skill_ci": [
+      -0.3000721842,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0874124243,
+     "skill": -0.7551368981,
+     "skill_ci": [
+      -1.5363133724,
+      -0.2937007251
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0515638119,
+     "skill": -0.0353396511,
+     "skill_ci": [
+      -0.2378681162,
+      0.1075073324
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0463773242,
+     "skill": 0.0687988167,
+     "skill_ci": [
+      -0.0332955351,
+      0.1969642497
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0498561478,
+     "skill": -0.0010517997,
+     "skill_ci": [
+      -0.1155627884,
+      0.0906721174
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0513823517,
+     "skill": -0.031696148,
+     "skill_ci": [
+      -0.1563280258,
+      0.0426602181
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.1006310186,
+     "skill": -1.0205504567,
+     "skill_ci": [
+      -2.9814523595,
+      -0.2190580863
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S12b",
+   "label": "plain area-weighted means",
+   "n_rows": 112,
+   "best_baseline": "region_mean_trend",
+   "selected": "ols_fe_trend",
+   "selected_skill": -0.1374389723,
+   "selected_skill_ci": [
+    -0.7166903217,
+    0.2112343387
+   ],
+   "max_skill": 0.0558550318,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0701760372,
+     "skill": -0.4090508682,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0498037642,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.07684209,
+     "skill": -0.5428972318,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0566487424,
+     "skill": -0.1374389723,
+     "skill_ci": [
+      -0.7166903217,
+      0.2112343387
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0534434044,
+     "skill": -0.0730796198,
+     "skill_ci": [
+      -0.266586091,
+      0.0194775094
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0536812595,
+     "skill": -0.0778554665,
+     "skill_ci": [
+      -0.3500206821,
+      0.0
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0528983025,
+     "skill": -0.062134625,
+     "skill_ci": [
+      -0.2915845963,
+      0.0
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.082413805,
+     "skill": -0.6547706042,
+     "skill_ci": [
+      -1.4375884189,
+      -0.2154092077
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0522302301,
+     "skill": -0.0487205308,
+     "skill_ci": [
+      -0.2415199839,
+      0.0664494974
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0470219734,
+     "skill": 0.0558550318,
+     "skill_ci": [
+      -0.0354223078,
+      0.1475173898
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0513466198,
+     "skill": -0.0309786938,
+     "skill_ci": [
+      -0.1242137046,
+      0.0429860394
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0485362919,
+     "skill": 0.0254493287,
+     "skill_ci": [
+      -0.0413124198,
+      0.1064897955
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.1934921375,
+     "skill": -2.885090624,
+     "skill_ci": [
+      -9.2494274015,
+      -0.2457359007
+     ]
+    }
+   ]
+  }
+ ]
+}
