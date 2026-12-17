@@ -11,13 +11,13 @@ export function ThemeSwitch() {
       value={theme}
       onValueChange={(v) => v && setTheme(v as Theme)}
       aria-label={t("settings.theme")}
-      className="flex rounded-md border border-line-strong p-0.5"
+      className="flex rounded-md border border-line-strong bg-surface p-0.5"
     >
       {(["light", "dark"] as const).map((v) => (
         <ToggleGroup.Item
           key={v}
           value={v}
-          className="rounded-sm px-2 py-0.5 text-xs text-ink-2 data-[state=on]:bg-subtle data-[state=on]:font-medium data-[state=on]:text-ink-1"
+          className="rounded-sm px-2.5 py-1 text-sm text-ink-2 hover:text-accent data-[state=on]:bg-accent data-[state=on]:font-semibold data-[state=on]:text-on-accent"
         >
           {t(`settings.${v}`)}
         </ToggleGroup.Item>

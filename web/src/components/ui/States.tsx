@@ -20,19 +20,30 @@ export function Skeleton({ lines = 3, chart = true }: { lines?: number; chart?: 
   );
 }
 
-export function ErrorState({ error, onRetry }: { error: Error; onRetry?: () => void }) {
+/**
+ * A result file failed to load. `sample` draws the same box without the alert role, for the
+ * style guide, so that screen readers and visitors do not take the sample for a real failure.
+ */
+export function ErrorState({
+  error,
+  onRetry,
+  sample = false,
+}: {
+  error: Error;
+  onRetry?: () => void;
+  sample?: boolean;
+}) {
   const { t } = useTranslation();
   const file = error instanceof ArtifactError ? error.file : "";
   return (
-    <div role="alert" className="rounded-md border border-line-strong bg-subtle p-4">
+    <div
+      role={sample ? undefined : "alert"}
+      className="rounded-md border border-line-strong bg-subtle p-4"
+    >
       <p className="font-medium text-ink-1">{t("state.errorTitle")}</p>
       <p className="mt-1 text-sm text-ink-2">{t("state.errorBody", { file })}</p>
       {onRetry && (
-        <button
-          type="button"
-          onClick={onRetry}
-          className="mt-3 rounded-md border border-line-strong px-3 py-1 text-sm text-ink-1 hover:bg-surface"
-        >
+        <button type="button" onClick={onRetry} className="btn btn-outline mt-3 px-3 py-1">
           {t("state.retry")}
         </button>
       )}

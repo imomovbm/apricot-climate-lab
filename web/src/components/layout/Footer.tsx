@@ -9,8 +9,8 @@ export function Footer() {
   const { data } = useArtifact<Manifest>("manifest.json");
   const date = data ? isoDate(data.generated_at) : "";
   return (
-    <footer className="mt-16 border-t border-line">
-      <div className="mx-auto max-w-[1240px] space-y-2 px-4 py-6 text-xs text-ink-3 lg:px-8">
+    <footer className="mt-12 border-t border-line bg-surface">
+      <div className="mx-auto max-w-[1320px] space-y-2 px-4 py-6 text-xs text-ink-3 lg:px-8">
         <p>{t("footer.associational")}</p>
         {data && (
           <p className="tabular">
@@ -25,7 +25,10 @@ export function Footer() {
         {data && (
           <p>
             {data.attributions.map((a) => a.short).join(" · ")}.{" "}
-            <Link to="/about#sources" className="text-accent underline underline-offset-2">
+            <Link
+              to="/about#sources"
+              className="font-semibold text-accent underline underline-offset-2 hover:text-accent-hover"
+            >
               {t("footer.sources")}
             </Link>
           </p>

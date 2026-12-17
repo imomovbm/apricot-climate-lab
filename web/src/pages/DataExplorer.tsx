@@ -6,9 +6,18 @@ import { Choropleth } from "../components/charts/Choropleth";
 import { ColorLegend } from "../components/charts/ColorLegend";
 import { LineChart, type LineSeries } from "../components/charts/LineChart";
 import { divergingScale, sequentialScale } from "../components/charts/scales";
+import { Map3D } from "../components/three/Map3D";
 import { ChartCard, PageHeader } from "../components/ui/Card";
+import { Segmented } from "../components/ui/Segmented";
 import { EmptyState, ErrorState, Skeleton } from "../components/ui/States";
-import { num, records, usePanel, useRegionName, type Row } from "../lib/artifacts";
+import {
+  num,
+  records,
+  usePanel,
+  useRegionName,
+  useShortRegionName,
+  type Row,
+} from "../lib/artifacts";
 import { useCredits } from "../lib/credits";
 import { useArtifact } from "../lib/data";
 import { fixed, isoDate, percent, signed } from "../lib/format";
@@ -22,12 +31,16 @@ const STEP_MS = 800;
 /** Production and orchard area are skewed (a few regions dominate): square-root colour scale. */
 const SKEWED = new Set(["outcome", "covariate"]);
 
+type Param = "v" | "y" | "r" | "d";
+
 interface Selection {
   variable: Variable;
   history: boolean;
   years: number[];
   year: number;
   region: string;
+  /** Map drawn as 3D blocks (default) or as the flat choropleth. */
+  view: "2d" | "3d";
 }
 
 /** Values of one variable by unit and year, from the panel or the 1992-2024 climate history. */
@@ -48,7 +61,7 @@ function slopeDigits(...values: number[]): number {
 
 function useSelection(
   panel: PanelArtifact,
-): [Selection, (patch: Partial<Record<"v" | "y" | "r", string>>) => void] {
+): [Selection, (patch: Partial<Record<Param, string>>) => void] {
   const [params, setParams] = useSearchParams();
   const historyKeys = useMemo(
     () => new Set(panel.history.columns.filter((c) => c !== "unit" && c !== "year")),
@@ -76,7 +89,7 @@ function useSelection(
   }
 
   const update = useCallback(
-    (patch: Partial<Record<"v" | "y" | "r", string>>) => {
+    (patch: Partial<Record<Param, string>>) => {
       setParams(
         (prev) => {
           const next = new URLSearchParams(prev);
@@ -91,7 +104,8 @@ function useSelection(
     },
     [setParams],
   );
-  return [{ variable, history, years, year, region }, update];
+  const view = params.get("d") === "2d" ? "2d" : "3d";
+  return [{ variable, history, years, year, region, view }, update];
 }
 
 function Controls({
@@ -103,7 +117,7 @@ function Controls({
 }: {
   panel: PanelArtifact;
   sel: Selection;
-  update: (patch: Partial<Record<"v" | "y" | "r", string>>) => void;
+  update: (patch: Partial<Record<Param, string>>) => void;
   playing: boolean;
   setPlaying: (p: boolean) => void;
 }) {
@@ -224,24 +238,38 @@ function Controls({
   );
 }
 
+/**
+ * Height of each region in the 3D map, 0..1, on one scale for all years so the year player
+ * compares like with like: magnitudes from zero, levels that can be negative (temperatures)
+ * from the lowest to the highest value, anomalies by their size in either direction.
+ */
+function heightScale(anomaly: boolean, lo: number, hi: number, maxAbs: number) {
+  if (anomaly) return (x: number) => Math.min(1, Math.abs(x) / maxAbs);
+  if (lo >= 0) return (x: number) => (hi > 0 ? x / hi : 0);
+  return (x: number) => (hi > lo ? (x - lo) / (hi - lo) : 0);
+}
+
 function MapCard({
   panel,
   geo,
   sel,
   value,
   onSelect,
+  onView,
 }: {
   panel: PanelArtifact;
   geo: RegionsGeo;
   sel: Selection;
   value: (unit: string, year: number) => number | null;
   onSelect: (key: string) => void;
+  onView: (view: "2d" | "3d") => void;
 }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const labels = useLabels();
   const [theme] = useTheme();
   const regionName = useRegionName(panel.regions);
+  const shortName = useShortRegionName(panel.regions);
   const v = sel.variable;
   const unit = labels.unit(v.unit);
   const anomaly = v.kind === "anomaly";
@@ -305,6 +333,36 @@ function MapCard({
     bottomValue: `${fmt(bottom.value)} ${unit}`,
   });
   const barMax = anomaly ? maxAbs : Math.max(hi, 0) || 1;
+  const toHeight = heightScale(anomaly, lo, hi, maxAbs);
+  const heights = Object.fromEntries(
+    keys.map((k) => {
+      const x = values[k];
+      return [k, x === null || x === undefined ? null : toHeight(x)];
+    }),
+  );
+  const colors = Object.fromEntries(
+    keys.map((k) => {
+      const x = values[k];
+      return [k, x === null || x === undefined ? "var(--missing)" : color(x)];
+    }),
+  );
+  const heightNote = anomaly
+    ? t("explorer.map3dNoteAnomaly")
+    : lo >= 0
+      ? t("explorer.map3dNoteZero")
+      : t("explorer.map3dNoteRange", { lo: `${fmt(lo)} ${unit}`, hi: `${fmt(hi)} ${unit}` });
+  const choropleth = (
+    <Choropleth
+      geo={geo}
+      values={values}
+      color={(x) => color(x)}
+      format={(x) => `${fmt(x)} ${unit}`}
+      nameOf={regionName}
+      selected={sel.region}
+      onSelect={onSelect}
+      ariaLabel={title}
+    />
+  );
 
   return (
     <ChartCard
@@ -339,21 +397,55 @@ function MapCard({
               })}
             </p>
           )}
+          <p>{t("explorer.map3dHow")}</p>
         </>
+      }
+      actions={
+        <Segmented
+          label={t("compare.drawAs")}
+          value={sel.view}
+          options={[
+            { value: "3d", label: t("explorer.as3d") },
+            { value: "2d", label: t("compare.as2d") },
+          ]}
+          onChange={onView}
+        />
       }
     >
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <Choropleth
-            geo={geo}
-            values={values}
-            color={(x) => color(x)}
-            format={(x) => `${fmt(x)} ${unit}`}
-            nameOf={regionName}
-            selected={sel.region}
-            onSelect={onSelect}
-            ariaLabel={title}
-          />
+          {sel.view === "3d" ? (
+            <>
+              <Map3D
+                geo={geo}
+                heights={heights}
+                colors={colors}
+                selected={sel.region}
+                onSelect={onSelect}
+                label={shortName}
+                tooltip={(k) => {
+                  const x = values[k];
+                  return (
+                    <>
+                      <span className="block font-semibold">{regionName(k)}</span>
+                      <span className="tabular">
+                        {sel.year}:{" "}
+                        {x === null || x === undefined
+                          ? t("explorer.missing")
+                          : `${fmt(x)} ${unit}`}
+                      </span>
+                    </>
+                  );
+                }}
+                ariaLabel={t("explorer.map3dAria", { title })}
+                height={440}
+                fallback={choropleth}
+              />
+              <p className="mt-1 text-xs text-ink-3">{heightNote}</p>
+            </>
+          ) : (
+            choropleth
+          )}
           <div className="mt-2">
             <ColorLegend
               color={(x) => color(x)}
@@ -769,7 +861,14 @@ function ExplorerBody({ panel, geo }: { panel: PanelArtifact; geo: RegionsGeo })
         })}
       />
       <Controls panel={panel} sel={sel} update={update} playing={running} setPlaying={setPlaying} />
-      <MapCard panel={panel} geo={geo} sel={sel} value={value} onSelect={(k) => update({ r: k })} />
+      <MapCard
+        panel={panel}
+        geo={geo}
+        sel={sel}
+        value={value}
+        onSelect={(k) => update({ r: k })}
+        onView={(view) => update({ d: view === "2d" ? "2d" : undefined })}
+      />
       <SeriesCard panel={panel} sel={sel} value={value} />
       <ProvenanceCard panel={panel} sel={sel} value={value} />
     </div>

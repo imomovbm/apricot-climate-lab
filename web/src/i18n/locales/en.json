@@ -19,7 +19,10 @@
     "groupReference": "Reference",
     "groupPlanned": "Planned",
     "scenarios": "Scenarios",
-    "assistant": "Assistant"
+    "assistant": "Assistant",
+    "evidence": "Evidence needed",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home"
   },
   "settings": {
     "language": "Language",
@@ -27,7 +30,20 @@
     "light": "Light",
     "dark": "Dark",
     "menu": "Menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "showMenu": "Show side menu",
+    "hideMenu": "Hide side menu"
+  },
+  "header": {
+    "results": "Results {{version}}"
+  },
+  "three": {
+    "rotate": "Rotate",
+    "stop": "Stop",
+    "reset": "Reset view",
+    "hint": "Drag to turn the view; point at a block to see its value.",
+    "loading": "Loading the 3D view",
+    "fallback": "This browser cannot draw 3D graphics (WebGL 2), so the flat version is shown."
   },
   "state": {
     "loading": "Loading",
@@ -226,7 +242,33 @@
     "next": "Explore further",
     "limit4Verified": "Windows and thresholds (for example frost below {{frost}} °C in {{window}}) have been confirmed by an agronomist.",
     "limit6Other": "{{region}} {{year}} ({{change}}) is kept as a real frost shock; the analysis is repeated without it.",
-    "limitsMore": "All limitations and methods"
+    "limitsMore": "All limitations and methods",
+    "statRegions": "Regions",
+    "statRegionsQ": "in the panel",
+    "statRegionsCaption": "Provinces, the Republic of Karakalpakstan and Tashkent city",
+    "statYears": "Harvest years",
+    "statYearsQ": "regional data",
+    "statFeatures": "Climate features",
+    "statFeaturesQ": "hourly climate {{from}}–{{to}}",
+    "statFeaturesCaption": "{{core}} of them core",
+    "statModels": "Models",
+    "statModelsQ": "tested",
+    "statModelsCaption": "compared with {{baselines}} baselines",
+    "verdictQ": "analysis plan v{{plan}}",
+    "ctaModels": "Compare the models",
+    "ctaEvidence": "Evidence still needed",
+    "apricotAria": "Illustration: a 3D apricot with a leaf, slowly turning",
+    "apricotCaption": "Illustration, not data",
+    "ruleTitle": "Decision rule",
+    "ruleQ": "fixed before the analysis",
+    "skill3d": "All schemes in 3D",
+    "limitsQ": "read before quoting the results",
+    "map3dTitle": "Apricot production by region",
+    "map3dQ": "{{year}} harvest, 3D",
+    "map3dAria": "3D map of Uzbekistan's regions. Each region is raised in proportion to its apricot production in {{year}}; the largest is {{region}}, {{value}}. The list beside the map gives every value.",
+    "map3dNote": "Height shows production; the colours only tell the regions apart.",
+    "map3dList": "Production in {{year}}, largest first",
+    "map3dUnit": "Unit: {{unit}}"
   },
   "verdict": {
     "detected": "A climate signal is detected",
@@ -266,7 +308,21 @@
     "charts": "Charts",
     "lineExample": "Bloom-window temperature anomaly, Uzbekistan, {{from}}–{{to}}",
     "mapExample": "Apricot production by region, {{year}}",
-    "motion": "Motion: 150 ms for controls, 200 ms for panels, 300 ms at most; reduced motion turns animation into steps."
+    "motion": "Motion: 150 ms for controls, 200 ms for panels, 300 ms at most; reduced motion turns animation into steps.",
+    "tints": "Icon tints (stat cards)",
+    "regionColours": "Region colours (3D map)",
+    "regionColoursNote": "Light, distinct colours only tell the regions apart on the Overview's 3D map. A name label and the ranked list always go with them, so no value is read from colour alone.",
+    "typeface": "Typeface: Times New Roman for all text (Liberation Serif or Tinos where it is not installed); IBM Plex Mono for code.",
+    "letters": "Uzbek letters: Oʻ oʻ Gʻ gʻ and the tutuq belgisi ʼ, as in Oʻzbekiston and maʼlumot.",
+    "cards": "Stat cards",
+    "statesNote": "The boxes below are samples of how a page looks while it loads, when a result file is missing, when a selection is empty and when there are too few observations. Nothing on this page failed to load.",
+    "sampleTag": "Sample",
+    "sampleLoading": "Loading",
+    "sampleError": "A result file did not load",
+    "sampleEmpty": "Empty selection",
+    "sampleInsufficient": "Too few observations",
+    "threeD": "3D views",
+    "threeDNote": "3D views use three.js and load only on pages that show them. Each has a flat twin that appears when the browser cannot draw WebGL 2, and values are always given as text beside them."
   },
   "months": {
     "m1": "January",
@@ -344,7 +400,13 @@
     "qualityChirps": "CHIRPS rainfall combines satellite estimates with station data and is summed over ten-day periods; it differs from ERA5 precipitation, so both are offered.",
     "qualityHumidity": "Relative humidity is computed from monthly mean temperature and dew point, which biases it; read it as a rough indicator.",
     "qualityEra5Monthly": "From the monthly ERA5 grid (about 25 km), coarser than ERA5-Land.",
-    "mapHowSqrt": "Colours follow the square root of the value, so the smaller producers can still be told apart."
+    "mapHowSqrt": "Colours follow the square root of the value, so the smaller producers can still be told apart.",
+    "as3d": "3D map",
+    "map3dAria": "{{title}}. 3D map: each region is raised by its value and coloured on the legend's scale; the ranking beside it gives every value.",
+    "map3dNoteZero": "Height and colour both show the value; heights start from zero.",
+    "map3dNoteRange": "Height runs from the lowest value in any year ({{lo}}) to the highest ({{hi}}), so it does not start at zero.",
+    "map3dNoteAnomaly": "Height shows how far the value is from normal, in either direction; colour shows whether it is above or below.",
+    "map3dHow": "In the 3D map each region is a block that rises with its value, on one scale for all years, so playing the years shows the change. Drag to turn the map and point at a region for its value; the flat map and the ranking give exact values."
   },
   "corr": {
     "title": "Correlation lab",
@@ -943,7 +1005,7 @@
     "leaderSubtitle": "Skill against {{baseline}}, the best baseline under this scheme. {{n}} region-years in {{folds}} held-out folds; 95% intervals from resampling folds.",
     "leaderHow1": "Each row is a model; the point is its skill and the line its 95% interval. Zero is the best baseline; to the right, the model's errors are smaller, to the left, larger.",
     "leaderHow2": "Baselines have no interval: the bar is re-chosen in every resample, so only the climate models get one. Intervals that run off the axis end in an arrow.",
-    "selectedNote": "chosen",
+    "selectedNote": "rule's pick",
     "barNote": "bar",
     "oneSeTitle": "The one-standard-error rule chooses {{model}}",
     "oneSeTitleBaseline": "The one-standard-error rule chooses {{model}}; counting baselines, {{overall}} would do as well",
@@ -993,7 +1055,29 @@
     "heatHow1": "Error view: blue cells were predicted too low, red cells too high. A whole column of one colour is a year the model misjudged everywhere.",
     "heatHow2": "Against the baseline: negative cells are region-years where the model is closer to the observed value than {{baseline}}, positive cells where it is further.",
     "credits": "Results: {{file}}",
-    "overallNote": "with baselines"
+    "overallNote": "with baselines",
+    "drawAs": "Draw as",
+    "as2d": "Flat (2D)",
+    "as3d": "3D bars",
+    "heat3dAria": "3D bar chart of the errors of {{model}} by region and year",
+    "heat3dHow": "In 3D each region-year is a bar: above the plane for positive values, below it for negative ones. Point at a bar for its value; the flat view shows every cell at once.",
+    "chosenTitle": "Selected model: {{model}}",
+    "rulePickBadge": "chosen by the one-SE rule",
+    "tileRmse": "Typical error (RMSE)",
+    "tileMae": "Mean absolute error (MAE)",
+    "tileR2": "R² on held-out data",
+    "tileSpearman": "Rank correlation (Spearman)",
+    "tileBaseline": "{{baseline}}: {{value}}",
+    "interval_above": "The whole 95% interval of the skill lies above zero: under this scheme the model beats {{baseline}}.",
+    "interval_below": "The whole 95% interval of the skill lies below zero: under this scheme the model does worse than {{baseline}}.",
+    "interval_spans": "The 95% interval of the skill includes zero: under this scheme the model cannot be told apart from {{baseline}}.",
+    "pairedLine": "Paired with {{baseline}} fold by fold: difference in mean squared error {{diff}} (95% interval {{lo}} to {{hi}}); better in {{k}} of {{n}} folds; p = {{p}}.",
+    "chosenHint": "Pick another model in the list above or click its bars in the 3D chart further down. Every chart on this page follows the selection; the badge marks the model that the pre-registered rule chose.",
+    "landscapeTitle": "Skill of every climate model under each validation scheme",
+    "landscapeSubtitle": "Bar height: skill against the best baseline of that scheme. Bars below the plane do worse than that baseline. Click a bar to select its model.",
+    "landscapeHow1": "Rows are the climate models from simple to complex, columns the validation schemes. The selected model's row stays bright, and the table below the chart gives every value.",
+    "landscapeHow2": "Skill below {{limit}} is cut at {{limit}}; the {{cut}} cut bars show a break near their end.",
+    "landscapeAria": "3D bar chart: skill of each climate model under each validation scheme"
   },
   "monthsShort": {
     "m1": "Jan",
@@ -1064,6 +1148,167 @@
     "credits": "Results: {{file}}",
     "shapModel": "Model for SHAP, partial dependence and the season timeline",
     "shapClipped": "Values beyond the axis are drawn as arrows at its edge ({{n}} in all); the largest is {{value}} for {{feature}}, {{row}}."
+  },
+  "evidence": {
+    "title": "Evidence needed to show the research matters",
+    "lead": "A dissertation's case for relevance rests on three claims: apricots matter to Uzbekistan, the weather hazard is real, and its effect on harvests can be measured. This page lists what supports each claim today, what is still missing and who holds it.",
+    "verdictLabel": "Current result",
+    "verdictNotYet": "With {{years}} harvest years in {{regions}} regions this reflects the size of the data; it is not proof that the weather does not matter.",
+    "verdictDetected": "The items below would show how large the effect is and how much it matters.",
+    "claimsHeading": "Summary by claim",
+    "claimN": "Claim {{n}}",
+    "counts": "{{have}} available · {{partial}} partly · {{missing}} missing",
+    "claimStatus": {
+      "shown": "Shown",
+      "partial": "Partly shown",
+      "notYet": "Not shown yet"
+    },
+    "claims": {
+      "matters": {
+        "title": "Apricots matter to Uzbekistan",
+        "now": "The app has regional production from the Statistics Agency and the national series from FAOSTAT. Exports, prices and the people who depend on apricots are not in the data yet."
+      },
+      "hazard": {
+        "title": "The weather hazard is real",
+        "now": "There is a long hourly climate record and one clear frost year ({{region}} {{year}}), but no official damage records, bloom dates or station data."
+      },
+      "measurable": {
+        "title": "Its effect on harvests can be measured",
+        "now": "With production for {{years}} harvest years in {{regions}} regions, the pre-registered test does not detect a climate signal. Yield, a longer history and better exposure data would give it the power to.",
+        "nowDetected": "At this data scale the pre-registered test detects a climate signal. Yield, a longer history and better exposure data would show how large it is."
+      }
+    },
+    "labels": {
+      "why": "Why it matters",
+      "shows": "What it would show",
+      "holder": "Who holds it",
+      "now": "What the project has now"
+    },
+    "status": {
+      "have": "Available",
+      "partial": "Partly available",
+      "missing": "Missing"
+    },
+    "priority": {
+      "high": "High priority",
+      "medium": "Medium priority",
+      "low": "Low priority"
+    },
+    "nextTitle": "The three most useful next steps",
+    "nextQ": "in order of expected gain",
+    "next1": "Ask the Statistics Agency for apricot area and yield by region, and for any regional apricot figures before {{from}}.",
+    "next2": "Collect official records of frost and hail losses for the worst years, starting with {{region}} {{year}}.",
+    "next3": "Get bloom dates and daily station temperatures for a few orchard districts from the horticulture research institute and Uzhydromet.",
+    "commercialTitle": "Also needed",
+    "commercial": "Before any commercial release, the Statistics Agency's written permission to reuse its data: SIAT publishes no licence.",
+    "sourceNote": "The same list, with more detail on sources, is in docs/DATA_GAPS.md in the project repository.",
+    "items": {
+      "economic": {
+        "title": "Economic weight of apricots",
+        "why": "The relevance section of a dissertation has to show that the crop matters: how much is grown, how much is sold abroad and how much income it brings.",
+        "shows": "Apricots' share of Uzbekistan's fruit output and exports, and how it has changed.",
+        "holder": "Statistics Agency (production, exports), the customs service (export volumes and values), FAOSTAT (international comparison).",
+        "now": "National production from FAOSTAT and regional production from the Statistics Agency, both on the Overview; no export or income figures."
+      },
+      "farmers": {
+        "title": "Who depends on apricots",
+        "why": "The case is stronger when it is clear whose income is at risk when a frost takes the harvest.",
+        "shows": "How many farms and households grow apricots in each region, and what share of their income it is.",
+        "holder": "Statistics Agency (agricultural census, household surveys), Ministry of Agriculture, a farm survey of your own.",
+        "now": "Not collected."
+      },
+      "prices": {
+        "title": "Prices and exports by year",
+        "why": "A harvest shock that shows up in prices, exports and farm income matters to the economy, not only to the statistics.",
+        "shows": "How weather-driven harvest losses turn into money lost by farmers and exporters.",
+        "holder": "Statistics Agency (producer and market prices), the customs service (exports by month and country), market price monitoring.",
+        "now": "Not collected."
+      },
+      "policy": {
+        "title": "Policy and climate documents",
+        "why": "Official strategies that name frost, heat or water as risks for orchards show that the question matters to the state, not only to this study.",
+        "shows": "Which national goals the study supports, and where the government already treats climate as a risk for horticulture.",
+        "holder": "The agriculture development strategy, Uzbekistan's national communications and nationally determined contribution under the UN climate convention, Ministry of Agriculture programmes for horticulture.",
+        "now": "Not yet cited in the app."
+      },
+      "losses": {
+        "title": "Recorded frost and hail losses",
+        "why": "Losses recorded for a given year and region are the most direct proof that the weather hazard is real.",
+        "shows": "Which years and regions lost how much of the harvest, and to which event: spring frost, hail or heat.",
+        "holder": "Ministry of Agriculture, regional khokimiyats, agricultural insurers, Ministry of Emergency Situations, press reports.",
+        "now": "Only the production series; the largest fall is matched to press reports of frost damage, not to an official damage record."
+      },
+      "bloom": {
+        "title": "Bloom dates by region and year",
+        "why": "Frost harms apricots mostly at and right after bloom. Fixed calendar windows miss early and late springs.",
+        "shows": "Frost exposure timed to the real bloom, the most plausible climate risk for apricots.",
+        "holder": "The horticulture research institute and its stations, Uzhydromet agro-meteorological bulletins, farm records.",
+        "now": "Fixed calendar windows from the analysis plan, provisional until an agronomist confirms them."
+      },
+      "stations": {
+        "title": "Weather-station data in orchard districts",
+        "why": "Reanalysis and station data can disagree by several degrees on a frost night, and frost counts depend on it.",
+        "shows": "Which climate source is closest to orchard weather, so that frost and heat counts can be trusted.",
+        "holder": "Uzhydromet (daily minimum and maximum temperatures), even for a few districts and a few years.",
+        "now": "ERA5-Land reanalysis checked against NASA POWER; on the coldest bloom night they differ by {{gap}} °C (median)."
+      },
+      "climate": {
+        "title": "A long climate record",
+        "why": "Trends in winter chill, bloom frost and summer heat over the decades show how the hazard is changing.",
+        "shows": "Whether frosts, heat and chill are changing, independent of the short harvest panel.",
+        "holder": "ERA5-Land (Copernicus), NASA POWER and CHIRPS rainfall: all open data, already in the pipeline.",
+        "now": "Hourly climate {{from}}–{{to}} for every region, weighted to where the orchards are; see the Data explorer."
+      },
+      "yield": {
+        "title": "Apricot area and yield by region",
+        "why": "Production mixes the growth of orchards with the weather. Yield per hectare is the outcome the weather acts on.",
+        "shows": "Whether bad-weather years lower the yield once the spread of new orchards is taken out.",
+        "holder": "Statistics Agency: the reporting forms behind the regional apricot indicator, through a data request.",
+        "now": "Production only; apricot area is not published by region."
+      },
+      "history": {
+        "title": "A longer regional history",
+        "why": "With {{years}} harvest years per region a modest climate effect can easily go undetected. Each extra year adds one more held-out year to the main test.",
+        "shows": "Whether the small gains seen for some models hold up when tested on more years.",
+        "holder": "Statistics Agency yearbooks and archives (regional apricot figures before {{from}}, if they exist).",
+        "now": "Companion analyses with stone-fruit production by region and the national FAOSTAT series."
+      },
+      "extremes": {
+        "title": "Confirmation of extreme years",
+        "why": "In a short panel a single extreme region-year can decide the result.",
+        "shows": "That the largest falls, such as {{region}} {{year}} ({{change}}), are real losses and not reporting errors.",
+        "holder": "Statistics Agency, regional khokimiyat reports.",
+        "now": "Kept as reported; every analysis is repeated without it."
+      },
+      "orchards": {
+        "title": "Where the orchards are",
+        "why": "Regional averages mix deserts and mountains with the valleys where apricots grow.",
+        "shows": "Climate measured where apricots actually grow, district by district.",
+        "holder": "Ministry of Agriculture, the cadastre agency, satellite mapping of orchards.",
+        "now": "Climate weighted by district fruit-and-berry area and farmed land cover; apricot area by district is not available."
+      },
+      "irrigation": {
+        "title": "Irrigation and water supply",
+        "why": "Watered orchards can ride out dry or hot years; dry-land orchards cannot.",
+        "shows": "Whether heat and drought effects depend on water, so that the two are not mixed up.",
+        "holder": "Ministry of Water Resources, basin irrigation system administrations.",
+        "now": "Not collected."
+      },
+      "varieties": {
+        "title": "Varieties and orchard age",
+        "why": "Early-flowering varieties meet more frost, and young orchards do not bear fruit yet.",
+        "shows": "Why the same frost hurts one region more than another, and how much of the growth comes from new orchards.",
+        "holder": "Ministry of Agriculture, the horticulture research institute, nurseries, a farm survey.",
+        "now": "Not collected."
+      },
+      "protection": {
+        "title": "Frost protection, pests and diseases",
+        "why": "Protection measures and outbreaks of pests or disease also change harvests.",
+        "shows": "Losses the weather did not cause, so that they are not blamed on it.",
+        "holder": "Plant protection and quarantine agency, a farm survey.",
+        "now": "Not collected."
+      }
+    }
   },
   "about": {
     "title": "Methods and limitations",

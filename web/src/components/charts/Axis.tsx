@@ -134,10 +134,13 @@ export function BandAxisLeft({
   scale,
   x,
   label,
+  emphasis,
 }: {
   scale: ScaleBand<string>;
   x: number;
   label: (v: string) => string;
+  /** Category drawn in bold accent colour (e.g. the model the reader picked). */
+  emphasis?: string | null;
 }) {
   return (
     <g aria-hidden="true" fontSize={chart.font}>
@@ -148,7 +151,8 @@ export function BandAxisLeft({
           y={(scale(d) ?? 0) + scale.bandwidth() / 2}
           dy="0.32em"
           textAnchor="end"
-          fill="var(--text-2)"
+          fill={d === emphasis ? "var(--accent)" : "var(--text-2)"}
+          fontWeight={d === emphasis ? 700 : undefined}
         >
           {label(d)}
         </text>

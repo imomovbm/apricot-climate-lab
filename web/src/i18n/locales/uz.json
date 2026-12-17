@@ -19,7 +19,10 @@
     "groupReference": "Maʼlumotnoma",
     "groupPlanned": "Rejada",
     "scenarios": "Ssenariylar",
-    "assistant": "Yordamchi"
+    "assistant": "Yordamchi",
+    "evidence": "Kerakli dalillar",
+    "breadcrumb": "Sahifa yoʻli",
+    "home": "Bosh sahifa"
   },
   "settings": {
     "language": "Til",
@@ -27,7 +30,20 @@
     "light": "Yorugʻ",
     "dark": "Qorongʻi",
     "menu": "Menyu",
-    "closeMenu": "Menyuni yopish"
+    "closeMenu": "Menyuni yopish",
+    "showMenu": "Yon menyuni koʻrsatish",
+    "hideMenu": "Yon menyuni yashirish"
+  },
+  "header": {
+    "results": "Natijalar {{version}}"
+  },
+  "three": {
+    "rotate": "Aylantirish",
+    "stop": "Toʻxtatish",
+    "reset": "Boshlangʻich koʻrinish",
+    "hint": "Koʻrinishni burish uchun sichqoncha bilan torting; qiymatni koʻrish uchun kursorni blok ustiga olib boring.",
+    "loading": "3D koʻrinish yuklanmoqda",
+    "fallback": "Bu brauzer 3D grafikani (WebGL 2) chiza olmaydi, shuning uchun tekis koʻrinish koʻrsatilgan."
   },
   "state": {
     "loading": "Yuklanmoqda",
@@ -123,12 +139,12 @@
     "persistence": "Oʻtgan yil qiymati",
     "grand_mean": "Umumiy oʻrtacha",
     "grand_mean_trend": "Umumiy oʻrtacha + trend",
-    "ols_fe_trend": "EKK, hudud effektlari + trendlar",
+    "ols_fe_trend": "EKKU, hudud effektlari + trendlar",
     "ridge": "Ridge regressiyasi",
     "lasso": "Lasso",
     "elastic_net": "Elastic net",
-    "mixed_random_intercept": "Aralash model",
-    "knn": "K eng yaqin qoʻshni",
+    "mixed_random_intercept": "Aralash effektli model",
+    "knn": "K eng yaqin qoʻshnilar",
     "svr": "Tayanch vektorlar regressiyasi",
     "random_forest": "Tasodifiy oʻrmon",
     "xgboost": "XGBoost",
@@ -208,7 +224,7 @@
     "models": "{{models}} ta model {{baselines}} ta bazaviy modelga qarshi",
     "skillTitleNone": "Hech bir modelning yaxshilanish oraligʻi noldan yuqorida emas (bir yilni chetda qoldirish)",
     "skillTitleSome": "{{m}} ta modeldan {{k}} tasining yaxshilanish oraligʻi noldan yuqorida (bir yilni chetda qoldirish)",
-    "skillSubtitle": "Yaxshilanish = 1 − model xatosi ÷ eng yaxshi bazaviy model xatosi ({{baseline}}). {{n}} ta hudud-yil, bir yilni chetda qoldirish, 95% oraliqlar foldlarni qayta tanlash orqali.",
+    "skillSubtitle": "Yaxshilanish = 1 − model xatosi ÷ eng yaxshi bazaviy model xatosi ({{baseline}}). {{n}} ta hudud-yil, bir yilni chetda qoldirish, 95% oraliqlar qismlarni qayta tanlash orqali.",
     "skillHow1": "Har bir qator bitta model. Nuqta uning yaxshilanishini koʻrsatadi: 0 bashoratlar eng yaxshi oddiy bazaviy model bilan teng ekanini, musbat qiymat kichikroq xatoni, manfiy qiymat kattaroq xatoni bildiradi. Chiziq 95% oraliq.",
     "skillHow2": "Model iqlim taʼsirini faqat butun oraligʻi noldan oʻngda boʻlsa koʻrsatadi. Grafik chetida kesilgan oraliqlar strelka bilan belgilangan.",
     "selectedNote": "bir standart xato qoidasi tanlagan",
@@ -226,7 +242,33 @@
     "next": "Batafsil oʻrganish",
     "limit4Verified": "Davrlar va chegaralar (masalan, {{window}} oylarida {{frost}} °C dan past sovuq) agronom tomonidan tasdiqlangan.",
     "limit6Other": "{{region}}, {{year}} ({{change}}) haqiqiy sovuq zarbasi sifatida saqlangan; tahlil usiz ham takrorlangan.",
-    "limitsMore": "Barcha cheklovlar va usullar"
+    "limitsMore": "Barcha cheklovlar va usullar",
+    "statRegions": "Hududlar",
+    "statRegionsQ": "panelda",
+    "statRegionsCaption": "Viloyatlar, Qoraqalpogʻiston Respublikasi va Toshkent shahri",
+    "statYears": "Hosil yillari",
+    "statYearsQ": "hududiy maʼlumot",
+    "statFeatures": "Iqlim belgilari",
+    "statFeaturesQ": "{{from}}–{{to}} yillar soatlik iqlimi",
+    "statFeaturesCaption": "shundan {{core}} tasi asosiy",
+    "statModels": "Modellar",
+    "statModelsQ": "sinalgan",
+    "statModelsCaption": "{{baselines}} ta bazaviy model bilan solishtirilgan",
+    "verdictQ": "tahlil rejasi v{{plan}}",
+    "ctaModels": "Modellarni solishtirish",
+    "ctaEvidence": "Yana qanday dalillar kerak",
+    "apricotAria": "Rasm: barg bilan 3D oʻrik, sekin aylanmoqda",
+    "apricotCaption": "Bezak rasm, maʼlumot emas",
+    "ruleTitle": "Qaror qoidasi",
+    "ruleQ": "tahlildan oldin belgilangan",
+    "skill3d": "Barcha sxemalar 3D koʻrinishda",
+    "limitsQ": "natijalardan iqtibos keltirishdan oldin oʻqing",
+    "map3dTitle": "Hududlar boʻyicha oʻrik yetishtirish",
+    "map3dQ": "{{year}} yil hosili, 3D",
+    "map3dAria": "Oʻzbekiston hududlarining 3D xaritasi. Har bir hudud {{year}} yildagi oʻrik yetishtirish hajmiga mutanosib ravishda koʻtarilgan; eng kattasi {{region}}, {{value}}. Xarita yonidagi roʻyxatda barcha qiymatlar berilgan.",
+    "map3dNote": "Balandlik yetishtirish hajmini koʻrsatadi; ranglar faqat hududlarni bir-biridan ajratadi.",
+    "map3dList": "{{year}} yilda yetishtirish, kattasidan boshlab",
+    "map3dUnit": "Oʻlchov birligi: {{unit}}"
   },
   "verdict": {
     "detected": "Iqlim taʼsiri aniqlandi",
@@ -266,7 +308,21 @@
     "charts": "Grafiklar",
     "lineExample": "Gullash davri harorat anomaliyasi, Oʻzbekiston, {{from}}–{{to}}",
     "mapExample": "Hududlar boʻyicha oʻrik yetishtirish, {{year}}",
-    "motion": "Harakat: boshqaruv elementlari uchun 150 ms, panellar uchun 200 ms, koʻpi bilan 300 ms; kamaytirilgan harakat rejimida animatsiya bosqichlarga aylanadi."
+    "motion": "Harakat: boshqaruv elementlari uchun 150 ms, panellar uchun 200 ms, koʻpi bilan 300 ms; kamaytirilgan harakat rejimida animatsiya bosqichlarga aylanadi.",
+    "tints": "Belgi fonlari (koʻrsatkich kartalari)",
+    "regionColours": "Hudud ranglari (3D xarita)",
+    "regionColoursNote": "Yorqin, bir-biridan farqli ranglar Umumiy koʻrinish sahifasidagi 3D xaritada faqat hududlarni ajratadi. Ular doim nom yorligʻi va tartiblangan roʻyxat bilan birga keladi, shuning uchun hech bir qiymat faqat rang orqali oʻqilmaydi.",
+    "typeface": "Shrift: barcha matn uchun Times New Roman (u oʻrnatilmagan joyda Liberation Serif yoki Tinos); kod uchun IBM Plex Mono.",
+    "letters": "Oʻzbek harflari: Oʻ oʻ Gʻ gʻ va tutuq belgisi ʼ, masalan Oʻzbekiston va maʼlumot.",
+    "cards": "Koʻrsatkich kartalari",
+    "statesNote": "Quyidagi bloklar namunalar: sahifa yuklanayotganda, natija fayli topilmaganda, tanlov boʻsh boʻlganda va kuzatuvlar juda kam boʻlganda sahifa qanday koʻrinishi. Bu sahifada hech narsa yuklanmay qolmagan.",
+    "sampleTag": "Namuna",
+    "sampleLoading": "Yuklanmoqda",
+    "sampleError": "Natija fayli yuklanmadi",
+    "sampleEmpty": "Boʻsh tanlov",
+    "sampleInsufficient": "Kuzatuvlar juda kam",
+    "threeD": "3D koʻrinishlar",
+    "threeDNote": "3D koʻrinishlar three.js kutubxonasidan foydalanadi va faqat ularni koʻrsatadigan sahifalarda yuklanadi. Brauzer WebGL 2 ni chiza olmasa, har birining oʻrnida tekis varianti koʻrinadi, qiymatlar esa doim yonida matn sifatida beriladi."
   },
   "months": {
     "m1": "yanvar",
@@ -344,7 +400,13 @@
     "qualityChirps": "CHIRPS yogʻingarchiligi sunʼiy yoʻldosh baholarini stansiya maʼlumotlari bilan birlashtiradi va oʻn kunlik davrlar boʻyicha jamlanadi; u ERA5 yogʻinlaridan farq qiladi, shuning uchun ikkalasi ham berilgan.",
     "qualityHumidity": "Nisbiy namlik oylik oʻrtacha harorat va shudring nuqtasidan hisoblanadi, bu uni siljitadi; uni taxminiy koʻrsatkich sifatida oʻqing.",
     "qualityEra5Monthly": "Oylik ERA5 toʻridan (taxminan 25 km), ERA5-Land dan qoʻpolroq.",
-    "mapHowSqrt": "Ranglar qiymatning kvadrat ildiziga mos keladi, shuning uchun kichik ishlab chiqaruvchilarni ham farqlash mumkin."
+    "mapHowSqrt": "Ranglar qiymatning kvadrat ildiziga mos keladi, shuning uchun kichik ishlab chiqaruvchilarni ham farqlash mumkin.",
+    "as3d": "3D xarita",
+    "map3dAria": "{{title}}. 3D xarita: har bir hudud qiymatiga qarab koʻtarilgan va shkaladagi rang bilan boʻyalgan; yonidagi reytingda barcha qiymatlar berilgan.",
+    "map3dNoteZero": "Balandlik ham, rang ham qiymatni koʻrsatadi; balandlik noldan boshlanadi.",
+    "map3dNoteRange": "Balandlik barcha yillardagi eng kichik qiymatdan ({{lo}}) eng kattasigacha ({{hi}}) oʻlchanadi, shuning uchun noldan boshlanmaydi.",
+    "map3dNoteAnomaly": "Balandlik qiymatning meʼyordan qanchalik uzoqligini (har ikki tomonga) koʻrsatadi; rang esa uning meʼyordan yuqori yoki pastligini bildiradi.",
+    "map3dHow": "3D xaritada har bir hudud qiymati oshgani sari koʻtariladigan blok koʻrinishida; shkala barcha yillar uchun bitta, shuning uchun yillarni ijro etganda oʻzgarish koʻrinadi. Xaritani burish uchun sichqoncha bilan torting, qiymatni koʻrish uchun kursorni hudud ustiga olib boring; aniq qiymatlar tekis xarita va reytingda berilgan."
   },
   "corr": {
     "title": "Korrelyatsiya laboratoriyasi",
@@ -438,12 +500,12 @@
       "set_full": "iqlim belgilarining toʻliq toʻplami",
       "within": "belgilardan har bir hududning oʻrtachasi va trendi olib tashlanadi",
       "notWithin": "belgilar oʻlchangan holida kiradi",
-      "scaled": "belgilar har bir foldning oʻquv qatorlarida standartlashtiriladi",
+      "scaled": "belgilar har bir qismning oʻquv qatorlarida standartlashtiriladi",
       "notScaled": "belgilar masshtablanmaydi",
       "none": "Tanlanadigan narsa yoʻq: modelda giperparametrlar yoʻq.",
       "grid": "Ichki sikl sinab koʻrgan qiymatlar ({{n}} ta kombinatsiya):",
       "range": "{{from}} dan {{to}} gacha {{n}} ta qiymat, logarifmik shkalada teng oraliqda",
-      "chosen": "Bir yilni chetda qoldirishning har bir foldida ichki sikl tanlagan qiymatlar:"
+      "chosen": "Bir yilni chetda qoldirishning har bir qismida ichki sikl tanlagan qiymatlar:"
     },
     "params": {
       "alpha": "Jarima α",
@@ -460,24 +522,24 @@
     "results": {
       "caption": "Har bir validatsiya sxemasida modellarning yaxshilanishi",
       "selected": "bir-SE tanlovi",
-      "note": "Yaxshilanish = 1 − model xatosi ÷ eng yaxshi bazaviy model xatosi; foldlarni qayta tanlash orqali olingan 95% oraligʻi bilan. Eng yaxshi bazaviy modellar: {{loyo}} (bir yilni chetda qoldirish), {{loro}} (bir hududni chetda qoldirish), {{forward}} (vaqt boʻyicha ketma-ket tekshirish). Noldan yuqori — bazaviy modeldan yaxshiroq."
+      "note": "Yaxshilanish = 1 − model xatosi ÷ eng yaxshi bazaviy model xatosi; qismlarni qayta tanlash orqali olingan 95% oraligʻi bilan. Eng yaxshi bazaviy modellar: {{loyo}} (bir yilni chetda qoldirish), {{loro}} (bir hududni chetda qoldirish), {{forward}} (vaqt boʻyicha ketma-ket tekshirish). Noldan yuqori — bazaviy modeldan yaxshiroq."
     },
     "cv": {
       "title": "Kross-validatsiya",
       "short": "Har bir model u koʻrmagan hudud-yillarda qanday sinalishi.",
-      "idea": "Model faqat u koʻrmagan yillar va joylarni bashorat qila olsagina foydali. Kross-validatsiya {{n}} ta hudud-yilning bir qismini yashiradi, qolganida modelni oʻqitadi va yashirilgan qismdagi bashoratlarni tekshiradi, fold ketidan fold. Asosiy sxema har safar butun bir yilni chetda qoldiradi, shuning uchun bir yilning ob-havosi aynan oʻsha yilni bashorat qilishga hech qachon yordam bermaydi.",
-      "animTitle": "Har bir fold modeldan butun bir yilni yoki butun bir hududni yashiradi",
+      "idea": "Model faqat u koʻrmagan yillar va joylarni bashorat qila olsagina foydali. Kross-validatsiya {{n}} ta hudud-yilning bir qismini yashiradi, qolganida modelni oʻqitadi va yashirilgan qismdagi bashoratlarni tekshiradi, qism (fold) ketidan qism. Asosiy sxema har safar butun bir yilni chetda qoldiradi, shuning uchun bir yilning ob-havosi aynan oʻsha yilni bashorat qilishga hech qachon yordam bermaydi.",
+      "animTitle": "Har bir qism modeldan butun bir yilni yoki butun bir hududni yashiradi",
       "animSubtitle": "{{regions}} ta hudud × {{years}} ta hosil yili = {{n}} ta hudud-yil. Chetdagi sonlar sinov katagi bilan bir yildagi (pastda) yoki bir hududdagi (oʻngda) oʻquv kataklarini sanaydi.",
-      "howToRead": "Har bir katak — bitta hudud-yil. Koʻk kataklar modelni oʻqitadi; hoshiyali qizil-toʻq sariq kataklar bashorat qilinadi. Shtrixlangan kataklar bu foldda ishlatilmaydi; giperparametrlar tanlanayotganda tashqi sinov kataklari yopib qoʻyiladi. Chetdagi nol oʻqitishda oʻsha yil yoki hududdan hech narsa koʻrilmaganini bildiradi; qizil son esa koʻrilganini.",
+      "howToRead": "Har bir katak — bitta hudud-yil. Koʻk kataklar modelni oʻqitadi; hoshiyali qizil-toʻq sariq kataklar bashorat qilinadi. Shtrixlangan kataklar bu qismda ishlatilmaydi; giperparametrlar tanlanayotganda tashqi sinov kataklari yopib qoʻyiladi. Chetdagi nol oʻqitishda oʻsha yil yoki hududdan hech narsa koʻrilmaganini bildiradi; qizil son esa koʻrilganini.",
       "viewLabel": "Sxema",
-      "view_random": "Tasodifiy K-fold (ishlatilmaydi)",
-      "scrubber": "Fold",
+      "view_random": "Tasodifiy K qismga boʻlish (ishlatilmaydi)",
+      "scrubber": "Qism",
       "group": "{{i}}-guruh",
       "stepLoyo": "Sinov yili {{year}}: model qolgan yillarning {{train}} ta hudud-yilidan oʻrganadi va {{year}} yilning barcha {{test}} ta hududini birdaniga bashorat qiladi.",
       "stepLoro": "Sinov hududi — {{region}}: model har yildagi boshqa hududlardan ({{train}} ta hudud-yil) oʻrganadi va bu hududni barcha {{test}} yil uchun bashorat qiladi.",
       "stepForward": "Sinov yili {{year}}: model faqat oldingi yillardan ({{from}}–{{to}}, {{train}} ta hudud-yil) oʻrganadi, xuddi oʻsha paytdagi prognozchi kabi.",
-      "stepInner": "{{outer}} foldi ichida tanlash: oʻquv qatorlari yana boʻlinadi va giperparametrlarni tanlash uchun {{fold}} ichki foldi ({{test}} ta hudud-yil) chetga olinadi. Tashqi sinov kataklari yopiqligicha qoladi.",
-      "stepRandom": "Tasodifiy fold {{i}} / {{k}}: {{years}} xil yildan tasodifan olingan {{test}} ta hudud-yil. Har bir sinov yili oʻquv toʻplamida ham bor, yaʼni model oʻsha yilning ob-havosi va hosilini boshqa hududlarda allaqachon koʻrgan.",
+      "stepInner": "{{outer}} qismi ichida tanlash: oʻquv qatorlari yana boʻlinadi va giperparametrlarni tanlash uchun {{fold}} ichki qismi ({{test}} ta hudud-yil) chetga olinadi. Tashqi sinov kataklari yopiqligicha qoladi.",
+      "stepRandom": "Tasodifiy qism {{i}} / {{k}}: {{years}} xil yildan tasodifan olingan {{test}} ta hudud-yil. Har bir sinov yili oʻquv toʻplamida ham bor, yaʼni model oʻsha yilning ob-havosi va hosilini boshqa hududlarda allaqachon koʻrgan.",
       "frameLabel": "Hudud-yillar jadvali. {{caption}}",
       "sameYearShort": "shu yil",
       "sameRegionShort": "shu hudud",
@@ -485,9 +547,9 @@
       "kind2": "sinov (bashorat qilinadi)",
       "kind0": "ishlatilmaydi",
       "kind3": "tanlash paytida yopiq",
-      "folds_loyo": "{{outer}} ta tashqi fold, har yilga bittadan; giperparametrlar qolgan yillarni navbat bilan chetda qoldirib tanlanadi ({{inner}} ta ichki fold).",
-      "folds_loro": "{{outer}} ta tashqi fold, har hududga bittadan; tanlash butun hududlardan tuzilgan {{inner}} ta ichki folddan foydalanadi.",
-      "folds_forward": "{{outer}} ta tashqi fold, har sinov yiliga bittadan; tanlash har bir oldingi yilni navbat bilan chetda qoldiradi (birinchi tashqi foldda {{inner}} ta ichki fold).",
+      "folds_loyo": "{{outer}} ta tashqi qism, har yilga bittadan; giperparametrlar qolgan yillarni navbat bilan chetda qoldirib tanlanadi ({{inner}} ta ichki qism).",
+      "folds_loro": "{{outer}} ta tashqi qism, har hududga bittadan; tanlash butun hududlardan tuzilgan {{inner}} ta ichki qismdan foydalanadi.",
+      "folds_forward": "{{outer}} ta tashqi qism, har sinov yiliga bittadan; tanlash har bir oldingi yilni navbat bilan chetda qoldiradi (birinchi tashqi qismda {{inner}} ta ichki qism).",
       "resultsCaption": "Validatsiya sxemalarining taqqoslanishi",
       "colScheme": "Sxema",
       "colSameYear": "Sinov yilidan oʻquv qatorlari (oʻrtacha)",
@@ -495,28 +557,28 @@
       "colBaseline": "Eng yaxshi bazaviy model",
       "colSelected": "Modellar va bazaviy modellar orasida bir-SE tanlovi",
       "notUsed": "bu tadqiqotda ishlatilmaydi",
-      "leakTitle": "Tasodifiy K-fold nimani koʻrsatgan boʻlardi",
-      "leakLead": "Giperparametrlari qatʼiy belgilangan ikki model bir marta har bir yilni chetda qoldirib, bir marta tasodifiy {{k}}-fold ({{repeats}} ta tasodifiy boʻlinish) bilan baholandi. Yaxshilanish oʻsha foldlardagi hudud oʻrtachasi + trend bazaviy modeliga nisbatan oʻlchanadi.",
-      "randomMean": "Tasodifiy {{k}}-fold, oʻrtacha",
+      "leakTitle": "Tasodifiy K qismga boʻlish nimani koʻrsatgan boʻlardi",
+      "leakLead": "Giperparametrlari qatʼiy belgilangan ikki model bir marta har bir yilni chetda qoldirib, bir marta tasodifiy {{k}} qismga boʻlish ({{repeats}} ta tasodifiy boʻlinish) bilan baholandi. Yaxshilanish oʻsha qismlardagi hudud oʻrtachasi + trend bazaviy modeliga nisbatan oʻlchanadi.",
+      "randomMean": "Tasodifiy {{k}} qismga boʻlish, oʻrtacha",
       "randomRange": "Boʻlinishlar boʻyicha oraliq",
-      "leakNote": "Tasodifiy foldlar sinov yilining qatorlarini oʻqitishga qoʻshib yuboradi. Bu panelda koʻrinadigan ortish {{model}} uchun eng katta ({{gain}} yaxshilanish). Tadqiqot oʻz natijalari uchun tasodifiy foldlardan hech qachon foydalanmaydi.",
+      "leakNote": "Tasodifiy qismlar sinov yilining qatorlarini oʻqitishga qoʻshib yuboradi. Bu panelda koʻrinadigan ortish {{model}} uchun eng katta ({{gain}} yaxshilanish). Tadqiqot oʻz natijalari uchun tasodifiy qismlardan hech qachon foydalanmaydi.",
       "math1": "r hudud uchun t yildagi bashorat t yilisiz moslangan modeldan olinadi (bir yilni chetda qoldirish).",
       "math2": "Barcha bashorat qilingan hudud-yillar boʻyicha oʻrtacha kvadratik xato.",
-      "math3": "Yaxshilanish modelni oʻsha foldlardagi eng yaxshi oddiy bazaviy model bilan taqqoslaydi: 0 — yaxshiroq emas, noldan yuqori — yaxshiroq.",
+      "math3": "Yaxshilanish modelni oʻsha qismlardagi eng yaxshi oddiy bazaviy model bilan taqqoslaydi: 0 — yaxshiroq emas, noldan yuqori — yaxshiroq.",
       "assumptions": [
         "Butun yilni chetda qoldirish oʻsha yilning umumiy ob-havo va bozor zarbalarini oʻqitishdan olib tashlaydi, shuning uchun sinov yillari oʻquv maʼlumotlaridan deyarli mustaqil.",
         "{{years}} yillik paneldagi yillar oʻzaro taqqoslanadigan: ularning bir qismida tanlangan model qolganlari uchun ham oqilona taxmin.",
-        "Bazaviy model ham xuddi modellar kabi har bir foldda faqat oʻquv qatorlarida qayta moslanadi, shuning uchun taqqoslash teng sharoitda."
+        "Bazaviy model ham xuddi modellar kabi har bir qismda faqat oʻquv qatorlarida qayta moslanadi, shuning uchun taqqoslash teng sharoitda."
       ],
       "strengths": [
         "Natijalar sahifalaridagi har bir son tanlanmadan tashqari: har bir hudud-yilni uni hech qachon koʻrmagan model bashorat qiladi.",
-        "Tanlash har bir fold ichida boʻladi (ichma-ich kross-validatsiya), shuning uchun tanlangan giperparametrlar sinov yiliga moʻralay olmaydi.",
+        "Tanlash har bir qism ichida boʻladi (ichma-ich kross-validatsiya), shuning uchun tanlangan giperparametrlar sinov yiliga moʻralay olmaydi.",
         "Uchta sxema uchta savolga javob beradi: boshqa yillar (bir yilni chetda qoldirish), boshqa joylar (bir hududni chetda qoldirish) va kelajak (vaqt boʻyicha ketma-ket tekshirish)."
       ],
       "weaknesses": [
         "Atigi {{years}} yil boʻlgani uchun har bir sinov yili ob-havoning bitta namunasi: bitta gʻayrioddiy yil oʻrtachani keskin oʻzgartirishi mumkin.",
         "Hududni chetda qoldirish qiyinroq savol beradi (model hech koʻrmagan joy), shuning uchun uning yaxshilanishini boshqa sxemalar bilan taqqoslab boʻlmaydi.",
-        "Foldlar hududlar va qoʻshni yillarni baham koʻradi, shuning uchun ularning xatolari toʻliq mustaqil emas; shu sababli oraliqlar butun foldlarni qayta tanlab hisoblanadi."
+        "Qismlar hududlar va qoʻshni yillarni baham koʻradi, shuning uchun ularning xatolari toʻliq mustaqil emas; shu sababli oraliqlar butun qismlarni qayta tanlab hisoblanadi."
       ]
     },
     "regression": {
@@ -536,7 +598,7 @@
       "frameLabel": "Moslangan chiziqli tarqalish grafigi. {{caption}}",
       "coefTitle": "Asosiy belgilar koeffitsiyentlari, har bir yilni navbat bilan chiqarib qayta moslangan",
       "coefSubtitle": "{{p}} ta asosiy belgi boʻyicha hudud effektlari va trendlari bilan regressiya. Nuqta: barcha {{n}} ta hudud-yil; chiziq: bir yilni chetda qoldirishdagi {{folds}} ta moslama oraligʻi.",
-      "coefNote": "Standartlashtirilgan: belgi hudud trendiga nisbatan bir standart ogʻishga oʻzgarganda log yetishtirishning oʻzgarishi. Bogʻliqlik, sabab emas; oʻzaro bogʻliq belgilar hissani boʻlishadi.",
+      "coefNote": "Standartlashtirilgan: belgi hudud trendiga nisbatan bir standart chetlanishga oʻzgarganda log yetishtirishning oʻzgarishi. Bogʻliqlik, sabab emas; oʻzaro bogʻliq belgilar hissani boʻlishadi.",
       "coefAxis": "Standartlashtirilgan koeffitsiyent",
       "math1": "r hudud va t yildagi log yetishtirish: hudud darajasi αᵣ, hudud trendi βᵣt, γ koeffitsiyentli iqlim belgilari x va xato ε.",
       "math2": "Ichki oʻzgartirilgan maʼlumotlarda (tilda: hudud oʻrtachasi va trendi olib tashlangan) eng kichik kvadratlar toʻliq tenglama bilan bir xil γ ni beradi.",
@@ -549,7 +611,7 @@
       "strengths": [
         "Oson oʻqiladi: bir belgili koʻrinishda {{feature}} bir birlikka oshishi trendga nisbatan {{effect}} yetishtirish bilan bogʻliq.",
         "{{n}} ta hudud-yil uchun atigi {{p}} ta koeffitsiyent, shuning uchun model haddan tashqari moslashishga kam imkon topadi.",
-        "Bahoni fold boʻyicha tekshirish mumkin: grafik bir yil chetda qoldirilganda har bir koeffitsiyent qanchalik siljishini koʻrsatadi."
+        "Bahoni qism boʻyicha tekshirish mumkin: grafik bir yil chetda qoldirilganda har bir koeffitsiyent qanchalik siljishini koʻrsatadi."
       ],
       "weaknesses": [
         "Toʻgʻri chiziqlar chegaralarni sezmaydi: gulni nobud qiladigan sovuq yengil sovuqdan ikki baravardan ham koʻproq zarar keltiradi.",
@@ -560,7 +622,7 @@
     "penalized": {
       "title": "Ridge va lasso",
       "short": "Koeffitsiyentlarni kichraytiradigan jarimali regressiya: koʻp belgilar haddan tashqari moslashmaydi.",
-      "idea": "{{p}} ta belgi va oz sonli yillar bilan oddiy regressiya shovqinga moslashib qolishi mumkin. Ridge va lasso koeffitsiyentlar kattaligiga α jarima qoʻshadi. Ridge ularning barchasini silliq kichraytiradi; lasso esa baʼzilarini aynan nolga tushiradi va shu belgilarni olib tashlaydi. Jarima har bir fold ichida kross-validatsiya orqali tanlanadi.",
+      "idea": "{{p}} ta belgi va oz sonli yillar bilan oddiy regressiya shovqinga moslashib qolishi mumkin. Ridge va lasso koeffitsiyentlar kattaligiga α jarima qoʻshadi. Ridge ularning barchasini silliq kichraytiradi; lasso esa baʼzilarini aynan nolga tushiradi va shu belgilarni olib tashlaydi. Jarima har bir qism ichida kross-validatsiya orqali tanlanadi.",
       "animTitle_ridge": "Ridge: kuchliroq jarima har bir koeffitsiyentni nolga tomon kichraytiradi",
       "animTitle_lasso": "Lasso: kuchliroq jarima belgilarni birma-bir olib tashlaydi",
       "animSubtitle": "{{p}} ta belgi, {{from}} dan {{to}} gacha {{alphas}} ta jarima, barcha hudud-yillar. Chapda: joriy jarimadagi koeffitsiyentlar. Oʻngda: ularning yoʻllari va har bir jarima uchun bir yilni chetda qoldirish xatosi.",
@@ -587,7 +649,7 @@
       "strengths": [
         "{{p}} ta oʻzaro bogʻliq belgini oddiy regressiyaning beqaror koeffitsiyentlarisiz qayta ishlaydi.",
         "Lasso yoʻli eng kuchli jarimalarda qaysi belgilar saqlanib qolishini koʻrsatadi: bu belgilarni tanlashning shaffof usuli.",
-        "Jarima har bir fold ichida tanlanadi, shuning uchun uning tanlovi sinov yilini hech qachon koʻrmaydi."
+        "Jarima har bir qism ichida tanlanadi, shuning uchun uning tanlovi sinov yilini hech qachon koʻrmaydi."
       ],
       "weaknesses": [
         "Signal kuchsiz boʻlsa, eng yaxshi jarima modelni bazaviy modelga tomon kichraytiradi va talqin qilish uchun deyarli hech narsa qoldirmaydi.",
@@ -596,11 +658,11 @@
       ]
     },
     "knn": {
-      "title": "K eng yaqin qoʻshni",
+      "title": "K eng yaqin qoʻshnilar",
       "short": "Hudud-yilni eng oʻxshash oʻtgan mavsumlar asosida bashorat qiladi.",
-      "idea": "K eng yaqin qoʻshni usuli tenglama moslamaydi. Hudud-yilni bashorat qilish uchun u iqlim belgilari eng yaqin boʻlgan K ta oʻquv hudud-yilini topadi va ularning yetishtirishi oʻz hududi trendidan qanchalik yuqori yoki past boʻlganini oʻrtachalaydi. Kichik K alohida mavsumlarga yaqindan ergashadi; katta K esa bazaviy modelga tomon oʻrtachalaydi.",
+      "idea": "K eng yaqin qoʻshnilar usuli tenglama moslamaydi. Hudud-yilni bashorat qilish uchun u iqlim belgilari eng yaqin boʻlgan K ta oʻquv hudud-yilini topadi va ularning yetishtirishi oʻz hududi trendidan qanchalik yuqori yoki past boʻlganini oʻrtachalaydi. Kichik K alohida mavsumlarga yaqindan ergashadi; katta K esa bazaviy modelga tomon oʻrtachalaydi.",
       "animTitle": "Aylana K ta qoʻshnini qamraguncha kattalashadi; ularning oʻrtachasi — bashorat",
-      "animSubtitle": "{{fold}} foldida {{example}} {{train}} ta oʻquv hudud-yili asosida bashorat qilinmoqda. Rang: har bir hudud-yilning qoldigʻi (yetishtirish hudud trendiga nisbatan).",
+      "animSubtitle": "{{fold}} qismida {{example}} {{train}} ta oʻquv hudud-yili asosida bashorat qilinmoqda. Rang: har bir hudud-yilning qoldigʻi (yetishtirish hudud trendiga nisbatan).",
       "howToRead": "Har bir nuqta — ikki standartlashtirilgan belgi, {{f0}} va {{f1}} boʻyicha joylashtirilgan oʻquv hudud-yili; yulduzcha — {{example}}. Aylana ichidagi nuqtalar uning qoʻshnilari. Yuqori oʻng paneldagi uchburchak ularning oʻrtacha qoldigʻi, yaʼni KNN bahosi; u yerdagi yulduzcha haqiqatda nima boʻlganini koʻrsatadi. Pastki oʻng panel har bir qatʼiy K uchun bir yilni chetda qoldirish xatosini koʻrsatadi: toʻliq model (toʻliq chiziq) va ushbu ikki belgili koʻrinish (nuqtali chiziq); vertikal uzuq chiziq — tanlashda eng koʻp tanlangan K.",
       "axis": "{{name}} (standartlashtirilgan)",
       "scrubber": "Qoʻshnilar soni K",
@@ -628,7 +690,7 @@
       "strengths": [
         "Oldindan tenglama taxmin qilinmaydi: u har qanday shakldagi javobga, jumladan chegaralarga ham ergasha oladi.",
         "Har bir bashoratni u tayangan oʻtgan mavsumlarni nomlab tushuntirish mumkin.",
-        "Bitta giperparametr (K), har bir fold ichida tanlanadi."
+        "Bitta giperparametr (K), har bir qism ichida tanlanadi."
       ],
       "weaknesses": [
         "{{n}} ta belgi va atigi {{train}} ta oʻquv qatori bilan har bir nuqta qolganlaridan uzoq (oʻlchamlar laʼnati), shuning uchun qoʻshnilar faqat taxminan oʻxshash.",
@@ -693,7 +755,7 @@
       "short": "Kichik daraxtlarni birma-bir qoʻshadi; har biri oldingilari qoldirgan xatolarga moslanadi.",
       "idea": "Gradiyent kuchaytirish bashoratni raundlarda quradi. U oʻzgarmas qiymatdan boshlaydi, hali tushuntirilmagan qismga (qoldiqlarga) kichik daraxt moslaydi, shu daraxtning bir qismini (oʻrganish tezligi) qoʻshadi va buni takrorlaydi. Dastlabki raundlar katta, umumiy qonuniyatlarni olib tashlaydi; keyingilari kichikroq va shovqinliroq qonuniyatlarni quvadi. Oxir-oqibat u oʻquv maʼlumotiga deyarli mukammal moslashib oladi, shuning uchun raundlar soni tekshiruv uchun ajratib qoʻyilgan yildagi xatoni kuzatib, u yaxshilanmay qolganda toʻxtatish orqali tanlanadi.",
       "animTitle": "Har bir raund oʻquv qoldiqlarini kichraytiradi; ajratilgan yil qachon toʻxtashni hal qiladi",
-      "animSubtitle": "{{outer}} tashqi foldining ichki foldi: chuqurligi {{depth}} boʻlgan daraxtlar {{train}} ta hudud-yilga moslanadi va {{year}} yilning {{val}} ta hudud-yilida tekshiriladi; oʻrganish tezligi {{rate}}.",
+      "animSubtitle": "{{outer}} tashqi qismining ichki qismi: chuqurligi {{depth}} boʻlgan daraxtlar {{train}} ta hudud-yilga moslanadi va {{year}} yilning {{val}} ta hudud-yilida tekshiriladi; oʻrganish tezligi {{rate}}.",
       "howToRead": "Chap paneldagi har bir ustun bitta hudud-yilning qoldigʻi, yaʼni model hali xato qilayotgan qism; {{train}} ta oʻquv qatori boshlangʻich qoldigʻi boʻyicha tartiblangan, oʻngdagi {{year}} yilning {{val}} ta qatori esa moslashda hech qachon ishlatilmaydi. Raundlar qoʻshilgan sari ustunlar qisqaradi. Oʻng panel ikkala toʻplamdagi oʻrtacha kvadratik xato ildizini {{rounds}} raundgacha kuzatadi: oʻquv xatosi nolga tomon tushadi (oxirida {{trainEnd}}), {{year}} yildagi xato esa {{best}}-raundda eng past qiymatiga, {{valBest}} ga yetadi. Erta toʻxtatish yangi minimumni {{patience}} raund kutadi, {{stop}}-raundda toʻxtaydi va {{best}}-raund modelini saqlaydi.",
       "frameLabel": "Gradiyent kuchaytirish qoldiqlari. {{caption}}",
       "scrubber": "Kuchaytirish raundi",
@@ -783,12 +845,12 @@
       "math3": "Bitta qator uchun xatoni orqaga tarqatish: chiqish ogʻirligining gradiyenti xatoning neyron faollashuviga koʻpaytmasi; kirish ogʻirligining gradiyenti kirishning δ ga koʻpaytmasi, δ esa neyronning xatodagi ulushi boʻlib, oʻchiq neyron uchun nolga teng.",
       "assumptions": [
         "Javob har bir yashirin neyronga bittadan toʻgʻri keladigan, har biri oʻz chegarasidan oshganda yonadigan bir nechta qiya boʻlaklar yigʻindisi.",
-        "Belgilar standartlashtiriladi: har bir belgi har bir oʻquv foldi ichida oʻrtachasi 0 va standart chetlanishi 1 boʻladigan qilib masshtablanadi.",
+        "Belgilar standartlashtiriladi: har bir belgi har bir oʻquv qismi ichida oʻrtachasi 0 va standart chetlanishi 1 boʻladigan qilib masshtablanadi.",
         "Optimallashtiruvchi yaxshi ogʻirliklar toʻplamini topadi; boshqa boshlangʻich ogʻirliklardan u boshqa joyda toʻxtashi mumkin."
       ],
       "strengths": [
         "Daraxtlar koʻp pogʻona bilan ifodalaydigan nochiziqli javoblar va oʻzaro taʼsirlarni bir nechta qiya boʻlak bilan ifodalay oladi.",
-        "Jarima α va neyronlar soni uning moslashuvchanligini belgilaydi; ikkalasi ham har bir fold ichida tanlanadi.",
+        "Jarima α va neyronlar soni uning moslashuvchanligini belgilaydi; ikkalasi ham har bir qism ichida tanlanadi.",
         "Har bir bashorat, animatsiyada koʻrinib turganidek, ogʻirliklardan qisqa va aniq hisoblanadi."
       ],
       "weaknesses": [
@@ -940,34 +1002,34 @@
     },
     "leaderTitleNone": "Hech bir modelning yaxshilanish oraligʻi noldan yuqori emas ({{scheme}})",
     "leaderTitleSome": "{{m}} ta modeldan {{k}} tasining yaxshilanish oraligʻi noldan yuqori ({{scheme}})",
-    "leaderSubtitle": "Yaxshilanish bu sxemadagi eng yaxshi bazaviy model bilan solishtiriladi: {{baseline}}. {{folds}} ta chetda qoldirilgan foldda {{n}} ta hudud-yil; 95% oraliqlar foldlarni qayta tanlashdan.",
+    "leaderSubtitle": "Yaxshilanish bu sxemadagi eng yaxshi bazaviy model bilan solishtiriladi: {{baseline}}. {{folds}} ta chetda qoldirilgan qismda {{n}} ta hudud-yil; 95% oraliqlar qismlarni qayta tanlashdan.",
     "leaderHow1": "Har bir qator — model; nuqta uning yaxshilanishi, chiziq 95% oraligʻi. Nol — eng yaxshi bazaviy model; oʻngda model xatolari kichikroq, chapda kattaroq.",
     "leaderHow2": "Bazaviy modellarda oraliq yoʻq: mezon har bir qayta tanlashda qaytadan tanlanadi, shuning uchun oraliq faqat iqlim modellariga hisoblanadi. Oʻqdan chiqib ketgan oraliqlar strelka bilan tugaydi.",
-    "selectedNote": "tanlangan",
+    "selectedNote": "qoida tanlovi",
     "barNote": "mezon",
     "oneSeTitle": "Bir standart xato qoidasi tanlovi: {{model}}",
     "oneSeTitleBaseline": "Bir standart xato qoidasi tanlovi: {{model}}; bazaviy modellar hisobga olinsa, {{overall}} ham shunchalik yaxshi",
-    "oneSeSubtitle": "Har bir chetda qoldirilgan fold boʻyicha oʻrtacha xato (oʻrtacha kvadratik xato, ln birliklar kvadrati). Chiziq eng yaxshi iqlim modeli oʻrtachasi plyus bir standart xatoni koʻrsatadi.",
-    "oneSeThreshold": "eng yaxshi + 1 SX",
-    "oneSeBest": "Iqlim modellari orasida eng kichik oʻrtacha fold xatosi: {{model}}, {{mean}}; bir standart xato: {{se}}.",
-    "oneSeRule": "Rejada belgilangan qoida yuqoridan pastga koʻrsatilgan tartibda oʻrtacha fold xatosi koʻpi bilan {{threshold}} boʻlgan eng sodda iqlim modelini oladi: {{model}}.",
+    "oneSeSubtitle": "Har bir chetda qoldirilgan qism boʻyicha oʻrtacha xato (oʻrtacha kvadratik xato, ln birliklar kvadrati). Chiziq eng yaxshi iqlim modeli oʻrtachasi plyus bir standart xatoni koʻrsatadi.",
+    "oneSeThreshold": "eng yaxshi + 1 standart xato",
+    "oneSeBest": "Iqlim modellari orasida eng kichik oʻrtacha qism xatosi: {{model}}, {{mean}}; bir standart xato: {{se}}.",
+    "oneSeRule": "Rejada belgilangan qoida yuqoridan pastga koʻrsatilgan tartibda oʻrtacha qism xatosi koʻpi bilan {{threshold}} boʻlgan eng sodda iqlim modelini oladi: {{model}}.",
     "oneSeOverall": "Bazaviy modellar ham nomzod sifatida hisoblansa, qoida tanlovi {{model}} boʻladi: oddiy bazaviy model eng yaxshi modeldan bir standart xato ichida.",
     "oneSeOverallModel": "Bazaviy modellar ham nomzod sifatida hisoblansa ham qoida iqlim modelini tanlaydi: {{model}}.",
-    "oneSeHow1": "Fold xatolari bir chetda qoldirilgan yil yoki hududdan boshqasiga juda farq qiladi. Qoida eng yaxshisidan bir standart xato ichidagi model ishonchli darajada yomonroq emas deb hisoblaydi va soddarogʻini afzal koʻradi.",
-    "oneSeHow2": "Oddiydan murakkabga tartib hech qanday natija koʻrilmasidan oldin belgilangan: bazaviy modellar, soʻng OLS, ridge, lasso, elastic net, aralash model, KNN, SVR, tasodifiy oʻrmon, XGBoost va neyron tarmoq.",
-    "xMse": "Oʻrtacha fold OKX",
-    "pairedTitleNone": "Hech bir modelning fold xatolari {{baseline}} xatolaridan ishonchli darajada past emas ({{scheme}})",
-    "pairedTitleSome": "{{m}} ta modeldan {{k}} tasining fold xatolari {{baseline}} xatolaridan ishonchli darajada past ({{scheme}})",
-    "pairedSubtitle": "Har bir model {{baseline}} bilan chetda qoldirilgan foldlar boʻyicha juftlab solishtiriladi: tuzatilgan qayta tanlash t-testi (Nadeau va Bengio), {{folds}} ta fold.",
-    "pairedCaption": "Eng yaxshi bazaviy modelga nisbatan oʻrtacha fold xatosidagi juft farqlar",
-    "colDiff": "Oʻrtacha fold OKX farqi",
+    "oneSeHow1": "Qism xatolari bir chetda qoldirilgan yil yoki hududdan boshqasiga juda farq qiladi. Qoida eng yaxshisidan bir standart xato ichidagi model ishonchli darajada yomonroq emas deb hisoblaydi va soddarogʻini afzal koʻradi.",
+    "oneSeHow2": "Oddiydan murakkabga tartib hech qanday natija koʻrilmasidan oldin belgilangan: bazaviy modellar, soʻng EKKU, ridge, lasso, elastic net, aralash effektli model, KNN, SVR, tasodifiy oʻrmon, XGBoost va neyron tarmoq.",
+    "xMse": "Qismlar boʻyicha oʻrtacha MSE",
+    "pairedTitleNone": "Hech bir modelning qism xatolari {{baseline}} xatolaridan ishonchli darajada past emas ({{scheme}})",
+    "pairedTitleSome": "{{m}} ta modeldan {{k}} tasining qism xatolari {{baseline}} xatolaridan ishonchli darajada past ({{scheme}})",
+    "pairedSubtitle": "Har bir model {{baseline}} bilan chetda qoldirilgan qismlar boʻyicha juftlab solishtiriladi: tuzatilgan qayta tanlash t-testi (Nadeau va Bengio), {{folds}} ta qism.",
+    "pairedCaption": "Eng yaxshi bazaviy modelga nisbatan oʻrtacha qism xatosidagi juft farqlar",
+    "colDiff": "Qismlar boʻyicha oʻrtacha MSE farqi",
     "colCi": "95% oraliq",
-    "colBetter": "Yaxshiroq foldlar",
+    "colBetter": "Yaxshiroq qismlar",
     "colT": "t",
     "colP": "p",
     "better": "{{n}} tadan {{k}}",
-    "pairedHow1": "Farq — modelning oʻrtacha kvadratik xatosi minus bazaviy modelniki, chetda qoldirilgan foldlar boʻyicha oʻrtacha: manfiy qiymat model yaqinroq ekanini bildiradi. Oraliq va p-qiymat bir xil testdan olinadi; u oddiy t-testni kengaytiradi, chunki foldlar orasida oʻquv toʻplamlari ustma-ust tushadi.",
-    "pairedHow2": "Yaxshiroq foldlar — model xatosi bazaviy modelnikidan past boʻlgan chetda qoldirilgan foldlar soni. p-qiymatlar oʻnta model sinalgani uchun tuzatilmagan; buni hisobga oladigan tekshiruv — maksimal statistikali permutatsiya testi.",
+    "pairedHow1": "Farq — modelning oʻrtacha kvadratik xatosi minus bazaviy modelniki, chetda qoldirilgan qismlar boʻyicha oʻrtacha: manfiy qiymat model yaqinroq ekanini bildiradi. Oraliq va p-qiymat bir xil testdan olinadi; u oddiy t-testni kengaytiradi, chunki qismlar orasida oʻquv toʻplamlari ustma-ust tushadi.",
+    "pairedHow2": "Yaxshiroq qismlar — model xatosi bazaviy modelnikidan past boʻlgan chetda qoldirilgan qismlar soni. p-qiymatlar oʻnta model sinalgani uchun tuzatilmagan; buni hisobga oladigan tekshiruv — maksimal statistikali permutatsiya testi.",
     "scatterTitle": "{{model}}: odatiy xato {{rmse}}, {{baseline}} uchun {{brmse}}",
     "scatterSubtitleDeparture": "Har bir nuqta — chetda qoldirilgan hudud-yil: {{baseline}} nimani oʻtkazib yuboradi (gorizontal) va model unga nima qoʻshadi (vertikal). Uzuq chiziq — mukammal bashorat.",
     "scatterSubtitleLevel": "Har bir nuqta — chetda qoldirilgan hudud-yil. Uzuq chiziq — mukammal bashorat; hudud darajalari ustun, shuning uchun koʻp nuqtalar uning ustida.",
@@ -993,7 +1055,29 @@
     "heatHow1": "Xato koʻrinishi: koʻk kataklar juda past, qizil kataklar juda yuqori bashorat qilingan. Butun ustun bir rangda boʻlsa, model u yilni hamma joyda notoʻgʻri baholagan.",
     "heatHow2": "Bazaviy modelga nisbatan: manfiy kataklar — {{baseline}} bilan solishtirganda model kuzatilgan qiymatga yaqinroq boʻlgan hudud-yillar, musbat kataklar — uzoqroq boʻlganlar.",
     "credits": "Natijalar: {{file}}",
-    "overallNote": "bazaviylar bilan"
+    "overallNote": "bazaviylar bilan",
+    "drawAs": "Tasvir turi",
+    "as2d": "Tekis (2D)",
+    "as3d": "3D ustunlar",
+    "heat3dAria": "{{model}} xatolarining hudud va yillar boʻyicha 3D ustunli grafigi",
+    "heat3dHow": "3D koʻrinishda har bir hudud-yil ustun bilan tasvirlanadi: musbat qiymatlar tekislikdan yuqorida, manfiylari pastda. Qiymatni koʻrish uchun kursorni ustunga olib boring; tekis koʻrinishda barcha kataklar birdaniga koʻrinadi.",
+    "chosenTitle": "Tanlangan model: {{model}}",
+    "rulePickBadge": "bir standart xato qoidasi tanlagan",
+    "tileRmse": "Odatiy xato (RMSE)",
+    "tileMae": "Oʻrtacha mutlaq xato (MAE)",
+    "tileR2": "Chetda qoldirilgan maʼlumotlarda R²",
+    "tileSpearman": "Rang korrelyatsiyasi (Spirmen)",
+    "tileBaseline": "{{baseline}}: {{value}}",
+    "interval_above": "Yaxshilanishning 95% oraligʻi toʻliq noldan yuqorida: bu sxemada model {{baseline}} modelidan yaxshiroq.",
+    "interval_below": "Yaxshilanishning 95% oraligʻi toʻliq noldan pastda: bu sxemada model {{baseline}} modelidan yomonroq.",
+    "interval_spans": "Yaxshilanishning 95% oraligʻi nolni oʻz ichiga oladi: bu sxemada modelni {{baseline}} modelidan ajratib boʻlmaydi.",
+    "pairedLine": "{{baseline}} bilan qismlar boʻyicha juft solishtirish: oʻrtacha kvadratik xato farqi {{diff}} (95% oraliq {{lo}} dan {{hi}} gacha); {{n}} ta qismdan {{k}} tasida yaxshiroq; p = {{p}}.",
+    "chosenHint": "Yuqoridagi roʻyxatdan boshqa modelni tanlang yoki pastroqdagi 3D grafikda uning ustunini bosing. Bu sahifadagi barcha grafiklar tanlovga mos ravishda oʻzgaradi; belgi oldindan belgilangan qoida tanlagan modelni koʻrsatadi.",
+    "landscapeTitle": "Har bir iqlim modelining har bir tekshirish sxemasidagi yaxshilanishi",
+    "landscapeSubtitle": "Ustun balandligi: shu sxemadagi eng yaxshi bazaviy modelga nisbatan yaxshilanish. Tekislikdan pastdagi ustunlar bazaviy modeldan yomonroq. Modelni tanlash uchun uning ustunini bosing.",
+    "landscapeHow1": "Qatorlar oddiydan murakkabga qarab iqlim modellari, ustunlar tekshirish sxemalari. Tanlangan model qatori yorqin qoladi, barcha qiymatlar esa grafik ostidagi jadvalda berilgan.",
+    "landscapeHow2": "{{limit}} dan past yaxshilanish {{limit}} da kesilgan; kesilgan {{cut}} ta ustunning uchiga yaqin joyida uzilish bor.",
+    "landscapeAria": "3D ustunli grafik: har bir iqlim modelining har bir tekshirish sxemasidagi yaxshilanishi"
   },
   "monthsShort": {
     "m1": "yan",
@@ -1017,10 +1101,10 @@
     "unstable": "Oʻzaro bogʻliq belgilar ahamiyatni beqaror qiladi: ikki belgi bir xil maʼlumotni olib yursa, model ulardan istalganiga tayanishi mumkin.",
     "model": "Model",
     "impTitle": "{{group}}: aralashtirilganda {{model}} xatosi eng koʻp oshadi",
-    "impSubtitle": "Namunadan tashqari, bir yilni chetda qoldirish: bitta belgilar guruhi aralashtirilganda oʻrtacha kvadratik xatoning oshishi, {{n}} ta fold-takror boʻyicha oʻrtacha ± 1 SO. {{warning}}",
-    "impX": "Aralashtirilganda OKX oshishi",
+    "impSubtitle": "Namunadan tashqari, bir yilni chetda qoldirish: bitta belgilar guruhi aralashtirilganda oʻrtacha kvadratik xatoning oshishi, {{n}} ta qism-takror boʻyicha oʻrtacha ± 1 standart chetlanish. {{warning}}",
+    "impX": "Aralashtirilganda MSE oshishi",
     "impHow1": "Har bir qator — iqlim belgilari guruhi. Guruh qiymatlarini hudud-yillar orasida aralashtirish uning yetishtirish bilan aloqasini uzadi; model bu guruhga tayangan boʻlsa, chetda qoldirilgan yildagi xatosi oshadi.",
-    "impHow2": "Nolga yaqin qiymatlar yoki noldan oʻtadigan tarqoqlik model guruhga yangi yillarni bashorat qilishga yordam beradigan tarzda tayanmasligini bildiradi. Musbat ulush — aralashtirish xatoni oshirgan fold-takrorlar ulushi.",
+    "impHow2": "Nolga yaqin qiymatlar yoki noldan oʻtadigan tarqoqlik model guruhga yangi yillarni bashorat qilishga yordam beradigan tarzda tayanmasligini bildiradi. Musbat ulush — aralashtirish xatoni oshirgan qism-takrorlar ulushi.",
     "impShare": "{{share}} musbat",
     "shapTitle": "{{model}} eng koʻp tayanadigan belgi: {{feature}}",
     "shapSubtitle": "Eng koʻp ishlatiladigan {{k}} ta belgining SHAP qiymatlari, barcha {{n}} ta hudud-yilda qayta moslangan modeldan (namuna ichida). Har bir nuqta — hudud-yil; rang belgining qiymatini koʻrsatadi. {{warning}}",
@@ -1057,13 +1141,174 @@
     },
     "feTitleNone": "Klassik regressiyada har bir asosiy belgining 95% oraligʻi nolni oʻz ichiga oladi",
     "feTitleSome": "Klassik regressiyada {{m}} ta asosiy belgidan {{k}} tasining 95% oraligʻi nolni oʻz ichiga olmaydi",
-    "feSubtitle": "Ikki tomonlama qatʼiy effektlar (hudud va yil), asosiy belgilar standartlashtirilgan, standart xatolar hududlar boʻyicha klasterlangan; {{n}} ta hudud-yil, namuna ichida. Bir standart ogʻishning log yetishtirishga taʼsiri.",
-    "feX": "Bir SO uchun taʼsir (ln birlik)",
+    "feSubtitle": "Ikki tomonlama qatʼiy effektlar (hudud va yil), asosiy belgilar standartlashtirilgan, standart xatolar hududlar boʻyicha klasterlangan; {{n}} ta hudud-yil, namuna ichida. Bir standart chetlanishning log yetishtirishga taʼsiri.",
+    "feX": "Bir standart chetlanish uchun taʼsir (ln birlik)",
     "feHow1": "Hudud effektlari har bir hudud darajasini, yil effektlari esa bir yilda barcha hududlarga umumiy zarbalarni olib tashlaydi, shuning uchun har bir koeffitsient faqat hudud ob-havosi oʻsha yildagi umummilliy manzaradan qanchalik farq qilishidan foydalanadi.",
     "feHow2": "Bu koʻrinish namuna ichida va kross-validatsiya qilinmagan (chetda qoldirilgan yilning bashorat qilinadigan yil effekti yoʻq), shuning uchun u modellarni taqqoslashni almashtirmaydi, balki toʻldiradi.",
     "credits": "Natijalar: {{file}}",
     "shapModel": "SHAP, qisman bogʻliqlik va mavsum xronologiyasi uchun model",
     "shapClipped": "Oʻqdan tashqaridagi qiymatlar uning chetida strelkalar bilan koʻrsatilgan (jami {{n}} ta); eng kattasi {{feature}} uchun {{value}}, {{row}}."
+  },
+  "evidence": {
+    "title": "Tadqiqot dolzarbligini isbotlash uchun kerakli dalillar",
+    "lead": "Dissertatsiya mavzusining dolzarbligi uchta daʼvoga tayanadi: oʻrik Oʻzbekiston uchun muhim, ob-havo xavfi haqiqiy va uning hosilga taʼsirini oʻlchash mumkin. Bu sahifada har bir daʼvoni bugun nima tasdiqlashi, nima yetishmasligi va u kimda ekani keltirilgan.",
+    "verdictLabel": "Hozirgi natija",
+    "verdictNotYet": "{{regions}} ta hududda {{years}} ta hosil yili bilan bu natija maʼlumotlar hajmini aks ettiradi; u ob-havo taʼsir qilmasligining isboti emas.",
+    "verdictDetected": "Quyidagi dalillar taʼsir qanchalik katta va qanchalik muhim ekanini koʻrsatadi.",
+    "claimsHeading": "Daʼvolar boʻyicha xulosa",
+    "claimN": "{{n}}-daʼvo",
+    "counts": "{{have}} ta bor · {{partial}} ta qisman · {{missing}} ta yoʻq",
+    "claimStatus": {
+      "shown": "Koʻrsatilgan",
+      "partial": "Qisman koʻrsatilgan",
+      "notYet": "Hali koʻrsatilmagan"
+    },
+    "claims": {
+      "matters": {
+        "title": "Oʻrik Oʻzbekiston uchun muhim",
+        "now": "Ilovada Statistika agentligining hududiy yetishtirish maʼlumotlari va FAOSTATning respublika qatori bor. Eksport, narxlar va oʻrikka bogʻliq aholi haqidagi maʼlumotlar hali yoʻq."
+      },
+      "hazard": {
+        "title": "Ob-havo xavfi haqiqiy",
+        "now": "Uzoq soatlik iqlim qatori va bitta yaqqol sovuq yili ({{region}}, {{year}}) bor, lekin rasmiy zarar qaydlari, gullash sanalari va meteostansiya maʼlumotlari yoʻq."
+      },
+      "measurable": {
+        "title": "Uning hosilga taʼsirini oʻlchash mumkin",
+        "now": "{{regions}} ta hududda {{years}} ta hosil yili uchun yetishtirish maʼlumotlari bilan oldindan belgilangan test iqlim taʼsirini aniqlamaydi. Hosildorlik, uzunroq qator va aniqroq taʼsir maʼlumotlari unga bu imkonni beradi.",
+        "nowDetected": "Ushbu hajmdagi maʼlumotlarda oldindan belgilangan test iqlim taʼsirini aniqlaydi. Hosildorlik, uzunroq qator va aniqroq taʼsir maʼlumotlari uning qanchalik katta ekanini koʻrsatadi."
+      }
+    },
+    "labels": {
+      "why": "Nega muhim",
+      "shows": "Nimani koʻrsatadi",
+      "holder": "Kimda bor",
+      "now": "Loyihada hozir nima bor"
+    },
+    "status": {
+      "have": "Bor",
+      "partial": "Qisman bor",
+      "missing": "Yoʻq"
+    },
+    "priority": {
+      "high": "Yuqori ustuvorlik",
+      "medium": "Oʻrta ustuvorlik",
+      "low": "Past ustuvorlik"
+    },
+    "nextTitle": "Eng foydali keyingi uch qadam",
+    "nextQ": "kutilayotgan foyda tartibida",
+    "next1": "Statistika agentligidan hududlar boʻyicha oʻrik maydoni va hosildorligini hamda {{from}} yilgacha boʻlgan hududiy oʻrik maʼlumotlarini soʻrash.",
+    "next2": "Eng yomon yillar uchun sovuq va doʻl zararlari haqidagi rasmiy hujjatlarni toʻplash, {{region}}, {{year}} dan boshlab.",
+    "next3": "Bogʻdorchilik ilmiy-tadqiqot instituti va Oʻzgidrometdan bir necha bogʻ tumani uchun gullash sanalari va stansiyalarning kunlik haroratini olish.",
+    "commercialTitle": "Yana kerak",
+    "commercial": "Har qanday tijoriy foydalanishdan oldin Statistika agentligining maʼlumotlardan qayta foydalanishga yozma ruxsati: SIAT litsenziya eʼlon qilmaydi.",
+    "sourceNote": "Shu roʻyxat manbalar haqida batafsilroq maʼlumot bilan loyiha repozitoriysidagi docs/DATA_GAPS.md faylida.",
+    "items": {
+      "economic": {
+        "title": "Oʻrikning iqtisodiy ahamiyati",
+        "why": "Dissertatsiyaning dolzarblik qismi ekin muhimligini koʻrsatishi kerak: qancha yetishtiriladi, qanchasi eksport qilinadi va qancha daromad keltiradi.",
+        "shows": "Oʻrikning Oʻzbekiston meva yetishtirish va eksportidagi ulushi hamda uning oʻzgarishi.",
+        "holder": "Statistika agentligi (yetishtirish, eksport), bojxona xizmati (eksport hajmi va qiymati), FAOSTAT (xalqaro taqqoslash).",
+        "now": "FAOSTATning respublika boʻyicha va Statistika agentligining hududlar boʻyicha yetishtirish maʼlumotlari (ikkalasi ham Umumiy koʻrinish sahifasida); eksport va daromad maʼlumotlari yoʻq."
+      },
+      "farmers": {
+        "title": "Oʻrikka kimlar bogʻliq",
+        "why": "Sovuq hosilni nobud qilganda kimning daromadi xavf ostida ekani aniq boʻlsa, dalil kuchliroq boʻladi.",
+        "shows": "Har bir hududda nechta fermer va dehqon xoʻjaligi oʻrik yetishtiradi va bu ularning daromadining qancha qismini tashkil etadi.",
+        "holder": "Statistika agentligi (qishloq xoʻjaligi roʻyxati, uy xoʻjaliklari tadqiqotlari), Qishloq xoʻjaligi vazirligi, oʻzingiz oʻtkazadigan fermerlar soʻrovi.",
+        "now": "Toʻplanmagan."
+      },
+      "prices": {
+        "title": "Yillar boʻyicha narxlar va eksport",
+        "why": "Narxlar, eksport va fermer daromadida aks etadigan hosil zarbasi faqat statistika uchun emas, iqtisodiyot uchun ham muhim.",
+        "shows": "Ob-havo sabab boʻlgan hosil yoʻqotishlari fermerlar va eksportchilar uchun qanday moliyaviy zararga aylanishi.",
+        "holder": "Statistika agentligi (ishlab chiqaruvchi va bozor narxlari), bojxona xizmati (oylar va mamlakatlar boʻyicha eksport), bozor narxlari monitoringi.",
+        "now": "Toʻplanmagan."
+      },
+      "policy": {
+        "title": "Davlat siyosati va iqlim hujjatlari",
+        "why": "Sovuq, issiqlik yoki suvni bogʻlar uchun xavf deb koʻrsatgan rasmiy strategiyalar bu masala faqat ushbu tadqiqot uchun emas, davlat uchun ham muhimligini koʻrsatadi.",
+        "shows": "Tadqiqot qaysi milliy maqsadlarga xizmat qilishi va davlat iqlimni bogʻdorchilik uchun xavf sifatida qayerda eʼtirof etgani.",
+        "holder": "Qishloq xoʻjaligini rivojlantirish strategiyasi, Oʻzbekistonning BMT Iqlim oʻzgarishi toʻgʻrisidagi doiraviy konvensiyasi boʻyicha milliy axborotlari va milliy belgilangan hissasi, Qishloq xoʻjaligi vazirligining bogʻdorchilik dasturlari.",
+        "now": "Ilovada hali keltirilmagan."
+      },
+      "losses": {
+        "title": "Qayd etilgan sovuq va doʻl zararlari",
+        "why": "Muayyan yil va hudud uchun qayd etilgan zararlar ob-havo xavfi haqiqiy ekanining eng toʻgʻridan-toʻgʻri isbotidir.",
+        "shows": "Qaysi yillarda va hududlarda hosilning qancha qismi qanday hodisa (bahorgi sovuq, doʻl yoki issiqlik) sababli nobud boʻlgani.",
+        "holder": "Qishloq xoʻjaligi vazirligi, viloyat hokimliklari, qishloq xoʻjaligi sugʻurta kompaniyalari, Favqulodda vaziyatlar vazirligi, matbuot xabarlari.",
+        "now": "Faqat yetishtirish qatori bor; eng katta pasayish rasmiy zarar hujjati bilan emas, matbuotdagi sovuq urishi haqidagi xabarlar bilan solishtirilgan."
+      },
+      "bloom": {
+        "title": "Hududlar va yillar boʻyicha gullash sanalari",
+        "why": "Sovuq oʻrikka asosan gullash paytida va undan keyin zarar yetkazadi. Qatʼiy kalendar oraliqlari erta va kech kelgan bahorlarni oʻtkazib yuboradi.",
+        "shows": "Haqiqiy gullash vaqtiga bogʻlangan sovuq taʼsiri; bu oʻrik uchun eng ehtimoliy iqlim xavfi.",
+        "holder": "Bogʻdorchilik ilmiy-tadqiqot instituti va uning tajriba stansiyalari, Oʻzgidrometning agrometeorologik byulletenlari, xoʻjaliklar yozuvlari.",
+        "now": "Tahlil rejasidagi qatʼiy kalendar oraliqlari; agronom tasdiqlamaguncha vaqtinchalik."
+      },
+      "stations": {
+        "title": "Bogʻ tumanlaridagi meteostansiya maʼlumotlari",
+        "why": "Sovuq tunda reanaliz va stansiya maʼlumotlari bir necha darajaga farq qilishi mumkin, sovuq kunlar soni esa shunga bogʻliq.",
+        "shows": "Qaysi iqlim manbasi bogʻlardagi ob-havoga eng yaqin ekani; shunda sovuq va issiq kunlar soniga ishonish mumkin boʻladi.",
+        "holder": "Oʻzgidromet (kunlik eng past va eng yuqori harorat), hatto bir necha tuman va bir necha yil uchun boʻlsa ham.",
+        "now": "ERA5-Land reanalizi NASA POWER bilan solishtirilgan; gullash davrining eng sovuq kechasida ular {{gap}} °C ga farq qiladi (mediana)."
+      },
+      "climate": {
+        "title": "Uzoq muddatli iqlim qatori",
+        "why": "Qishki sovuq yigʻindisi, gullash paytidagi sovuq va yozgi issiqlikning oʻn yilliklar davomidagi trendlari xavf qanday oʻzgarayotganini koʻrsatadi.",
+        "shows": "Qisqa hosil panelidan qatʼi nazar, sovuqlar, issiqlik va qishki sovuq yigʻindisi oʻzgaryaptimi.",
+        "holder": "ERA5-Land (Copernicus), NASA POWER va CHIRPS yogʻin maʼlumotlari: barchasi ochiq va hisob jarayoniga allaqachon kiritilgan.",
+        "now": "Har bir hudud uchun {{from}}–{{to}} yillar soatlik iqlim maʼlumotlari, bogʻlar joylashgan yerlarga qarab tortilgan; Maʼlumotlar sahifasiga qarang."
+      },
+      "yield": {
+        "title": "Hududlar boʻyicha oʻrik maydoni va hosildorligi",
+        "why": "Yetishtirish hajmida bogʻlar kengayishi va ob-havo taʼsiri aralashib ketadi. Gektar boshiga hosildorlik ob-havo bevosita taʼsir qiladigan koʻrsatkich.",
+        "shows": "Yangi bogʻlar hisobidan oʻsish chiqarib tashlangandan keyin noqulay ob-havo yillari hosildorlikni pasaytiradimi.",
+        "holder": "Statistika agentligi: hududiy oʻrik koʻrsatkichi asosidagi statistik hisobot shakllari (maʼlumot soʻrovi orqali).",
+        "now": "Faqat yetishtirish hajmi; oʻrik maydoni hududlar boʻyicha eʼlon qilinmaydi."
+      },
+      "history": {
+        "title": "Uzunroq hududiy qator",
+        "why": "Har bir hudud uchun {{years}} ta hosil yili bilan oʻrtacha iqlim taʼsiri osongina aniqlanmay qolishi mumkin. Har bir qoʻshimcha yil asosiy testga yana bitta chetda qoldiriladigan yil qoʻshadi.",
+        "shows": "Baʼzi modellarda koʻrilgan kichik yaxshilanish koʻproq yillarda sinalganda ham saqlanib qoladimi.",
+        "holder": "Statistika agentligining yilnomalari va arxivlari ({{from}} yilgacha boʻlgan hududiy oʻrik maʼlumotlari, agar mavjud boʻlsa).",
+        "now": "Hududlar boʻyicha danakli mevalar yetishtirish va FAOSTATning respublika qatori bilan qoʻshimcha tahlillar."
+      },
+      "extremes": {
+        "title": "Keskin yillarni tasdiqlash",
+        "why": "Qisqa panelda bitta keskin hudud-yil natijani hal qilib qoʻyishi mumkin.",
+        "shows": "Eng katta pasayishlar, masalan {{region}}, {{year}} ({{change}}), hisobot xatosi emas, haqiqiy yoʻqotish ekani.",
+        "holder": "Statistika agentligi, viloyat hokimliklari hisobotlari.",
+        "now": "Eʼlon qilinganidek saqlangan; har bir tahlil usiz ham takrorlangan."
+      },
+      "orchards": {
+        "title": "Bogʻlar qayerda joylashgan",
+        "why": "Hududiy oʻrtachalar choʻl va togʻlarni oʻrik oʻsadigan vodiylar bilan aralashtirib yuboradi.",
+        "shows": "Iqlimni tumanlar kesimida, oʻrik aynan oʻsadigan joylarda oʻlchash.",
+        "holder": "Qishloq xoʻjaligi vazirligi, Kadastr agentligi, bogʻlarning sunʼiy yoʻldosh xaritalari.",
+        "now": "Iqlim tumanlardagi meva-rezavor maydoni va ekin yerlari ulushi boʻyicha tortilgan; tumanlar boʻyicha oʻrik maydoni mavjud emas."
+      },
+      "irrigation": {
+        "title": "Sugʻorish va suv taʼminoti",
+        "why": "Sugʻoriladigan bogʻlar quruq yoki issiq yillarga bardosh bera oladi, lalmi bogʻlar esa yoʻq.",
+        "shows": "Issiqlik va qurgʻoqchilik taʼsiri suvga bogʻliqmi; shunda bu ikki omil aralashib ketmaydi.",
+        "holder": "Suv xoʻjaligi vazirligi, havza irrigatsiya tizimlari boshqarmalari.",
+        "now": "Toʻplanmagan."
+      },
+      "varieties": {
+        "title": "Navlar va bogʻlar yoshi",
+        "why": "Erta gullaydigan navlar sovuqqa koʻproq duch keladi, yosh bogʻlar esa hali hosilga kirmagan.",
+        "shows": "Nega bir xil sovuq bir hududga boshqasidan koʻproq zarar yetkazadi va oʻsishning qancha qismi yangi bogʻlar hisobiga.",
+        "holder": "Qishloq xoʻjaligi vazirligi, Bogʻdorchilik ilmiy-tadqiqot instituti, koʻchatxonalar, fermerlar soʻrovi.",
+        "now": "Toʻplanmagan."
+      },
+      "protection": {
+        "title": "Sovuqdan himoya, zararkunandalar va kasalliklar",
+        "why": "Himoya choralari hamda zararkunanda va kasalliklar tarqalishi ham hosilni oʻzgartiradi.",
+        "shows": "Ob-havo sabab boʻlmagan yoʻqotishlar; shunda ular ob-havoga yozib qoʻyilmaydi.",
+        "holder": "Oʻsimliklar karantini va himoyasi agentligi, fermerlar soʻrovi.",
+        "now": "Toʻplanmagan."
+      }
+    }
   },
   "about": {
     "title": "Usullar va cheklovlar",
@@ -1113,16 +1358,16 @@
       "loroBaselines": "Koʻrilmagan hudud uchun bazaviy modellar",
       "models": "Iqlim modellari, eng soddasidan boshlab",
       "features": "Iqlim belgilari",
-      "featuresValue": "OLS va aralash model uchun {{core}} ta asosiy belgi, qolgan modellar uchun barcha {{full}} ta belgi. Asosiy belgilar:",
+      "featuresValue": "EKKU va aralash effektli model uchun {{core}} ta asosiy belgi, qolgan modellar uchun barcha {{full}} ta belgi. Asosiy belgilar:",
       "validation": "Tekshirish",
       "loyo": "Bir yilni chetda qoldirish (asosiy): har bir hosil yili qolgan yillarda oʻqitilgan va sozlangan modellar bilan bashorat qilinadi.",
       "loro": "Bir hududni chetda qoldirish: har bir hudud qolganlari asosida bashorat qilinadi; sozlash butun hududlardan iborat {{k}} ta guruhda bajariladi.",
       "forward": "Oldinga zanjirli tekshiruv: {{from}}–{{to}} oraligʻidagi har bir yil faqat oldingi yillar asosida bashorat qilinadi (kamida {{min}} ta oʻqitish yili).",
-      "noRandom": "Tasodifiy K-fold boʻlinishlar hech qachon ishlatilmaydi.",
+      "noRandom": "Tasodifiy K qismga boʻlinishlar hech qachon ishlatilmaydi.",
       "skill": "Yaxshilanish",
       "skillValue": "1 − model xatosi ÷ shu sxemadagi eng yaxshi bazaviy model xatosi (oʻrtacha kvadratik xato). Musbat qiymat eng yaxshi bazaviy modeldan yaxshiroq degani.",
       "uncertainty": "Noaniqlik",
-      "uncertaintyValue": "{{level}} oraliqlar butun foldlarni (yillar yoki hududlar) {{n}} marta qayta tanlash (bootstrap) orqali olinadi. Foldlar boʻyicha xatolar eng yaxshi bazaviy model xatolari bilan tuzatilgan qayta tanlash t-testi (Nadeau va Bengio) yordamida solishtiriladi.",
+      "uncertaintyValue": "{{level}} oraliqlar butun qismlarni (yillar yoki hududlar) {{n}} marta qayta tanlash (bootstrap) orqali olinadi. Qismlar boʻyicha xatolar eng yaxshi bazaviy model xatolari bilan tuzatilgan qayta tanlash t-testi (Nadeau va Bengio) yordamida solishtiriladi.",
       "selection": "Model tanlash",
       "selectionValue": "Oʻrtacha yaxshilanishi eng yaxshi modeldan bir standart xato ichida boʻlgan eng sodda iqlim modeli (bir standart xato qoidasi, yuqoridagi tartibda).",
       "permutation": "Iqlim taʼsiri testi",
@@ -1132,7 +1377,7 @@
       "correlations": "Korrelyatsiyalar",
       "correlationsValue": "{{methods}}; p-qiymatlar panel tuzilishini saqlaydigan permutatsiyalar bilan hisoblanadi, soxta kashfiyotlar ulushi Benjamini–Xoxberg usuli bilan q = {{q}} darajada nazorat qilinadi.",
       "explanations": "Tushuntirishlar",
-      "explanationsValue": "Guruhlangan permutatsion muhimlik (har bir foldda {{repeats}} marta takrorlash), SHAP va qisman bogʻliqlik. Bazaviy darajadan oshmagan modellar “yaxshilanish yoʻq” ogohlantirishi bilan koʻrsatiladi.",
+      "explanationsValue": "Guruhlangan permutatsion muhimlik (har bir qismda {{repeats}} marta takrorlash), SHAP va qisman bogʻliqlik. Bazaviy darajadan oshmagan modellar “yaxshilanish yoʻq” ogohlantirishi bilan koʻrsatiladi.",
       "seed": "Tasodifiy son urugʻi",
       "methodsLink": "Har bir usul qanday ishlashi, qadamma-qadam"
     },

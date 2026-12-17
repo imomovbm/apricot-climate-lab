@@ -9,6 +9,7 @@ export const ROUTES = [
   ...METHODS.map((slug) => `/methods/${slug}`),
   "/models",
   "/drivers",
+  "/evidence",
   "/about",
   "/export",
   "/styleguide",

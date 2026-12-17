@@ -29,6 +29,8 @@ export interface DotWhiskerProps {
   labelWidth?: number;
   /** Approximate number of axis ticks (fewer for narrow cards or long tick labels). */
   ticks?: number;
+  /** Row the reader picked: drawn on a tinted band with a bold label. */
+  highlight?: string | null;
 }
 
 /** Leaderboard: point estimate with its interval per row, model colour and marker. */
@@ -43,6 +45,7 @@ export function DotWhisker({
   rowHeight = 26,
   labelWidth = 168,
   ticks = 6,
+  highlight = null,
 }: DotWhiskerProps) {
   const [ref, width] = useWidth<HTMLDivElement>();
   // Value labels sit right of the plot; notes (e.g. "chosen") follow them on the same line.
@@ -75,6 +78,17 @@ export function DotWhisker({
     <div ref={ref} className="w-full">
       <svg width={width} height={height} role="img" aria-label={ariaLabel}>
         <title>{ariaLabel}</title>
+        {highlight && y(highlight) !== undefined && (
+          <rect
+            x={4}
+            y={(y(highlight) ?? 0) - (y.step() - y.bandwidth()) / 2}
+            width={Math.max(0, width - 8)}
+            height={y.step()}
+            rx={4}
+            fill="var(--accent-soft)"
+            aria-hidden="true"
+          />
+        )}
         <AxisBottom
           scale={x}
           y={height - m.bottom}
@@ -106,6 +120,7 @@ export function DotWhisker({
         <BandAxisLeft
           scale={y}
           x={m.left}
+          emphasis={highlight}
           label={(id) => clip(labelOf.get(id) ?? id, Math.floor((m.left - 12) / charWidth(12)))}
         />
         {rows.map((r) => {

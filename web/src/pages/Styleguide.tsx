@@ -5,20 +5,23 @@ import { ColorLegend } from "../components/charts/ColorLegend";
 import { LineChart } from "../components/charts/LineChart";
 import { Marker } from "../components/charts/Marker";
 import { divergingScale, sequentialScale } from "../components/charts/scales";
-import { ChartCard, PageHeader } from "../components/ui/Card";
+import { Apricot3D } from "../components/three/Apricot3D";
+import { ChartCard, PageHeader, StatCard } from "../components/ui/Card";
+import { Icon } from "../components/ui/Icon";
 import { EmptyState, ErrorState, InsufficientData, Skeleton } from "../components/ui/States";
-import { modelStyle, styleFor } from "../design/tokens";
+import { modelStyle, regionColors, styleFor } from "../design/tokens";
 import { ArtifactError, useArtifact } from "../lib/data";
 import { useFacts } from "../lib/labels";
 import { num, records, usePanel, useRegionName } from "../lib/artifacts";
 import { fixed, signed } from "../lib/format";
 import { useTheme } from "../lib/theme";
 import type { RegionsGeo } from "../types/artifacts";
+import { RegionsMap3D } from "./overview/RegionsMap3D";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-4">
-      <h2 className="border-b border-line pb-2 text-xl font-semibold text-ink-1">{title}</h2>
+      <h2 className="border-b border-line pb-2 text-xl font-semibold text-heading">{title}</h2>
       {children}
     </section>
   );
@@ -36,6 +39,22 @@ function Swatch({ name, varName }: { name: string; varName: string }) {
         <span className="font-mono text-xs text-ink-3">{varName}</span>
       </span>
     </div>
+  );
+}
+
+/** A labelled sample, so that a sample error is never read as a real one. */
+function Sample({ label, children }: { label: string; children: ReactNode }) {
+  const { t } = useTranslation();
+  return (
+    <figure className="rounded-lg border border-dashed border-line-strong bg-surface p-3">
+      <figcaption className="mb-2 flex items-center gap-2 text-xs font-semibold text-ink-3">
+        <span className="rounded-sm bg-tint-blue px-1.5 py-0.5 text-tint-blue-ink uppercase">
+          {t("styleguide.sampleTag")}
+        </span>
+        {label}
+      </figcaption>
+      {children}
+    </figure>
   );
 }
 
@@ -86,6 +105,7 @@ export function Styleguide() {
             ["subtle", "--subtle"],
             ["border", "--border"],
             ["border strong", "--border-strong"],
+            ["heading", "--heading"],
             ["text 1", "--text-1"],
             ["text 2", "--text-2"],
             ["text 3", "--text-3"],
@@ -97,13 +117,44 @@ export function Styleguide() {
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {[
             ["accent", "--accent"],
+            ["accent hover", "--accent-hover"],
             ["accent ui", "--accent-ui"],
             ["accent soft", "--accent-soft"],
             ["focus", "--focus"],
+            ["apricot", "--apricot"],
           ].map(([n, v]) => (
             <Swatch key={v} name={n!} varName={v!} />
           ))}
         </div>
+        <h3 className="text-sm font-medium text-ink-3">{t("styleguide.tints")}</h3>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {["blue", "green", "orange", "purple"].map((n) => (
+            <div key={n} className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full"
+                style={{ background: `var(--tint-${n})`, color: `var(--tint-${n}-ink)` }}
+              >
+                <Icon name="check" size={16} />
+              </span>
+              <span className="font-mono text-xs text-ink-3">--tint-{n}</span>
+            </div>
+          ))}
+        </div>
+        <h3 className="text-sm font-medium text-ink-3">{t("styleguide.regionColours")}</h3>
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {Object.entries(regionColors).map(([key, colour]) => (
+            <li key={key} className="flex items-center gap-2 text-sm text-ink-1">
+              <span
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0 rounded-sm"
+                style={{ background: colour }}
+              />
+              <span className="truncate">{regionName(key)}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="measure text-sm text-ink-2">{t("styleguide.regionColoursNote")}</p>
         <h3 className="text-sm font-medium text-ink-3">{t("styleguide.categorical")}</h3>
         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {[...Object.keys(modelStyle), ...BASELINES].map((name) => (
@@ -144,13 +195,15 @@ export function Styleguide() {
 
       <Section title={t("styleguide.type")}>
         <div className="space-y-3">
-          <p className="text-3xl font-semibold text-ink-1">{t("styleguide.typeSample")}</p>
+          <p className="measure text-sm text-ink-2">{t("styleguide.typeface")}</p>
+          <p className="text-3xl font-semibold text-heading">{t("styleguide.typeSample")}</p>
           <p className="text-2xl font-semibold text-ink-1">{t("styleguide.typeSample")}</p>
           <p className="text-xl font-semibold text-ink-1">{t("styleguide.typeSample")}</p>
           <p className="text-base text-ink-1">{t("overview.limit1")}</p>
           <p className="text-sm text-ink-2">{t("overview.limit2")}</p>
           <p className="text-xs text-ink-3">{t("footer.associational")}</p>
           <p className="tabular text-sm text-ink-1">{t("styleguide.numbers")}</p>
+          <p className="text-sm text-ink-1">{t("styleguide.letters")}</p>
           <p className="font-mono text-sm text-ink-1">ridge(alpha=1000.0) · max_depth=4</p>
         </div>
       </Section>
@@ -163,7 +216,7 @@ export function Styleguide() {
               <span className="tabular">{n * 4}</span>
             </div>
           ))}
-          {["rounded-sm", "rounded-md", "rounded-lg"].map((r) => (
+          {["rounded-sm", "rounded-md", "rounded-lg", "rounded-xl"].map((r) => (
             <div key={r} className={`h-12 w-20 border border-line-strong bg-subtle ${r}`} />
           ))}
         </div>
@@ -173,27 +226,58 @@ export function Styleguide() {
       <Section title={t("styleguide.components")}>
         <h3 className="text-sm font-medium text-ink-3">{t("styleguide.buttons")}</h3>
         <div className="flex flex-wrap gap-3">
-          <button
-            type="button"
-            className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-on-accent"
-          >
+          <button type="button" className="btn btn-primary">
             {t("styleguide.primary")}
           </button>
-          <button
-            type="button"
-            className="rounded-md border border-line-strong px-4 py-2 text-sm font-medium text-ink-1 hover:bg-subtle"
-          >
+          <button type="button" className="btn btn-outline">
             {t("styleguide.secondary")}
           </button>
         </div>
+        <h3 className="text-sm font-medium text-ink-3">{t("styleguide.cards")}</h3>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <StatCard
+            title={t("overview.statRegions")}
+            qualifier={t("overview.statRegionsQ")}
+            value={String(panel.data?.regions.length ?? "\u2013")}
+            caption={t("overview.statRegionsCaption")}
+            icon="map"
+            tint="blue"
+          />
+          <StatCard
+            title={t("overview.statYears")}
+            qualifier={t("overview.statYearsQ")}
+            value={panel.data ? `${panel.data.years[0]}\u2013${latestYear}` : "\u2013"}
+            icon="calendar"
+            tint="green"
+          />
+        </div>
         <h3 className="text-sm font-medium text-ink-3">{t("styleguide.states")}</h3>
+        <p className="measure text-sm text-ink-2">{t("styleguide.statesNote")}</p>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-lg border border-line bg-surface p-4">
-            <Skeleton lines={2} />
+          <Sample label={t("styleguide.sampleLoading")}>
+            <Skeleton lines={2} chart={false} />
+          </Sample>
+          <Sample label={t("styleguide.sampleError")}>
+            <ErrorState error={new ArtifactError("example.json", 404)} sample />
+          </Sample>
+          <Sample label={t("styleguide.sampleEmpty")}>
+            <EmptyState />
+          </Sample>
+          <Sample label={t("styleguide.sampleInsufficient")}>
+            <InsufficientData />
+          </Sample>
+        </div>
+      </Section>
+
+      <Section title={t("styleguide.threeD")}>
+        <p className="measure text-sm text-ink-2">{t("styleguide.threeDNote")}</p>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="rounded-lg border border-line bg-linear-to-br from-tint-blue to-surface p-4">
+            <Apricot3D ariaLabel={t("overview.apricotAria")} height={260} />
           </div>
-          <ErrorState error={new ArtifactError("example.json", 404)} />
-          <EmptyState />
-          <InsufficientData />
+          <div className="rounded-lg border border-line bg-surface p-4 lg:col-span-2">
+            {geo.data && panel.data && <RegionsMap3D panel={panel.data} geo={geo.data} />}
+          </div>
         </div>
       </Section>
 
