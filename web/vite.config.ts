@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 
 /**
  * The deployed site's security headers (deploy/nginx/security-headers.conf), so `vite preview`
@@ -17,11 +17,47 @@ function productionHeaders(): Record<string, string> {
   return Object.fromEntries(headers.map(([, name, value]) => [name!, value!]));
 }
 
+/**
+ * For hosts that cannot send response headers (GitHub Pages): the same Content-Security-Policy
+ * and Referrer-Policy as meta tags, placed first in <head> so they cover every script and style.
+ * frame-ancestors is left out because browsers ignore it in a meta tag and log a warning.
+ * Turned on with VITE_META_CSP=1; other hosts send the real headers.
+ */
+function metaSecurityPolicy(): Plugin {
+  return {
+    name: "acl-meta-security-policy",
+    apply: "build",
+    transformIndexHtml() {
+      const headers = productionHeaders();
+      const csp = headers["Content-Security-Policy"]!.split(";")
+        .map((directive) => directive.trim())
+        .filter((directive) => directive && !directive.startsWith("frame-ancestors"))
+        .join("; ");
+      return [
+        {
+          tag: "meta",
+          attrs: { "http-equiv": "Content-Security-Policy", content: csp },
+          injectTo: "head-prepend",
+        },
+        {
+          tag: "meta",
+          attrs: { name: "referrer", content: headers["Referrer-Policy"]! },
+          injectTo: "head-prepend",
+        },
+      ];
+    },
+  };
+}
+
 // Static-first build (ADR 0008): every number comes from JSON artifacts in public/artifacts,
 // so `dist/` can be served by any static host. VITE_BASE sets a sub-path if needed.
 export default defineConfig(({ isPreview }) => ({
   base: process.env.VITE_BASE ?? "/",
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    ...(process.env.VITE_META_CSP === "1" ? [metaSecurityPolicy()] : []),
+  ],
   build: {
     target: "es2022",
     sourcemap: false,
