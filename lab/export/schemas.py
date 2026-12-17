@@ -415,6 +415,137 @@ class Explain(Strict):
     twoway_fe: dict[str, float | int | str | list[dict[str, float | str | None]]]
 
 
+# --- methods and limitations, reproducibility (lab.export.web_about) ------------------------
+
+
+class Jump(Strict):
+    region: str
+    year: int
+    dlog: float
+
+
+class DataFacts(Strict):
+    regions: int
+    years: list[int]
+    rows: int
+    missing_production: int
+    regions_sum_minus_national_kt: float
+    top3_share_pct: float
+    flagged_jumps: list[Jump]
+    faostat_years: list[int]
+    faostat_official_from: int
+    era5_vs_chirps_ratio: float
+    fruit_production_jump_pct: float
+    districts: int
+    districts_unmatched: int
+    max_unmatched_area_share: float
+    normal_period: list[int]
+
+
+class Design(Strict):
+    seed: int
+    outcome: str
+    baselines: list[str]
+    loro_baselines: list[str]
+    complexity_order: list[str]
+    features_core: list[str]
+    features_full: list[str]
+    loro_inner_k: int
+    forward_test_years: list[int]
+    min_train_years: int
+    bootstrap_resamples: int
+    ci_level: float
+    alpha: float
+    permutations_loyo: int
+    permutations_loro: int
+    permutations_ridge: int
+    permutations_histories: int
+    fdr_q: float
+    correlation_methods: list[str]
+    importance_repeats: int
+
+
+class ThresholdEntry(Strict):
+    key: str
+    value: str = Field(description="JSON text of the configured value")
+    unit: str
+    status: Literal["provisional", "verified"]
+    source: str
+    note: str
+
+
+class Caveat(Strict):
+    key: str
+    values: dict[str, float | int | bool | str]
+
+
+class PlanChange(Strict):
+    change: str
+    reason: str
+
+
+class Deviation(Strict):
+    date: str
+    change: str
+    reason: str
+    effect: str
+
+
+class RunProvenance(Strict):
+    seed: int
+    versions: dict[str, str]
+    config_sha256: str
+
+
+class About(Strict):
+    plan_version: str
+    data: DataFacts
+    design: Design
+    thresholds: list[ThresholdEntry]
+    windows: list[SeasonWindow]
+    caveats: list[Caveat]
+    plan_changes: list[PlanChange]
+    deviations: list[Deviation]
+    provenance: RunProvenance
+
+
+class ConfigFile(Strict):
+    file: str
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    text: str
+
+
+class RawFile(Strict):
+    file: str
+    url: str
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    bytes: int
+    retrieved_at_utc: str
+
+
+class HashedFile(Strict):
+    file: str
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
+class ResultFile(Strict):
+    file: str
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    git_sha: str | None
+    created_utc: str | None
+    seed: int | None
+
+
+class Reproducibility(Strict):
+    plan_version: str
+    config: list[ConfigFile]
+    raw_data: list[RawFile]
+    processed: list[HashedFile]
+    results: list[ResultFile]
+    provenance: RunProvenance
+    commands: list[str]
+
+
 # --- teaching animations (lab.export.animations) --------------------------------------------
 
 Params = dict[str, float | int | list[int]]
@@ -692,6 +823,8 @@ ARTIFACTS: dict[str, type[BaseModel]] = {
     "permutation.json": PermutationArtifact,
     "correlations.json": Correlations,
     "explain.json": Explain,
+    "about.json": About,
+    "reproducibility.json": Reproducibility,
     "anim_cv.json": AnimCv,
     "anim_regression.json": AnimRegression,
     "anim_penalized.json": AnimPenalized,

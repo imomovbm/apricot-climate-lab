@@ -16,6 +16,7 @@ from scipy import stats
 from lab import config
 from lab.explain.importance import group_of
 from lab.export import schemas as sch
+from lab.export import web_about
 from lab.features import seasons
 from lab.methods.models import complexity_order, specs
 from lab.paths import PROCESSED, RESULTS
@@ -466,6 +467,8 @@ BUILDERS: list[tuple[str, type, Callable[[], dict | None]]] = [
     ("permutation.json", sch.PermutationArtifact, permutation_artifact),
     ("correlations.json", sch.Correlations, correlations_artifact),
     ("explain.json", sch.Explain, explain_artifact),
+    ("about.json", sch.About, web_about.about_artifact),
+    ("reproducibility.json", sch.Reproducibility, web_about.reproducibility_artifact),
 ]
 
 

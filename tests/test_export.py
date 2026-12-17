@@ -146,3 +146,30 @@ def test_season_windows_follow_the_config():
         assert rows[key]["end_month"] == th[key]["value"]["end_month"]
     assert rows["chill_season"]["start_offset"] == -1
     assert all(w["days"] > 0 for w in rows.values())
+
+
+def test_about_follows_the_config_and_audit():
+    about = _artifact("about.json")
+    analysis = config.load("analysis")
+    assert about["design"]["features_full"] == analysis["features"]["full"]
+    assert (
+        about["design"]["permutations_loyo"]
+        == analysis["permutation_test"]["permutations_all_models"]["loyo"]
+    )
+    statuses = {t["status"] for t in about["thresholds"]}
+    assert statuses <= {"provisional", "verified"}
+    keys = {t["key"] for t in about["thresholds"]}
+    assert {"frost_day_thresholds.bloom_frost_day", "heat.heat_day"} <= keys
+    assert len({c["key"] for c in about["caveats"]}) == len(about["caveats"])
+
+
+def test_reproducibility_bundle_hashes_match_the_files():
+    import hashlib
+
+    bundle = _artifact("reproducibility.json")
+    for item in bundle["config"]:
+        path = ROOT / item["file"]
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
+        assert path.read_text(encoding="utf-8") == item["text"]
+    manifest = (ROOT / "data/reference/raw_manifest.csv").read_text(encoding="utf-8")
+    assert all(r["sha256"] in manifest for r in bundle["raw_data"])
