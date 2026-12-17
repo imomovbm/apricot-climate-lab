@@ -31,6 +31,10 @@ export const router = createBrowserRouter(
           lazy: async () => ({ Component: (await import("../pages/Methods")).MethodRoute }),
         },
         {
+          path: "models",
+          lazy: async () => ({ Component: (await import("../pages/Comparison")).Comparison }),
+        },
+        {
           path: "styleguide",
           lazy: async () => ({ Component: (await import("../pages/Styleguide")).Styleguide }),
         },

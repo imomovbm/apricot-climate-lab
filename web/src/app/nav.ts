@@ -17,6 +17,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { to: "/data", label: "nav.data" },
       { to: "/correlations", label: "nav.correlations" },
       { to: "/methods", label: "nav.methods" },
+      { to: "/models", label: "nav.models" },
     ],
   },
   {

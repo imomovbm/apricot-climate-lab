@@ -2,6 +2,7 @@ import { scaleBand, scaleLinear } from "d3-scale";
 import type { SeriesStyle } from "../../design/tokens";
 import { AxisBottom, BandAxisLeft } from "./Axis";
 import { Marker } from "./Marker";
+import { charWidth } from "./text";
 import { useWidth } from "./useSize";
 
 export interface DotWhiskerRow {
@@ -26,6 +27,8 @@ export interface DotWhiskerProps {
   ariaLabel: string;
   rowHeight?: number;
   labelWidth?: number;
+  /** Approximate number of axis ticks (fewer for narrow cards or long tick labels). */
+  ticks?: number;
 }
 
 /** Leaderboard: point estimate with its interval per row, model colour and marker. */
@@ -39,9 +42,17 @@ export function DotWhisker({
   ariaLabel,
   rowHeight = 26,
   labelWidth = 168,
+  ticks = 6,
 }: DotWhiskerProps) {
   const [ref, width] = useWidth<HTMLDivElement>();
-  const m = { top: referenceLabel ? 20 : 8, right: 64, bottom: 40, left: labelWidth };
+  // Value labels sit right of the plot; notes (e.g. "chosen") follow them on the same line.
+  const noteChars = Math.max(0, ...rows.map((r) => r.note?.length ?? 0));
+  const m = {
+    top: referenceLabel ? 20 : 8,
+    right: noteChars ? 60 + Math.ceil(noteChars * charWidth(11) * 1.08) : 64,
+    bottom: 40,
+    left: labelWidth,
+  };
   const height = m.top + m.bottom + rows.length * rowHeight;
   const values = rows
     .flatMap((r) => [r.value, r.low, r.high])
@@ -67,6 +78,7 @@ export function DotWhisker({
         <AxisBottom
           scale={x}
           y={height - m.bottom}
+          ticks={ticks}
           format={format}
           label={xLabel}
           grid={{ top: m.top }}
@@ -147,7 +159,14 @@ export function DotWhisker({
                 </text>
               )}
               {r.note && (
-                <text x={m.left + 4} y={cy - 9} fontSize={10} fill="var(--accent)">
+                <text
+                  x={width - m.right + 56}
+                  y={cy}
+                  dy="0.32em"
+                  fontSize={11}
+                  fontWeight={600}
+                  fill="var(--accent)"
+                >
                   {r.note}
                 </text>
               )}
