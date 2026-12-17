@@ -93,3 +93,56 @@ def test_climate_trends_are_complete():
     assert "uzbekistan" in units and len(units) == len(panel["regions"]) + 1
     for r in rows:
         assert r["low"] <= r["slope_per_decade"] <= r["high"], r
+
+
+def _artifact(name: str) -> dict:
+    return json.loads((web.OUT / name).read_text(encoding="utf-8"))
+
+
+def test_one_se_panel_matches_the_stored_selection():
+    ev = _artifact("evaluation.json")
+    for s in ev["schemes"]:
+        rule = s["one_se"]
+        within = [m for m in rule["order"] if rule["means"][m] <= rule["threshold"]]
+        assert within and within[0] == s["selection"]["selected"]
+        overall = [
+            m for m in rule["overall_order"] if rule["means"][m] <= rule["overall_threshold"]
+        ]
+        assert overall[0] == s["selection"]["overall_selected"]
+
+
+def test_paired_differences_invert_the_stored_t_test():
+    ev = _artifact("evaluation.json")
+    for s in ev["schemes"]:
+        stored = {
+            m["name"]: m["t_test_vs_best_baseline"] for m in s["models"] if m["kind"] != "baseline"
+        }
+        assert {p["model"] for p in s["paired"]} == set(stored)
+        for p in s["paired"]:
+            assert p["mean_diff"] == pytest.approx(stored[p["model"]]["mean_diff"], abs=1e-6)
+            assert p["ci_low"] <= p["mean_diff"] <= p["ci_high"]
+            # The interval excludes zero exactly when the two-sided test rejects at 5%.
+            assert (p["ci_low"] > 0 or p["ci_high"] < 0) == (p["p"] < 0.05)
+            assert 0 <= p["folds_better"] <= p["folds"] == len(s["folds"])
+
+
+def test_every_explained_feature_has_a_group_and_a_season_window():
+    ex = _artifact("explain.json")
+    keys = {w["key"] for w in ex["windows"]}
+    for model in ex["shap"].values():
+        for f in model["features"]:
+            assert ex["feature_groups"][f] in ex["importance"]["ridge"]
+            assert ex["feature_windows"][f]["window"] in keys
+            assert ex["feature_windows"][f]["lag"] == (1 if f.endswith("_lag1") else 0)
+
+
+def test_season_windows_follow_the_config():
+    from lab.features import seasons
+
+    th = config.load("agro_thresholds")["phenological_windows"]
+    rows = {w["key"]: w for w in seasons.window_table()}
+    for key in seasons.PHENOLOGICAL:
+        assert rows[key]["start_month"] == th[key]["value"]["start_month"]
+        assert rows[key]["end_month"] == th[key]["value"]["end_month"]
+    assert rows["chill_season"]["start_offset"] == -1
+    assert all(w["days"] > 0 for w in rows.values())

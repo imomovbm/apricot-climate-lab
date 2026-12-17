@@ -11,12 +11,16 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 from lab import config
+from lab.explain.importance import group_of
 from lab.export import schemas as sch
+from lab.features import seasons
 from lab.methods.models import complexity_order, specs
 from lab.paths import PROCESSED, RESULTS
 from lab.report import decide
+from lab.validation import metrics as mt
 
 V1 = RESULTS / "v1"
 Writer = Callable[..., Path]
@@ -52,7 +56,77 @@ def evaluation(name: str) -> dict | None:
     if ev is None:
         return None
     ev["predictions"] = _table(ev["predictions"])
+    ev["one_se"] = one_se(ev)
+    ev["paired"] = paired_differences(ev)
     return ev
+
+
+def _losses(ev: dict) -> dict[str, np.ndarray]:
+    return {k: np.asarray(v, dtype=float) for k, v in ev["fold_mse"].items()}
+
+
+def one_se(ev: dict) -> dict:
+    """The one-SE rule spelled out from the stored per-fold losses (Model comparison page).
+
+    Recomputed with the pipeline's own function and checked against the stored choice, so the
+    page can show each candidate's mean loss against the threshold without doing analysis.
+    """
+    losses = _losses(ev)
+    kind = {m["name"]: m["kind"] for m in ev["models"]}
+    base = [m for m in kind if kind[m] == "baseline"]
+    order = [m for m in complexity_order() if m in losses and kind.get(m) != "baseline"]
+    sel = mt.one_standard_error({m: losses[m] for m in order}, order)
+    every = [*base, *order]
+    overall = mt.one_standard_error({m: losses[m] for m in every}, every)
+    stored = ev["selection"]
+    if sel["selected"] != stored["selected"] or overall["selected"] != stored["overall_selected"]:
+        raise ValueError(f"{ev['scheme']}: one-SE recomputation disagrees with the stored choice")
+    return {
+        "order": order,
+        "threshold": _r(float(sel["best_mean"]) + float(sel["se"]), 6),
+        "overall_order": every,
+        "overall_best": overall["best"],
+        "overall_se": _r(float(overall["se"]), 6),
+        "overall_threshold": _r(float(overall["best_mean"]) + float(overall["se"]), 6),
+        "means": {m: _r(float(np.mean(losses[m])), 6) for m in every},
+    }
+
+
+def paired_differences(ev: dict, level: float = 0.95) -> list[dict]:
+    """Each climate model against the best baseline, paired by outer fold.
+
+    The mean difference, t and p are the stored corrected resampled t-test (ANALYSIS_PLAN
+    section 7); the interval inverts the same test (mean +/- t_crit * mean / t), so it adds no
+    new test. ``folds_better`` counts outer folds where the model's MSE is below the baseline's.
+    """
+    losses = _losses(ev)
+    bar = losses[ev["best_baseline"]]
+    k = len(bar)
+    t_crit = float(stats.t.ppf(1 - (1 - level) / 2, df=k - 1))
+    out = []
+    for m in ev["models"]:
+        test = m.get("t_test_vs_best_baseline")
+        if m["kind"] == "baseline" or not test:
+            continue
+        mean, t = float(test["mean_diff"]), test["t"]
+        if t is None or not np.isfinite(t) or t == 0:
+            lo = hi = None
+        else:
+            half = t_crit * abs(mean / float(t))
+            lo, hi = _r(mean - half, 6), _r(mean + half, 6)
+        out.append(
+            {
+                "model": m["name"],
+                "mean_diff": _r(mean, 6),
+                "ci_low": lo,
+                "ci_high": hi,
+                "t": test["t"],
+                "p": test["p"],
+                "folds_better": int(np.sum(losses[m["name"]] < bar)),
+                "folds": k,
+            }
+        )
+    return out
 
 
 def model_info() -> dict[str, dict]:
@@ -351,15 +425,37 @@ def explain_artifact() -> dict | None:
     if ex is None or fe is None:
         return None
     panel = pd.read_parquet(PROCESSED / "panel.parquet")
+    features = sorted({f for model in ex["shap"].values() for f in model["features"]})
+    windows = {}
+    for f in features:
+        key, lag = seasons.feature_window(f)
+        windows[f] = {"window": key, "lag": lag}
     return {
         "scheme": "loyo",
         "groups": ex["groups"],
+        "feature_groups": {f: group_of(f) for f in features},
+        "feature_windows": windows,
+        "windows": seasons.window_table(),
+        "beats_bar": beats_bar(),
         "importance": ex["importance"],
         "shap": ex["shap"],
         "rows": _table(
             panel[["region_key", "year"]].rename(columns={"region_key": "unit"}).to_dict("records")
         ),
         "twoway_fe": fe,
+    }
+
+
+def beats_bar() -> dict[str, bool]:
+    """Whether each model's LOYO skill interval lies above zero (ANALYSIS_PLAN section 9 shows
+    explanations of the others only with an explicit "no skill" warning)."""
+    ev = load("evaluation_loyo")
+    if ev is None:
+        return {}
+    return {
+        m["name"]: bool(m.get("skill_ci") and m["skill_ci"][0] is not None and m["skill_ci"][0] > 0)
+        for m in ev["models"]
+        if m["kind"] != "baseline"
     }
 
 

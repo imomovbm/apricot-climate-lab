@@ -163,6 +163,31 @@ class Selection(Strict):
     overall_selected: str
 
 
+class OneSE(Strict):
+    """The one-SE rule spelled out from the per-fold losses (checked against ``selection``)."""
+
+    order: list[str] = Field(description="Climate models in complexity order")
+    threshold: float = Field(description="Best climate model's mean fold MSE plus one SE")
+    overall_order: list[str] = Field(description="Baselines first, then the climate models")
+    overall_best: str
+    overall_se: float
+    overall_threshold: float
+    means: dict[str, float] = Field(description="Mean fold MSE of every baseline and model")
+
+
+class PairedDiff(Strict):
+    """A climate model against the best baseline, paired by outer fold (corrected t-test)."""
+
+    model: str
+    mean_diff: float = Field(description="Mean fold MSE, model minus baseline")
+    ci_low: Num
+    ci_high: Num
+    t: Num
+    p: Num
+    folds_better: int
+    folds: int
+
+
 class Evaluation(Strict):
     scheme: Scheme
     outcome: str
@@ -173,6 +198,8 @@ class Evaluation(Strict):
     mse_bar: float
     models: list[ModelResult]
     selection: Selection
+    one_se: OneSE
+    paired: list[PairedDiff]
     fold_mse: dict[str, list[Num]]
     predictions: Table
 
@@ -353,9 +380,34 @@ class ShapModel(Strict):
     partial_dependence: dict[str, PartialDependence]
 
 
+class FeatureWindow(Strict):
+    window: str
+    lag: int = Field(description="Harvest years back (1 for the _lag1 features)")
+
+
+class SeasonWindow(Strict):
+    """A calendar window relative to the harvest year (offset -1 = the year before)."""
+
+    key: str
+    start_month: int
+    start_day: int
+    start_offset: int
+    end_month: int
+    end_day: int
+    end_offset: int
+    days: int
+    status: Literal["provisional", "verified"]
+
+
 class Explain(Strict):
     scheme: Scheme
     groups: dict[str, list[str]]
+    feature_groups: dict[str, str]
+    feature_windows: dict[str, FeatureWindow]
+    windows: list[SeasonWindow]
+    beats_bar: dict[str, bool] = Field(
+        description="LOYO skill interval above zero; explanations of other models carry a warning"
+    )
     importance: dict[str, dict[str, GroupImportance]]
     shap: dict[str, ShapModel]
     rows: Table  # unit and year of each SHAP row (panel order)
