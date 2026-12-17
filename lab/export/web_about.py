@@ -195,7 +195,11 @@ def _caveats(facts: dict, design: dict) -> list[dict]:
         {"key": "fixed_windows", "values": {}},
         {
             "key": "provisional_thresholds",
-            "values": {"heat_unsourced": heat_source.upper().startswith("NONE")},
+            "values": {
+                "heat_unsourced": heat_source.upper().startswith("NONE"),
+                "provisional": sum(t["status"] == "provisional" for t in th.values()),
+                "total": len(th),
+            },
         },
         {
             "key": "orchard_weights",

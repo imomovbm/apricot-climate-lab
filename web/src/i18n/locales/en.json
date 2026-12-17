@@ -222,7 +222,8 @@
     "limit6": "{{region}} {{year}} ({{change}}) is the largest year-on-year fall; it is kept as a real frost shock and the analysis is repeated without it.",
     "next": "Explore further",
     "limit4Verified": "Windows and thresholds (for example frost below {{frost}} °C in {{window}}) have been confirmed by an agronomist.",
-    "limit6Other": "{{region}} {{year}} ({{change}}) is kept as a real frost shock; the analysis is repeated without it."
+    "limit6Other": "{{region}} {{year}} ({{change}}) is kept as a real frost shock; the analysis is repeated without it.",
+    "limitsMore": "All limitations and methods"
   },
   "verdict": {
     "detected": "A climate signal is detected",
@@ -1060,5 +1061,203 @@
     "credits": "Results: {{file}}",
     "shapModel": "Model for SHAP, partial dependence and the season timeline",
     "shapClipped": "Values beyond the axis are drawn as arrows at its edge ({{n}} in all); the largest is {{value}} for {{feature}}, {{row}}."
+  },
+  "about": {
+    "title": "Methods and limitations",
+    "lead": "How the analysis is set up, which data it uses and what it cannot show. This page is generated from the run configuration, the data audit and the frozen analysis plan (v{{plan}}), so it always matches the results on the other pages.",
+    "toc": "On this page",
+    "sections": {
+      "data": "Data",
+      "design": "Analysis design",
+      "thresholds": "Thresholds and season windows",
+      "limitations": "Limitations",
+      "plan": "Changes to the analysis plan",
+      "sources": "Data sources and licences",
+      "reproducibility": "Reproducibility"
+    },
+    "englishNote": "Quoted in English from the project files.",
+    "data": {
+      "intro": "Facts from the audit of the raw files.",
+      "panel": "Panel",
+      "panelValue": "{{regions}} regions × {{from}}–{{to}} = {{rows}} region-years",
+      "outcome": "Outcome",
+      "outcomeValue": "Apricot production by region in thousand tonnes, from the Statistics Agency of Uzbekistan (SIAT)",
+      "missing": "Missing production values",
+      "sum": "Regions against the national total",
+      "sumValue": "Largest gap {{gap}} thousand t",
+      "top3": "Concentration",
+      "top3Value": "The three largest regions produce {{share}} of the total",
+      "jumps": "Flagged year-to-year jumps",
+      "jumpsCaption": "Region-years whose production changed far more than usual from the previous year",
+      "colChange": "Change from the previous year",
+      "colLog": "Change in ln(production)",
+      "faostat": "National series (FAOSTAT)",
+      "faostatValue": "{{from}}–{{to}}; official figures from {{official}}",
+      "rain": "Rainfall sources",
+      "rainValue": "ERA5 annual precipitation is {{ratio}} times CHIRPS (median over regions)",
+      "weights": "Orchard weighting",
+      "weightsValue": "{{districts}} districts; {{unmatched}} have no boundary and are left out (at most {{share}} of a region's fruit area)",
+      "normal": "Climate normal period",
+      "explore": "Open the data explorer"
+    },
+    "design": {
+      "intro": "The analysis plan was frozen before any association was computed. Its main choices:",
+      "question": "Question",
+      "questionValue": "Do climate conditions in the seasons that matter for apricots explain year-to-year changes in regional production beyond each region's own level and trend?",
+      "outcome": "Outcome",
+      "outcomeValue": "Natural log of production. Under leave one year out and forward chaining, climate models predict what each region's own mean and trend leave over, with that mean and trend fitted on the training years only. Under leave one region out they predict the region's detrended anomaly.",
+      "baselines": "Baselines",
+      "loroBaselines": "Baselines for an unseen region",
+      "models": "Climate models, simplest first",
+      "features": "Climate features",
+      "featuresValue": "{{core}} core features for OLS and the mixed model, all {{full}} for the other models. The core features:",
+      "validation": "Validation",
+      "loyo": "Leave one year out (main): each harvest year is predicted by models trained and tuned on the other years.",
+      "loro": "Leave one region out: each region is predicted from the others; tuning uses {{k}} groups of whole regions.",
+      "forward": "Forward chaining: each year from {{from}} to {{to}} is predicted from earlier years only (at least {{min}} training years).",
+      "noRandom": "Random K-fold splits are never used.",
+      "skill": "Skill",
+      "skillValue": "1 − model error ÷ error of the best baseline under the same scheme (mean squared error). A positive value means better than the best baseline.",
+      "uncertainty": "Uncertainty",
+      "uncertaintyValue": "{{level}} intervals from {{n}} bootstrap resamples of whole folds (years or regions). Per-fold errors are compared with the best baseline by the corrected resampled t-test (Nadeau and Bengio).",
+      "selection": "Model selection",
+      "selectionValue": "The simplest climate model whose mean skill is within one standard error of the best one (one-standard-error rule, in the order above).",
+      "permutation": "Signal test",
+      "permutationValue": "Within each region, climate features are shuffled across years and the whole nested cross-validation, tuning included, is run again. The statistic is the best skill of all climate models, so choosing a model is part of the test. Shuffles: {{loyo}} for leave one year out, {{loro}} for leave one region out, {{ridge}} for ridge alone. p = (1 + shuffles at least as good as the real climate) ÷ (1 + all shuffles).",
+      "rule": "Decision rule",
+      "alpha": "Significance level α = {{alpha}}.",
+      "correlations": "Correlations",
+      "correlationsValue": "{{methods}}, with permutation p-values that respect the panel structure and the Benjamini–Hochberg false discovery rate controlled at q = {{q}}.",
+      "explanations": "Explanations",
+      "explanationsValue": "Grouped permutation importance ({{repeats}} repeats per fold), SHAP and partial dependence. Models that do not beat the bar are shown with a no-skill warning.",
+      "seed": "Random seed",
+      "methodsLink": "How each method works, step by step"
+    },
+    "thresholds": {
+      "intro": "Every agronomic value behind the features, as set in config/agro_thresholds.yaml. A provisional value still needs a source specific to apricots in Uzbekistan or an agronomist's confirmation.",
+      "summary": "{{provisional}} of {{total}} values are provisional.",
+      "windowsTitle": "Season windows",
+      "windowsCaption": "Season windows used to compute the climate features",
+      "colWindow": "Window",
+      "colFrom": "From",
+      "colTo": "To",
+      "colDays": "Days",
+      "colStatus": "Status",
+      "prevYear": "{{date}}, previous year",
+      "daysNote": "Day counts are for a non-leap year. Dates in the calendar year before the harvest are marked “previous year”.",
+      "valuesTitle": "Thresholds and settings",
+      "valuesCaption": "Agronomic thresholds and settings with their sources",
+      "colSetting": "Setting",
+      "colValue": "Value",
+      "colSource": "Source and note"
+    },
+    "limitations": {
+      "intro": "Everything known that limits what the results can show ({{n}} items).",
+      "heatUnsourced": "The heat-day threshold has no apricot-specific source yet.",
+      "items": {
+        "short_panel": {
+          "title": "Few observations",
+          "body": "Only {{regions}} regions and {{rows}} region-years are available, so the tests have little power: a real but modest climate effect can go undetected, and one extreme year can dominate a result."
+        },
+        "production_not_yield": {
+          "title": "Production, not yield",
+          "body": "The outcome is total apricot production. Regional orchard area is not published, so changes in area and orchard management are mixed with the effect of weather; yield per hectare would be the more climate-sensitive outcome."
+        },
+        "associational": {
+          "title": "Associations, not causes",
+          "body": "All results describe associations in observational data. They cannot show that a climate condition caused a change in production."
+        },
+        "reanalysis": {
+          "title": "Reanalysis, not orchard weather",
+          "body": "Temperatures come from ERA5-Land reanalysis grid cells, not from weather stations in orchards, so frost and heat counts are approximate. Against NASA POWER the coldest bloom night differs by {{gap}} °C (median over {{n}} region-years), and POWER counts {{ratio}} times as many frost days."
+        },
+        "fixed_windows": {
+          "title": "Fixed season windows",
+          "body": "Season windows use the same calendar dates in every region and year. In warm years and in the south, bloom can start before the window opens, so some frost events fall outside it."
+        },
+        "provisional_thresholds": {
+          "title": "Provisional thresholds",
+          "body": "{{n}} of {{total}} agronomic thresholds and windows are provisional until they are confirmed for apricots in Uzbekistan.",
+          "bodyVerified": "All agronomic thresholds and windows have been confirmed."
+        },
+        "orchard_weights": {
+          "title": "Orchard weighting",
+          "body": "Regional climate is a weighted mean of grid cells: each district's fruit-orchard area is spread over its farmed land. {{unmatched}} of {{districts}} districts have no boundary and are left out; they hold at most {{share}} of a region's fruit area. The weights are fixed, so orchard expansion within a region is not followed."
+        },
+        "single_shock": {
+          "title": "One large shock",
+          "body": "In {{year}} production in {{region}} changed by {{change}}, the largest fall in the panel. A single region-year like this can drive errors, skill and explanations. It is kept as a real event, and the analysis is repeated without it.",
+          "bodyOther": "In {{year}} production in {{region}} changed by {{change}}. A single region-year like this can drive errors, skill and explanations. It is kept as a real event, and the analysis is repeated without it."
+        },
+        "loro_optimistic": {
+          "title": "Leave one region out is still optimistic",
+          "body": "Neighbouring regions share weather, so a held-out region is not fully independent of the regions the models were trained on."
+        },
+        "forward_short": {
+          "title": "Short forward chaining",
+          "body": "Forward chaining tests only the years {{from}}–{{to}}, and the first of them is predicted from just {{min}} training years, so its estimates are noisy and penalised models can fail badly."
+        },
+        "multiple_testing": {
+          "title": "Many comparisons",
+          "body": "The correlation lab tests many pairs of features and outcomes, so some small uncorrected p-values are expected by chance alone. Only results that survive the false discovery rate correction should be read as evidence."
+        },
+        "importance_unstable": {
+          "title": "Unstable importance",
+          "body": "Climate features are correlated, so importance and SHAP values can move between related features from one fit to the next. For models that do not beat the baseline, explanations describe the model, not the climate."
+        },
+        "era5_precipitation": {
+          "title": "Rainfall differs between sources",
+          "body": "ERA5 precipitation is higher than CHIRPS in every region (median ratio {{ratio}}). The core rainfall feature uses CHIRPS, and every rainfall feature is an anomaly against its own source's normal, which removes a constant bias but not errors in year-to-year variation."
+        },
+        "humidity_proxy": {
+          "title": "Approximate humidity",
+          "body": "Relative humidity is estimated from monthly mean temperature and dew point with the Magnus formula. The formula is non-linear, so monthly inputs bias the estimate; it is only a rough proxy for wet, disease-prone springs."
+        },
+        "faostat_estimates": {
+          "title": "Older FAOSTAT figures are estimates",
+          "body": "FAOSTAT figures for Uzbekistan are official only from {{from}}; earlier years are mostly estimated, imputed or taken from other organisations, so the long national companion series is less reliable before then."
+        },
+        "methodology_change": {
+          "title": "Possible change in statistical methods",
+          "body": "SIAT's national fruit-and-berry production rises by {{jump}} in {{year}}, far outside the earlier year-to-year range. This may be a change in methods or a preliminary figure, and it could affect apricot figures in later releases. That year is not part of the panel."
+        },
+        "siat_licence": {
+          "title": "Licence of the production data",
+          "body": "SIAT publishes no licence text. Written permission from the Statistics Agency is needed before any commercial use of the production data."
+        }
+      }
+    },
+    "plan": {
+      "intro": "The plan was frozen as v{{plan}} before any association was computed. These changes were made while freezing it:",
+      "caption": "Changes made when the analysis plan was frozen",
+      "colChange": "Change",
+      "colReason": "Reason",
+      "deviationsTitle": "Deviations after freezing",
+      "noDeviations": "No deviation from the frozen plan has been recorded.",
+      "deviationsCaption": "Deviations from the frozen plan",
+      "colDate": "Date",
+      "colEffect": "Effect"
+    },
+    "sources": {
+      "intro": "Every dataset the results depend on, with the attribution its licence asks for.",
+      "licence": "Licence",
+      "website": "Website"
+    },
+    "repro": {
+      "intro": "Each result file records the configuration, data and code it came from.",
+      "results": "Results",
+      "resultsValue": "{{version}}, generated {{date}}",
+      "commit": "Code commit",
+      "dirty": "built from uncommitted changes",
+      "plan": "Analysis plan",
+      "config": "Configuration hash (SHA-256)",
+      "panel": "Panel data hash (SHA-256)",
+      "seed": "Random seed",
+      "versions": "Software versions",
+      "versionsCaption": "Library versions used for the results",
+      "colLibrary": "Library",
+      "colVersion": "Version",
+      "export": "Download the reproducibility bundle"
+    }
   }
 }

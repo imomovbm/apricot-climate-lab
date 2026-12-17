@@ -301,6 +301,11 @@ function Limitations({ o }: { o: OverviewData }) {
           <li key={text}>{text}</li>
         ))}
       </ul>
+      <p className="mt-3 text-sm">
+        <Link to="/about#limitations" className="font-medium text-accent hover:underline">
+          {t("overview.limitsMore")}
+        </Link>
+      </p>
     </section>
   );
 }

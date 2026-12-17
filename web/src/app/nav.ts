@@ -23,6 +23,9 @@ export const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: "nav.groupReference",
-    items: [{ to: "/styleguide", label: "nav.styleguide" }],
+    items: [
+      { to: "/about", label: "nav.about" },
+      { to: "/styleguide", label: "nav.styleguide" },
+    ],
   },
 ];

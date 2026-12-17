@@ -45,19 +45,22 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
 export function Layout() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   const first = useRef(true);
 
   // On route change, move focus to the content (screen readers announce the new page) and
-  // scroll to the top; not on the first render, so the skip link keeps working.
+  // scroll to the top; not on the first render, so the skip link keeps working. A link to a
+  // section (/about#sources) is scrolled by its page once the content has loaded.
   useEffect(() => {
     if (first.current) {
       first.current = false;
       return;
     }
-    window.scrollTo({ top: 0 });
+    if (!hash) window.scrollTo({ top: 0 });
     mainRef.current?.focus({ preventScroll: true });
+    // Only a change of page counts; the hash is read, not watched.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   // Page title in the current language: "<page> · <app>" for pages in the navigation.

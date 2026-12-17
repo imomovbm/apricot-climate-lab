@@ -222,7 +222,8 @@
     "limit6": "{{region}}, {{year}} ({{change}}) yildan-yilga eng katta pasayish; u haqiqiy sovuq zarbasi sifatida saqlangan va tahlil usiz ham takrorlangan.",
     "next": "Batafsil oʻrganish",
     "limit4Verified": "Davrlar va chegaralar (masalan, {{window}} oylarida {{frost}} °C dan past sovuq) agronom tomonidan tasdiqlangan.",
-    "limit6Other": "{{region}}, {{year}} ({{change}}) haqiqiy sovuq zarbasi sifatida saqlangan; tahlil usiz ham takrorlangan."
+    "limit6Other": "{{region}}, {{year}} ({{change}}) haqiqiy sovuq zarbasi sifatida saqlangan; tahlil usiz ham takrorlangan.",
+    "limitsMore": "Barcha cheklovlar va usullar"
   },
   "verdict": {
     "detected": "Iqlim taʼsiri aniqlandi",
@@ -1060,5 +1061,203 @@
     "credits": "Natijalar: {{file}}",
     "shapModel": "SHAP, qisman bogʻliqlik va mavsum xronologiyasi uchun model",
     "shapClipped": "Oʻqdan tashqaridagi qiymatlar uning chetida strelkalar bilan koʻrsatilgan (jami {{n}} ta); eng kattasi {{feature}} uchun {{value}}, {{row}}."
+  },
+  "about": {
+    "title": "Usullar va cheklovlar",
+    "lead": "Tahlil qanday tuzilgani, qaysi maʼlumotlardan foydalanilgani va u nimani koʻrsata olmasligi. Bu sahifa hisob sozlamalari, maʼlumotlar auditi va qatʼiylashtirilgan tahlil rejasidan (v{{plan}}) avtomatik yaratiladi, shuning uchun u doim boshqa sahifalardagi natijalarga mos keladi.",
+    "toc": "Ushbu sahifada",
+    "sections": {
+      "data": "Maʼlumotlar",
+      "design": "Tahlil tuzilishi",
+      "thresholds": "Chegaraviy qiymatlar va mavsum oraliqlari",
+      "limitations": "Cheklovlar",
+      "plan": "Tahlil rejasidagi oʻzgarishlar",
+      "sources": "Maʼlumot manbalari va litsenziyalar",
+      "reproducibility": "Takrorlanuvchanlik"
+    },
+    "englishNote": "Loyiha fayllaridan ingliz tilida keltirilgan.",
+    "data": {
+      "intro": "Xom fayllar auditidan olingan faktlar.",
+      "panel": "Panel",
+      "panelValue": "{{regions}} ta hudud × {{from}}–{{to}} = {{rows}} ta hudud-yil",
+      "outcome": "Natija koʻrsatkichi",
+      "outcomeValue": "Hududlar boʻyicha oʻrik yetishtirish, ming tonna; manba: Oʻzbekiston Statistika agentligi (SIAT)",
+      "missing": "Yetishmayotgan ishlab chiqarish qiymatlari",
+      "sum": "Hududlar yigʻindisi va respublika jami",
+      "sumValue": "Eng katta farq: {{gap}} ming t",
+      "top3": "Jamlanganlik",
+      "top3Value": "Eng yirik uchta hudud umumiy hajmning {{share}} qismini yetishtiradi",
+      "jumps": "Belgilangan keskin yillik oʻzgarishlar",
+      "jumpsCaption": "Ishlab chiqarishi oldingi yilga nisbatan odatdagidan ancha koʻp oʻzgargan hudud-yillar",
+      "colChange": "Oldingi yilga nisbatan oʻzgarish",
+      "colLog": "ln(ishlab chiqarish) oʻzgarishi",
+      "faostat": "Respublika qatori (FAOSTAT)",
+      "faostatValue": "{{from}}–{{to}}; rasmiy raqamlar {{official}}-yildan boshlab",
+      "rain": "Yogʻin manbalari",
+      "rainValue": "ERA5 yillik yogʻini CHIRPS qiymatidan {{ratio}} marta koʻp (hududlar boʻyicha mediana)",
+      "weights": "Bogʻ maydoni boʻyicha tortish",
+      "weightsValue": "{{districts}} ta tuman; {{unmatched}} tasining chegarasi yoʻq va ular hisobga olinmagan (hudud mevali bogʻ maydonining koʻpi bilan {{share}} qismi)",
+      "normal": "Iqlim meʼyori davri",
+      "explore": "Maʼlumotlar boʻlimini ochish"
+    },
+    "design": {
+      "intro": "Tahlil rejasi hech qanday bogʻliqlik hisoblanmasdan oldin qatʼiylashtirilgan. Asosiy tanlovlar:",
+      "question": "Savol",
+      "questionValue": "Oʻrik uchun muhim fasllardagi iqlim sharoiti hududlarda ishlab chiqarishning yildan-yilga oʻzgarishini har bir hududning oʻz darajasi va trendidan tashqari tushuntira oladimi?",
+      "outcome": "Natija",
+      "outcomeValue": "Ishlab chiqarishning natural logarifmi. Bir yilni chetda qoldirish va oldinga zanjirli tekshiruvda iqlim modellari har bir hududning oʻz oʻrtachasi va trendidan qolgan qismni bashorat qiladi; bu oʻrtacha va trend faqat oʻqitish yillarida baholanadi. Bir hududni chetda qoldirishda modellar hududning trenddan tozalangan anomaliyasini bashorat qiladi.",
+      "baselines": "Bazaviy modellar",
+      "loroBaselines": "Koʻrilmagan hudud uchun bazaviy modellar",
+      "models": "Iqlim modellari, eng soddasidan boshlab",
+      "features": "Iqlim belgilari",
+      "featuresValue": "OLS va aralash model uchun {{core}} ta asosiy belgi, qolgan modellar uchun barcha {{full}} ta belgi. Asosiy belgilar:",
+      "validation": "Tekshirish",
+      "loyo": "Bir yilni chetda qoldirish (asosiy): har bir hosil yili qolgan yillarda oʻqitilgan va sozlangan modellar bilan bashorat qilinadi.",
+      "loro": "Bir hududni chetda qoldirish: har bir hudud qolganlari asosida bashorat qilinadi; sozlash butun hududlardan iborat {{k}} ta guruhda bajariladi.",
+      "forward": "Oldinga zanjirli tekshiruv: {{from}}–{{to}} oraligʻidagi har bir yil faqat oldingi yillar asosida bashorat qilinadi (kamida {{min}} ta oʻqitish yili).",
+      "noRandom": "Tasodifiy K-fold boʻlinishlar hech qachon ishlatilmaydi.",
+      "skill": "Yaxshilanish",
+      "skillValue": "1 − model xatosi ÷ shu sxemadagi eng yaxshi bazaviy model xatosi (oʻrtacha kvadratik xato). Musbat qiymat eng yaxshi bazaviy modeldan yaxshiroq degani.",
+      "uncertainty": "Noaniqlik",
+      "uncertaintyValue": "{{level}} oraliqlar butun foldlarni (yillar yoki hududlar) {{n}} marta qayta tanlash (bootstrap) orqali olinadi. Foldlar boʻyicha xatolar eng yaxshi bazaviy model xatolari bilan tuzatilgan qayta tanlash t-testi (Nadeau va Bengio) yordamida solishtiriladi.",
+      "selection": "Model tanlash",
+      "selectionValue": "Oʻrtacha yaxshilanishi eng yaxshi modeldan bir standart xato ichida boʻlgan eng sodda iqlim modeli (bir standart xato qoidasi, yuqoridagi tartibda).",
+      "permutation": "Iqlim taʼsiri testi",
+      "permutationValue": "Har bir hudud ichida iqlim belgilari yillar boʻyicha aralashtiriladi va butun ichma-ich kross-validatsiya, sozlash bilan birga, qaytadan bajariladi. Statistika barcha iqlim modellarining eng yaxshi yaxshilanishi, shuning uchun model tanlash ham testning bir qismi. Aralashtirishlar soni: bir yilni chetda qoldirishda {{loyo}} ta, bir hududni chetda qoldirishda {{loro}} ta, faqat ridge uchun {{ridge}} ta. p = (1 + haqiqiy iqlimdan yomon boʻlmagan aralashtirishlar) ÷ (1 + barcha aralashtirishlar).",
+      "rule": "Qaror qoidasi",
+      "alpha": "Ahamiyatlilik darajasi α = {{alpha}}.",
+      "correlations": "Korrelyatsiyalar",
+      "correlationsValue": "{{methods}}; p-qiymatlar panel tuzilishini saqlaydigan permutatsiyalar bilan hisoblanadi, soxta kashfiyotlar ulushi Benjamini–Xoxberg usuli bilan q = {{q}} darajada nazorat qilinadi.",
+      "explanations": "Tushuntirishlar",
+      "explanationsValue": "Guruhlangan permutatsion muhimlik (har bir foldda {{repeats}} marta takrorlash), SHAP va qisman bogʻliqlik. Bazaviy darajadan oshmagan modellar “yaxshilanish yoʻq” ogohlantirishi bilan koʻrsatiladi.",
+      "seed": "Tasodifiy son urugʻi",
+      "methodsLink": "Har bir usul qanday ishlashi, qadamma-qadam"
+    },
+    "thresholds": {
+      "intro": "Belgilar ortidagi barcha agronomik qiymatlar, config/agro_thresholds.yaml faylida belgilanganidek. Vaqtinchalik qiymat hali Oʻzbekistondagi oʻrikka oid manba yoki agronom tasdigʻini talab qiladi.",
+      "summary": "{{total}} ta qiymatdan {{provisional}} tasi vaqtinchalik.",
+      "windowsTitle": "Mavsum oraliqlari",
+      "windowsCaption": "Iqlim belgilarini hisoblashda ishlatiladigan mavsum oraliqlari",
+      "colWindow": "Oraliq",
+      "colFrom": "Boshlanishi",
+      "colTo": "Tugashi",
+      "colDays": "Kunlar",
+      "colStatus": "Holat",
+      "prevYear": "{{date}}, oldingi yil",
+      "daysNote": "Kunlar soni kabisa boʻlmagan yil uchun. Hosildan oldingi kalendar yilidagi sanalar “oldingi yil” deb belgilangan.",
+      "valuesTitle": "Chegaraviy qiymatlar va sozlamalar",
+      "valuesCaption": "Agronomik chegaraviy qiymatlar va sozlamalar, manbalari bilan",
+      "colSetting": "Sozlama",
+      "colValue": "Qiymat",
+      "colSource": "Manba va izoh"
+    },
+    "limitations": {
+      "intro": "Natijalar koʻrsata oladigan narsani cheklaydigan barcha maʼlum omillar ({{n}} ta).",
+      "heatUnsourced": "Issiq kun chegarasi uchun hali oʻrikka oid manba yoʻq.",
+      "items": {
+        "short_panel": {
+          "title": "Kuzatuvlar kam",
+          "body": "Faqat {{regions}} ta hudud va {{rows}} ta hudud-yil mavjud, shuning uchun testlarning kuchi past: haqiqiy, ammo kichik iqlim taʼsiri aniqlanmay qolishi, bitta keskin yil esa natijani belgilab qoʻyishi mumkin."
+        },
+        "production_not_yield": {
+          "title": "Hosildorlik emas, yalpi hosil",
+          "body": "Natija koʻrsatkichi oʻrikning yalpi ishlab chiqarish hajmi. Hududlar boʻyicha bogʻ maydoni eʼlon qilinmaydi, shuning uchun maydon va bogʻ parvarishidagi oʻzgarishlar ob-havo taʼsiri bilan aralashib ketadi; gektaridan olinadigan hosil iqlimga sezgirroq koʻrsatkich boʻlardi."
+        },
+        "associational": {
+          "title": "Bogʻliqlik, sabab emas",
+          "body": "Barcha natijalar kuzatuv maʼlumotlaridagi bogʻliqlikni tavsiflaydi. Ular biror iqlim sharoiti ishlab chiqarish oʻzgarishiga sabab boʻlganini koʻrsata olmaydi."
+        },
+        "reanalysis": {
+          "title": "Reanaliz, bogʻdagi ob-havo emas",
+          "body": "Harorat bogʻlardagi meteostansiyalardan emas, ERA5-Land reanalizi kataklaridan olingan, shuning uchun sovuq va issiq kunlar soni taxminiy. NASA POWER bilan solishtirganda gullash davrining eng sovuq kechasi {{gap}} °C ga farq qiladi ({{n}} ta hudud-yil boʻyicha mediana), POWER esa {{ratio}} marta koʻp sovuq kun sanaydi."
+        },
+        "fixed_windows": {
+          "title": "Qatʼiy mavsum oraliqlari",
+          "body": "Mavsum oraliqlari barcha hudud va yillarda bir xil kalendar sanalardan foydalanadi. Issiq yillarda va janubda gullash oraliq ochilishidan oldin boshlanishi mumkin, shuning uchun baʼzi sovuqlar oraliqdan tashqarida qoladi."
+        },
+        "provisional_thresholds": {
+          "title": "Vaqtinchalik chegaraviy qiymatlar",
+          "body": "{{total}} ta agronomik chegaraviy qiymat va oraliqdan {{n}} tasi Oʻzbekistondagi oʻrik uchun tasdiqlanmaguncha vaqtinchalik hisoblanadi.",
+          "bodyVerified": "Barcha agronomik chegaraviy qiymatlar va oraliqlar tasdiqlangan."
+        },
+        "orchard_weights": {
+          "title": "Bogʻ maydoni boʻyicha tortish",
+          "body": "Hududiy iqlim kataklarning tortilgan oʻrtachasi sifatida hisoblanadi: har bir tumanning mevali bogʻ maydoni uning ishlov beriladigan yerlariga taqsimlanadi. {{districts}} ta tumandan {{unmatched}} tasining chegarasi yoʻq va ular hisobga olinmagan; ularga hudud mevali bogʻ maydonining koʻpi bilan {{share}} qismi toʻgʻri keladi. Vaznlar oʻzgarmas, shuning uchun hudud ichida bogʻlarning kengayishi hisobga olinmaydi."
+        },
+        "single_shock": {
+          "title": "Bitta katta zarba",
+          "body": "{{year}}-yilda {{region}}da ishlab chiqarish keskin kamaydi (oʻzgarish: {{change}}); bu paneldagi eng katta pasayish. Bunday bitta hudud-yil xatolar, yaxshilanish va tushuntirishlarni belgilab qoʻyishi mumkin. U haqiqiy hodisa sifatida saqlangan va tahlil usiz ham takrorlangan.",
+          "bodyOther": "{{year}}-yilda {{region}}da ishlab chiqarish keskin oʻzgardi (oʻzgarish: {{change}}). Bunday bitta hudud-yil xatolar, yaxshilanish va tushuntirishlarni belgilab qoʻyishi mumkin. U haqiqiy hodisa sifatida saqlangan va tahlil usiz ham takrorlangan."
+        },
+        "loro_optimistic": {
+          "title": "Bir hududni chetda qoldirish ham optimistik",
+          "body": "Qoʻshni hududlarning ob-havosi oʻxshash, shuning uchun chetda qoldirilgan hudud modellar oʻqitilgan hududlardan toʻliq mustaqil emas."
+        },
+        "forward_short": {
+          "title": "Oldinga zanjirli tekshiruv qisqa",
+          "body": "Oldinga zanjirli tekshiruv faqat {{from}}–{{to}} yillarni sinaydi, ularning birinchisi esa atigi {{min}} ta oʻqitish yili asosida bashorat qilinadi, shuning uchun baholar beqaror va jarimali modellar juda yomon natija berishi mumkin."
+        },
+        "multiple_testing": {
+          "title": "Koʻp taqqoslashlar",
+          "body": "Korrelyatsiya laboratoriyasi koʻplab belgi va natija juftliklarini sinaydi, shuning uchun baʼzi kichik tuzatilmagan p-qiymatlar tasodifan ham paydo boʻladi. Faqat soxta kashfiyotlar ulushi tuzatishidan oʻtgan natijalarni dalil sifatida oʻqish kerak."
+        },
+        "importance_unstable": {
+          "title": "Muhimlik beqaror",
+          "body": "Iqlim belgilari oʻzaro bogʻliq, shuning uchun muhimlik va SHAP qiymatlari bir moslashtirishdan boshqasiga oʻxshash belgilar orasida koʻchishi mumkin. Bazaviy modeldan yaxshiroq boʻlmagan modellar uchun tushuntirishlar iqlimni emas, modelning oʻzini tavsiflaydi."
+        },
+        "era5_precipitation": {
+          "title": "Manbalar orasida yogʻin farqi",
+          "body": "ERA5 yogʻini har bir hududda CHIRPS qiymatidan yuqori (mediana nisbat {{ratio}}). Asosiy yogʻin belgisi CHIRPS maʼlumotlariga asoslangan, barcha yogʻin belgilari esa oʻz manbasining meʼyoriga nisbatan anomaliya sifatida olinadi: bu doimiy siljishni yoʻqotadi, lekin yildan-yilga oʻzgarishdagi xatolarni yoʻqotmaydi."
+        },
+        "humidity_proxy": {
+          "title": "Namlik taxminiy",
+          "body": "Nisbiy namlik oylik oʻrtacha harorat va shudring nuqtasidan Magnus formulasi bilan baholanadi. Formula chiziqli emas, shuning uchun oylik qiymatlar bahoni siljitadi; bu nam, kasalliklarga moyil bahorlarning taxminiy koʻrsatkichi xolos."
+        },
+        "faostat_estimates": {
+          "title": "FAOSTATning oldingi raqamlari taxminiy",
+          "body": "FAOSTAT maʼlumotlarida Oʻzbekiston boʻyicha raqamlar faqat {{from}}-yildan boshlab rasmiy; undan oldingi yillar asosan baholangan, toʻldirilgan yoki boshqa tashkilotlardan olingan, shuning uchun uzoq respublika qatori oʻsha yilgacha kamroq ishonchli."
+        },
+        "methodology_change": {
+          "title": "Statistik usul oʻzgargan boʻlishi mumkin",
+          "body": "SIAT maʼlumotlariga koʻra, respublika boʻyicha meva-rezavor ishlab chiqarish {{year}}-yilda {{jump}} oshgan, bu avvalgi yillik oʻzgarishlar oraligʻidan ancha tashqarida. Bu usul oʻzgarishi yoki dastlabki raqam boʻlishi mumkin va keyingi nashrlarda oʻrik raqamlariga ham taʼsir qilishi mumkin. Bu yil panelga kirmaydi."
+        },
+        "siat_licence": {
+          "title": "Ishlab chiqarish maʼlumotlarining litsenziyasi",
+          "body": "SIAT litsenziya matnini eʼlon qilmagan. Ishlab chiqarish maʼlumotlaridan tijorat maqsadida foydalanishdan oldin Statistika agentligining yozma ruxsati kerak."
+        }
+      }
+    },
+    "plan": {
+      "intro": "Reja hech qanday bogʻliqlik hisoblanmasdan oldin v{{plan}} sifatida qatʼiylashtirilgan. Qatʼiylashtirish paytida quyidagi oʻzgarishlar kiritilgan:",
+      "caption": "Tahlil rejasi qatʼiylashtirilganda kiritilgan oʻzgarishlar",
+      "colChange": "Oʻzgarish",
+      "colReason": "Sabab",
+      "deviationsTitle": "Qatʼiylashtirilgandan keyingi chetlanishlar",
+      "noDeviations": "Qatʼiylashtirilgan rejadan hech qanday chetlanish qayd etilmagan.",
+      "deviationsCaption": "Qatʼiylashtirilgan rejadan chetlanishlar",
+      "colDate": "Sana",
+      "colEffect": "Taʼsiri"
+    },
+    "sources": {
+      "intro": "Natijalar tayanadigan barcha maʼlumotlar toʻplamlari, litsenziyasi talab qiladigan manba koʻrsatmasi bilan.",
+      "licence": "Litsenziya",
+      "website": "Veb-sayt"
+    },
+    "repro": {
+      "intro": "Har bir natija fayli u olingan sozlamalar, maʼlumotlar va kodni qayd etadi.",
+      "results": "Natijalar",
+      "resultsValue": "{{version}}, yaratilgan sana: {{date}}",
+      "commit": "Kod kommiti",
+      "dirty": "kommit qilinmagan oʻzgarishlar bilan yaratilgan",
+      "plan": "Tahlil rejasi",
+      "config": "Sozlamalar xeshi (SHA-256)",
+      "panel": "Panel maʼlumotlari xeshi (SHA-256)",
+      "seed": "Tasodifiy son urugʻi",
+      "versions": "Dastur versiyalari",
+      "versionsCaption": "Natijalar uchun ishlatilgan kutubxona versiyalari",
+      "colLibrary": "Kutubxona",
+      "colVersion": "Versiya",
+      "export": "Takrorlash toʻplamini yuklab olish"
+    }
   }
 }
