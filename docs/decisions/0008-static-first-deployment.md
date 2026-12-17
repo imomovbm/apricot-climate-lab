@@ -9,7 +9,7 @@ usually serves static files and PHP but cannot run a Python service or a contain
 
 ## Decision
 - The pipeline exports every number the frontend shows as versioned JSON artifacts (`results/`
-  -> `web/public/data/`), each with its provenance block (config hash, data hash, git SHA, seeds,
+  -> `web/public/artifacts/`, named `data/` until ADR 0017), each with its provenance block (config hash, data hash, git SHA, seeds,
   library versions).
 - The React app reads only those artifacts through one data layer. Built with `npm run build`,
   `web/dist/` works on any static host, including shared hosting (an `.htaccess` fallback for

@@ -43,4 +43,5 @@ logs/
 results/*/permutation_checkpoints/
 
 # Web data is copied from results/*/web at build time (npm run sync-data)
+web/public/artifacts/
 web/public/data/

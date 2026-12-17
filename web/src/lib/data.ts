@@ -2,11 +2,12 @@ import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 
 /**
  * Every number on screen comes from a versioned result artifact written by the pipeline
- * (`uv run python -m lab.export.web`). Static hosting serves them from public/data/v1; a server
+ * (`uv run python -m lab.export.web`). Static hosting serves them from public/artifacts/v1; a server
  * deployment can point VITE_DATA_URL at the FastAPI artifact endpoint instead.
  */
 export const DATA_URL: string =
-  (import.meta.env.VITE_DATA_URL as string | undefined) ?? `${import.meta.env.BASE_URL}data/v1/`;
+  (import.meta.env.VITE_DATA_URL as string | undefined) ??
+  `${import.meta.env.BASE_URL}artifacts/v1/`;
 
 export class ArtifactError extends Error {
   constructor(

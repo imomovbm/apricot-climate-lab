@@ -4,7 +4,7 @@ Usage:
     uv run python -m lab.export.web          # write artifacts + manifest
     uv run python -m lab.export.web --schemas  # also refresh schemas/*.schema.json
 
-The app reads only these files (copied to web/public/data/v1 at build time), so every number on
+The app reads only these files (copied to web/public/artifacts/v1 at build time), so every number on
 screen traces back to a pipeline run. Inputs are committed files only (data/processed, results,
 config, data/reference) plus the COD-AB boundaries for the map.
 """
