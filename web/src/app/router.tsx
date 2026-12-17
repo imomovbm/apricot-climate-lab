@@ -35,6 +35,10 @@ export const router = createBrowserRouter(
           lazy: async () => ({ Component: (await import("../pages/Comparison")).Comparison }),
         },
         {
+          path: "drivers",
+          lazy: async () => ({ Component: (await import("../pages/Drivers")).Drivers }),
+        },
+        {
           path: "styleguide",
           lazy: async () => ({ Component: (await import("../pages/Styleguide")).Styleguide }),
         },

@@ -50,6 +50,8 @@ export interface LineChartProps {
   band?: Band;
   ariaLabel: string;
   directLabels?: boolean;
+  /** Fixed y range (e.g. shared by small multiples); the data range is used otherwise. */
+  yDomain?: [number, number];
 }
 
 /** Time series with direct labels at the line ends instead of a legend. */
@@ -65,6 +67,7 @@ export function LineChart({
   band,
   ariaLabel,
   directLabels = true,
+  yDomain: fixedY,
 }: LineChartProps) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const { i18n } = useTranslation();
@@ -74,6 +77,7 @@ export function LineChart({
     const xs = series.flatMap((s) => s.points.map((p) => p.x));
     const ys = series.flatMap((s) => s.points.flatMap((p) => (p.y === null ? [] : [p.y])));
     if (reference !== undefined) ys.push(reference);
+    if (fixedY) ys.push(...fixedY);
     const [x0, x1] = extent(xs) as [number, number];
     const lo = min(ys) ?? 0;
     const hi = max(ys) ?? 1;
@@ -95,7 +99,7 @@ export function LineChart({
         .range([m.left, Math.max(m.left + 10, width - m.right)]),
       y: yDomain.copy().range([height - m.bottom, m.top]),
     };
-  }, [series, reference, width, height, yLabel, labelSpace, formatAxisY, i18n.language]);
+  }, [series, reference, fixedY, width, height, yLabel, labelSpace, formatAxisY, i18n.language]);
 
   const path = line<LinePoint>()
     .defined((p) => p.y !== null)

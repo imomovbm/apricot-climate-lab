@@ -2,7 +2,7 @@ import { scaleBand, scaleLinear } from "d3-scale";
 import type { SeriesStyle } from "../../design/tokens";
 import { AxisBottom, BandAxisLeft } from "./Axis";
 import { Marker } from "./Marker";
-import { charWidth } from "./text";
+import { charWidth, clip } from "./text";
 import { useWidth } from "./useSize";
 
 export interface DotWhiskerRow {
@@ -103,7 +103,11 @@ export function DotWhisker({
             {referenceLabel}
           </text>
         )}
-        <BandAxisLeft scale={y} x={m.left} label={(id) => labelOf.get(id) ?? id} />
+        <BandAxisLeft
+          scale={y}
+          x={m.left}
+          label={(id) => clip(labelOf.get(id) ?? id, Math.floor((m.left - 12) / charWidth(12)))}
+        />
         {rows.map((r) => {
           const cy = (y(r.id) ?? 0) + y.bandwidth() / 2;
           const clippedLow = r.low != null && r.low < d0;
