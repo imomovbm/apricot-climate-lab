@@ -19,6 +19,50 @@ under "Next".
 9. Companion analyses left to Claude: stone fruit by region 2010-2024 and FAOSTAT national
    1992-2024, ADR 0010.
 
+## Phase 5: Comparison, drivers, methods, exports, quality passes, Docker (complete 2026-12-17)
+
+### Done
+- Model comparison page, for each validation scheme: skill leaderboard with 95% intervals,
+  held-out errors by region-year, the one-SE rule on per-fold errors, and paired corrected
+  t-tests against the best baseline. Climate drivers page: out-of-sample permutation importance,
+  SHAP, partial dependence, the two-way fixed-effects table and a season calendar, all under the
+  "no skill" warning and the unstable-importance note.
+- Methods and limitations page (`/about`), generated from `results/v1/web/about.json`: data
+  facts, design and decision rule, windows and thresholds with their status, 17 limitations with
+  their figures from the export, plan changes and deviations, sources and reproducibility.
+- Export page (`/export`): reproducibility bundle, every table as CSV and JSON, file hashes;
+  charts download as SVG and PNG from their cards.
+- Feature flags and module boundaries for Scenarios and Assistant, off by default (ADR 0015).
+- Accessibility pass: Playwright + axe (WCAG 2.1 AA) on 18 pages in Uzbek and English, light and
+  dark, plus a 390 px phone width; keyboard, skip link, language and theme switches, arrow-key
+  stepping, reduced motion. Fixes: header switches move into the menu on phones, grids no longer
+  overflow, underlined footer link, focusable scrolling tables and formulas. 114 browser checks.
+- Performance pass (ADR 0016): one language file per visitor, framework chunk, gzip size budget
+  in CI. First-visit JavaScript fell by about 27 kB gzip on every page (Overview 242 -> 215 kB).
+- Docker (ADR 0017): `Dockerfile` with web (nginx) and api targets, `compose.yaml`, shared
+  security headers for nginx, Apache and `vite preview`, `deploy/smoke-test.sh` (15 checks) and a
+  CI job that builds and smoke-tests the stack. Found and fixed: `/data` gave 404 or 403 on a
+  refresh because the artifact folder had the same name; it is now `artifacts/`.
+- README with a 10-minute quick start, `docs/DEPLOY.md`, `docs/REVIEW_NOTES.md` and
+  `docs/FINAL_REPORT.md`.
+- Checks at the end of the phase: 174 Python tests, 103 web unit tests, 114 browser checks, size
+  budget, lint, format and type checks all pass.
+
+### Summary
+The app now covers the whole brief: every page reads the exported artifacts, the limitations
+page states each caveat with its number, and the site runs from `npm run dev`, from
+`docker compose up`, or as files on shared hosting with the same security headers.
+
+### Next
+1. Bekzod reviews `docs/FINAL_REPORT.md` and `docs/REVIEW_NOTES.md`, and confirms or corrects
+   the provisional thresholds and windows (open decision 2).
+2. Before a commercial launch: written confirmation from the Statistics Agency for SIAT data
+   (ADR 0007).
+3. Hosting choice, then follow `docs/DEPLOY.md`.
+4. Ideas for a v2 plan (not started): more years or regional area and yield when available,
+   stronger-regularisation tie-break in tuning, four or more training years in forward chaining,
+   formulas typeset at build time (removes KaTeX from method pages), Russian translation.
+
 ## Phase 4: Animated methods lab (complete 2026-12-17)
 
 ### Done
@@ -46,13 +90,7 @@ illustrative two-feature forest, the trees that never saw that row predict a res
 against an actual -1.05, so only fits that include the row move towards the frost loss.
 
 ### Next
-1. Phase 2 long runs (see Phase 2, Next): permutation tests, then `lab.run report`,
-   `docs/REVIEW_NOTES.md`, re-export the app artifacts and check the permutation page with data.
-2. Phase 5: Model comparison page; Climate drivers page; Methods and limitations page generated
-   from the run config and data audit; SVG/PNG/CSV exports and a reproducibility bundle;
-   accessibility pass (Playwright + axe, keyboard, reduced motion; fix the header on 390 px
-   screens); performance pass (lazy-load locales, split the main chunk); Docker; README quick
-   start; `docs/FINAL_REPORT.md`.
+Done in Phase 5.
 
 ## Phase 3: API and first app pages (complete 2026-12-16)
 
@@ -83,7 +121,7 @@ Every number on the three pages comes from `results/v1/web`; thresholds, windows
 figures in sentences are placeholders filled from the export. The app builds to a static site
 for shared hosting; the API is optional.
 
-## Phase 2: Methods lab (results in, long runs computing)
+## Phase 2: Methods lab (complete 2026-12-17)
 
 ### Done
 - `docs/ANALYSIS_PLAN.md` frozen at v1.0 and committed before any climate-production association
@@ -97,7 +135,14 @@ for shared hosting; the API is optional.
 - Companions (`lab.run companions`): C1 stone fruit and C2 national FAOSTAT (log yield, and
   official years only).
 
-### Results so far
+### Results
+- Decision (`results/v1/decision.json`): **not detected at this data scale**. Condition 1 fails
+  (below); the max-statistic permutation test is significant under LOYO (p = 0.010, 199
+  shuffles) and not under LORO (p = 0.180, 99 shuffles). Details and how to read the partial
+  outcome: `docs/REVIEW_NOTES.md`, `docs/FINAL_REPORT.md`.
+- Secondary permutation tests: ridge alone LOYO p = 0.980 and LORO p = 0.045 (999 shuffles
+  each); C1 ridge p = 1.000 (199); C2 ridge p = 0.745 (999); LORO with region histories swapped
+  p = 0.750 (99).
 - LOYO: best baseline is each region's mean and trend. The one-SE rule selects ridge (skill
   -0.08, 95% interval -0.30 to +0.01); the best model is SVR (+0.10, -0.00 to +0.21); a baseline
   is within one SE of the best model. Condition 1 of the decision rule fails, so no climate
@@ -113,12 +158,8 @@ for shared hosting; the API is optional.
   best single model reaches skill +0.13 only when 2024 is dropped.
 
 ### Next
-1. Permutation tests (checkpointed; a rerun resumes from `results/v1/permutation_checkpoints`,
-   which is git-ignored): `lab.run perm loyo_all` (running), then `loro_all`, `loyo_ridge`,
-   `loro_ridge`, `c1_ridge`, `c2_ridge`, `loro_hist`. `/tmp/perm_chain.sh` runs them in order
-   and skips finished ones.
-2. `lab.run report` for `results/v1/decision.json` and `docs/RESULTS_V1.md`; finish
-   `docs/REVIEW_NOTES.md`; re-export the app artifacts.
+Done. All seven permutation tests are in `results/v1/permutation_*.json` (checkpoints, which are
+git-ignored, let an interrupted run resume with identical results).
 
 ## Phase 1: Data pipeline, features, panel (complete 2026-12-16)
 

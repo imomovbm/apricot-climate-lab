@@ -6,15 +6,19 @@ products with AI), starting with **apricot in Uzbekistan**.
 
 The lab **tests** whether year-to-year climate variability is associated with apricot production
 across Uzbekistan's 14 regions, compares statistical and machine-learning methods against simple
-baselines under strict validation, and reports whatever the evidence shows, including "no signal
-detected at this data scale". Everything is associational, not causal.
+baselines under strict validation, and reports whatever the evidence shows. Everything is
+associational, not causal.
 
-Current phase: **Phase 3 (API and first app pages) complete; Phase 2 permutation and
-sensitivity runs still computing.** See [`docs/PROGRESS.md`](docs/PROGRESS.md).
+Status: **Phases 0–5 complete.** Result v1: *no climate signal detected at this data scale*. No
+model beats each region's own mean and trend by more than its uncertainty. The full account is in
+[`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md), the numbers in
+[`docs/RESULTS_V1.md`](docs/RESULTS_V1.md) and the work log in
+[`docs/PROGRESS.md`](docs/PROGRESS.md).
 
 ## Quick start (about 10 minutes)
 
-Requirements: Git, [uv](https://docs.astral.sh/uv/) (installs Python 3.12+) and Node.js 22+.
+Requirements: Git and Node.js 22+. For the API and the pipeline also
+[uv](https://docs.astral.sh/uv/), which installs Python. Docker is optional.
 
 ### 1. Open the app (no data download)
 
@@ -27,10 +31,27 @@ npm ci
 npm run dev            # http://localhost:5173 (Uzbek by default; English in the header)
 ```
 
-`npm run build` writes a static site to `web/dist/` that any web server or shared hosting can
-serve (ADR 0008); `npm run preview` serves that build locally.
+### 2. Or run the deployable stack with Docker
 
-### 2. Start the API (optional)
+```bash
+cd apricot-climate-lab
+docker compose up --build -d   # http://localhost:8080: the app, with the API under /api/
+deploy/smoke-test.sh           # 15 checks: routes, artifacts, headers, caching, API
+docker compose down
+```
+
+### 3. Or build the static site for any web host
+
+```bash
+cd apricot-climate-lab/web
+npm run build          # static site in web/dist/ (includes .htaccess for Apache hosting)
+npm run preview        # serve that build on http://localhost:4173 with the production headers
+```
+
+Shared hosting: upload everything in `web/dist/`, the hidden `.htaccess` included.
+[`docs/DEPLOY.md`](docs/DEPLOY.md) covers Docker, an own server and shared hosting.
+
+### 4. The API without Docker (optional)
 
 ```bash
 cd apricot-climate-lab
@@ -41,12 +62,26 @@ ACL_WEB_DIST=web/dist uv run uvicorn api.main:app --port 8000  # API and the bui
 
 See [`api/README.md`](api/README.md) for the endpoints and settings.
 
-### 3. Checks
+### 5. Checks
 
 ```bash
-uv run ruff check lab api tests && uv run pytest
-cd web && npm run typecheck && npm run lint && npm test
+uv run ruff check lab api assistant tests && uv run pytest
+cd web
+npm run typecheck && npm run lint && npm run format:check && npm test
+npm run build && npm run size            # build, then the first-load size budget
+npx playwright install chromium          # once
+npm run e2e                              # axe, keyboard, reduced motion, phone width
 ```
+
+CI runs all of these, plus dependency audits and the Docker smoke test
+(`.github/workflows/ci.yml`).
+
+## Feature flags
+
+The planned Scenarios and Assistant modules are off by default and compute nothing
+([ADR 0015](docs/decisions/0015-feature-flags-for-planned-modules.md)). Web build:
+`VITE_FEATURE_SCENARIOS=1` or `VITE_FEATURE_ASSISTANT=1`. API: `ACL_FEATURE_SCENARIOS=1` or
+`ACL_FEATURE_ASSISTANT=1`.
 
 ## Reproduce the data and results (hours)
 
@@ -78,14 +113,17 @@ rerun. On Windows, the same commands work in PowerShell.
 ## Repository layout
 
 ```
-config/    sources.yaml (pinned inputs), agro_thresholds.yaml (all provisional), analysis.yaml
-data/      raw/ and interim/ are git-ignored; reference/ holds the crosswalk and raw-file manifest
-lab/       Python package: ingest/, audit/, features/, methods/, validation/, explain/, export/
-api/       read-only FastAPI service over the result artifacts
-web/       React + TypeScript app (static build; Uzbek and English)
-schemas/   JSON schemas of the app artifacts, generated from lab/export/schemas.py
-results/   versioned run artifacts
-docs/      DATA_AUDIT, DATA_SOURCES, DATA_GAPS, ANALYSIS_PLAN, PROGRESS, decisions/ (ADRs)
+config/     sources.yaml (pinned inputs), agro_thresholds.yaml (all provisional), analysis.yaml
+data/       raw/ and interim/ are git-ignored; reference/ holds the crosswalk and raw-file manifest
+lab/        Python package: ingest/, audit/, features/, methods/, validation/, explain/, export/
+api/        read-only FastAPI service over the result artifacts
+assistant/  boundary for the planned assistant module (off by default)
+web/        React + TypeScript app (static build; Uzbek and English)
+deploy/     nginx config, security headers, smoke test (Dockerfile and compose.yaml at the root)
+schemas/    JSON schemas of the app artifacts, generated from lab/export/schemas.py
+results/    versioned run artifacts
+docs/       DATA_AUDIT, DATA_SOURCES, DATA_GAPS, ANALYSIS_PLAN, RESULTS_V1, REVIEW_NOTES,
+            FINAL_REPORT, DEPLOY, PROGRESS, decisions/ (ADRs)
 ```
 
 ## Rules this code follows
