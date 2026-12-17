@@ -30,6 +30,10 @@ jobs:
         run: |
           uv export --frozen --no-dev --no-emit-project --format requirements-txt > /tmp/requirements.txt
           uv run pip-audit --strict --disable-pip -r /tmp/requirements.txt
+      - name: API container requirements match uv.lock
+        run: |
+          uv export --only-group api --no-emit-project --frozen --format requirements.txt -o api/requirements.txt
+          git diff --exit-code api/requirements.txt
       - name: Committed reference data is consistent
         run: |
           uv run python - <<'PY'
@@ -75,3 +79,18 @@ jobs:
         run: npm run e2e
       - name: Dependency audit
         run: npm audit --audit-level=moderate
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build both images and start the stack
+        run: docker compose up --build --detach --wait --wait-timeout 180
+      - name: Smoke test (app shell, routes, artifacts, headers, caching, API)
+        run: deploy/smoke-test.sh http://localhost:8080
+      - name: Container logs
+        if: failure()
+        run: docker compose logs
+      - name: Stop
+        if: always()
+        run: docker compose down

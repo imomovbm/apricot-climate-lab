@@ -1,0 +1,40 @@
+# docker compose up --build   ->  app at http://localhost:8080, API at http://localhost:8080/api/
+#
+# nginx serves the static app and forwards /api/ to the API container, so the browser sees one
+# origin and CORS stays closed. Put a TLS-terminating proxy (or your host's HTTPS) in front for
+# a public deployment. See docs/DEPLOY.md.
+name: apricot-climate-lab
+
+services:
+  web:
+    build:
+      context: .
+      target: web
+    image: apricot-climate-lab-web
+    ports:
+      - "${ACL_PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      target: api
+    image: apricot-climate-lab-api
+    environment:
+      # Planned modules stay off (ADR 0015); 1 turns a namespace on (it answers 501).
+      ACL_FEATURE_SCENARIOS: "${ACL_FEATURE_SCENARIOS:-0}"
+      ACL_FEATURE_ASSISTANT: "${ACL_FEATURE_ASSISTANT:-0}"
+    expose:
+      - "8000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

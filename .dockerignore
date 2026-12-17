@@ -1,0 +1,31 @@
+# Keep the build context small and free of data and secrets. The images need web/, api/,
+# assistant/, lab/, deploy/ and results/v1/web only.
+.git
+.github
+.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+.hypothesis
+.env
+.env.*
+*.pem
+*.key
+data
+logs
+docs
+tests
+scripts
+config
+schemas
+results/*
+!results/v1
+results/v1/*
+!results/v1/web
+web/node_modules
+web/dist
+web/public/artifacts
+web/public/data
+web/test-results
+web/playwright-report
+web/.vite

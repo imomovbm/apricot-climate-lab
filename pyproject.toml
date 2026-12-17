@@ -30,6 +30,12 @@ dependencies = [
 ]
 
 [dependency-groups]
+# What the API container installs (api/requirements.txt is exported from uv.lock for this group).
+api = [
+  "fastapi>=0.160",
+  "uvicorn>=0.50",
+  "pydantic>=2.13",
+]
 dev = [
   "pytest>=8.3",
   "hypothesis>=6.112",

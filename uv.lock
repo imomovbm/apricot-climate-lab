@@ -276,6 +276,11 @@ dependencies = [
 ]
 
 [package.dev-dependencies]
+api = [
+    { name = "fastapi" },
+    { name = "pydantic" },
+    { name = "uvicorn" },
+]
 dev = [
     { name = "httpx" },
     { name = "hypothesis" },
@@ -311,6 +316,11 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
+api = [
+    { name = "fastapi", specifier = ">=0.160" },
+    { name = "pydantic", specifier = ">=2.13" },
+    { name = "uvicorn", specifier = ">=0.50" },
+]
 dev = [
     { name = "httpx", specifier = ">=0.28" },
     { name = "hypothesis", specifier = ">=6.112" },

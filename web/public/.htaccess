@@ -1,32 +1,49 @@
-# Apache / shared hosting (ADR 0008). Upload the contents of web/dist/ with this file.
+# Apache (or LiteSpeed) settings for shared hosting (ADR 0008, ADR 0017). Upload everything in
+# web/dist/, this file included. It mirrors deploy/nginx/default.conf; tests/test_deploy.py checks
+# that the security headers match deploy/nginx/security-headers.conf.
 
 Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+AddType application/javascript .js .mjs
+AddType application/json .json
+AddType image/svg+xml .svg
+AddType font/woff2 .woff2
 
-# Client-side routes (/data, /correlations, ...) fall back to index.html.
+# Client-side routes (/data, /methods/knn, ...) get the app shell. Directories are never served,
+# so a route can share its name with a folder. Missing build files and artifacts stay 404
+# instead of returning HTML.
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
-  RewriteRule ^ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !/(assets|artifacts)/
   RewriteRule ^ index.html [L]
 </IfModule>
 
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json application/geo+json image/svg+xml
+</IfModule>
+
 <IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "no-referrer"
   Header always set X-Frame-Options "DENY"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 
-  # Hashed build assets never change; data and HTML are revalidated.
-  <FilesMatch "\.(js|css|woff2)$">
+  # The app shell is never cached; build files carry a content hash in their name and never
+  # change; result artifacts are revalidated after five minutes.
+  Header set Cache-Control "no-cache"
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2?|ttf)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "\.(html|json)$">
-    Header set Cache-Control "no-cache"
+  <FilesMatch "\.json$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
   </FilesMatch>
 </IfModule>
 
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
-</IfModule>
+# Never serve dotfiles (this file included).
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
