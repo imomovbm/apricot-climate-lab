@@ -437,6 +437,7 @@ def explain_artifact() -> dict | None:
         "feature_windows": windows,
         "windows": seasons.window_table(),
         "beats_bar": beats_bar(),
+        "importance_repeats": int(config.load("analysis")["explain"]["importance_repeats"]),
         "importance": ex["importance"],
         "shap": ex["shap"],
         "rows": _table(

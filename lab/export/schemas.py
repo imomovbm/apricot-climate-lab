@@ -408,6 +408,7 @@ class Explain(Strict):
     beats_bar: dict[str, bool] = Field(
         description="LOYO skill interval above zero; explanations of other models carry a warning"
     )
+    importance_repeats: int = Field(description="Shuffles per group in each outer fold")
     importance: dict[str, dict[str, GroupImportance]]
     shap: dict[str, ShapModel]
     rows: Table  # unit and year of each SHAP row (panel order)
