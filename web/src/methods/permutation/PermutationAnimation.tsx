@@ -10,6 +10,14 @@ import { useTheme } from "../../lib/theme";
 import type { PermutationTest } from "../../types/artifacts";
 import { bestObserved, binsOf, counts, permFrame, permSteps } from "./frame";
 
+/** Surface-coloured outline so labels stay legible where they cross bars or the observed line. */
+const HALO = {
+  stroke: "var(--surface)",
+  strokeWidth: 3,
+  paintOrder: "stroke" as const,
+  strokeLinejoin: "round" as const,
+};
+
 const H = 340;
 
 /**
@@ -158,6 +166,7 @@ export function PermutationAnimation({
                 y={m.top - 12}
                 fill="var(--text-1)"
                 fontWeight={600}
+                {...HALO}
                 textAnchor={x(observed) > width * 0.7 ? "end" : "start"}
                 dx={x(observed) > width * 0.7 ? -12 : 0}
               >
@@ -173,6 +182,7 @@ export function PermutationAnimation({
             textAnchor="end"
             fill="var(--text-1)"
             className="tabular"
+            {...HALO}
           >
             {t("methods.permutation.formula", {
               atLeast: formatNumber(f.atLeast, lang),
