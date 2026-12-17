@@ -1,6 +1,10 @@
+# Same checks as CI, run on commit: `uv run pre-commit install` once. The ruff version matches
+# uv.lock; the web hooks use web/node_modules, so run `npm ci` in web/ first.
+# Pipeline outputs in results/ are written by code and left byte-for-byte as written.
+exclude: ^results/
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: check-yaml
       - id: end-of-file-fixer
@@ -10,8 +14,21 @@ repos:
       - id: detect-private-key
       - id: check-merge-conflict
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.8.4
+    rev: v0.17.7
     hooks:
-      - id: ruff
+      - id: ruff-check
         args: [--fix]
       - id: ruff-format
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier (web)
+        entry: bash -c 'cd web && npx --no-install prettier --check --ignore-unknown "${@#web/}"' --
+        language: system
+        files: ^web/
+        exclude: ^web/public/artifacts/
+      - id: eslint
+        name: eslint (web)
+        entry: bash -c 'cd web && npx --no-install eslint --max-warnings 0 --no-warn-ignored "${@#web/}"' --
+        language: system
+        files: ^web/.*\.(ts|tsx|js|mjs)$
