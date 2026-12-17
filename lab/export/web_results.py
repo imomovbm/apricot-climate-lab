@@ -15,6 +15,7 @@ from scipy import stats
 
 from lab import config
 from lab.explain.importance import group_of
+from lab.export import facts as export_facts
 from lab.export import schemas as sch
 from lab.export import web_about
 from lab.features import seasons
@@ -236,33 +237,8 @@ def facts(panel: pd.DataFrame) -> dict:
             }
         )
 
-    case = next(
-        c["drop_region_year"]
-        for c in config.load("analysis")["sensitivity"]
-        if isinstance(c, dict) and "drop_region_year" in c
-    )
-    prod = panel.sort_values(["region_key", "year"]).copy()
-    prod["change"] = prod.groupby("region_key")["production_kt"].pct_change()
-    row = prod[(prod["region_key"] == case["region"]) & (prod["year"] == case["year"])].iloc[0]
-    shock = {
-        "region_key": case["region"],
-        "year": int(case["year"]),
-        "production_kt": float(row["production_kt"]),
-        "change": round(float(row["change"]), 4),
-        "largest_fall": bool(row["change"] <= prod["change"].min()),
-    }
-
-    power = pd.read_parquet(PROCESSED / "panel_power.parquet")
-    both = panel.merge(power, on=["region_key", "year"], suffixes=("", "_power"))
-    diff = both["bloom_min_tmin_power"] - both["bloom_min_tmin"]
-    gap = {
-        "n": len(both),
-        "bloom_min_tmin_median_abs_diff": round(float(diff.abs().median()), 3),
-        "bloom_min_tmin_mean_diff": round(float(diff.mean()), 3),
-        "bloom_frost_days_ratio": round(
-            float(both["bloom_frost_days_power"].mean() / both["bloom_frost_days"].mean()), 3
-        ),
-    }
+    shock = export_facts.shock(panel)
+    gap = export_facts.source_gap(panel)
     chill = agro["chilling"]["accumulation_period"]["value"]
     return {
         "normal_period": [int(y) for y in config.load("analysis")["panel"]["normal_period"]],

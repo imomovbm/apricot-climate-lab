@@ -23,6 +23,7 @@ faostat_years: number[]
 faostat_official_from: number
 era5_vs_chirps_ratio: number
 fruit_production_jump_pct: number
+fruit_production_jump_year: number
 districts: number
 districts_unmatched: number
 max_unmatched_area_share: number

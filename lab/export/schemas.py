@@ -436,6 +436,7 @@ class DataFacts(Strict):
     faostat_official_from: int
     era5_vs_chirps_ratio: float
     fruit_production_jump_pct: float
+    fruit_production_jump_year: int
     districts: int
     districts_unmatched: int
     max_unmatched_area_share: float

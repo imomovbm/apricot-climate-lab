@@ -18,6 +18,7 @@ from pathlib import Path
 import pandas as pd
 
 from lab import config
+from lab.export import facts as export_facts
 from lab.features import seasons
 from lab.paths import CONFIG, PROCESSED, REFERENCE, RESULTS, ROOT
 from lab.spatial import crosswalk
@@ -112,6 +113,9 @@ def _data_facts() -> dict:
         cw[cw["match"] == "unmatched"].groupby("region_key")["fruit_area_ha_2015_2021"].sum()
     )
     analysis = config.load("analysis")
+    # The audit names the year in the key (fruit_production_<year>_jump_pct).
+    siblings = audit["siat_siblings"]
+    jump_key = next(k for k in siblings if re.fullmatch(r"fruit_production_\d{4}_jump_pct", k))
     # The audit names regions in English; the web app wants keys so it can show any language.
     key_of = dict(zip(crosswalk()["name_en"], crosswalk()["region_key"], strict=True))
     return {
@@ -128,9 +132,8 @@ def _data_facts() -> dict:
         "faostat_years": [int(y) for y in audit["faostat"]["years"]],
         "faostat_official_from": int(audit["faostat"]["official_from"]),
         "era5_vs_chirps_ratio": float(climate["era5_vs_chirps_median_ratio"]),
-        "fruit_production_jump_pct": float(
-            audit["siat_siblings"]["fruit_production_2025_jump_pct"]
-        ),
+        "fruit_production_jump_pct": float(siblings[jump_key]),
+        "fruit_production_jump_year": int(re.findall(r"\d{4}", jump_key)[0]),
         "districts": len(cw),
         "districts_unmatched": int((cw["match"] == "unmatched").sum()),
         "max_unmatched_area_share": float((unmatched / total).max()),
@@ -165,15 +168,24 @@ def _design() -> dict:
     }
 
 
-def _caveats(facts: dict) -> list[dict]:
+def _caveats(facts: dict, design: dict) -> list[dict]:
     """The full list of caveats as keys with values; the page words them in each language."""
     th = {t["key"]: t for t in thresholds()}
     heat_source = th.get("heat.heat_day", {}).get("source", "")
+    panel = pd.read_parquet(PROCESSED / "panel.parquet")
+    shock, gap = export_facts.shock(panel), export_facts.source_gap(panel)
     return [
         {"key": "short_panel", "values": {"regions": facts["regions"], "rows": facts["rows"]}},
         {"key": "production_not_yield", "values": {}},
         {"key": "associational", "values": {}},
-        {"key": "reanalysis", "values": {}},
+        {
+            "key": "reanalysis",
+            "values": {
+                "n": gap["n"],
+                "gap": gap["bloom_min_tmin_median_abs_diff"],
+                "ratio": gap["bloom_frost_days_ratio"],
+            },
+        },
         {"key": "fixed_windows", "values": {}},
         {
             "key": "provisional_thresholds",
@@ -187,15 +199,36 @@ def _caveats(facts: dict) -> list[dict]:
                 "share": facts["max_unmatched_area_share"],
             },
         },
-        {"key": "single_shock", "values": {}},
+        {
+            "key": "single_shock",
+            "values": {
+                "region": shock["region_key"],
+                "year": shock["year"],
+                "change": shock["change"],
+                "largest_fall": shock["largest_fall"],
+            },
+        },
         {"key": "loro_optimistic", "values": {}},
-        {"key": "forward_short", "values": {}},
+        {
+            "key": "forward_short",
+            "values": {
+                "from": design["forward_test_years"][0],
+                "to": design["forward_test_years"][1],
+                "min_train": design["min_train_years"],
+            },
+        },
         {"key": "multiple_testing", "values": {}},
         {"key": "importance_unstable", "values": {}},
         {"key": "era5_precipitation", "values": {"ratio": facts["era5_vs_chirps_ratio"]}},
         {"key": "humidity_proxy", "values": {}},
         {"key": "faostat_estimates", "values": {"from": facts["faostat_official_from"]}},
-        {"key": "methodology_change", "values": {"jump": facts["fruit_production_jump_pct"]}},
+        {
+            "key": "methodology_change",
+            "values": {
+                "jump": facts["fruit_production_jump_pct"],
+                "year": facts["fruit_production_jump_year"],
+            },
+        },
         {"key": "siat_licence", "values": {}},
     ]
 
@@ -209,14 +242,14 @@ def _provenance() -> dict:
 def about_artifact() -> dict | None:
     if not (V1 / "evaluation_loyo.json").exists() or not AUDIT.exists():
         return None
-    facts = _data_facts()
+    facts, design = _data_facts(), _design()
     return {
         "plan_version": str(config.load("analysis")["plan_version"]),
         "data": facts,
-        "design": _design(),
+        "design": design,
         "thresholds": thresholds(),
         "windows": seasons.window_table(),
-        "caveats": _caveats(facts),
+        "caveats": _caveats(facts, design),
         "plan_changes": [
             {"change": r[0], "reason": r[1]} for r in _plan_table("13.") if len(r) >= 2
         ],

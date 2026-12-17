@@ -91,6 +91,10 @@
           "title": "Fruit Production Jump Pct",
           "type": "number"
         },
+        "fruit_production_jump_year": {
+          "title": "Fruit Production Jump Year",
+          "type": "integer"
+        },
         "districts": {
           "title": "Districts",
           "type": "integer"
@@ -123,6 +127,7 @@
         "faostat_official_from",
         "era5_vs_chirps_ratio",
         "fruit_production_jump_pct",
+        "fruit_production_jump_year",
         "districts",
         "districts_unmatched",
         "max_unmatched_area_share",
