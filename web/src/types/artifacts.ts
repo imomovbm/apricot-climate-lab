@@ -347,6 +347,8 @@ best_baseline: string
 mse_bar: number
 models: ModelResult[]
 selection: Selection
+one_se: OneSE
+paired: PairedDiff[]
 fold_mse: {
 [k: string]: (number | null)[]
 }
@@ -385,12 +387,67 @@ baseline_within_1se_of_best: boolean
 overall_selected: string
 }
 /**
+ * The one-SE rule spelled out from the per-fold losses (checked against ``selection``).
+ */
+export interface OneSE {
+/**
+ * Climate models in complexity order
+ */
+order: string[]
+/**
+ * Best climate model's mean fold MSE plus one SE
+ */
+threshold: number
+/**
+ * Baselines first, then the climate models
+ */
+overall_order: string[]
+overall_best: string
+overall_se: number
+overall_threshold: number
+/**
+ * Mean fold MSE of every baseline and model
+ */
+means: {
+[k: string]: number
+}
+}
+/**
+ * A climate model against the best baseline, paired by outer fold (corrected t-test).
+ */
+export interface PairedDiff {
+model: string
+/**
+ * Mean fold MSE, model minus baseline
+ */
+mean_diff: number
+ci_low: (number | null)
+ci_high: (number | null)
+t: (number | null)
+p: (number | null)
+folds_better: number
+folds: number
+}
+/**
  * Column-oriented table: column names once, then one array per row.
  */
 export interface Explain {
 scheme: ("loyo" | "loro" | "forward")
 groups: {
 [k: string]: string[]
+}
+feature_groups: {
+[k: string]: string
+}
+feature_windows: {
+[k: string]: FeatureWindow
+}
+windows: SeasonWindow[]
+/**
+ * LOYO skill interval above zero; explanations of other models carry a warning
+ */
+beats_bar: {
+[k: string]: boolean
 }
 importance: {
 [k: string]: {
@@ -406,6 +463,27 @@ twoway_fe: {
 [k: string]: number | string | null
 }[]
 }
+}
+export interface FeatureWindow {
+window: string
+/**
+ * Harvest years back (1 for the _lag1 features)
+ */
+lag: number
+}
+/**
+ * A calendar window relative to the harvest year (offset -1 = the year before).
+ */
+export interface SeasonWindow {
+key: string
+start_month: number
+start_day: number
+start_offset: number
+end_month: number
+end_day: number
+end_offset: number
+days: number
+status: ("provisional" | "verified")
 }
 export interface GroupImportance {
 mean_increase_mse: number

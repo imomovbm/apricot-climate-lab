@@ -53,6 +53,16 @@
         "selection": {
           "$ref": "#/$defs/Selection"
         },
+        "one_se": {
+          "$ref": "#/$defs/OneSE"
+        },
+        "paired": {
+          "items": {
+            "$ref": "#/$defs/PairedDiff"
+          },
+          "title": "Paired",
+          "type": "array"
+        },
         "fold_mse": {
           "additionalProperties": {
             "items": {
@@ -84,6 +94,8 @@
         "mse_bar",
         "models",
         "selection",
+        "one_se",
+        "paired",
         "fold_mse",
         "predictions"
       ],
@@ -348,6 +360,143 @@
         "skill"
       ],
       "title": "ModelResult",
+      "type": "object"
+    },
+    "OneSE": {
+      "additionalProperties": false,
+      "description": "The one-SE rule spelled out from the per-fold losses (checked against ``selection``).",
+      "properties": {
+        "order": {
+          "description": "Climate models in complexity order",
+          "items": {
+            "type": "string"
+          },
+          "title": "Order",
+          "type": "array"
+        },
+        "threshold": {
+          "description": "Best climate model's mean fold MSE plus one SE",
+          "title": "Threshold",
+          "type": "number"
+        },
+        "overall_order": {
+          "description": "Baselines first, then the climate models",
+          "items": {
+            "type": "string"
+          },
+          "title": "Overall Order",
+          "type": "array"
+        },
+        "overall_best": {
+          "title": "Overall Best",
+          "type": "string"
+        },
+        "overall_se": {
+          "title": "Overall Se",
+          "type": "number"
+        },
+        "overall_threshold": {
+          "title": "Overall Threshold",
+          "type": "number"
+        },
+        "means": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Mean fold MSE of every baseline and model",
+          "title": "Means",
+          "type": "object"
+        }
+      },
+      "required": [
+        "order",
+        "threshold",
+        "overall_order",
+        "overall_best",
+        "overall_se",
+        "overall_threshold",
+        "means"
+      ],
+      "title": "OneSE",
+      "type": "object"
+    },
+    "PairedDiff": {
+      "additionalProperties": false,
+      "description": "A climate model against the best baseline, paired by outer fold (corrected t-test).",
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "mean_diff": {
+          "description": "Mean fold MSE, model minus baseline",
+          "title": "Mean Diff",
+          "type": "number"
+        },
+        "ci_low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ci Low"
+        },
+        "ci_high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ci High"
+        },
+        "t": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "T"
+        },
+        "p": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "P"
+        },
+        "folds_better": {
+          "title": "Folds Better",
+          "type": "integer"
+        },
+        "folds": {
+          "title": "Folds",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "model",
+        "mean_diff",
+        "ci_low",
+        "ci_high",
+        "t",
+        "p",
+        "folds_better",
+        "folds"
+      ],
+      "title": "PairedDiff",
       "type": "object"
     },
     "Selection": {

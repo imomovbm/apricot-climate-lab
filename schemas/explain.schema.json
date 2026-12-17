@@ -1,5 +1,25 @@
 {
   "$defs": {
+    "FeatureWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "window": {
+          "title": "Window",
+          "type": "string"
+        },
+        "lag": {
+          "description": "Harvest years back (1 for the _lag1 features)",
+          "title": "Lag",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "window",
+        "lag"
+      ],
+      "title": "FeatureWindow",
+      "type": "object"
+    },
     "GroupImportance": {
       "additionalProperties": false,
       "properties": {
@@ -55,6 +75,65 @@
         "pd"
       ],
       "title": "PartialDependence",
+      "type": "object"
+    },
+    "SeasonWindow": {
+      "additionalProperties": false,
+      "description": "A calendar window relative to the harvest year (offset -1 = the year before).",
+      "properties": {
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "start_month": {
+          "title": "Start Month",
+          "type": "integer"
+        },
+        "start_day": {
+          "title": "Start Day",
+          "type": "integer"
+        },
+        "start_offset": {
+          "title": "Start Offset",
+          "type": "integer"
+        },
+        "end_month": {
+          "title": "End Month",
+          "type": "integer"
+        },
+        "end_day": {
+          "title": "End Day",
+          "type": "integer"
+        },
+        "end_offset": {
+          "title": "End Offset",
+          "type": "integer"
+        },
+        "days": {
+          "title": "Days",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "provisional",
+            "verified"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "start_month",
+        "start_day",
+        "start_offset",
+        "end_month",
+        "end_day",
+        "end_offset",
+        "days",
+        "status"
+      ],
+      "title": "SeasonWindow",
       "type": "object"
     },
     "ShapModel": {
@@ -206,6 +285,35 @@
       "title": "Groups",
       "type": "object"
     },
+    "feature_groups": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Feature Groups",
+      "type": "object"
+    },
+    "feature_windows": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FeatureWindow"
+      },
+      "title": "Feature Windows",
+      "type": "object"
+    },
+    "windows": {
+      "items": {
+        "$ref": "#/$defs/SeasonWindow"
+      },
+      "title": "Windows",
+      "type": "array"
+    },
+    "beats_bar": {
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "description": "LOYO skill interval above zero; explanations of other models carry a warning",
+      "title": "Beats Bar",
+      "type": "object"
+    },
     "importance": {
       "additionalProperties": {
         "additionalProperties": {
@@ -266,6 +374,10 @@
   "required": [
     "scheme",
     "groups",
+    "feature_groups",
+    "feature_windows",
+    "windows",
+    "beats_bar",
     "importance",
     "shap",
     "rows",
