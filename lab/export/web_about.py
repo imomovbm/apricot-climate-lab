@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -126,7 +127,12 @@ def _data_facts() -> dict:
         "regions_sum_minus_national_kt": float(siat["max_abs_sum_minus_national_kt"]),
         "top3_share_pct": float(siat["top3_share_pct"]),
         "flagged_jumps": [
-            {"region": key_of[j["region"]], "year": int(j["year"]), "dlog": float(j["dlog"])}
+            {
+                "region": key_of[j["region"]],
+                "year": int(j["year"]),
+                "dlog": float(j["dlog"]),
+                "change": round(math.expm1(float(j["dlog"])), 4),
+            }
             for j in siat["flagged_jumps"]
         ],
         "faostat_years": [int(y) for y in audit["faostat"]["years"]],

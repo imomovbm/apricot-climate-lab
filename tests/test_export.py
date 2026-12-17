@@ -163,6 +163,13 @@ def test_about_follows_the_config_and_audit():
     assert len({c["key"] for c in about["caveats"]}) == len(about["caveats"])
     regions = {r["key"] for r in _artifact("panel.json")["regions"]}
     assert {j["region"] for j in about["data"]["flagged_jumps"]} <= regions
+    shock = next(c["values"] for c in about["caveats"] if c["key"] == "single_shock")
+    jump = next(
+        j
+        for j in about["data"]["flagged_jumps"]
+        if (j["region"], j["year"]) == (shock["region"], shock["year"])
+    )
+    assert jump["change"] == pytest.approx(shock["change"], abs=1e-3)
 
 
 def test_reproducibility_bundle_hashes_match_the_files():

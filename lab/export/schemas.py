@@ -421,7 +421,8 @@ class Explain(Strict):
 class Jump(Strict):
     region: str  # region_key
     year: int
-    dlog: float
+    dlog: float  # change in ln(production) from the previous year
+    change: float  # the same change as a proportion, exp(dlog) - 1
 
 
 class DataFacts(Strict):

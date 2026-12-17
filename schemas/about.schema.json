@@ -309,12 +309,17 @@
         "dlog": {
           "title": "Dlog",
           "type": "number"
+        },
+        "change": {
+          "title": "Change",
+          "type": "number"
         }
       },
       "required": [
         "region",
         "year",
-        "dlog"
+        "dlog",
+        "change"
       ],
       "title": "Jump",
       "type": "object"

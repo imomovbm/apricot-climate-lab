@@ -33,6 +33,7 @@ export interface Jump {
 region: string
 year: number
 dlog: number
+change: number
 }
 export interface Design {
 seed: number
