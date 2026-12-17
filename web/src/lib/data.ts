@@ -37,3 +37,33 @@ export function useArtifact<T>(file: string): UseQueryResult<T, Error> {
     retry: 1,
   });
 }
+
+export type OptionalArtifact<T> =
+  | { state: "loading" }
+  | { state: "error"; error: Error }
+  | { state: "absent" }
+  | { state: "ready"; data: T };
+
+/**
+ * An artifact that the pipeline writes only after a long run (the permutation tests take hours).
+ * The manifest lists every exported file, so a missing one reads as "not computed yet" rather
+ * than as an error, whatever the host answers for an unknown path.
+ */
+export function useOptionalArtifact<T>(file: string): OptionalArtifact<T> {
+  const manifest = useArtifact<{ files: { name: string }[] }>("manifest.json");
+  const listed = manifest.data?.files.some((f) => f.name === file) ?? false;
+  const query = useQuery({
+    queryKey: ["artifact", file],
+    queryFn: ({ signal }) => fetchArtifact<T>(file, signal),
+    staleTime: Infinity,
+    gcTime: Infinity,
+    retry: 1,
+    enabled: listed,
+  });
+  if (manifest.isError) return { state: "error", error: manifest.error };
+  if (manifest.isPending) return { state: "loading" };
+  if (!listed) return { state: "absent" };
+  if (query.isError) return { state: "error", error: query.error };
+  if (query.isPending) return { state: "loading" };
+  return { state: "ready", data: query.data };
+}

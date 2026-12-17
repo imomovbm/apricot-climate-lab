@@ -26,6 +26,7 @@ export function AxisBottom({
   format,
   label,
   grid,
+  values: explicit,
 }: {
   scale: Linear;
   y: number;
@@ -33,8 +34,10 @@ export function AxisBottom({
   format?: (v: number) => string;
   label?: string;
   grid?: { top: number };
+  /** Tick values to use instead of the scale's own (e.g. powers of ten on a log scale). */
+  values?: number[];
 }) {
-  const values = scale.ticks(ticks);
+  const values = explicit ?? scale.ticks(ticks);
   const fmt = useTickFormat(values, format);
   const [x0, x1] = scale.range() as [number, number];
   return (
@@ -76,6 +79,7 @@ export function AxisLeft({
   label,
   labelOffset = 40,
   grid,
+  values: explicit,
 }: {
   scale: Linear;
   x: number;
@@ -85,8 +89,10 @@ export function AxisLeft({
   /** Distance from the axis line to the rotated label's baseline. */
   labelOffset?: number;
   grid?: { right: number };
+  /** Tick values to use instead of the scale's own (e.g. powers of ten on a log scale). */
+  values?: number[];
 }) {
-  const values = scale.ticks(ticks);
+  const values = explicit ?? scale.ticks(ticks);
   const fmt = useTickFormat(values, format);
   const [y0, y1] = scale.range() as [number, number];
   return (

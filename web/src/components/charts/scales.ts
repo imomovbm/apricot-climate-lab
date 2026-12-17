@@ -33,3 +33,22 @@ export function inkOn(fill: string): string {
   const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
   return lum > 0.55 ? "#1b1a18" : "#ffffff";
 }
+
+/**
+ * Readable ticks for a log axis: powers of ten, or 1-2-5 steps when the domain spans two decades
+ * or less (d3's own log ticks label every integer multiple, which crowds a small chart).
+ */
+export function logTicks([lo, hi]: number[]): number[] {
+  const a = Math.min(lo!, hi!);
+  const b = Math.max(lo!, hi!);
+  if (!(a > 0) || !(b > a)) return [];
+  const steps = Math.log10(b / a) <= 2 ? [1, 2, 5] : [1];
+  const out: number[] = [];
+  for (let e = Math.floor(Math.log10(a)); e <= Math.ceil(Math.log10(b)); e++) {
+    for (const m of steps) {
+      const v = Number((m * 10 ** e).toPrecision(12));
+      if (v >= a * (1 - 1e-9) && v <= b * (1 + 1e-9)) out.push(v);
+    }
+  }
+  return out;
+}

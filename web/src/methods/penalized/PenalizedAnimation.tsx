@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { StepPlayer } from "../../components/anim/StepPlayer";
 import { AxisBottom, AxisLeft } from "../../components/charts/Axis";
+import { clip } from "../../components/charts/text";
 import { useWidth } from "../../components/charts/useSize";
 import { chart, modelStyle } from "../../design/tokens";
 import { fixed, formatNumber, signed } from "../../lib/format";
@@ -12,11 +13,6 @@ import { paramValue } from "../MethodLayout";
 import { featureOrder, penalizedFrame, type Penalized } from "./frame";
 
 const ROW = 17;
-
-/** Shortens a label to about `max` characters; the full text stays in its tooltip. */
-export function clip(text: string, max: number): string {
-  return text.length <= max ? text : `${text.slice(0, Math.max(1, max - 1)).trimEnd()}\u2026`;
-}
 
 export function PenalizedAnimation({
   data,
