@@ -28,6 +28,7 @@ import {
   type PredRow,
   type SchemeName,
 } from "./comparison/derive";
+import { ScrollX } from "../components/ui/ScrollX";
 
 const CLIMATE_SOURCES = ["siat", "copernicus", "open_meteo_aws", "chirps_wfp"] as const;
 
@@ -285,7 +286,7 @@ function PairedTable({ c, footnote }: { c: Choice; footnote: string }) {
         </>
       }
     >
-      <div className="overflow-x-auto">
+      <ScrollX>
         <table className="w-full min-w-[36rem] border-collapse text-sm tabular">
           <caption className="sr-only">{t("compare.pairedCaption")}</caption>
           <thead className="border-b border-line">
@@ -339,7 +340,7 @@ function PairedTable({ c, footnote }: { c: Choice; footnote: string }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollX>
     </ChartCard>
   );
 }
@@ -582,7 +583,7 @@ function ComparisonBody({ ev, panel }: { ev: EvaluationArtifact; panel: PanelArt
       <p className="measure mb-6 text-sm text-ink-2">
         {t(`compare.schemeNote.${c.scheme}`, { from: folds[0], to: folds.at(-1) })}
       </p>
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="lg:col-span-2">
           <Leaderboard c={c} footnote={footnote} />
         </div>

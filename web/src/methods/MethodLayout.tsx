@@ -8,6 +8,7 @@ import { useArtifact } from "../lib/data";
 import { formatNumber, interval, signed } from "../lib/format";
 import type { EvaluationArtifact } from "../types/artifacts";
 import { methodKey, neighbours, type MethodSlug } from "./registry";
+import { ScrollX } from "../components/ui/ScrollX";
 
 export interface MathItem {
   tex: string;
@@ -72,7 +73,7 @@ export function MethodLayout({
       <PageHeader title={t(`${k}.title`)} lead={t(`${k}.idea`, values)} />
       <div className="space-y-6">
         {animation}
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Section title={t("methods.sections.math")}>
             <div className="space-y-4">
               {math.map((m) => (
@@ -218,7 +219,7 @@ export function ModelResults({ models }: { models: string[] }) {
   const schemes = SCHEMES.map((s) => ev.data.schemes.find((x) => x.scheme === s));
   return (
     <div className="space-y-3">
-      <div className="overflow-x-auto">
+      <ScrollX>
         <table className="tabular w-full min-w-[36rem] text-sm">
           <caption className="sr-only">{t("methods.results.caption")}</caption>
           <thead>
@@ -264,7 +265,7 @@ export function ModelResults({ models }: { models: string[] }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollX>
       <p className="measure text-xs text-ink-3">
         {t("methods.results.note", {
           loyo: t(`models.${schemes[0]?.best_baseline ?? "region_mean_trend"}`),

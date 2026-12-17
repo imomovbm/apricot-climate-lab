@@ -95,7 +95,7 @@ export function KnnPage() {
         title={t("methods.knn.fullTitle", values)}
         subtitle={t("methods.knn.fullSubtitle", values)}
       >
-        <ol className="tabular grid gap-x-8 gap-y-1 text-sm text-ink-2 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="tabular grid grid-cols-1 gap-x-8 gap-y-1 text-sm text-ink-2 sm:grid-cols-2 lg:grid-cols-3">
           {nearest.map((j, i) => (
             <li key={j} className="flex justify-between gap-3 border-b border-line py-1">
               <span>

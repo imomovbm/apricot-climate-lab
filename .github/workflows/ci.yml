@@ -67,5 +67,9 @@ jobs:
         run: npm test
       - name: Build (copies results/v1/web into the app)
         run: npm run build
+      - name: Browser for the end-to-end checks
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end, accessibility (axe), keyboard, reduced-motion and phone-width checks
+        run: npm run e2e
       - name: Dependency audit
         run: npm audit --audit-level=moderate

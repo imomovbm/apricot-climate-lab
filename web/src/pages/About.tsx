@@ -15,6 +15,7 @@ import type {
   ThresholdEntry,
 } from "../types/artifacts";
 import { caveatText } from "./about/caveats";
+import { ScrollX } from "../components/ui/ScrollX";
 
 const SECTIONS = [
   "data",
@@ -62,7 +63,10 @@ function Facts({ items }: { items: Fact[] }) {
   return (
     <dl className="divide-y divide-line border-y border-line">
       {items.map((f) => (
-        <div key={f.key} className="grid gap-1 py-2.5 sm:grid-cols-[13rem_1fr] sm:gap-6">
+        <div
+          key={f.key}
+          className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-[13rem_1fr] sm:gap-6"
+        >
           <dt className="text-sm font-medium text-ink-3">{f.label}</dt>
           <dd className="measure text-sm text-ink-1">{f.value}</dd>
         </div>
@@ -162,7 +166,7 @@ function DataSection({ a }: { a: AboutData }) {
       <Facts items={items} />
       <div>
         <h3 className="text-base font-semibold text-ink-1">{t("about.data.jumps")}</h3>
-        <div className="mt-2 overflow-x-auto">
+        <ScrollX className="mt-2">
           <table className="w-full max-w-3xl min-w-[28rem] border-collapse text-sm tabular">
             <caption className="mb-1 text-left text-xs text-ink-3">
               {t("about.data.jumpsCaption")}
@@ -202,7 +206,7 @@ function DataSection({ a }: { a: AboutData }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollX>
       </div>
       <p className="text-sm">
         <Link to="/data" className={link}>
@@ -400,7 +404,7 @@ function WindowsTable({ windows }: { windows: SeasonWindow[] }) {
   return (
     <div>
       <h3 className="text-base font-semibold text-ink-1">{t("about.thresholds.windowsTitle")}</h3>
-      <div className="mt-2 overflow-x-auto">
+      <ScrollX className="mt-2">
         <table className="w-full max-w-4xl min-w-[34rem] border-collapse text-sm tabular">
           <caption className="sr-only">{t("about.thresholds.windowsCaption")}</caption>
           <thead className="border-b border-line">
@@ -438,7 +442,7 @@ function WindowsTable({ windows }: { windows: SeasonWindow[] }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollX>
       <p className="mt-2 text-xs text-ink-3">{t("about.thresholds.daysNote")}</p>
     </div>
   );
@@ -449,7 +453,7 @@ function ThresholdsTable({ entries }: { entries: ThresholdEntry[] }) {
   return (
     <div>
       <h3 className="text-base font-semibold text-ink-1">{t("about.thresholds.valuesTitle")}</h3>
-      <div className="mt-2 overflow-x-auto">
+      <ScrollX className="mt-2">
         <table className="w-full min-w-[48rem] border-collapse text-sm">
           <caption className="sr-only">{t("about.thresholds.valuesCaption")}</caption>
           <thead className="border-b border-line">
@@ -495,7 +499,7 @@ function ThresholdsTable({ entries }: { entries: ThresholdEntry[] }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollX>
     </div>
   );
 }
@@ -527,7 +531,7 @@ function LimitationsSection({ a }: { a: AboutData }) {
   const items = a.caveats.map((c) => caveatText(c, t, i18n.language, regionName));
   return (
     <Section id="limitations" intro={<p>{t("about.limitations.intro", { n: items.length })}</p>}>
-      <ol className="grid gap-x-10 gap-y-5 md:grid-cols-2">
+      <ol className="grid grid-cols-1 gap-x-10 gap-y-5 md:grid-cols-2">
         {items.map((c) => (
           <li key={c.key}>
             <h3 className="text-sm font-semibold text-ink-1">{c.title}</h3>
@@ -544,7 +548,7 @@ function PlanSection({ a }: { a: AboutData }) {
   return (
     <Section id="plan" intro={<p>{t("about.plan.intro", { plan: a.plan_version })}</p>}>
       <EnglishNote />
-      <div className="overflow-x-auto">
+      <ScrollX>
         <table className="w-full min-w-[36rem] border-collapse text-sm" lang="en">
           <caption className="sr-only">{t("about.plan.caption")}</caption>
           <thead className="border-b border-line">
@@ -566,13 +570,13 @@ function PlanSection({ a }: { a: AboutData }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollX>
       <div>
         <h3 className="text-base font-semibold text-ink-1">{t("about.plan.deviationsTitle")}</h3>
         {a.deviations.length === 0 ? (
           <p className="mt-2 text-sm text-ink-2">{t("about.plan.noDeviations")}</p>
         ) : (
-          <div className="mt-2 overflow-x-auto">
+          <ScrollX className="mt-2">
             <table className="w-full min-w-[44rem] border-collapse text-sm" lang="en">
               <caption className="sr-only">{t("about.plan.deviationsCaption")}</caption>
               <thead className="border-b border-line">
@@ -602,7 +606,7 @@ function PlanSection({ a }: { a: AboutData }) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollX>
         )}
       </div>
     </Section>
@@ -614,7 +618,7 @@ function SourcesSection({ m }: { m: Manifest }) {
   return (
     <Section id="sources" intro={<p>{t("about.sources.intro")}</p>}>
       <EnglishNote />
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {m.attributions.map((s) => (
           <li key={s.source} className="rounded-lg border border-line bg-surface p-4">
             <h3 lang="en" className="text-sm font-semibold text-ink-1">
@@ -680,7 +684,7 @@ function ReproducibilitySection({ a, m }: { a: AboutData; m: Manifest }) {
       <Facts items={items} />
       <div>
         <h3 className="text-base font-semibold text-ink-1">{t("about.repro.versions")}</h3>
-        <div className="mt-2 overflow-x-auto">
+        <ScrollX className="mt-2">
           <table className="w-full max-w-md border-collapse text-sm tabular">
             <caption className="sr-only">{t("about.repro.versionsCaption")}</caption>
             <thead className="border-b border-line">
@@ -706,7 +710,7 @@ function ReproducibilitySection({ a, m }: { a: AboutData; m: Manifest }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollX>
       </div>
       <p className="text-sm">
         <Link to="/export" className={link}>

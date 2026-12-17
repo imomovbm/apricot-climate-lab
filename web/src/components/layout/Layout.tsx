@@ -94,7 +94,8 @@ export function Layout() {
             <span className="text-base font-semibold text-ink-1">{t("app.title")}</span>
             <span className="hidden text-sm text-ink-3 md:inline">{t("app.tagline")}</span>
           </Link>
-          <div className="ml-auto flex items-center gap-3">
+          {/* On narrow screens the switches move into the menu so the header never overflows. */}
+          <div className="ml-auto hidden items-center gap-3 sm:flex">
             <LanguageSwitch />
             <ThemeSwitch />
           </div>
@@ -114,6 +115,10 @@ export function Layout() {
             aria-label={t("nav.label")}
             className="fixed inset-x-0 top-14 z-20 max-h-[calc(100vh-3.5rem)] overflow-y-auto border-b border-line bg-surface px-3 py-4 shadow-pop lg:hidden"
           >
+            <div className="mb-6 flex flex-wrap items-center gap-3 px-3 sm:hidden">
+              <LanguageSwitch />
+              <ThemeSwitch />
+            </div>
             <NavItems onNavigate={() => setOpen(false)} />
           </nav>
         )}

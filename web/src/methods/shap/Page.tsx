@@ -147,7 +147,7 @@ export function ShapPage() {
   const settings = (
     <div className="measure space-y-2 text-sm text-ink-2">
       <p>{t("methods.shap.settingsLead", values)}</p>
-      <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]">
+      <dl className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]">
         {models.map((name) => (
           <div key={name} className="contents">
             <dt className="font-medium text-ink-1">{t(`models.${name}`)}</dt>

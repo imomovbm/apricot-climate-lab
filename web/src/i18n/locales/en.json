@@ -1321,5 +1321,9 @@
       "body": "Planned module: answers about apricot growing drawn from a curated library of citable agronomic sources, with a citation on every answer and no uncited advice."
     },
     "flagNote": "Not built yet. This page is visible only because its feature flag is on in this build; it computes nothing."
+  },
+  "a11y": {
+    "scrollTable": "Wide table: scroll sideways to see every column",
+    "scrollFormula": "Wide formula: scroll sideways to see all of it"
   }
 }

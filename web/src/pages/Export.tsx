@@ -22,6 +22,7 @@ import {
   skillTable,
   type ExportTable,
 } from "./export/tables";
+import { ScrollX } from "../components/ui/ScrollX";
 
 const button =
   "inline-flex items-center rounded-md border border-line-strong px-3 py-1.5 text-sm font-medium text-ink-1 hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -66,7 +67,11 @@ function Bundle({ m }: { m: Manifest }) {
           </p>
           <div>
             <h3 className="text-base font-semibold text-ink-1">{t("exportPage.commandsTitle")}</h3>
-            <pre className="mt-2 overflow-x-auto rounded-md border border-line bg-subtle p-3 font-mono text-xs leading-relaxed text-ink-1">
+            <pre
+              tabIndex={0}
+              aria-label={t("exportPage.commandsTitle")}
+              className="mt-2 overflow-x-auto rounded-md border border-line bg-subtle p-3 font-mono text-xs leading-relaxed text-ink-1"
+            >
               <code>{bundle.data.commands.join("\n")}</code>
             </pre>
             <p className="mt-2 text-xs text-ink-3">{t("exportPage.commandsNote")}</p>
@@ -177,7 +182,7 @@ function Files({ m }: { m: Manifest }) {
       <p className="measure text-sm text-ink-2">
         {t("exportPage.filesIntro", { version: m.version, sha: m.git_sha.slice(0, 7) })}
       </p>
-      <div className="overflow-x-auto">
+      <ScrollX>
         <table className="w-full min-w-[40rem] border-collapse text-sm">
           <caption className="sr-only">{t("exportPage.filesCaption")}</caption>
           <thead className="border-b border-line">
@@ -215,7 +220,7 @@ function Files({ m }: { m: Manifest }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollX>
     </section>
   );
 }

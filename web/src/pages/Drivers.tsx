@@ -350,7 +350,7 @@ function PartialDependence({
         </>
       }
     >
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {keys.map((k) => {
           const v = vars.get(k);
           const unit = v ? labels.unit(v.unit) : "";
@@ -673,7 +673,7 @@ function DriversBody({
           {t("drivers.noSkillBanner")}
         </p>
       )}
-      <div className="grid gap-6">
+      <div className="grid grid-cols-1 gap-6">
         <Importance
           ex={ex}
           ev={ev}

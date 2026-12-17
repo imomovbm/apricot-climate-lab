@@ -10,6 +10,7 @@ import type { PermutationArtifact, PermutationTest } from "../../types/artifacts
 import { MethodLayout, useEvaluation } from "../MethodLayout";
 import { bestObserved } from "./frame";
 import { PermutationAnimation } from "./PermutationAnimation";
+import { ScrollX } from "../../components/ui/ScrollX";
 
 const MATH = [
   {
@@ -34,7 +35,7 @@ function TestsTable({ tests, alpha }: { tests: PermutationTest[]; alpha: number 
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   return (
-    <div className="overflow-x-auto">
+    <ScrollX>
       <table className="tabular w-full min-w-[40rem] text-left text-sm">
         <caption className="sr-only">{t("methods.permutation.tableCaption")}</caption>
         <thead className="border-b border-line-strong text-ink-3">
@@ -79,7 +80,7 @@ function TestsTable({ tests, alpha }: { tests: PermutationTest[]; alpha: number 
           })}
         </tbody>
       </table>
-    </div>
+    </ScrollX>
   );
 }
 

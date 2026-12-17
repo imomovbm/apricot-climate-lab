@@ -225,7 +225,7 @@ function LabBody({ corr, panel }: { corr: Correlations; panel: PanelArtifact }) 
 
       <section
         aria-labelledby="corr-count"
-        className="grid gap-4 rounded-lg border border-line-strong bg-surface p-5 sm:grid-cols-3"
+        className="grid grid-cols-1 gap-4 rounded-lg border border-line-strong bg-surface p-5 sm:grid-cols-3"
       >
         <h2 id="corr-count" className="sm:col-span-3 text-base font-semibold text-ink-1">
           {survived === 0
@@ -368,7 +368,7 @@ function LabBody({ corr, panel }: { corr: Correlations; panel: PanelArtifact }) 
         />
       </ChartCard>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <ChartCard
           title={scatterTitle}
           subtitle={t(`corr.scatterSubtitle_${s.view}`, { n: sampleN })}

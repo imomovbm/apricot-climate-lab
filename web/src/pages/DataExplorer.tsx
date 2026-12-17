@@ -342,7 +342,7 @@ function MapCard({
         </>
       }
     >
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <Choropleth
             geo={geo}
@@ -649,7 +649,7 @@ function ProvenanceCard({
         rows: cells.map((c) => ({ unit: c.unit, year: c.year, variable: v.key, value: c.value })),
       }}
     >
-      <div className="grid gap-8 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <dl className="divide-y divide-line lg:col-span-7">
           <div className={row}>
             <dt className={dt}>{t("explorer.definition")}</dt>

@@ -12,7 +12,7 @@ export function MethodsIndex() {
   return (
     <div>
       <PageHeader title={t("methods.index.title")} lead={t("methods.index.lead")} />
-      <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {METHODS.map((slug, i) => (
           <li key={slug}>
             <Link

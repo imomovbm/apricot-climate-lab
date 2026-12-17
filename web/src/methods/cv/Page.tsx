@@ -11,6 +11,7 @@ import type { AnimCv } from "../../types/artifacts";
 import { MethodLayout, useEvaluation } from "../MethodLayout";
 import { CvAnimation } from "./CvAnimation";
 import { CV_VIEWS, type CvView } from "./frame";
+import { ScrollX } from "../../components/ui/ScrollX";
 
 const MATH = [
   { tex: String.raw`\hat y_{rt} = \hat f_{-t}(x_{rt})`, note: "methods.cv.math1" },
@@ -103,7 +104,7 @@ export function CvPage() {
 
   const results = (
     <div className="space-y-6">
-      <div className="overflow-x-auto">
+      <ScrollX>
         <table className="tabular w-full min-w-[40rem] text-sm">
           <caption className="sr-only">{t("methods.cv.resultsCaption")}</caption>
           <thead>
@@ -157,7 +158,7 @@ export function CvPage() {
             </tr>
           </tbody>
         </table>
-      </div>
+      </ScrollX>
       <div>
         <h3 className="mb-2 font-semibold text-ink-1">{t("methods.cv.leakTitle")}</h3>
         <p className="measure mb-3 text-sm text-ink-2">

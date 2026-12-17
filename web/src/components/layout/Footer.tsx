@@ -25,7 +25,7 @@ export function Footer() {
         {data && (
           <p>
             {data.attributions.map((a) => a.short).join(" · ")}.{" "}
-            <Link to="/about#sources" className="text-accent hover:underline">
+            <Link to="/about#sources" className="text-accent underline underline-offset-2">
               {t("footer.sources")}
             </Link>
           </p>

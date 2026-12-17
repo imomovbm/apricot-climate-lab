@@ -1321,5 +1321,9 @@
       "body": "Rejalashtirilgan modul: iqtibos keltirish mumkin boʻlgan agronomik manbalarning tanlangan kutubxonasi asosida oʻrik yetishtirish haqidagi javoblar; har bir javobda manba koʻrsatiladi, manbasiz maslahat berilmaydi."
     },
     "flagNote": "Hali qurilmagan. Bu sahifa faqat ushbu yigʻishda uning funksiya bayrogʻi yoqilgani uchun koʻrinadi; u hech narsa hisoblamaydi."
+  },
+  "a11y": {
+    "scrollTable": "Keng jadval: barcha ustunlarni koʻrish uchun yonga suring",
+    "scrollFormula": "Keng formula: toʻliq koʻrish uchun yonga suring"
   }
 }

@@ -187,7 +187,7 @@ export function Styleguide() {
           </button>
         </div>
         <h3 className="text-sm font-medium text-ink-3">{t("styleguide.states")}</h3>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="rounded-lg border border-line bg-surface p-4">
             <Skeleton lines={2} />
           </div>

@@ -323,7 +323,7 @@ export function Overview() {
   return (
     <div className="space-y-10">
       <PageHeader title={t("overview.title")} lead={t("overview.lead", { plan: o.plan_version })} />
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <VerdictCard v={o.verdict} />
         </div>
