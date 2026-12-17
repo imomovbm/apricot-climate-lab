@@ -1259,5 +1259,53 @@
       "colVersion": "Version",
       "export": "Download the reproducibility bundle"
     }
+  },
+  "exportPage": {
+    "title": "Export",
+    "lead": "Download the results behind every page: data tables as CSV, the result files as JSON and a reproducibility bundle. Every chart card also has its own SVG, PNG and CSV downloads in its download menu.",
+    "bundleTitle": "Reproducibility bundle",
+    "bundleBody": "One JSON file with what is needed to check or repeat this run: the configuration files with their SHA-256 hashes, the source and checksum of every raw file, hashes of the processed data, the commit, time and seed of each result file, library versions and the commands that rebuild the results.",
+    "bundleCounts": "{{config}} configuration files, {{raw}} raw files, {{processed}} processed files, {{results}} result files.",
+    "bundleDownload": "Download reproducibility.json",
+    "commandsTitle": "Commands that rebuild the results",
+    "commandsNote": "Run them from the repository root; the README explains each step.",
+    "tablesTitle": "Data tables (CSV)",
+    "tablesIntro": "Tables are written from the result files as they are, without recalculation.",
+    "tables": {
+      "panel": {
+        "title": "Region-year panel",
+        "body": "Production and every climate feature, one row per region and harvest year."
+      },
+      "skill": {
+        "title": "Model skill",
+        "body": "Error metrics and skill of every model under each validation scheme."
+      },
+      "predictions": {
+        "title": "Out-of-sample predictions",
+        "body": "Observed values and each model's held-out prediction, by validation scheme. Under leave one region out the values are detrended anomalies."
+      },
+      "correlations": {
+        "title": "Correlations",
+        "body": "Every tested correlation with its interval, permutation p-value and false discovery rate q-value."
+      },
+      "permutation": {
+        "title": "Permutation tests",
+        "body": "Observed statistic and p-value of each finished permutation test.",
+        "pending": "The permutation tests are still running; this table appears when the first one finishes."
+      }
+    },
+    "csv": "CSV",
+    "csvLabel": "Download {{table}} as CSV",
+    "json": "JSON",
+    "jsonLabel": "Download {{file}}",
+    "filesTitle": "Result files (JSON)",
+    "filesIntro": "The files the app reads, as written by the pipeline for results {{version}} (commit {{sha}}). A download can be checked against its SHA-256 hash.",
+    "filesCaption": "Result files with sizes and SHA-256 hashes",
+    "colFile": "File",
+    "colSize": "Size",
+    "colHash": "SHA-256",
+    "size": "{{n}} KiB",
+    "rows": "Rows: {{n}}",
+    "provenanceLink": "Software versions and run provenance"
   }
 }

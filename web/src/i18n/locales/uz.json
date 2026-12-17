@@ -1259,5 +1259,53 @@
       "colVersion": "Versiya",
       "export": "Takrorlash toʻplamini yuklab olish"
     }
+  },
+  "exportPage": {
+    "title": "Eksport",
+    "lead": "Har bir sahifa ortidagi natijalarni yuklab oling: maʼlumotlar jadvallari CSV, natija fayllari JSON koʻrinishida va takrorlash toʻplami. Har bir grafik kartasining yuklab olish menyusida uning SVG, PNG va CSV fayllari ham bor.",
+    "bundleTitle": "Takrorlash toʻplami",
+    "bundleBody": "Ushbu hisobni tekshirish yoki takrorlash uchun kerakli narsalar bitta JSON faylda: sozlama fayllari va ularning SHA-256 xeshlari, har bir xom faylning manbasi va nazorat yigʻindisi, qayta ishlangan maʼlumotlar xeshlari, har bir natija faylining kommiti, vaqti va urugʻi, kutubxona versiyalari hamda natijalarni qayta quradigan buyruqlar.",
+    "bundleCounts": "{{config}} ta sozlama fayli, {{raw}} ta xom fayl, {{processed}} ta qayta ishlangan fayl, {{results}} ta natija fayli.",
+    "bundleDownload": "reproducibility.json faylini yuklab olish",
+    "commandsTitle": "Natijalarni qayta quradigan buyruqlar",
+    "commandsNote": "Ularni repozitoriyning asosiy papkasidan ishga tushiring; har bir qadam README faylida tushuntirilgan.",
+    "tablesTitle": "Maʼlumotlar jadvallari (CSV)",
+    "tablesIntro": "Jadvallar natija fayllaridan qayta hisoblanmasdan, qanday boʻlsa shundayligicha yoziladi.",
+    "tables": {
+      "panel": {
+        "title": "Hudud-yil paneli",
+        "body": "Ishlab chiqarish va barcha iqlim belgilari, har bir hudud va hosil yili uchun bir qator."
+      },
+      "skill": {
+        "title": "Modellar yaxshilanishi",
+        "body": "Har bir tekshirish sxemasida barcha modellarning xato koʻrsatkichlari va yaxshilanishi."
+      },
+      "predictions": {
+        "title": "Namunadan tashqari bashoratlar",
+        "body": "Kuzatilgan qiymatlar va har bir modelning chetda qoldirilgan maʼlumotlar uchun bashorati, tekshirish sxemasi boʻyicha. Bir hududni chetda qoldirishda qiymatlar trenddan tozalangan anomaliyalardir."
+      },
+      "correlations": {
+        "title": "Korrelyatsiyalar",
+        "body": "Sinalgan har bir korrelyatsiya, oraligʻi, permutatsion p-qiymati va soxta kashfiyotlar ulushi q-qiymati bilan."
+      },
+      "permutation": {
+        "title": "Permutatsiya testlari",
+        "body": "Tugallangan har bir permutatsiya testining kuzatilgan statistikasi va p-qiymati.",
+        "pending": "Permutatsiya testlari hali hisoblanmoqda; birinchisi tugashi bilan bu jadval paydo boʻladi."
+      }
+    },
+    "csv": "CSV",
+    "csvLabel": "{{table}}: CSV faylini yuklab olish",
+    "json": "JSON",
+    "jsonLabel": "{{file}} faylini yuklab olish",
+    "filesTitle": "Natija fayllari (JSON)",
+    "filesIntro": "Ilova oʻqiydigan fayllar: {{version}} natijalari, kommit {{sha}}. Yuklab olingan faylni uning SHA-256 xeshi bilan tekshirish mumkin.",
+    "filesCaption": "Natija fayllari, hajmi va SHA-256 xeshlari bilan",
+    "colFile": "Fayl",
+    "colSize": "Hajmi",
+    "colHash": "SHA-256",
+    "size": "{{n}} KiB",
+    "rows": "Qatorlar soni: {{n}}",
+    "provenanceLink": "Dastur versiyalari va hisob maʼlumotlari"
   }
 }
