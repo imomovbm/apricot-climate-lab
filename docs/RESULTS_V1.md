@@ -39,7 +39,7 @@ All results are associational. Design: `docs/ANALYSIS_PLAN.md` v1.0.
 | LORO, all models, within-region shuffle | max skill over models | 0.015 | 99 | 0.180 |
 | LORO, all models, region histories swapped | not run yet | | | |
 | LOYO, ridge | skill of ridge | -0.080 | 999 | 0.980 |
-| LORO, ridge | not run yet | | | |
+| LORO, ridge | skill of ridge | 0.015 | 999 | 0.045 |
 
 ## Secondary schemes
 
