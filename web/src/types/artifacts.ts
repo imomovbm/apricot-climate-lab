@@ -449,6 +449,10 @@ windows: SeasonWindow[]
 beats_bar: {
 [k: string]: boolean
 }
+/**
+ * Shuffles per group in each outer fold
+ */
+importance_repeats: number
 importance: {
 [k: string]: {
 [k: string]: GroupImportance

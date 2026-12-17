@@ -314,6 +314,11 @@
       "title": "Beats Bar",
       "type": "object"
     },
+    "importance_repeats": {
+      "description": "Shuffles per group in each outer fold",
+      "title": "Importance Repeats",
+      "type": "integer"
+    },
     "importance": {
       "additionalProperties": {
         "additionalProperties": {
@@ -378,6 +383,7 @@
     "feature_windows",
     "windows",
     "beats_bar",
+    "importance_repeats",
     "importance",
     "shap",
     "rows",
