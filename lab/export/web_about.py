@@ -20,6 +20,7 @@ import pandas as pd
 from lab import config
 from lab.features import seasons
 from lab.paths import CONFIG, PROCESSED, REFERENCE, RESULTS, ROOT
+from lab.spatial import crosswalk
 
 V1 = RESULTS / "v1"
 PLAN = ROOT / "docs" / "ANALYSIS_PLAN.md"
@@ -111,6 +112,8 @@ def _data_facts() -> dict:
         cw[cw["match"] == "unmatched"].groupby("region_key")["fruit_area_ha_2015_2021"].sum()
     )
     analysis = config.load("analysis")
+    # The audit names regions in English; the web app wants keys so it can show any language.
+    key_of = dict(zip(crosswalk()["name_en"], crosswalk()["region_key"], strict=True))
     return {
         "regions": int(panel["region_key"].nunique()),
         "years": [int(panel["year"].min()), int(panel["year"].max())],
@@ -119,7 +122,7 @@ def _data_facts() -> dict:
         "regions_sum_minus_national_kt": float(siat["max_abs_sum_minus_national_kt"]),
         "top3_share_pct": float(siat["top3_share_pct"]),
         "flagged_jumps": [
-            {"region": j["region"], "year": int(j["year"]), "dlog": float(j["dlog"])}
+            {"region": key_of[j["region"]], "year": int(j["year"]), "dlog": float(j["dlog"])}
             for j in siat["flagged_jumps"]
         ],
         "faostat_years": [int(y) for y in audit["faostat"]["years"]],

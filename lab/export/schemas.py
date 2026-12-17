@@ -419,7 +419,7 @@ class Explain(Strict):
 
 
 class Jump(Strict):
-    region: str
+    region: str  # region_key
     year: int
     dlog: float
 

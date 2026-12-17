@@ -161,6 +161,8 @@ def test_about_follows_the_config_and_audit():
     keys = {t["key"] for t in about["thresholds"]}
     assert {"frost_day_thresholds.bloom_frost_day", "heat.heat_day"} <= keys
     assert len({c["key"] for c in about["caveats"]}) == len(about["caveats"])
+    regions = {r["key"] for r in _artifact("panel.json")["regions"]}
+    assert {j["region"] for j in about["data"]["flagged_jumps"]} <= regions
 
 
 def test_reproducibility_bundle_hashes_match_the_files():
