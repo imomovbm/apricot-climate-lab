@@ -61,7 +61,8 @@ export default defineConfig(({ isPreview }) => ({
   build: {
     target: "es2022",
     sourcemap: false,
-    chunkSizeWarningLimit: 600,
+    // three.js (the 3D views) is about 610 kB minified; it loads only on pages with a 3D view.
+    chunkSizeWarningLimit: 650,
     rolldownOptions: {
       output: {
         // The framework changes far less often than the app, so it gets its own chunk that
@@ -72,6 +73,8 @@ export default defineConfig(({ isPreview }) => ({
               name: "framework",
               test: /node_modules[\\/](react|react-dom|scheduler|react-router|i18next|react-i18next|@tanstack)[\\/]/,
             },
+            // The 3D engine: one cacheable chunk, fetched only when a 3D view is on screen.
+            { name: "three", test: /node_modules[\\/]three[\\/]/ },
           ],
         },
       },

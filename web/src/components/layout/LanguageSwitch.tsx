@@ -10,14 +10,14 @@ export function LanguageSwitch() {
       value={i18n.language}
       onValueChange={(v) => v && void setLanguage(v as LanguageCode)}
       aria-label={t("settings.language")}
-      className="flex rounded-md border border-line-strong p-0.5"
+      className="flex rounded-md border border-line-strong bg-surface p-0.5"
     >
       {LANGUAGES.filter((l) => l.enabled).map((l) => (
         <ToggleGroup.Item
           key={l.code}
           value={l.code}
           lang={l.code}
-          className="rounded-sm px-2 py-0.5 text-xs text-ink-2 data-[state=on]:bg-subtle data-[state=on]:font-medium data-[state=on]:text-ink-1"
+          className="rounded-sm px-2.5 py-1 text-sm text-ink-2 hover:text-accent data-[state=on]:bg-accent data-[state=on]:font-semibold data-[state=on]:text-on-accent"
         >
           {l.label}
         </ToggleGroup.Item>

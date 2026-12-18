@@ -83,3 +83,48 @@ export function mse(rows: PredRow[]): number {
 export function maxAbs(values: number[]): number {
   return values.reduce((a, v) => Math.max(a, Math.abs(v)), 0);
 }
+
+/** Skill with its 95% interval (null where the model is not part of a scheme). */
+export interface SkillCell {
+  value: number | null;
+  low: number | null;
+  high: number | null;
+}
+
+/**
+ * Skill of every climate model under every validation scheme, for the 3D landscape: rows are
+ * the climate models in the plan's complexity order, columns the schemes present. Baselines are
+ * left out because each scheme's best baseline is the zero the skill is measured from.
+ */
+export function skillGrid(ev: EvaluationArtifact): {
+  models: string[];
+  schemes: SchemeName[];
+  cells: SkillCell[][];
+} {
+  const schemes = SCHEMES.filter((s) => schemeOf(ev, s));
+  const isClimate = (m: string) =>
+    schemes.some((s) => schemeOf(ev, s)!.models.some((x) => x.name === m && x.kind !== "baseline"));
+  const models = ev.complexity_order.filter((m) => m !== "baselines" && isClimate(m));
+  const cells = models.map((m) =>
+    schemes.map((s) => {
+      const x = schemeOf(ev, s)!.models.find((y) => y.name === m);
+      return {
+        value: x?.skill ?? null,
+        low: x?.skill_ci?.[0] ?? null,
+        high: x?.skill_ci?.[1] ?? null,
+      };
+    }),
+  );
+  return { models, schemes, cells };
+}
+
+/** How a skill interval relates to zero (the best baseline). */
+export function intervalVerdict(
+  low: number | null,
+  high: number | null,
+): "above" | "below" | "spans" | "none" {
+  if (low === null || high === null) return "none";
+  if (low > 0) return "above";
+  if (high < 0) return "below";
+  return "spans";
+}

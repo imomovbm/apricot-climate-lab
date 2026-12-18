@@ -12,14 +12,14 @@ export interface DownloadSpec {
 }
 
 const itemClass =
-  "cursor-pointer rounded-sm px-2.5 py-1.5 text-sm text-ink-1 outline-none data-[highlighted]:bg-subtle";
+  "cursor-pointer rounded-sm px-2.5 py-1.5 text-sm text-ink-1 outline-none data-[highlighted]:bg-accent-soft data-[highlighted]:text-accent";
 
 export function DownloadMenu({ name, rows, columns, svgRoot }: DownloadSpec) {
   const { t } = useTranslation();
   const svg = () => svgRoot.current?.querySelector("svg") ?? null;
   return (
     <Dropdown.Root>
-      <Dropdown.Trigger className="rounded-md border border-line-strong px-2.5 py-1 text-xs text-ink-2 hover:bg-subtle">
+      <Dropdown.Trigger className="rounded-md border border-accent bg-surface px-2.5 py-1 text-xs font-semibold text-accent hover:bg-accent-soft">
         {t("card.download")}
       </Dropdown.Trigger>
       <Dropdown.Portal>

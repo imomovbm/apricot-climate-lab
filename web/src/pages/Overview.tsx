@@ -3,141 +3,215 @@ import { Link } from "react-router";
 import { NAV_GROUPS } from "../app/nav";
 import { DotWhisker, type DotWhiskerRow } from "../components/charts/DotWhisker";
 import { LineChart } from "../components/charts/LineChart";
-import { ChartCard, PageHeader } from "../components/ui/Card";
+import { labelWidthFor } from "../components/charts/text";
+import { Apricot3D } from "../components/three/Apricot3D";
+import { ChartCard, PageHeader, Panel, StatCard } from "../components/ui/Card";
+import { Icon } from "../components/ui/Icon";
 import { ErrorState, Skeleton } from "../components/ui/States";
 import { styleFor } from "../design/tokens";
 import { useArtifact } from "../lib/data";
+import { webglAvailable } from "../three/support";
 import { num, records, usePanel, useRegionName } from "../lib/artifacts";
 import { useCredits } from "../lib/credits";
 import { useLabels } from "../lib/labels";
 import { fixed, formatNumber, percent, pValue, signed } from "../lib/format";
-import type { EvaluationArtifact, Overview as OverviewData, Verdict } from "../types/artifacts";
+import type {
+  EvaluationArtifact,
+  Overview as OverviewData,
+  RegionsGeo,
+  Verdict,
+} from "../types/artifacts";
+import { RegionsMap3D } from "./overview/RegionsMap3D";
 
-function Condition({ ok, label, detail }: { ok: boolean | null; label: string; detail?: string }) {
-  const { t } = useTranslation();
-  const state = ok === null ? t("common.running") : ok ? t("common.met") : t("common.notMet");
+function Stats({ o }: { o: OverviewData }) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
+  const c = o.coverage;
+  const [from, to] = c.years as [number, number];
+  const [cFrom, cTo] = c.climate_years as [number, number];
   return (
-    <li className="flex gap-3 py-2">
-      <span
-        className={[
-          "mt-0.5 inline-flex h-5 shrink-0 items-center rounded-sm px-1.5 text-xs font-medium",
-          ok === null
-            ? "border border-line-strong text-ink-2"
-            : ok
-              ? "bg-[var(--oi-blue)] text-white"
-              : "border border-ink-2 text-ink-1",
-        ].join(" ")}
-      >
-        {state}
-      </span>
-      <span className="text-sm text-ink-1">
-        {label}
-        {detail && <span className="block text-xs text-ink-3 tabular">{detail}</span>}
-      </span>
-    </li>
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <StatCard
+        title={t("overview.statRegions")}
+        qualifier={t("overview.statRegionsQ")}
+        value={formatNumber(c.regions, lang)}
+        caption={t("overview.statRegionsCaption")}
+        icon="map"
+        tint="blue"
+      />
+      <StatCard
+        title={t("overview.statYears")}
+        qualifier={t("overview.statYearsQ")}
+        value={`${from}\u2013${to}`}
+        caption={t("overview.rows", { n: formatNumber(c.rows, lang) })}
+        icon="calendar"
+        tint="green"
+      />
+      <StatCard
+        title={t("overview.statFeatures")}
+        qualifier={t("overview.statFeaturesQ", { from: cFrom, to: cTo })}
+        value={formatNumber(c.features_full, lang)}
+        caption={t("overview.statFeaturesCaption", { core: formatNumber(c.features_core, lang) })}
+        icon="drivers"
+        tint="orange"
+      />
+      <StatCard
+        title={t("overview.statModels")}
+        qualifier={t("overview.statModelsQ")}
+        value={formatNumber(c.models, lang)}
+        caption={t("overview.statModelsCaption", { baselines: formatNumber(c.baselines, lang) })}
+        icon="chip"
+        tint="purple"
+      />
+    </div>
   );
 }
 
-function VerdictCard({ v }: { v: Verdict }) {
+/** The answer in one card, with the 3D apricot as its illustration. */
+function Hero({ o }: { o: OverviewData }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
+  const v = o.verdict;
   const model = (m: string) => t(`models.${m}`);
   const pct = (x: number | null | undefined) => signed(x, lang, 2);
   return (
     <section
       aria-labelledby="verdict-title"
-      className="rounded-lg border border-line-strong bg-surface p-6 shadow-card"
+      className="relative overflow-hidden rounded-lg border border-line bg-surface shadow-card"
     >
-      <p className="text-xs font-medium tracking-wide text-ink-3 uppercase">
-        {t("overview.verdictHeading")}
-      </p>
-      <h2 id="verdict-title" className="mt-1 text-2xl font-semibold text-ink-1">
-        {t(`verdict.${v.label}`)}
-      </h2>
-      {v.label === "pending" && !v.condition_skill_ci_excludes_zero && (
-        <p className="measure mt-2 text-sm text-ink-2">{t("verdict.pendingDetermined")}</p>
-      )}
-      <div className="measure mt-4 space-y-2 text-base text-ink-2">
-        <p>
-          {t("verdict.best", {
-            model: model(v.best_model),
-            skill: pct(v.best_model_skill),
-            lo: pct(v.best_model_skill_ci[0]),
-            hi: pct(v.best_model_skill_ci[1]),
-            baseline: model(v.best_baseline),
-          })}
-        </p>
-        <p>
-          {t("verdict.selected", {
-            model: model(v.selected_model),
-            skill: pct(v.selected_skill),
-            lo: pct(v.selected_skill_ci[0]),
-            hi: pct(v.selected_skill_ci[1]),
-          })}
-        </p>
-        {v.baseline_within_1se_of_best && <p>{t("verdict.baselineClose")}</p>}
+      <div className="grid grid-cols-1 md:grid-cols-12">
+        <div className="p-6 md:col-span-7 lg:p-7">
+          <p className="text-lg">
+            <span className="card-title">{t("overview.verdictHeading")}</span>
+            <span className="card-title-qualifier">
+              {"\u00a0| "}
+              {t("overview.verdictQ", { plan: o.plan_version })}
+            </span>
+          </p>
+          <h2 id="verdict-title" className="mt-2 text-2xl font-bold text-heading">
+            {t(`verdict.${v.label}`)}
+          </h2>
+          {v.label === "pending" && !v.condition_skill_ci_excludes_zero && (
+            <p className="measure mt-2 text-sm text-ink-2">{t("verdict.pendingDetermined")}</p>
+          )}
+          <div className="measure mt-4 space-y-2 text-base text-ink-2">
+            <p>
+              {t("verdict.best", {
+                model: model(v.best_model),
+                skill: pct(v.best_model_skill),
+                lo: pct(v.best_model_skill_ci[0]),
+                hi: pct(v.best_model_skill_ci[1]),
+                baseline: model(v.best_baseline),
+              })}
+            </p>
+            <p>
+              {t("verdict.selected", {
+                model: model(v.selected_model),
+                skill: pct(v.selected_skill),
+                lo: pct(v.selected_skill_ci[0]),
+                hi: pct(v.selected_skill_ci[1]),
+              })}
+            </p>
+            {v.baseline_within_1se_of_best && <p>{t("verdict.baselineClose")}</p>}
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/models" className="btn btn-primary">
+              {t("overview.ctaModels")}
+              <Icon name="arrow" size={18} />
+            </Link>
+            <Link to="/evidence" className="btn btn-outline">
+              {t("overview.ctaEvidence")}
+            </Link>
+          </div>
+        </div>
+        <div className="relative min-h-72 bg-linear-to-br from-accent-soft via-surface to-tint-orange md:col-span-5">
+          <Apricot3D ariaLabel={t("overview.apricotAria")} height={340} className="h-full" />
+          <p className="absolute right-4 bottom-3 left-4 text-right text-xs text-ink-3">
+            {t("overview.apricotCaption")}
+          </p>
+        </div>
       </div>
-      <div className="mt-5 border-t border-line pt-4">
-        <p className="text-sm text-ink-2">{t("verdict.rule")}</p>
-        <ul className="mt-1 divide-y divide-line">
-          <Condition ok={v.condition_skill_ci_excludes_zero} label={t("verdict.cond1")} />
-          <Condition
-            ok={v.condition_permutation_loyo ?? null}
-            label={t("verdict.cond2")}
-            detail={
-              v.permutation_p_loyo == null
-                ? undefined
-                : t("verdict.pDetail", {
-                    p: pValue(v.permutation_p_loyo, lang),
-                    n: formatNumber(v.permutation_n_loyo, lang),
-                    alpha: fixed(v.alpha, lang, 2),
-                  })
-            }
-          />
-          <Condition
-            ok={v.condition_permutation_loro ?? null}
-            label={t("verdict.cond3")}
-            detail={
-              v.permutation_p_loro == null
-                ? undefined
-                : t("verdict.pDetail", {
-                    p: pValue(v.permutation_p_loro, lang),
-                    n: formatNumber(v.permutation_n_loro, lang),
-                    alpha: fixed(v.alpha, lang, 2),
-                  })
-            }
-          />
-        </ul>
-      </div>
-      <p className="mt-3 text-xs text-ink-3">{t("footer.associational")}</p>
     </section>
   );
 }
 
-function Coverage({ o }: { o: OverviewData }) {
-  const { t } = useTranslation();
-  const c = o.coverage;
-  const items = [
-    t("overview.regions", { n: c.regions }),
-    t("overview.years", { from: c.years[0], to: c.years[1] }),
-    t("overview.rows", { n: c.rows }),
-    t("overview.climate", { from: c.climate_years[0], to: c.climate_years[1] }),
-    t("overview.features", { full: c.features_full, core: c.features_core }),
-    t("overview.models", { models: c.models, baselines: c.baselines }),
+/** The pre-registered decision rule as a short timeline of its three conditions. */
+function DecisionRule({ v }: { v: Verdict }) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
+  const detail = (p: number | null | undefined, n: number | null | undefined) =>
+    p == null
+      ? undefined
+      : t("verdict.pDetail", {
+          p: pValue(p, lang),
+          n: formatNumber(n, lang),
+          alpha: fixed(v.alpha, lang, 2),
+        });
+  const items: { ok: boolean | null; label: string; detail?: string }[] = [
+    { ok: v.condition_skill_ci_excludes_zero, label: t("verdict.cond1") },
+    {
+      ok: v.condition_permutation_loyo ?? null,
+      label: t("verdict.cond2"),
+      detail: detail(v.permutation_p_loyo, v.permutation_n_loyo),
+    },
+    {
+      ok: v.condition_permutation_loro ?? null,
+      label: t("verdict.cond3"),
+      detail: detail(v.permutation_p_loro, v.permutation_n_loro),
+    },
   ];
   return (
-    <section aria-labelledby="coverage-title">
-      <h2 id="coverage-title" className="mb-3 text-sm font-medium text-ink-3">
-        {t("overview.coverageHeading")}
-      </h2>
-      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3">
-        {items.map((s) => (
-          <li key={s} className="bg-surface px-4 py-3 text-sm font-medium text-ink-1 tabular">
-            {s}
-          </li>
-        ))}
-      </ul>
-    </section>
+    <Panel title={t("overview.ruleTitle")} qualifier={t("overview.ruleQ")} className="h-full">
+      <p className="text-sm text-ink-2">{t("verdict.rule")}</p>
+      <ol className="mt-4 space-y-0">
+        {items.map((it, i) => {
+          const state =
+            it.ok === null ? t("common.running") : it.ok ? t("common.met") : t("common.notMet");
+          return (
+            <li key={i} className="relative flex gap-3 pb-5 last:pb-0">
+              {i < items.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-5 bottom-0 left-[0.55rem] w-0.5 bg-line"
+                />
+              )}
+              <span
+                aria-hidden="true"
+                className={[
+                  "relative mt-1 flex h-[1.15rem] w-[1.15rem] shrink-0 items-center justify-center rounded-full",
+                  it.ok === null
+                    ? "bg-subtle text-ink-3"
+                    : it.ok
+                      ? "bg-tint-green-ink text-surface"
+                      : "bg-tint-orange-ink text-surface",
+                ].join(" ")}
+              >
+                <Icon name={it.ok ? "check" : "cross"} size={12} />
+              </span>
+              <span className="min-w-0 text-sm text-ink-1">
+                <span
+                  className={`font-semibold ${
+                    it.ok === null
+                      ? "text-ink-2"
+                      : it.ok
+                        ? "text-tint-green-ink"
+                        : "text-tint-orange-ink"
+                  }`}
+                >
+                  {state}
+                </span>
+                <span className="text-ink-3"> · </span>
+                {it.label}
+                {it.detail && <span className="block text-xs text-ink-3 tabular">{it.detail}</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="mt-4 border-t border-line pt-3 text-xs text-ink-3">
+        {t("footer.associational")}
+      </p>
+    </Panel>
   );
 }
 
@@ -187,6 +261,11 @@ function SkillChart({ ev }: { ev: EvaluationArtifact }) {
           <p>{t("overview.skillHow2")}</p>
         </>
       }
+      actions={
+        <Link to="/models" className="text-sm font-semibold text-accent hover:text-accent-hover">
+          {t(webglAvailable() ? "overview.skill3d" : "overview.skillAll")}
+        </Link>
+      }
     >
       <DotWhisker
         rows={rows}
@@ -195,7 +274,7 @@ function SkillChart({ ev }: { ev: EvaluationArtifact }) {
         domain={[-1, 0.5]}
         referenceLabel={t(`models.${loyo.best_baseline}`)}
         ariaLabel={title}
-        labelWidth={210}
+        labelWidth={labelWidthFor(rows.map((r) => r.label))}
       />
     </ChartCard>
   );
@@ -229,6 +308,7 @@ function NationalChart() {
       footnote={credits}
       download={{ name: "national-production", rows }}
       howToRead={<p>{t("overview.nationalHow")}</p>}
+      className="h-full"
     >
       <LineChart
         series={[
@@ -289,24 +369,46 @@ function Limitations({ o }: { o: OverviewData }) {
     }),
   ];
   return (
-    <section
-      aria-labelledby="limits-title"
-      className="rounded-lg border border-line bg-surface p-5"
-    >
-      <h2 id="limits-title" className="text-base font-semibold text-ink-1">
-        {t("overview.limitsHeading")}
-      </h2>
-      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-ink-2">
+    <Panel title={t("overview.limitsHeading")} qualifier={t("overview.limitsQ")} className="h-full">
+      <ul className="list-disc space-y-2 pl-5 text-sm text-ink-2">
         {items.map((text) => (
           <li key={text}>{text}</li>
         ))}
       </ul>
-      <p className="mt-3 text-sm">
-        <Link to="/about#limitations" className="font-medium text-accent hover:underline">
+      <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <Link to="/about#limitations" className="font-semibold text-accent hover:text-accent-hover">
           {t("overview.limitsMore")}
         </Link>
+        <Link to="/evidence" className="font-semibold text-accent hover:text-accent-hover">
+          {t("overview.ctaEvidence")}
+        </Link>
       </p>
-    </section>
+    </Panel>
+  );
+}
+
+function MapSection() {
+  const { t } = useTranslation();
+  const panel = usePanel();
+  const geo = useArtifact<RegionsGeo>("regions.geo.json");
+  const credits = useCredits(["siat"]);
+  const year = panel.data?.years[panel.data.years.length - 1];
+  return (
+    <Panel
+      title={t("overview.map3dTitle")}
+      qualifier={
+        year ? t(webglAvailable() ? "overview.map3dQ" : "overview.map3dQFlat", { year }) : undefined
+      }
+    >
+      {panel.error || geo.error ? (
+        <ErrorState error={(panel.error ?? geo.error)!} />
+      ) : panel.data && geo.data ? (
+        <RegionsMap3D panel={panel.data} geo={geo.data} />
+      ) : (
+        <Skeleton lines={1} />
+      )}
+      {credits && <p className="mt-4 border-t border-line pt-3 text-xs text-ink-3">{credits}</p>}
+    </Panel>
   );
 }
 
@@ -321,17 +423,18 @@ export function Overview() {
   const o = overview.data;
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       <PageHeader title={t("overview.title")} lead={t("overview.lead", { plan: o.plan_version })} />
+      <Stats o={o} />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <VerdictCard v={o.verdict} />
+        <div className="lg:col-span-8">
+          <Hero o={o} />
         </div>
-        <div className="space-y-6 lg:col-span-5">
-          <Coverage o={o} />
-          <Limitations o={o} />
+        <div className="lg:col-span-4">
+          <DecisionRule v={o.verdict} />
         </div>
       </div>
+      <MapSection />
       {evaluation.data ? (
         <SkillChart ev={evaluation.data} />
       ) : evaluation.error ? (
@@ -339,16 +442,20 @@ export function Overview() {
       ) : (
         <Skeleton />
       )}
-      <NationalChart />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <NationalChart />
+        </div>
+        <div className="lg:col-span-5">
+          <Limitations o={o} />
+        </div>
+      </div>
       <nav aria-label={t("overview.next")} className="flex flex-wrap gap-3">
         {NAV_GROUPS.flatMap((g) => g.items)
           .filter((item) => ["/data", "/correlations", "/models", "/drivers"].includes(item.to))
           .map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className="rounded-md border border-line-strong px-4 py-2 text-sm font-medium text-ink-1 hover:bg-subtle"
-            >
+            <Link key={item.to} to={item.to} className="btn btn-outline">
+              <Icon name={item.icon} size={18} />
               {t(item.label)}
             </Link>
           ))}

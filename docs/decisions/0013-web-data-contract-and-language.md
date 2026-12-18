@@ -39,3 +39,9 @@ chosen typeface draws the Uzbek apostrophes too wide.
 Changing a threshold in the config changes every label and sentence after one export, with no
 frontend edit. The same text renders identically in every browser and in tests. Adding Russian
 needs translations only; separators are already defined.
+
+## Amendment (2026-12-17)
+The apostrophe font is gone. Since ADR 0018 the interface is set in Times New Roman (Liberation
+Serif or Tinos where it is not installed), which draws U+02BB and U+02BC at a normal width, so
+`acl-uzbek-marks-*.woff2`, its build script and its licence file were removed. Strings still use
+U+02BB and U+02BC as above.

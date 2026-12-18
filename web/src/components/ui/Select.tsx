@@ -5,9 +5,9 @@ export interface SelectOption<T extends string> {
   label: string;
 }
 
-const field = "flex flex-col gap-1 text-xs font-medium text-ink-3";
+const field = "flex flex-col gap-1 text-xs font-semibold text-ink-3";
 const input =
-  "h-9 rounded-md border border-line-strong bg-surface px-2 text-sm text-ink-1 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--focus)]";
+  "h-10 rounded-md border border-line-strong bg-surface px-2.5 text-sm text-ink-1 hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--focus)]";
 
 /** Labelled native select (keyboard and screen-reader behaviour come from the browser). */
 export function Select<T extends string>({

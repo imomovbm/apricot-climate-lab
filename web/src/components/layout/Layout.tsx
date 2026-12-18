@@ -1,21 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
+import { NAV_GROUPS } from "../../app/nav";
+import { useArtifact } from "../../lib/data";
+import type { Manifest } from "../../types/artifacts";
+import { Icon, Logo } from "../ui/Icon";
 import { Footer } from "./Footer";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { ThemeSwitch } from "./ThemeSwitch";
-import { NAV_GROUPS } from "../../app/nav";
 
 function NavItems({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
   return (
     <>
       {NAV_GROUPS.map((group) => (
-        <div key={group.label} className="mb-6">
-          <p className="mb-2 px-3 text-xs font-medium tracking-wide text-ink-3 uppercase">
+        <div key={group.label} className="mb-5">
+          <p className="mb-1.5 px-3.5 text-xs font-semibold tracking-wider text-ink-3 uppercase">
             {t(group.label)}
           </p>
-          <ul className="space-y-0.5">
+          <ul className="space-y-1">
             {group.items.map((item) => (
               <li key={item.to}>
                 <NavLink
@@ -24,13 +27,14 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
                   onClick={onNavigate}
                   className={({ isActive }) =>
                     [
-                      "block rounded-md px-3 py-1.5 text-sm transition-colors",
+                      "flex items-center gap-3 rounded-md px-3.5 py-2.5 text-base font-semibold transition-colors",
                       isActive
-                        ? "bg-accent-soft font-medium text-ink-1"
-                        : "text-ink-2 hover:bg-subtle hover:text-ink-1",
+                        ? "bg-accent-soft text-accent"
+                        : "text-heading hover:bg-accent-soft hover:text-accent",
                     ].join(" ")
                   }
                 >
+                  <Icon name={item.icon} size={19} />
                   {t(item.label)}
                 </NavLink>
               </li>
@@ -42,9 +46,26 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+/** Blue pill in the top bar: which results the app shows. */
+function ResultsBadge() {
+  const { t } = useTranslation();
+  const { data } = useArtifact<Manifest>("manifest.json");
+  if (!data) return null;
+  return (
+    <span className="hidden rounded-md bg-accent px-2.5 py-1 text-xs font-bold tracking-wide text-on-accent uppercase md:inline-block">
+      {t("header.results", { version: data.version })}
+    </span>
+  );
+}
+
+/**
+ * Dashboard shell: a white top bar with the logo, a white side menu with icons (collapsible on
+ * wide screens, a drop-down menu on narrow ones) and the page on a light blue background.
+ */
 export function Layout() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const { pathname, hash } = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   const first = useRef(true);
@@ -79,56 +100,82 @@ export function Layout() {
         {t("app.skip")}
       </a>
 
-      <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-14 max-w-[1520px] items-center gap-4 px-4 lg:px-6">
+      <header className="fixed inset-x-0 top-0 z-30 h-16 bg-surface shadow-bar">
+        <div className="flex h-full items-center gap-3 px-3 sm:px-4 lg:px-5">
+          <Link to="/" className="flex min-w-0 items-center gap-2.5 lg:min-w-[15.5rem] lg:shrink-0">
+            <Logo size={34} />
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate text-lg font-bold text-heading sm:text-xl">
+                {t("app.title")}
+              </span>
+              <span className="hidden truncate text-xs text-ink-3 xl:block">
+                {t("app.tagline")}
+              </span>
+            </span>
+          </Link>
           <button
             type="button"
-            className="rounded-md border border-line px-2.5 py-1 text-sm text-ink-2 lg:hidden"
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            onClick={() => setOpen((v) => !v)}
+            className="hidden rounded-md p-1.5 text-heading hover:bg-accent-soft hover:text-accent lg:inline-flex"
+            aria-expanded={!collapsed}
+            aria-controls="side-nav"
+            aria-label={collapsed ? t("settings.showMenu") : t("settings.hideMenu")}
+            onClick={() => setCollapsed((v) => !v)}
           >
-            {open ? t("settings.closeMenu") : t("settings.menu")}
+            <Icon name="menu" size={24} />
           </button>
-          <Link to="/" className="flex items-baseline gap-3">
-            <span className="text-base font-semibold text-ink-1">{t("app.title")}</span>
-            <span className="hidden text-sm text-ink-3 md:inline">{t("app.tagline")}</span>
-          </Link>
-          {/* On narrow screens the switches move into the menu so the header never overflows. */}
+          <ResultsBadge />
           <div className="ml-auto hidden items-center gap-3 sm:flex">
             <LanguageSwitch />
             <ThemeSwitch />
           </div>
+          <button
+            type="button"
+            className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-md border border-line px-2.5 py-1.5 text-sm font-semibold text-heading hover:border-accent hover:text-accent sm:ml-0 lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <Icon name={open ? "close" : "menu"} size={18} />
+            {open ? t("settings.closeMenu") : t("settings.menu")}
+          </button>
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-[1520px]">
-        <nav
-          aria-label={t("nav.label")}
-          className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto border-r border-line px-3 py-6 lg:block"
-        >
+      <aside
+        id="side-nav"
+        className={`fixed top-16 bottom-0 left-0 z-20 w-72 overflow-y-auto bg-surface px-4 py-6 shadow-bar ${
+          collapsed ? "hidden" : "hidden lg:block"
+        }`}
+      >
+        <nav aria-label={t("nav.label")}>
           <NavItems />
         </nav>
-        {open && (
-          <nav
-            id="mobile-nav"
-            aria-label={t("nav.label")}
-            className="fixed inset-x-0 top-14 z-20 max-h-[calc(100vh-3.5rem)] overflow-y-auto border-b border-line bg-surface px-3 py-4 shadow-pop lg:hidden"
-          >
-            <div className="mb-6 flex flex-wrap items-center gap-3 px-3 sm:hidden">
-              <LanguageSwitch />
-              <ThemeSwitch />
-            </div>
-            <NavItems onNavigate={() => setOpen(false)} />
-          </nav>
-        )}
-        <main id="main" ref={mainRef} tabIndex={-1} className="min-w-0 flex-1 outline-none">
-          <div className="mx-auto max-w-[1240px] px-4 py-8 lg:px-8">
-            <Outlet />
+      </aside>
+      {open && (
+        <nav
+          id="mobile-nav"
+          aria-label={t("nav.label")}
+          className="fixed inset-x-0 top-16 z-20 max-h-[calc(100vh-4rem)] overflow-y-auto bg-surface px-3 py-4 shadow-pop lg:hidden"
+        >
+          <div className="mb-5 flex flex-wrap items-center gap-3 px-3.5 sm:hidden">
+            <LanguageSwitch />
+            <ThemeSwitch />
           </div>
-          <Footer />
-        </main>
-      </div>
+          <NavItems onNavigate={() => setOpen(false)} />
+        </nav>
+      )}
+
+      <main
+        id="main"
+        ref={mainRef}
+        tabIndex={-1}
+        className={`min-w-0 pt-16 outline-none ${collapsed ? "" : "lg:pl-72"}`}
+      >
+        <div className="mx-auto max-w-[1320px] px-4 py-7 lg:px-8">
+          <Outlet />
+        </div>
+        <Footer />
+      </main>
     </div>
   );
 }

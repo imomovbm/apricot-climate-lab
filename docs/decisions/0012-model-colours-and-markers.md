@@ -37,3 +37,7 @@ differences and in greyscale print.
 A model is recognisable across the overview, comparison, method pages and animations without a
 legend lookup, also in greyscale. Adding an eleventh model requires a new marker and an update of
 this table.
+
+## Amendment (2026-12-17)
+The interface accent is now blue (ADR 0018); the apricot orange is used only for decoration (the
+logo and the 3D fruit). The model colours and markers above are unchanged.

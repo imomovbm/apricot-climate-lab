@@ -29,6 +29,8 @@ export interface DotWhiskerProps {
   labelWidth?: number;
   /** Approximate number of axis ticks (fewer for narrow cards or long tick labels). */
   ticks?: number;
+  /** Row the reader picked: drawn on a tinted band with a bold label. */
+  highlight?: string | null;
 }
 
 /** Leaderboard: point estimate with its interval per row, model colour and marker. */
@@ -43,16 +45,25 @@ export function DotWhisker({
   rowHeight = 26,
   labelWidth = 168,
   ticks = 6,
+  highlight = null,
 }: DotWhiskerProps) {
   const [ref, width] = useWidth<HTMLDivElement>();
   // Value labels sit right of the plot; notes (e.g. "chosen") follow them on the same line.
+  // On a narrow card the notes give way first (the highlight band still marks the row), then
+  // the label column shrinks and long labels are shortened, so the plot keeps a usable width.
   const noteChars = Math.max(0, ...rows.map((r) => r.note?.length ?? 0));
+  const noteWidth = noteChars ? Math.ceil(noteChars * charWidth(11) * 1.08) : 0;
+  const minPlot = 140;
+  const showNotes = noteWidth > 0 && width >= labelWidth + 60 + noteWidth + minPlot;
+  const right = showNotes ? 60 + noteWidth : 64;
   const m = {
     top: referenceLabel ? 20 : 8,
-    right: noteChars ? 60 + Math.ceil(noteChars * charWidth(11) * 1.08) : 64,
+    right,
     bottom: 40,
-    left: labelWidth,
+    left: Math.max(96, Math.min(labelWidth, width - right - minPlot)),
   };
+  const plotWidth = Math.max(40, width - m.left - m.right);
+  const tickCount = Math.max(2, Math.min(ticks, Math.floor(plotWidth / 60)));
   const height = m.top + m.bottom + rows.length * rowHeight;
   const values = rows
     .flatMap((r) => [r.value, r.low, r.high])
@@ -75,10 +86,21 @@ export function DotWhisker({
     <div ref={ref} className="w-full">
       <svg width={width} height={height} role="img" aria-label={ariaLabel}>
         <title>{ariaLabel}</title>
+        {highlight && y(highlight) !== undefined && (
+          <rect
+            x={4}
+            y={(y(highlight) ?? 0) - (y.step() - y.bandwidth()) / 2}
+            width={Math.max(0, width - 8)}
+            height={y.step()}
+            rx={4}
+            fill="var(--accent-soft)"
+            aria-hidden="true"
+          />
+        )}
         <AxisBottom
           scale={x}
           y={height - m.bottom}
-          ticks={ticks}
+          ticks={tickCount}
           format={format}
           label={xLabel}
           grid={{ top: m.top }}
@@ -106,6 +128,7 @@ export function DotWhisker({
         <BandAxisLeft
           scale={y}
           x={m.left}
+          emphasis={highlight}
           label={(id) => clip(labelOf.get(id) ?? id, Math.floor((m.left - 12) / charWidth(12)))}
         />
         {rows.map((r) => {
@@ -162,7 +185,7 @@ export function DotWhisker({
                   {format(r.value)}
                 </text>
               )}
-              {r.note && (
+              {r.note && showNotes && (
                 <text
                   x={width - m.right + 56}
                   y={cy}

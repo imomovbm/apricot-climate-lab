@@ -1,36 +1,54 @@
 /*
- * Design tokens (brief section 8). Every colour, size and duration used by the app comes from
- * here; components use the Tailwind utilities generated from the @theme block in index.css.
- * Contrast (WCAG 2.2): text-1/2/3 and accent pass AA (4.5:1) on bg, surface and subtle in both
- * themes; border-strong passes 3:1 for UI component boundaries. Checked by src/design/contrast.test.ts.
+ * Design tokens. Every colour, size and duration used by the app comes from here; components use
+ * the Tailwind utilities generated from the @theme block in index.css.
+ * Look (2026-12-17, ADR 0018): white cards on a very light blue page, a navy heading colour and one
+ * blue accent for buttons, links and the active menu item, in the style of an admin dashboard.
+ * Contrast (WCAG 2.2): text-1/2/3, heading and accent pass AA (4.5:1) on bg, surface and subtle in
+ * both themes; border-strong passes 3:1 for UI component boundaries; text on the accent fill passes
+ * AA. Checked by src/design/contrast.test.ts.
  */
 
 :root,
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Surfaces: warm neutrals, no gradients. */
-  --bg: #f7f6f3;
+  /* Surfaces: white cards on a very light blue page. */
+  --bg: #f6f9ff;
   --surface: #ffffff;
-  --subtle: #f0eeea;
-  --border: #ddd9d2;
-  --border-strong: #8c877f;
-  --grid: #e7e4de;
+  --subtle: #edf2fb;
+  --border: #e0e7f3;
+  --border-strong: #7c89a3;
+  --grid: #e6ecf6;
 
-  /* Text. */
-  --text-1: #1b1a18;
-  --text-2: #46433f;
-  --text-3: #66625c;
+  /* Text. Headings use a deep navy. */
+  --text-1: #14213d;
+  --text-2: #3a4864;
+  --text-3: #56637e;
+  --heading: #0b2a6f;
 
-  /* One restrained accent: muted apricot / terracotta. */
-  --accent: #9a4a26;
-  --accent-ui: #b8653a;
-  --accent-soft: #f6e7dc;
+  /* One blue accent: buttons, links, the active menu item, focus. */
+  --accent: #2f4fd8;
+  --accent-hover: #2340b8;
+  --accent-ui: #4a68ee;
+  --accent-soft: #e9efff;
   --on-accent: #ffffff;
-  --focus: #0072b2;
+  --focus: #2f4fd8;
+
+  /* Icon discs on stat cards (decorative; the text next to them carries the meaning). */
+  --tint-blue: #e9efff;
+  --tint-blue-ink: #2f4fd8;
+  --tint-green: #e0f6e9;
+  --tint-green-ink: #176b3c;
+  --tint-orange: #ffeede;
+  --tint-orange-ink: #9c4507;
+  --tint-purple: #efe9ff;
+  --tint-purple-ink: #6343c0;
+
+  /* Brand secondary: the fruit itself (logo, 3D apricot, production scale). */
+  --apricot: #f39a35;
 
   /* Okabe-Ito categorical set (colour-blind safe). "Black" is the neutral ink of the theme. */
-  --oi-black: #1b1a18;
+  --oi-black: #1b2437;
   --oi-orange: #e69f00;
   --oi-skyblue: #56b4e9;
   --oi-green: #009e73;
@@ -39,41 +57,55 @@
   --oi-vermillion: #d55e00;
   --oi-purple: #cc79a7;
   /* Light marks (orange, sky blue, yellow) are drawn with this outline to reach 3:1. */
-  --mark-outline: rgb(27 26 24 / 0.55);
-  --baseline: #8c877f;
+  --mark-outline: rgb(20 33 61 / 0.55);
+  --baseline: #8a94a6;
 
-  /* Diverging scale end points (blue = cold / below, vermillion = warm / above). */
+  /* Diverging scale end points (blue = cold / below, vermillion = warm / above), grey middle. */
   --div-low: #2b6a99;
-  --div-mid: #f4f2ee;
+  --div-mid: #f1f3f7;
   --div-high: #b5532a;
-  /* Sequential scale (production). */
-  --seq-low: #f6ede4;
-  --seq-high: #7a3419;
-  --missing: #d9d6d0;
+  /* Sequential scale (production): apricot, light to dark. */
+  --seq-low: #fdf1e5;
+  --seq-high: #8a3a12;
+  --missing: #d5dbe6;
 
-  --shadow-card: 0 1px 2px rgb(27 26 24 / 0.06);
-  --shadow-pop: 0 4px 16px rgb(27 26 24 / 0.12);
+  --shadow-card: 0 0 30px rgb(1 41 112 / 0.08);
+  --shadow-pop: 0 8px 28px rgb(1 41 112 / 0.16);
+  --shadow-bar: 0 2px 20px rgb(1 41 112 / 0.1);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #121211;
-  --surface: #1a1a19;
-  --subtle: #232321;
-  --border: #33322f;
-  --border-strong: #77726a;
-  --grid: #2a2927;
+  --bg: #0b1426;
+  --surface: #111d35;
+  --subtle: #18284a;
+  --border: #22345a;
+  --border-strong: #6f82a8;
+  --grid: #1c2c4e;
 
-  --text-1: #edebe6;
-  --text-2: #c4c0b8;
-  --text-3: #a09b93;
+  --text-1: #e8eefc;
+  --text-2: #bac6e0;
+  --text-3: #97a6c6;
+  --heading: #f2f6ff;
 
-  --accent: #e9a274;
-  --accent-ui: #d98a5a;
-  --accent-soft: #3a2a20;
-  --on-accent: #1b1a18;
-  --focus: #56b4e9;
+  --accent: #8eaeff;
+  --accent-hover: #b0c7ff;
+  --accent-ui: #6d8fff;
+  --accent-soft: #1c2d5c;
+  --on-accent: #0b1426;
+  --focus: #8eaeff;
+
+  --tint-blue: #1c2d5c;
+  --tint-blue-ink: #8eaeff;
+  --tint-green: #12352a;
+  --tint-green-ink: #5fd08f;
+  --tint-orange: #3b2614;
+  --tint-orange-ink: #f6a35b;
+  --tint-purple: #2a2150;
+  --tint-purple-ink: #b69cff;
+
+  --apricot: #f6a74a;
 
   --oi-black: #e6e3dd;
   --oi-orange: #e69f00;
@@ -84,15 +116,16 @@
   --oi-vermillion: #d55e00;
   --oi-purple: #cc79a7;
   --mark-outline: rgb(0 0 0 / 0.5);
-  --baseline: #8f8a82;
+  --baseline: #8f9ab0;
 
   --div-low: #5b9bd0;
-  --div-mid: #2a2927;
+  --div-mid: #26324d;
   --div-high: #e07a4a;
-  --seq-low: #2b2521;
+  --seq-low: #2a2420;
   --seq-high: #f0b080;
-  --missing: #3a3936;
+  --missing: #2e3a55;
 
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-pop: 0 4px 16px rgb(0 0 0 / 0.5);
+  --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 6px 24px rgb(0 0 0 / 0.35);
+  --shadow-pop: 0 8px 28px rgb(0 0 0 / 0.5);
+  --shadow-bar: 0 2px 20px rgb(0 0 0 / 0.45);
 }

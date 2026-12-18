@@ -75,3 +75,26 @@ export const chart = {
   pointRadius: 4,
   stroke: 1.5,
 };
+
+/**
+ * Distinct colours for the 14 regions on the 3D maps (ADR 0018). They help the eye find a
+ * region; they carry no value, and the region's name is always shown next to its colour
+ * (labels on the map, the list beside it), so no reader depends on telling hues apart.
+ * Neighbouring regions get hues from different families.
+ */
+export const regionColors: Record<string, string> = {
+  karakalpakstan: "#7fb0ec",
+  khorezm: "#f29aa3",
+  navoi: "#efc85f",
+  bukhara: "#6fc9ad",
+  samarkand: "#f39a4f",
+  kashkadarya: "#a493ee",
+  surkhandarya: "#e9826a",
+  jizzakh: "#62bfdc",
+  syrdarya: "#b2d677",
+  tashkent_region: "#5a84ef",
+  tashkent_city: "#e0628c",
+  namangan: "#f1b257",
+  andijan: "#7ccb73",
+  fergana: "#c588de",
+};
