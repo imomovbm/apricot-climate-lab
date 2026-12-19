@@ -7,13 +7,21 @@ it too; explain an unfamiliar term once, in brackets, where it first appears on 
 
 Sources checked (2026-12-17): the Statistics Agency's indicator names on siat.stat.uz,
 econometrics teaching texts of Tashkent State University of Economics (TSUE), and Uzbek press
-reports on frost damage to orchards.
+reports on weather damage to crops. Cotton terms added 2026-12-19 (ADR 0019).
 
 | English | Uzbek in the app | Note |
 | --- | --- | --- |
-| apricot production | oʻrik yetishtirish | Short form of SIAT's indicator "Barcha toifadagi xoʻjaliklarda yetishtirilgan oʻrik" |
+| raw (seed) cotton | paxta xomashyosi | SIAT usage |
+| raw cotton production | paxta xomashyosi yetishtirish | Short form of SIAT's production indicator |
+| cotton yield | paxta hosildorligi | Yield per sown hectare, t/ha = "t/ga" |
+| sown area | ekin maydoni | SIAT usage |
+| sowing and emergence | chigit ekish va unib chiqish | Season window |
+| squaring | shonalash | Cotton bud stage ("shona") |
+| flowering and boll set | gullash va koʻsak tugish | Season window |
+| boll opening and harvest | koʻsak ochilishi va terim | Season window |
+| growing season | vegetatsiya davri | |
+| heat units (DD60) | issiqlik birliklari | "mavsumiy issiqlik birliklari" for the season total |
 | gross harvest | yalpi hosil | SIAT usage |
-| stone fruit | danakli mevalar | SIAT usage |
 | fold (cross-validation) | qism | First use on the methods page: "qism (fold)". Placeholders such as `{{folds}}` are unchanged |
 | K-fold cross-validation | K qismga boʻlish | |
 | leave one year out | bir yilni chetda qoldirish | |
@@ -33,7 +41,7 @@ reports on frost damage to orchards.
 | baseline | bazaviy model | |
 | skill (relative to the best baseline) | yaxshilanish | |
 | permutation test | permutatsiya testi | |
-| frost damage | sovuq urishi | Press usage; "sovuq" alone in short labels |
+| frost (below 0 °C) | qora sovuq | "sovuq tun" is a cold night above freezing |
 | evidence (page) | kerakli dalillar | Navigation label |
 
 The Statistics Agency is "Statistika agentligi" (Prezident huzuridagi), not the former State

@@ -59,7 +59,7 @@ function Bundle({ m }: { m: Manifest }) {
           <p>
             <a
               href={`${DATA_URL}${file}`}
-              download={`apricot-climate-lab-${m.version}-${file}`}
+              download={`cotton-climate-lab-${m.version}-${file}`}
               className={button}
             >
               {t("exportPage.bundleDownload")}
@@ -117,7 +117,7 @@ function TableRow({ entry, version }: { entry: TableEntry; version: string }) {
             onClick={() =>
               downloadCsv(
                 entry.table!.rows,
-                `apricot-climate-lab-${version}-${entry.key}`,
+                `cotton-climate-lab-${version}-${entry.key}`,
                 entry.table!.columns,
               )
             }

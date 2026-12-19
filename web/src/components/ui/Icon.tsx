@@ -159,20 +159,18 @@ const PATHS: Record<string, ReactNode> = {
       <path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2" />
     </>
   ),
-  bloom: (
+  boll: (
     <>
-      <circle cx="12" cy="7.2" r="2.8" />
-      <circle cx="16.6" cy="10.5" r="2.8" />
-      <circle cx="14.8" cy="15.9" r="2.8" />
-      <circle cx="9.2" cy="15.9" r="2.8" />
-      <circle cx="7.4" cy="10.5" r="2.8" />
-      <circle cx="12" cy="12" r="1.2" />
+      <circle cx="8.8" cy="10" r="3.3" />
+      <circle cx="15.2" cy="10" r="3.3" />
+      <circle cx="12" cy="13.8" r="3.5" />
+      <path d="M12 17.5v4M6.5 18.5l5.5-1 5.5 1" />
     </>
   ),
-  tree: (
+  heat: (
     <>
-      <circle cx="12" cy="9" r="5.5" />
-      <path d="M12 14.5v6M9 20.5h6M12 17l-2.5-2" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" />
     </>
   ),
   drop: <path d="M12 3.5s-6 6.6-6 10.8a6 6 0 0 0 12 0C18 10.1 12 3.5 12 3.5Z" />,
@@ -244,36 +242,23 @@ export function Icon({
   );
 }
 
-/** The app's mark: an apricot with a leaf (filled, not a line icon). */
+/** The app's mark: an open cotton boll in its bur (filled, not a line icon). */
 export function Logo({ size = 32 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="acl-logo-fruit" cx="38%" cy="38%" r="70%">
-          <stop offset="0" stopColor="#ffc56a" />
-          <stop offset="0.55" stopColor="#f39a35" />
-          <stop offset="1" stopColor="#d9612a" />
-        </radialGradient>
-      </defs>
+      <path d="M16 27.5c-.4 1.4-1.2 2.6-2.4 3.5" stroke="#4f6b2c" strokeWidth="1.6" fill="none" />
+      <path d="M16 26.5 6.2 25l4.4-3.6ZM16 26.5l9.8-1.5-4.4-3.6Z" fill="#4f9d45" />
       <path
-        d="M16 7.5c-2.2-1.6-6.8-1.4-9 2.2-2.6 4.2-.6 11.3 3.6 14.4 2.3 1.7 4.2 1.3 5.4.6 1.2.7 3.1 1.1 5.4-.6 4.2-3.1 6.2-10.2 3.6-14.4-2.2-3.6-6.8-3.8-9-2.2Z"
-        fill="url(#acl-logo-fruit)"
+        d="M16 25 3.6 17.8l6.6.8ZM16 25l12.4-7.2-6.6.8ZM16 25 9.4 10.6l3.8 4.6ZM16 25l6.6-14.4-3.8 4.6Z"
+        fill="#8a5a33"
       />
-      <path
-        d="M16 8.5c-.3 4 .2 9.8 0 15"
-        stroke="#c4541f"
-        strokeWidth="0.9"
-        fill="none"
-        opacity="0.55"
-      />
-      <path
-        d="M16 8c.2-2.2 1-3.8 2.4-4.8"
-        stroke="#6b4528"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <path d="M18.2 4.2c2.6-1.8 6.4-1.4 8.3.6-2.6 1.9-6.2 2-8.3-.6Z" fill="#4f9d45" />
+      <g fill="#fdfcf8" stroke="#b9b4a6" strokeWidth="0.9">
+        <circle cx="10.4" cy="16.4" r="5.6" />
+        <circle cx="21.6" cy="16.4" r="5.6" />
+        <circle cx="12.8" cy="10.6" r="5.4" />
+        <circle cx="19.2" cy="10.6" r="5.4" />
+        <circle cx="16" cy="18.4" r="6" />
+      </g>
     </svg>
   );
 }

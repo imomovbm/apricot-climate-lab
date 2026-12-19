@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "Apricot Climate Lab",
-    "tagline": "Climate and apricot production in Uzbekistan",
+    "title": "Cotton Climate Lab",
+    "tagline": "Climate and raw cotton in Uzbekistan",
     "skip": "Skip to content"
   },
   "nav": {
@@ -109,25 +109,25 @@
   },
   "units": {
     "thousand t": "thousand t",
-    "ln(thousand t)": "ln(thousand t)",
     "ha": "ha",
     "days": "days",
     "deg C": "°C",
     "deg C days": "°C·days",
-    "chill portions": "chill portions",
-    "hours": "hours",
     "mm": "mm",
     "%": "%",
     "% of normal - 100": "% vs normal",
     "t": "t",
-    "kg/ha": "kg/ha"
+    "kg/ha": "kg/ha",
+    "t/ha": "t/ha",
+    "ln(t/ha)": "ln(t/ha)",
+    "ln(t)": "ln(t)"
   },
   "groups": {
-    "outcome": "Production",
-    "covariate": "Orchards",
-    "frost": "Spring frost",
+    "outcome": "Yield and production",
+    "covariate": "Sown area",
+    "frost": "Frost",
     "temperature": "Temperature",
-    "chill": "Winter chill",
+    "cold": "Cold nights",
     "heat": "Heat",
     "precipitation": "Rain",
     "humidity": "Humidity",
@@ -164,56 +164,54 @@
     "forwardShort": "Forward"
   },
   "vars": {
-    "production_kt": "Apricot production",
-    "log_production": "Apricot production (log)",
-    "fruit_area_ha": "Fruit and berry area",
-    "stone_fruit_kt": "Stone-fruit production",
-    "bloom_frost_days": "Bloom frost days (below {{frost}} °C)",
-    "bloom_min_tmin": "Coldest night in bloom",
-    "bloom_mean_t_anomaly": "Bloom temperature anomaly",
-    "gdd0_to_bloom_end": "Warmth to end of bloom (degree days)",
-    "winter_mean_t_anomaly": "Winter temperature anomaly",
-    "winter_chill_portions": "Winter chill (Dynamic Model)",
-    "fruitdev_heat_days": "Heat days in fruit growth (above {{heat}} °C)",
-    "fruitdev_mean_t_anomaly": "Fruit-growth temperature anomaly",
-    "preharvest_heat_days": "Heat days before harvest",
-    "prev_summer_t_anomaly": "Previous-summer temperature anomaly",
-    "prev_summer_heat_days": "Previous-summer heat days",
-    "mar_may_precip_anomaly_chirps": "Spring rain anomaly (CHIRPS)",
+    "yield_t_ha": "Cotton yield",
+    "log_yield": "Cotton yield (log)",
+    "production_kt": "Raw cotton production",
+    "cotton_area_ha": "Cotton sown area",
+    "sowing_cold_days": "Cold nights at sowing (below {{cold}} °C)",
+    "sowing_frost_days": "Frost nights at sowing (below {{frost}} °C)",
+    "sowing_mean_t_anomaly": "Sowing temperature anomaly",
+    "squaring_mean_t_anomaly": "Squaring temperature anomaly",
+    "season_dd60_anomaly": "Season heat units anomaly (base {{base}} °C)",
+    "flowering_heat_days": "Heat days in flowering (above {{heat}} °C)",
+    "flowering_mean_t_anomaly": "Flowering temperature anomaly",
+    "flowering_max_tmax": "Hottest day in flowering",
+    "harvest_mean_t_anomaly": "Boll-opening temperature anomaly",
+    "autumn_frost_days": "Autumn frost days (below {{frost}} °C)",
+    "sowing_precip_anomaly_chirps": "Sowing rain anomaly (CHIRPS)",
+    "harvest_precip_anomaly_chirps": "Harvest rain anomaly (CHIRPS)",
     "winter_precip_anomaly_chirps": "Winter rain anomaly (CHIRPS)",
-    "era5m_mar_may_precip_anomaly": "Spring precipitation anomaly (ERA5)",
+    "era5m_sowing_precip_anomaly": "Sowing precipitation anomaly (ERA5)",
     "era5m_winter_precip_anomaly": "Winter precipitation anomaly (ERA5)",
-    "era5m_bloom_rh": "Relative humidity in bloom (ERA5)",
-    "bloom_frost_days_lag1": "Bloom frost days, previous year",
-    "bloom_mean_t_anomaly_lag1": "Bloom temperature anomaly, previous year",
-    "winter_chill_portions_lag1": "Winter chill, previous year",
-    "mar_may_precip_anomaly_chirps_lag1": "Spring rain anomaly, previous year",
-    "fruitdev_heat_days_lag1": "Heat days in fruit growth, previous year",
-    "prev_summer_t_anomaly_lag1": "Previous-summer anomaly, one year earlier",
-    "bloom_mean_t": "Bloom mean temperature",
-    "winter_mean_t": "Winter mean temperature",
-    "fruitdev_mean_t": "Fruit-growth mean temperature",
-    "prev_summer_mean_t": "Previous-summer mean temperature",
-    "fruitdev_max_tmax": "Hottest day in fruit growth",
-    "winter_chill_hours": "Winter chilling hours",
-    "mar_may_precip_chirps_mm": "Spring rain, March to May",
-    "winter_precip_chirps_mm": "Winter rain, December to February"
+    "era5m_flowering_rh": "Relative humidity in flowering (ERA5)",
+    "sowing_cold_days_lag1": "Cold nights at sowing, previous year",
+    "season_dd60_anomaly_lag1": "Season heat units anomaly, previous year",
+    "flowering_heat_days_lag1": "Heat days in flowering, previous year",
+    "autumn_frost_days_lag1": "Autumn frost days, previous year",
+    "sowing_precip_anomaly_chirps_lag1": "Sowing rain anomaly, previous year",
+    "winter_precip_anomaly_chirps_lag1": "Winter rain anomaly, previous year",
+    "sowing_mean_t": "Sowing mean temperature",
+    "squaring_mean_t": "Squaring mean temperature",
+    "flowering_mean_t": "Flowering mean temperature",
+    "harvest_mean_t": "Boll-opening mean temperature",
+    "season_dd60": "Season heat units (DD60)",
+    "sowing_precip_chirps_mm": "Rain in the sowing window",
+    "harvest_precip_chirps_mm": "Rain in the harvest window",
+    "winter_precip_chirps_mm": "Winter rain (recharge window)"
   },
   "windows": {
     "range": "{{name}}: {{from}}–{{to}}",
     "dayMonth": "{{day}} {{month}}",
-    "bloom": "Bloom",
-    "winter": "Winter",
-    "chill": "Winter chill",
-    "fruitdev": "Fruit growth",
-    "preharvest": "Before harvest",
-    "prevSummer": "Previous summer",
-    "spring": "Spring rain",
-    "toBloomEnd": "From 1 January to the end of bloom"
+    "winter": "Winter recharge",
+    "sowing": "Sowing and emergence",
+    "squaring": "Squaring",
+    "flowering": "Flowering and boll set",
+    "harvest": "Boll opening and harvest",
+    "season": "Growing season"
   },
   "overview": {
-    "title": "Does the weather explain apricot harvests in Uzbekistan?",
-    "lead": "This lab tests whether conditions in the seasons that matter for apricots (winter chill, frost at bloom, spring rain, summer heat) explain year-to-year changes in regional apricot production beyond each region's own level and trend. Every number on this site comes from the pre-registered analysis, plan v{{plan}}.",
+    "title": "Does the weather explain cotton yields in Uzbekistan?",
+    "lead": "This lab tests whether conditions in the seasons that matter for cotton (cold nights at sowing, heat at flowering, the season's heat units, autumn frost, rain) explain year-to-year changes in regional raw-cotton yield beyond each region's own level and trend. Every number on this site comes from the pre-registered analysis, plan v{{plan}}.",
     "verdictHeading": "Verdict",
     "coverageHeading": "Data coverage",
     "regions": "{{n}} regions",
@@ -228,24 +226,24 @@
     "skillHow1": "Each row is one model. The point is its skill: 0 means its predictions are exactly as good as the best simple baseline, positive values mean smaller errors, negative values mean larger errors. The line is the 95% interval.",
     "skillHow2": "A model shows a climate signal only if its whole interval lies to the right of zero. Intervals that are cut at the edge of the chart are marked with an arrow.",
     "selectedNote": "chosen by the one-SE rule",
-    "nationalTitle": "National apricot production went from {{a}} thousand t in {{y0}} to {{b}} thousand t in {{y1}}",
-    "nationalSubtitle": "FAOSTAT, thousand tonnes. Filled points: official figures; hollow points: FAO estimates. The shaded years have regional data.",
+    "nationalTitle": "National seed-cotton production went from {{a}} thousand t in {{y0}} to {{b}} thousand t in {{y1}}",
+    "nationalSubtitle": "FAOSTAT, seed cotton (unginned), thousand tonnes. Filled points: official figures; hollow points: FAO estimates. The shaded years have regional data.",
     "regionalYears": "regional data",
     "nationalHow": "The regional analysis covers only the shaded years. The longer national series is used in a companion analysis (C2).",
     "limitsHeading": "What these data can and cannot show",
     "limit1": "{{n}} harvest years per region ({{from}}–{{to}}): small effects cannot be detected, and one extreme year can dominate a result.",
-    "limit2": "The outcome is production, not yield, so orchard expansion and weather are mixed. Regional apricot area is not published.",
+    "limit2": "The outcome is yield per sown hectare (production divided by sown area). Harvested area is not published, so fields lost before harvest also lower the yield.",
     "limit3": "Results are associations, not causes.",
-    "limit4": "Windows and thresholds (for example frost below {{frost}} °C in {{window}}) are provisional until an agronomist confirms them.",
-    "limit5": "Climate comes from reanalysis (ERA5-Land), not weather stations. Against NASA POWER the coldest bloom night differs by {{gap}} °C (median over {{n}} region-years), and POWER counts {{ratio}} times as many frost days.",
-    "limit6": "{{region}} {{year}} ({{change}}) is the largest year-on-year fall; it is kept as a real frost shock and the analysis is repeated without it.",
+    "limit4": "Windows and thresholds (for example heat days above {{heat}} °C in {{window}}) are provisional until an agronomist confirms them.",
+    "limit5": "Climate comes from reanalysis (ERA5-Land), not weather stations. Against NASA POWER the hottest flowering day differs by {{gap}} °C (median over {{n}} region-years), and POWER counts {{ratio}} times as many heat days.",
+    "limit6": "{{region}} {{year}} is the region-year farthest from its own trend ({{change}} below it); it is kept as reported and the analysis is repeated without it.",
     "next": "Explore further",
-    "limit4Verified": "Windows and thresholds (for example frost below {{frost}} °C in {{window}}) have been confirmed by an agronomist.",
-    "limit6Other": "{{region}} {{year}} ({{change}}) is kept as a real frost shock; the analysis is repeated without it.",
+    "limit4Verified": "Windows and thresholds (for example heat days above {{heat}} °C in {{window}}) have been confirmed by an agronomist.",
+    "limit6Other": "{{region}} {{year}} is the region-year farthest from its own trend ({{change}} above it); it is kept as reported and the analysis is repeated without it.",
     "limitsMore": "All limitations and methods",
     "statRegions": "Regions",
     "statRegionsQ": "in the panel",
-    "statRegionsCaption": "Provinces, the Republic of Karakalpakstan and Tashkent city",
+    "statRegionsCaption": "Provinces and the Republic of Karakalpakstan; Tashkent city grows no cotton",
     "statYears": "Harvest years",
     "statYearsQ": "regional data",
     "statFeatures": "Climate features",
@@ -257,21 +255,21 @@
     "verdictQ": "analysis plan v{{plan}}",
     "ctaModels": "Compare the models",
     "ctaEvidence": "Evidence still needed",
-    "apricotAria": "Illustration: a 3D apricot with a leaf, slowly turning",
-    "apricotCaption": "Illustration, not data",
     "ruleTitle": "Decision rule",
     "ruleQ": "fixed before the analysis",
     "skill3d": "All schemes in 3D",
     "skillAll": "Compare all schemes",
     "limitsQ": "read before quoting the results",
-    "map3dTitle": "Apricot production by region",
+    "map3dTitle": "Raw cotton production by region",
     "map3dQ": "{{year}} harvest, 3D",
     "map3dQFlat": "{{year}} harvest",
-    "map3dAria": "3D map of Uzbekistan's regions. Each region is raised in proportion to its apricot production in {{year}}; the largest is {{region}}, {{value}}. The list beside the map gives every value.",
+    "map3dAria": "3D map of Uzbekistan's regions. Each region is raised in proportion to its raw cotton production in {{year}}; the largest is {{region}}, {{value}}. The list beside the map gives every value.",
     "map3dNote": "Height shows production; the colours only tell the regions apart.",
     "map3dNoteFlat": "Colour shows production: the darker the region, the more it grew.",
     "map3dList": "Production in {{year}}, largest first",
-    "map3dUnit": "Unit: {{unit}}"
+    "map3dUnit": "Unit: {{unit}}",
+    "cottonAria": "Illustration: a 3D open cotton boll with bracts and a leaf, slowly turning",
+    "cottonCaption": "Illustration, not data"
   },
   "verdict": {
     "detected": "A climate signal is detected",
@@ -300,7 +298,7 @@
     "diverging": "Diverging: anomalies and correlations",
     "sequential": "Sequential: production",
     "type": "Typography",
-    "typeSample": "Apricot production, thousand tonnes",
+    "typeSample": "Raw cotton production, thousand tonnes",
     "numbers": "Tabular numerals: 0123456789",
     "spacing": "Spacing (4 px grid) and radii",
     "components": "Components",
@@ -309,8 +307,8 @@
     "secondary": "Secondary action",
     "states": "States",
     "charts": "Charts",
-    "lineExample": "Bloom-window temperature anomaly, Uzbekistan, {{from}}–{{to}}",
-    "mapExample": "Apricot production by region, {{year}}",
+    "lineExample": "Flowering-window temperature anomaly, Uzbekistan, {{from}}–{{to}}",
+    "mapExample": "Raw cotton production by region, {{year}}",
     "motion": "Motion: 150 ms for controls, 200 ms for panels, 300 ms at most; reduced motion turns animation into steps.",
     "tints": "Icon tints (stat cards)",
     "regionColours": "Region colours (3D map)",
@@ -353,7 +351,7 @@
   },
   "explorer": {
     "title": "Data explorer",
-    "lead": "Regional apricot production and the seasonal climate features used in the analysis ({{from}}–{{to}}), with the climate record back to {{histFrom}}. Choose a variable, a year and a region: the map, the ranking and the series update together.",
+    "lead": "Regional raw-cotton yield, production and sown area and the seasonal climate features used in the analysis ({{from}}–{{to}}), with the climate record back to {{histFrom}}. Choose a variable, a year and a region: the map, the ranking and the series update together.",
     "controls": "Explorer controls",
     "variable": "Variable",
     "year": "Year",
@@ -393,12 +391,11 @@
     "artifact": "Artifact",
     "artifactValue": "{{file}}, results {{version}}, commit {{sha}}, generated {{date}}",
     "qualityHeading": "Quality notes",
-    "qualityShock": "{{region}} {{year}}: production fell by {{change}} from the year before, to {{value}} thousand t, the largest fall in the panel. It is kept as a real frost shock, and the analysis is repeated without it.",
-    "qualityShockOther": "{{region}} {{year}}: production fell by {{change}} from the year before, to {{value}} thousand t. It is kept as a real frost shock, and the analysis is repeated without it.",
-    "qualityProduction": "Production, not yield: orchard expansion and weather are mixed in this series, and regional apricot area is not published.",
-    "qualityArea": "Fruit-and-berry area covers all fruit, not apricots only.",
-    "qualityReanalysis": "Reanalysis, not station data. Against NASA POWER on the same {{n}} region-years, the coldest bloom night differs by {{gap}} °C (median absolute difference), and POWER counts {{ratio}} times as many frost days.",
-    "qualityWeights": "Cells are averaged with weights for farmland share, so mountains and deserts count less.",
+    "qualityShock": "{{region}} {{year}}: yield was {{change}} below the region's own trend, at {{value}} t/ha, the farthest from trend in the panel. It is kept as reported, and the analysis is repeated without it.",
+    "qualityShockOther": "{{region}} {{year}}: yield was {{change}} above the region's own trend, at {{value}} t/ha, the farthest from trend in the panel. It is kept as reported, and the analysis is repeated without it.",
+    "qualityArea": "Cotton sown area fell by {{change}} between {{from}} and {{to}}. The analysis uses yield, so this change in area is not counted as a weather effect.",
+    "qualityReanalysis": "Reanalysis, not station data. Against NASA POWER on the same {{n}} region-years, the hottest flowering day differs by {{gap}} °C (median absolute difference), and POWER counts {{ratio}} times as many heat days.",
+    "qualityWeights": "Cells are averaged with weights for each district's cotton area spread over its cropland, so mountains and deserts count less.",
     "qualityThreshold": "The threshold is {{status}}. Source: {{source}}",
     "qualityChirps": "CHIRPS rainfall combines satellite estimates with station data and is summed over ten-day periods; it differs from ERA5 precipitation, so both are offered.",
     "qualityHumidity": "Relative humidity is computed from monthly mean temperature and dew point, which biases it; read it as a rough indicator.",
@@ -409,11 +406,12 @@
     "map3dNoteZero": "Height and colour both show the value; heights start from zero.",
     "map3dNoteRange": "Height runs from the lowest value in any year ({{lo}}) to the highest ({{hi}}), so it does not start at zero.",
     "map3dNoteAnomaly": "Height shows how far the value is from normal, in either direction; colour shows whether it is above or below.",
-    "map3dHow": "In the 3D map each region is a block that rises with its value, on one scale for all years, so playing the years shows the change. Drag to turn the map and point at a region for its value; the flat map and the ranking give exact values."
+    "map3dHow": "In the 3D map each region is a block that rises with its value, on one scale for all years, so playing the years shows the change. Drag to turn the map and point at a region for its value; the flat map and the ranking give exact values.",
+    "qualityYield": "Yield is production divided by sown area. Harvested area is not published, so fields lost before harvest also lower the yield."
   },
   "corr": {
     "title": "Correlation lab",
-    "lead": "How each climate feature moves with apricot production, tested {{n}} ways in total (three methods, pooled and within regions, same and previous year). p-values come from {{perm}} permutations that keep the panel structure, intervals from resampling whole regions, and the Benjamini–Hochberg correction covers all {{n}} tests at once.",
+    "lead": "How each climate feature moves with cotton yield, tested {{n}} ways in total (three methods, pooled and within regions, same and previous year). p-values come from {{perm}} permutations that keep the panel structure, intervals from resampling whole regions, and the Benjamini–Hochberg correction covers all {{n}} tests at once.",
     "controls": "Correlation controls",
     "viewLabel": "Raw or detrended",
     "view_within": "Within regions (detrended)",
@@ -435,9 +433,9 @@
     "heatTitleNone": "No correlation survives the FDR correction ({{n}} tests)",
     "heatTitleSome": "{{k}} of {{n}} correlations survive the FDR correction",
     "heatSubtitle": "{{view}}, n = {{n}} region-years. Cells show r; * marks {{mark}}. Select a cell to see its scatter.",
-    "heatHow1": "Each row is a climate feature (previous-year rows are the same feature one season earlier); each column is a correlation method. Orange cells move with production, blue cells against it; the paler the cell, the weaker the link. The chosen method's column is shown at full strength.",
-    "viewHow_within": "Within regions: each region's mean and linear trend are removed from both production and the feature first (a partial correlation on region means and trends), so only year-to-year deviations are compared. This is the view the climate question is about.",
-    "viewHow_pooled": "Pooled: all region-years together. This mixes differences between regions (warmer regions, larger orchards) with year-to-year changes, so it is descriptive only.",
+    "heatHow1": "Each row is a climate feature (previous-year rows are the same feature one season earlier); each column is a correlation method. Orange cells move with yield, blue cells against it; the paler the cell, the weaker the link. The chosen method's column is shown at full strength.",
+    "viewHow_within": "Within regions: each region's mean and linear trend are removed from both yield and the feature first (a partial correlation on region means and trends), so only year-to-year deviations are compared. This is the view the climate question is about.",
+    "viewHow_pooled": "Pooled: all region-years together. This mixes differences between regions (warmer regions, different soils and water supply) with year-to-year changes, so it is descriptive only.",
     "heatHow2": "With FDR on, * marks correlations whose Benjamini–Hochberg q-value is at most {{q}}. With FDR off, * marks uncorrected p < {{q}}: switching shows how many apparent links disappear once the number of tests is taken into account.",
     "legend": "Correlation r",
     "intervalTitle": "{{k}} of {{n}} correlation intervals exclude zero",
@@ -451,11 +449,11 @@
     "scatterHow2": "The shaded band is the 95% range of lines refitted on {{boot}} resamples of whole regions. It shows how stable the slope is; the test itself is the permutation p-value.",
     "pairLabel": "Feature",
     "residualOf": "{{name}}, deviation",
-    "residualOutcome": "Production: deviation (ln units)",
-    "outcomeAxis": "Production, ln(thousand t)",
+    "residualOutcome": "Yield: deviation (ln units)",
+    "outcomeAxis": "Yield, ln(t/ha)",
     "lagTitle": "Previous-year values relate more strongly than same-year values for {{k}} of {{n}} features",
     "lagSubtitle": "{{method}}, {{view}}. Filled: same harvest year; ring: one year earlier.",
-    "lagHow": "Apricot flower buds form in the summer before harvest, so the previous season can matter. Each feature appears twice: as measured for the harvest year and one year earlier. Compare the two points and their intervals.",
+    "lagHow": "A season can leave effects on the next one (soil water, salinity, pests), so the previous season may matter too. Each feature appears twice: as measured for the harvest year and one year earlier. Compare the two points and their intervals.",
     "lagSame": "same year",
     "lagPrev": "previous year",
     "ladderTitleNone": "All {{n}} p-values lie above the Benjamini–Hochberg line",
@@ -587,12 +585,12 @@
     "regression": {
       "title": "Linear regression",
       "short": "A straight-line effect of each climate feature, after region levels and trends.",
-      "idea": "Linear regression draws the straight line (with several features, a flat plane) that sits closest to the points. Here each region first gets its own level and trend, so the line explains what is left over: whether years with more {{feature}} had lower production than the region's trend predicts.",
+      "idea": "Linear regression draws the straight line (with several features, a flat plane) that sits closest to the points. Here each region first gets its own level and trend, so the line explains what is left over: whether years with more {{feature}} had lower yield than the region's trend predicts.",
       "animTitle": "Gradient descent walks the line to the least-squares fit",
       "animSubtitle": "{{n}} region-years. Each step moves the line downhill on the mean squared error (step size {{rate}}); the squares are the squared residuals that least squares makes as small as possible in total.",
-      "howToRead": "Each dot is a region-year: {{feature}} and production, both relative to the region's own trend. The blue line is the current fit; each square's side is one residual, so its area is that region-year's squared error. {{example}} (residual {{exampleResidual}}) has the largest square: squaring lets one extreme year weigh as much as many ordinary ones. The right panel tracks the mean squared error by iteration.",
+      "howToRead": "Each dot is a region-year: {{feature}} and yield, both relative to the region's own trend. The blue line is the current fit; each square's side is one residual, so its area is that region-year's squared error. {{example}} (residual {{exampleResidual}}) has the largest square: squaring lets one extreme year weigh as much as many ordinary ones. The right panel tracks the mean squared error by iteration.",
       "xLabel": "{{feature}}, relative to the region's trend",
-      "yLabel": "Log production minus region mean and trend",
+      "yLabel": "Log yield minus region mean and trend",
       "iteration": "Iteration",
       "mseLabel": "Mean squared error",
       "scrubber": "Iteration",
@@ -601,25 +599,25 @@
       "frameLabel": "Scatter plot with the fitted line. {{caption}}",
       "coefTitle": "Coefficients of the core features, refitted without each year in turn",
       "coefSubtitle": "Regression with region effects and trends on the {{p}} core features. Dot: all {{n}} region-years; line: range over the {{folds}} leave-one-year-out fits.",
-      "coefNote": "Standardised: the change in log production for one standard deviation of the feature, relative to the region's trend. Associational, not causal; correlated features share credit.",
+      "coefNote": "Standardised: the change in log yield for one standard deviation of the feature, relative to the region's trend. Associational, not causal; correlated features share credit.",
       "coefAxis": "Standardised coefficient",
-      "math1": "Log production in region r and year t: a region level αᵣ, a region trend βᵣt, climate features x with coefficients γ, and an error ε.",
+      "math1": "Log yield in region r and year t: a region level αᵣ, a region trend βᵣt, climate features x with coefficients γ, and an error ε.",
       "math2": "Least squares on the within-transformed data (tilde: region mean and trend removed) gives the same γ as the full equation.",
       "math3": "Gradient descent: each step moves γ against the slope of the mean squared error, with step size η.",
       "assumptions": [
-        "Each feature's effect is a straight line: one more unit of {{feature}} changes log production by the same amount, whether it is the first or the fifth.",
-        "Region levels and linear trends capture everything that changes slowly (orchard area, prices, varieties), so the swings around the trend carry the climate signal.",
+        "Each feature's effect is a straight line: one more unit of {{feature}} changes log yield by the same amount, whether it is the first or the fifth.",
+        "Region levels and linear trends capture everything that changes slowly (sown area, varieties, prices, irrigation), so the swings around the trend carry the climate signal.",
         "Errors average out: no single region-year dominates, and the errors are not tied to the features."
       ],
       "strengths": [
-        "Easy to read: in the one-feature view, one more unit of {{feature}} goes with {{effect}} production, relative to the trend.",
+        "Easy to read: in the one-feature view, one more unit of {{feature}} goes with {{effect}} yield, relative to the trend.",
         "Only {{p}} coefficients for {{n}} region-years, so the model has little room to overfit.",
         "The estimate can be checked fold by fold: the chart shows how far each coefficient moves when a year is left out."
       ],
       "weaknesses": [
-        "Straight lines miss thresholds: a frost that kills the blossom does more than twice the harm of a mild one.",
+        "Straight lines miss thresholds: a heatwave at flowering that sheds bolls does more than twice the harm of a merely warm week.",
         "Squared errors let one extreme year, such as {{example}}, pull the line strongly.",
-        "Correlated features (frost days and bloom temperature) share credit unstably, so one coefficient is hard to read on its own."
+        "Correlated features (heat days and the hottest day) share credit unstably, so one coefficient is hard to read on its own."
       ]
     },
     "penalized": {
@@ -663,9 +661,9 @@
     "knn": {
       "title": "K nearest neighbours",
       "short": "Predicts a region-year from the most similar past seasons.",
-      "idea": "K nearest neighbours does not fit an equation. To predict a region-year it finds the K training region-years whose climate features are closest, and averages how far their production fell above or below their own region's trend. A small K follows single seasons closely; a large K averages towards the baseline.",
+      "idea": "K nearest neighbours does not fit an equation. To predict a region-year it finds the K training region-years whose climate features are closest, and averages how far their yield fell above or below their own region's trend. A small K follows single seasons closely; a large K averages towards the baseline.",
       "animTitle": "The circle grows until it holds K neighbours; their average is the prediction",
-      "animSubtitle": "Predicting {{example}} in the {{fold}} fold from {{train}} training region-years. Colour: each region-year's residual (production relative to its region's trend).",
+      "animSubtitle": "Predicting {{example}} in the {{fold}} fold from {{train}} training region-years. Colour: each region-year's residual (yield relative to its region's trend).",
       "howToRead": "Each dot is a training region-year placed by two standardised features, {{f0}} and {{f1}}; the star is {{example}}. Dots inside the circle are its neighbours. The triangle in the upper right panel is their average residual, the KNN estimate; the star there is what actually happened. The lower right panel shows the leave-one-year-out error for each fixed K, for the full model (solid) and for this two-feature view (dotted); the vertical dashed line is the K chosen most often by tuning.",
       "axis": "{{name}} (standardised)",
       "scrubber": "Neighbours K",
@@ -711,7 +709,7 @@
       "short": "Averages hundreds of decision trees, each grown on a resample of the region-years.",
       "idea": "A decision tree splits the region-years again and again, each time by one feature at one threshold, so that the residuals inside each group are as alike as possible; it predicts a group's mean. A single tree is unstable: a slightly different sample gives a different tree. A random forest grows many trees, each on a bootstrap resample of the rows, and averages them. The rows a tree never saw, its out-of-bag rows, give a built-in estimate of the error on new data.",
       "animTitle": "One tree splits the plane step by step; the forest averages hundreds of them",
-      "animSubtitle": "Tree 1 of {{trees}}, grown on a bootstrap resample of the {{rows}} region-years, at most {{depth}} levels deep with at least {{leaf}} rows per leaf. Colour: residual (production relative to the region's trend).",
+      "animSubtitle": "Tree 1 of {{trees}}, grown on a bootstrap resample of the {{rows}} region-years, at most {{depth}} levels deep with at least {{leaf}} rows per leaf. Colour: residual (yield relative to the region's trend).",
       "howToRead": "Each dot is a region-year placed by two features, {{f0}} (x) and {{f1}} (y); the outlined dot is {{example}}. In the first step dot size shows how often the resample drew each row, and hollow dots were not drawn at all. Each split then cuts one box in two along one feature; boxes take the colour of their mean residual, and the tree on the right grows with them. After the last split the background shows what the whole forest predicts anywhere in the plane, and the strip shows every tree's vote for {{example}}: actual residual {{actual}}, forest average {{pred}}. The last panel shows the out-of-bag error as trees are added, with all {{n}} features (solid) and in this two-feature view (dotted).",
       "frameLabel": "Random forest in two features. {{caption}}",
       "scrubber": "Step",
@@ -821,7 +819,7 @@
       "stepHidden": "Each hidden unit multiplies every input by its weight and adds a bias: the sums z are {{list}}.",
       "stepRelu": "ReLU keeps positive sums and sets negative ones to zero, so {{active}} of {{units}} units are switched on for this row. Activations h: {{list}}.",
       "stepReluNone": "ReLU sets negative sums to zero: all {{units}} units are switched off for this row, so the network can only return its output bias.",
-      "stepOutput": "The output adds each active unit times its weight to a bias of {{bias}}: the prediction is {{pred}}, that is, production about {{pct}} relative to the region's trend.",
+      "stepOutput": "The output adds each active unit times its weight to a bias of {{bias}}: the prediction is {{pred}}, that is, yield about {{pct}} relative to the region's trend.",
       "stepError": "The actual residual was {{actual}} (about {{actualPct}} relative to the trend). The error, prediction minus actual, is {{error}}; training minimises the mean of half its square over all rows, plus the weight penalty.",
       "stepBackOut": "Backpropagation starts at the output: each output weight's gradient is its unit's activation times the error, {{list}}. Units that are switched off get none.",
       "stepBackOutNone": "Backpropagation starts at the output: with every unit switched off, only the output bias gets a gradient, equal to the error {{error}}.",
@@ -868,7 +866,7 @@
     "permutation": {
       "title": "Permutation test",
       "short": "Asks how often shuffled climate data would score as well as the real climate.",
-      "idea": "If climate carried no information about production, attaching each region's climate to the wrong years should not make the models worse. The permutation test does exactly that: it shuffles the climate features many times while production, regions and baselines stay fixed, and reruns the entire analysis, tuning included, on each shuffle. The statistic is the best skill of any of the climate models, so choosing the best model is part of what is tested. The p-value is the share of shuffles that did at least as well as the real climate.",
+      "idea": "If climate carried no information about yield, attaching each region's climate to the wrong years should not make the models worse. The permutation test does exactly that: it shuffles the climate features many times while yield, regions and baselines stay fixed, and reruns the entire analysis, tuning included, on each shuffle. The statistic is the best skill of any of the climate models, so choosing the best model is part of what is tested. The p-value is the share of shuffles that did at least as well as the real climate.",
       "animTitle": "How well can shuffled climate do? The null distribution, one shuffle at a time",
       "animSubtitle": "{{n}} shuffles ({{shuffle}}); in each, the models ({{models}}) are tuned and tested again under {{scheme}}. Skill is measured against the {{baseline}} baseline.",
       "howToRead": "Each bar counts the shuffles whose best model reached a skill in that range; a skill of 0 means no better than the {{baseline}} baseline. The blue triangle marks the latest shuffle as they are added. The red line is the skill reached with the real climate, and the red bars are the shuffles that did at least as well; their share, counted as (1 + shuffles at or above the line) / (1 + all shuffles), is the p-value.",
@@ -904,7 +902,7 @@
         "loro_hist": "All models, leave one region out, swapped region histories",
         "loyo_ridge": "Ridge, leave one year out",
         "loro_ridge": "Ridge, leave one region out",
-        "c1_ridge": "Ridge, stone fruit companion series (C1)",
+        "c1_ridge": "Ridge, regional production companion series (C1)",
         "c2_ridge": "Ridge, national FAOSTAT companion series (C2)"
       },
       "testLabel": "Test",
@@ -920,7 +918,7 @@
       "settingsItem": "{{test}}: {{n}} shuffles ({{shuffle}}); models tested: {{models}}.",
       "pending": "The permutation tests are still running: each shuffle reruns the whole nested cross-validation, which takes hours. This section fills in from the analysis results once they are exported.",
       "math1": "The statistic T is the best skill among the models M; skill compares each model's error with the baseline's.",
-      "math2": "Each shuffle π_b reorders the climate rows X while production y, regions and baselines stay fixed; T is recomputed with the full nested cross-validation.",
+      "math2": "Each shuffle π_b reorders the climate rows X while yield y, regions and baselines stay fixed; T is recomputed with the full nested cross-validation.",
       "math3": "The p-value counts the shuffles that reach the observed statistic; adding one to both counts keeps it above zero and valid.",
       "assumptions": [
         "Under the null hypothesis the shuffled climate rows are exchangeable with the real ones: within each region, or between regions in the swapped-history test.",
@@ -944,27 +942,27 @@
       "short": "Splits one prediction into the contribution of each feature.",
       "idea": "SHAP explains a single prediction. It starts from the model's average prediction and asks how much each feature moves it, given the values of all the others. The contributions are Shapley values from game theory: each feature's average marginal effect over all the orders in which features could be added. They always add up exactly to the prediction, which makes them easy to read as a waterfall.",
       "animTitle": "From the average prediction to one region-year, feature by feature",
-      "animSubtitle": "{{model}}, refitted on all {{rows}} region-years: the {{top}} largest of {{n}} contributions for {{row}}, then the rest together. Values are residuals from the region's trend (log production).",
+      "animSubtitle": "{{model}}, refitted on all {{rows}} region-years: the {{top}} largest of {{n}} contributions for {{row}}, then the rest together. Values are residuals from the region's trend (log yield).",
       "howToRead": "The diamond is the base value, {{base}}: the model's average prediction over the reference data (the training rows for the tree models, a k-means summary of them for the network). Each bar is one feature's contribution for {{row}}, labelled with the feature's value that season: orange bars push the prediction up, blue bars push it down, and each starts where the previous one ended. The triangle is the final prediction and the star the actual residual; 0 is exactly on the region's trend. Because the model was fitted on this region-year, this is an in-sample explanation of the model, not evidence that a feature caused the outcome.",
       "frameLabel": "SHAP waterfall. {{caption}}",
       "scrubber": "Contribution",
       "stage": {
         "base": "Base value",
         "prediction": "Prediction",
-        "production": "Production"
+        "production": "Yield"
       },
       "stepBase": "Start from {{model}}'s base value, its average prediction over the reference data: {{base}}.",
       "stepFeature": "{{feature}}: contribution {{shap}}, running total {{total}}.",
       "stepOther": "All other features together ({{n}}): {{shap}}, running total {{total}}.",
       "stepPrediction": "The contributions add up to the prediction for {{row}}: {{pred}}. The actual residual was {{actual}}.",
-      "stepProduction": "Back to production: the region's trend for that year ({{trendKt}} thousand t) times e to the power {{pred}} gives {{predKt}} thousand t; the observed production was {{observedKt}} thousand t.",
+      "stepProduction": "Back to yield: the region's trend for that year ({{trendLevel}} t/ha) times e to the power {{pred}} gives {{predLevel}} t/ha; the observed yield was {{observedLevel}} t/ha.",
       "other": "All other features ({{n}})",
       "featureValue": "{{name}} = {{value}} {{unit}}",
       "baseLabel": "Base value",
       "predictionLabel": "Prediction f(x)",
       "zeroMark": "region trend",
-      "axis": "Model output: residual from the region trend (log production)",
-      "productionLine": "Trend {{trendKt}} thousand t → predicted {{predKt}}, observed {{observedKt}} thousand t",
+      "axis": "Model output: residual from the region trend (log yield)",
+      "productionLine": "Trend {{trendLevel}} t/ha → predicted {{predLevel}}, observed {{observedLevel}} t/ha",
       "legendUp": "Pushes the prediction up",
       "legendDown": "Pushes it down",
       "legendPrediction": "Prediction",
@@ -975,7 +973,7 @@
       "resultsNote": "Read these together with the held-out results above: if a model does not predict new years better than the baseline, its explanations describe fitted patterns, not established climate effects. Different models can also explain the same season with different features.",
       "math1": "The prediction is the base value φ0 plus one contribution per feature; φ0 is the average prediction.",
       "math2": "A feature's Shapley value averages its marginal contribution over all subsets S of the other features.",
-      "math3": "The models predict the residual from the region's trend b_r(t), so predicted log production is the trend plus f(x), and production in thousand tonnes is its exponential.",
+      "math3": "The models predict the residual from the region's trend b_r(t), so predicted log yield is the trend plus f(x), and yield in tonnes per hectare is its exponential.",
       "assumptions": [
         "Contributions are measured against a reference: the average prediction over the reference data.",
         "When features are correlated (several temperature measures, for example), the credit is shared between them in a way that depends on the explainer.",
@@ -995,12 +993,12 @@
   },
   "compare": {
     "title": "Model comparison",
-    "lead": "How well each model predicts region-years it has not seen, against the best simple baseline. Errors are in natural-log units of production, so 0.1 is roughly a 10% miss. All results are associational.",
+    "lead": "How well each model predicts region-years it has not seen, against the best simple baseline. Errors are in natural-log units of yield, so 0.1 is roughly a 10% miss. All results are associational.",
     "scheme": "Validation scheme",
     "model": "Model",
     "schemeNote": {
       "loyo": "Each harvest year in turn is held out and predicted from the other years. This is the primary scheme of the decision rule.",
-      "loro": "Each region in turn is held out. The target is production relative to the region's own trend, because an unseen region's level cannot be predicted from weather.",
+      "loro": "Each region in turn is held out. The target is yield relative to the region's own trend, because an unseen region's level cannot be predicted from weather.",
       "forward": "Models learn only from earlier years and predict the next one, for test years {{from}}–{{to}}."
     },
     "leaderTitleNone": "No model's skill interval lies above zero ({{scheme}})",
@@ -1049,7 +1047,7 @@
     "scatterHow2": "Typical error is the root mean squared error over all held-out region-years. Select a cell in the map below to mark its region-year here.",
     "heatTitleError": "Where {{model}} misses: largest miss {{region}} {{year}} ({{error}})",
     "heatTitleGain": "Where {{model}} is closer to the observed value than {{baseline}}, and where it is further",
-    "heatSubtitle": "Held-out region-years, {{scheme}}. Values in ln units of production.",
+    "heatSubtitle": "Held-out region-years, {{scheme}}. Values in ln units of yield.",
     "errError": "Error",
     "errGain": "Against the baseline",
     "errorLegend": "Predicted minus observed",
@@ -1102,14 +1100,14 @@
   "drivers": {
     "title": "Climate drivers",
     "lead": "Which climate features and seasons the fitted models lean on: out-of-sample permutation importance, SHAP values, partial dependence and a season timeline. These describe what the models learned; they are associations, not causes.",
-    "noSkillBanner": "No model beats the baseline under the pre-registered rule, so every chart on this page carries a no-skill warning: it shows what a model with no proven predictive value relies on, not how the weather affects apricot production.",
+    "noSkillBanner": "No model beats the baseline under the pre-registered rule, so every chart on this page carries a no-skill warning: it shows what a model with no proven predictive value relies on, not how the weather affects cotton yields.",
     "noSkill": "No skill: {{model}} does not beat the baseline under leave one year out.",
     "unstable": "Correlated features make importance unstable: when two features carry the same information, a model can lean on either.",
     "model": "Model",
     "impTitle": "{{group}}: shuffling it raises the error of {{model}} most",
     "impSubtitle": "Out of sample, leave one year out: increase in mean squared error when one feature group is shuffled, mean ± 1 SD over {{n}} fold-repeats. {{warning}}",
     "impX": "Increase in MSE when shuffled",
-    "impHow1": "Each row is a group of climate features. Shuffling a group's values across region-years breaks its link with production; if the model relied on the group, its error on the held-out year grows.",
+    "impHow1": "Each row is a group of climate features. Shuffling a group's values across region-years breaks its link with yield; if the model relied on the group, its error on the held-out year grows.",
     "impHow2": "Values near zero, or a spread that crosses zero, mean the model does not rely on the group in a way that helps it predict new years. Share positive is the fraction of fold-repeats in which shuffling made the error worse.",
     "impShare": "{{share}} positive",
     "shapTitle": "{{model}} relies most on {{feature}}",
@@ -1123,9 +1121,9 @@
     "pdSubtitle": "Partial dependence: the model's average prediction (ln units, relative to the region trend) as one feature moves over its observed range, the others held at their values. In sample. {{warning}}",
     "pdY": "Predicted residual",
     "pdHow1": "A flat line means the prediction does not depend on the feature. Steps are typical of tree models, which split a feature at a few values.",
-    "pdHow2": "Averaging over the other features hides interactions, and features that move together (warm winters and warm springs) can make the curve describe combinations that never occur.",
+    "pdHow2": "Averaging over the other features hides interactions, and features that move together (a warm spring and a hot summer) can make the curve describe combinations that never occur.",
     "seasonTitle": "For {{model}}, features of the {{window}} window carry the most weight",
-    "seasonSubtitle": "Season windows from the thresholds configuration, on a calendar from June before the harvest to July of the harvest year. Shade and number: sum of mean |SHAP| of the features computed in each window. {{warning}}",
+    "seasonSubtitle": "Season windows from the thresholds configuration, on a calendar from November before the season to October of the harvest year. Shade and number: sum of mean |SHAP| of the features computed in each window. {{warning}}",
     "seasonHow1": "Each bar is a season window used to compute climate features; a darker bar means the model's predictions move more with the features of that window. Dashed outlines mark windows still marked provisional in the configuration.",
     "seasonHow2": "Previous-year features belong to the season before and are listed under the calendar. Sums favour windows with more features, so compare a window's top feature too.",
     "seasonAria": "Season timeline with the weight of each window for {{model}}",
@@ -1136,18 +1134,16 @@
     "harvestYear": "harvest year",
     "yearBefore": "year before",
     "window": {
-      "previous_summer": "Previous summer",
-      "chill_season": "Chill season",
-      "winter_dormancy": "Winter",
-      "gdd_season": "Heat sum to end of bloom",
-      "bloom": "Bloom",
-      "spring_rain": "Spring rain",
-      "fruit_development": "Fruit growth",
-      "harvest_preharvest": "Before harvest"
+      "winter_recharge": "Winter recharge",
+      "sowing_emergence": "Sowing and emergence",
+      "squaring": "Squaring",
+      "flowering_boll_set": "Flowering and boll set",
+      "boll_opening_harvest": "Boll opening and harvest",
+      "growing_season": "Growing season"
     },
     "feTitleNone": "In a classical regression every core feature's 95% interval includes zero",
     "feTitleSome": "In a classical regression {{k}} of {{m}} core features have a 95% interval that excludes zero",
-    "feSubtitle": "Two-way fixed effects (region and year), core features standardised, standard errors clustered by region; {{n}} region-years, in sample. Effect of one standard deviation on log production.",
+    "feSubtitle": "Two-way fixed effects (region and year), core features standardised, standard errors clustered by region; {{n}} region-years, in sample. Effect of one standard deviation on log yield.",
     "feX": "Effect per SD (ln units)",
     "feHow1": "Region effects remove each region's level and year effects remove shocks shared by all regions in a year, so each coefficient uses only how a region's weather differs from the national pattern in that year.",
     "feHow2": "This view is in sample and not cross-validated (a held-out year has no year effect to predict), so it complements rather than replaces the model comparison.",
@@ -1157,7 +1153,7 @@
   },
   "evidence": {
     "title": "Evidence needed to show the research matters",
-    "lead": "A dissertation's case for relevance rests on three claims: apricots matter to Uzbekistan, the weather hazard is real, and its effect on harvests can be measured. This page lists what supports each claim today, what is still missing and who holds it.",
+    "lead": "A dissertation's case for relevance rests on three claims: cotton matters to Uzbekistan, the weather hazard is real, and its effect on yields can be measured. This page lists what supports each claim today, what is still missing and who holds it.",
     "verdictLabel": "Current result",
     "verdictNotYet": "With {{years}} harvest years in {{regions}} regions this reflects the size of the data; it is not proof that the weather does not matter.",
     "verdictDetected": "The items below would show how large the effect is and how much it matters.",
@@ -1171,17 +1167,17 @@
     },
     "claims": {
       "matters": {
-        "title": "Apricots matter to Uzbekistan",
-        "now": "The app has regional production from the Statistics Agency and the national series from FAOSTAT. Exports, prices and the people who depend on apricots are not in the data yet."
+        "title": "Cotton matters to Uzbekistan",
+        "now": "The app has regional production and sown area from the Statistics Agency and the national series from FAOSTAT. Exports, prices and the people who depend on cotton are not in the data yet."
       },
       "hazard": {
         "title": "The weather hazard is real",
-        "now": "There is a long hourly climate record and one clear frost year ({{region}} {{year}}), but no official damage records, bloom dates or station data."
+        "now": "There is a long hourly climate record and one clear outlying year ({{region}} {{year}}), but no official damage records, crop-stage dates or station data."
       },
       "measurable": {
-        "title": "Its effect on harvests can be measured",
-        "now": "With production for {{years}} harvest years in {{regions}} regions, the pre-registered test does not detect a climate signal. Yield, a longer history and better exposure data would give it the power to.",
-        "nowDetected": "At this data scale the pre-registered test detects a climate signal. Yield, a longer history and better exposure data would show how large it is."
+        "title": "Its effect on yields can be measured",
+        "now": "With yields for {{years}} harvest years in {{regions}} regions, the pre-registered test does not detect a climate signal. A longer history, harvested area and better exposure data would give it the power to.",
+        "nowDetected": "At this data scale the pre-registered test detects a climate signal. A longer history, harvested area and better exposure data would show how large it is."
       }
     },
     "labels": {
@@ -1202,117 +1198,117 @@
     },
     "nextTitle": "The three most useful next steps",
     "nextQ": "in order of expected gain",
-    "next1": "Ask the Statistics Agency for apricot area and yield by region, and for any regional apricot figures before {{from}}.",
-    "next2": "Collect official records of frost and hail losses for the worst years, starting with {{region}} {{year}}.",
-    "next3": "Get bloom dates and daily station temperatures for a few orchard districts from the horticulture research institute and Uzhydromet.",
+    "next1": "Ask the Statistics Agency for harvested area and yield by district, and for regional cotton figures before {{from}}.",
+    "next2": "Collect official records of weather losses (cold at sowing, heat, hail, early frost) for the worst years, starting with {{region}} {{year}}.",
+    "next3": "Get sowing, flowering and boll-opening dates and daily station temperatures for a few cotton districts from the cotton research institute and Uzhydromet.",
     "commercialTitle": "Also needed",
     "commercial": "Before any commercial release, the Statistics Agency's written permission to reuse its data: SIAT publishes no licence.",
     "sourceNote": "The same list, with more detail on sources, is in docs/DATA_GAPS.md in the project repository.",
     "items": {
       "economic": {
-        "title": "Economic weight of apricots",
+        "title": "Economic weight of cotton",
         "why": "The relevance section of a dissertation has to show that the crop matters: how much is grown, how much is sold abroad and how much income it brings.",
-        "shows": "Apricots' share of Uzbekistan's fruit output and exports, and how it has changed.",
+        "shows": "Cotton's share of Uzbekistan's cropland, farm output and exports (fibre, yarn and textiles), and how it has changed.",
         "holder": "Statistics Agency (production, exports), the customs service (export volumes and values), FAOSTAT (international comparison).",
-        "now": "National production from FAOSTAT and regional production from the Statistics Agency, both on the Overview; no export or income figures."
+        "now": "National production from FAOSTAT and regional production and sown area from the Statistics Agency, all in the app; no export or income figures."
       },
       "farmers": {
-        "title": "Who depends on apricots",
-        "why": "The case is stronger when it is clear whose income is at risk when a frost takes the harvest.",
-        "shows": "How many farms and households grow apricots in each region, and what share of their income it is.",
-        "holder": "Statistics Agency (agricultural census, household surveys), Ministry of Agriculture, a farm survey of your own.",
+        "title": "Who depends on cotton",
+        "why": "The case is stronger when it is clear whose income is at risk when the weather lowers the harvest.",
+        "shows": "How many farms and cotton-textile clusters grow cotton in each region, and how many people the harvest employs.",
+        "holder": "Statistics Agency (agricultural census, household surveys), Ministry of Agriculture, the clusters themselves, a farm survey of your own.",
         "now": "Not collected."
       },
       "prices": {
         "title": "Prices and exports by year",
         "why": "A harvest shock that shows up in prices, exports and farm income matters to the economy, not only to the statistics.",
-        "shows": "How weather-driven harvest losses turn into money lost by farmers and exporters.",
-        "holder": "Statistics Agency (producer and market prices), the customs service (exports by month and country), market price monitoring.",
+        "shows": "How weather-driven yield losses turn into money lost by farms and clusters.",
+        "holder": "Statistics Agency (producer prices), the commodity exchange (cotton fibre prices), the customs service (exports of yarn and textiles by month and country).",
         "now": "Not collected."
       },
       "policy": {
         "title": "Policy and climate documents",
-        "why": "Official strategies that name frost, heat or water as risks for orchards show that the question matters to the state, not only to this study.",
-        "shows": "Which national goals the study supports, and where the government already treats climate as a risk for horticulture.",
-        "holder": "The agriculture development strategy, Uzbekistan's national communications and nationally determined contribution under the UN climate convention, Ministry of Agriculture programmes for horticulture.",
+        "why": "Official strategies that name heat, water shortage or frost as risks for cotton show that the question matters to the state, not only to this study.",
+        "shows": "Which national goals the study supports, and where the government already treats climate as a risk for cotton growing.",
+        "holder": "The agriculture development strategy, Uzbekistan's national communications and nationally determined contribution under the UN climate convention, Ministry of Agriculture programmes for cotton and the cluster system.",
         "now": "Not yet cited in the app."
       },
       "losses": {
-        "title": "Recorded frost and hail losses",
+        "title": "Recorded weather losses",
         "why": "Losses recorded for a given year and region are the most direct proof that the weather hazard is real.",
-        "shows": "Which years and regions lost how much of the harvest, and to which event: spring frost, hail or heat.",
-        "holder": "Ministry of Agriculture, regional khokimiyats, agricultural insurers, Ministry of Emergency Situations, press reports.",
-        "now": "Only the production series; the largest fall is matched to press reports of frost damage, not to an official damage record."
-      },
-      "bloom": {
-        "title": "Bloom dates by region and year",
-        "why": "Frost harms apricots mostly at and right after bloom. Fixed calendar windows miss early and late springs.",
-        "shows": "Frost exposure timed to the real bloom, the most plausible climate risk for apricots.",
-        "holder": "The horticulture research institute and its stations, Uzhydromet agro-meteorological bulletins, farm records.",
-        "now": "Fixed calendar windows from the analysis plan, provisional until an agronomist confirms them."
+        "shows": "Which years and regions lost how much of the cotton harvest, and to which event: cold at sowing, heat, hail or early frost.",
+        "holder": "Ministry of Agriculture, regional khokimiyats, the agricultural insurance fund, Ministry of Emergency Situations, cluster reports.",
+        "now": "Only the yield series; the region-year farthest from trend is not yet matched to an official damage record."
       },
       "stations": {
-        "title": "Weather-station data in orchard districts",
-        "why": "Reanalysis and station data can disagree by several degrees on a frost night, and frost counts depend on it.",
-        "shows": "Which climate source is closest to orchard weather, so that frost and heat counts can be trusted.",
+        "title": "Weather-station data in cotton districts",
+        "why": "Reanalysis and station data can disagree by several degrees on a hot day or a cold night, and heat and cold counts depend on it.",
+        "shows": "Which climate source is closest to field weather, so that heat and cold counts can be trusted.",
         "holder": "Uzhydromet (daily minimum and maximum temperatures), even for a few districts and a few years.",
-        "now": "ERA5-Land reanalysis checked against NASA POWER; on the coldest bloom night they differ by {{gap}} °C (median)."
+        "now": "ERA5-Land reanalysis checked against NASA POWER; on the hottest flowering day they differ by {{gap}} °C (median)."
       },
       "climate": {
         "title": "A long climate record",
-        "why": "Trends in winter chill, bloom frost and summer heat over the decades show how the hazard is changing.",
-        "shows": "Whether frosts, heat and chill are changing, independent of the short harvest panel.",
+        "why": "Trends in spring cold, summer heat and season heat units over the decades show how the hazard is changing.",
+        "shows": "Whether cold nights, heat and season warmth are changing, independent of the short harvest panel.",
         "holder": "ERA5-Land (Copernicus), NASA POWER and CHIRPS rainfall: all open data, already in the pipeline.",
-        "now": "Hourly climate {{from}}–{{to}} for every region, weighted to where the orchards are; see the Data explorer."
+        "now": "Hourly climate {{from}}–{{to}} for every region, weighted to where cotton is grown; see the Data explorer."
       },
       "yield": {
-        "title": "Apricot area and yield by region",
-        "why": "Production mixes the growth of orchards with the weather. Yield per hectare is the outcome the weather acts on.",
-        "shows": "Whether bad-weather years lower the yield once the spread of new orchards is taken out.",
-        "holder": "Statistics Agency: the reporting forms behind the regional apricot indicator, through a data request.",
-        "now": "Production only; apricot area is not published by region."
+        "title": "Harvested area and district yields",
+        "why": "Yield per sown hectare mixes the weather with fields lost or resown. Harvested area and district yields would measure the weather's effect more closely.",
+        "shows": "Whether bad-weather years lower the yield on the fields that were harvested, and where.",
+        "holder": "Statistics Agency: district production and harvested area, through a data request.",
+        "now": "Regional yield per sown hectare (production divided by sown area); district production is not published."
       },
       "history": {
         "title": "A longer regional history",
         "why": "With {{years}} harvest years per region a modest climate effect can easily go undetected. Each extra year adds one more held-out year to the main test.",
         "shows": "Whether the small gains seen for some models hold up when tested on more years.",
-        "holder": "Statistics Agency yearbooks and archives (regional apricot figures before {{from}}, if they exist).",
-        "now": "Companion analyses with stone-fruit production by region and the national FAOSTAT series."
+        "holder": "Statistics Agency yearbooks and archives (regional cotton figures before {{from}}).",
+        "now": "Companion analyses with regional production and the national FAOSTAT series."
       },
       "extremes": {
         "title": "Confirmation of extreme years",
         "why": "In a short panel a single extreme region-year can decide the result.",
-        "shows": "That the largest falls, such as {{region}} {{year}} ({{change}}), are real losses and not reporting errors.",
+        "shows": "That the largest departures, such as {{region}} {{year}} ({{change}} from trend), are real losses and not reporting errors.",
         "holder": "Statistics Agency, regional khokimiyat reports.",
         "now": "Kept as reported; every analysis is repeated without it."
       },
-      "orchards": {
-        "title": "Where the orchards are",
-        "why": "Regional averages mix deserts and mountains with the valleys where apricots grow.",
-        "shows": "Climate measured where apricots actually grow, district by district.",
-        "holder": "Ministry of Agriculture, the cadastre agency, satellite mapping of orchards.",
-        "now": "Climate weighted by district fruit-and-berry area and farmed land cover; apricot area by district is not available."
-      },
       "irrigation": {
         "title": "Irrigation and water supply",
-        "why": "Watered orchards can ride out dry or hot years; dry-land orchards cannot.",
-        "shows": "Whether heat and drought effects depend on water, so that the two are not mixed up.",
+        "why": "Cotton in Uzbekistan is irrigated, so the water delivered to fields can matter as much as rain or heat.",
+        "shows": "Whether heat and drought effects depend on water supply, so that the two are not mixed up.",
         "holder": "Ministry of Water Resources, basin irrigation system administrations.",
         "now": "Not collected."
       },
       "varieties": {
-        "title": "Varieties and orchard age",
-        "why": "Early-flowering varieties meet more frost, and young orchards do not bear fruit yet.",
-        "shows": "Why the same frost hurts one region more than another, and how much of the growth comes from new orchards.",
-        "holder": "Ministry of Agriculture, the horticulture research institute, nurseries, a farm survey.",
+        "title": "Varieties and sowing dates",
+        "why": "Early and late varieties meet different heat and frost, and the sowing date shifts the whole season.",
+        "shows": "Why the same weather hurts one region more than another.",
+        "holder": "Ministry of Agriculture, the cotton research institute, seed farms, a farm survey.",
         "now": "Not collected."
       },
       "protection": {
-        "title": "Frost protection, pests and diseases",
-        "why": "Protection measures and outbreaks of pests or disease also change harvests.",
+        "title": "Pests, diseases and inputs",
+        "why": "Pest outbreaks, wilt and shortages of fertiliser or water also change yields.",
         "shows": "Losses the weather did not cause, so that they are not blamed on it.",
         "holder": "Plant protection and quarantine agency, a farm survey.",
         "now": "Not collected."
+      },
+      "phenology": {
+        "title": "Sowing, flowering and boll-opening dates",
+        "why": "Cold harms cotton mostly at emergence and heat mostly at flowering. Fixed calendar windows miss early and late seasons.",
+        "shows": "Cold and heat exposure timed to the real crop stages.",
+        "holder": "The cotton research institute and its stations, Uzhydromet agro-meteorological bulletins, cluster and farm records.",
+        "now": "Fixed calendar windows from the analysis plan, provisional until an agronomist confirms them."
+      },
+      "fields": {
+        "title": "Where cotton is grown",
+        "why": "Regional averages mix deserts and mountains with the irrigated plains where cotton grows.",
+        "shows": "Climate measured where cotton actually grows, field by field.",
+        "holder": "Ministry of Agriculture, the cadastre agency, satellite crop maps.",
+        "now": "Climate weighted by district cotton area and cropland cover; field maps are not used yet."
       }
     }
   },
@@ -1335,31 +1331,33 @@
       "panel": "Panel",
       "panelValue": "{{regions}} regions × {{from}}–{{to}} = {{rows}} region-years",
       "outcome": "Outcome",
-      "outcomeValue": "Apricot production by region in thousand tonnes, from the Statistics Agency of Uzbekistan (SIAT)",
-      "missing": "Missing production values",
+      "outcomeValue": "Raw cotton yield by region in tonnes per sown hectare: production (Statistics Agency, SIAT indicator 1.03.03.0073) divided by cotton sown area (indicator 1.03.03.0069)",
+      "missing": "Missing values",
       "sum": "Regions against the national total",
       "sumValue": "Largest gap {{gap}} thousand t",
       "top3": "Concentration",
       "top3Value": "The three largest regions produce {{share}} of the total",
       "jumps": "Flagged year-to-year jumps",
-      "jumpsCaption": "Region-years whose production changed far more than usual from the previous year",
+      "jumpsCaption": "Region-years whose yield changed far more than usual from the previous year",
       "colChange": "Change from the previous year",
-      "colLog": "Change in ln(production)",
+      "colLog": "Change in ln(yield)",
       "faostat": "National series (FAOSTAT)",
-      "faostatValue": "{{from}}–{{to}}; official figures from {{official}}",
+      "faostatValue": "{{from}}–{{to}}; official figures from {{official}}; production within {{diff}} of SIAT",
       "rain": "Rainfall sources",
       "rainValue": "ERA5 annual precipitation is {{ratio}} times CHIRPS (median over regions)",
-      "weights": "Orchard weighting",
-      "weightsValue": "{{districts}} districts; {{unmatched}} have no boundary and are left out (at most {{share}} of a region's fruit area)",
+      "weights": "Cotton-area weighting",
+      "weightsValue": "{{districts}} districts, cotton area averaged over {{from}}–{{to}}; {{unmatched}} have no boundary and are left out (at most {{share}} of a region's cotton area)",
       "normal": "Climate normal period",
-      "explore": "Open the data explorer"
+      "explore": "Open the data explorer",
+      "area": "Cotton sown area",
+      "areaValue": "Fell by {{change}} from {{from}} to {{to}}"
     },
     "design": {
       "intro": "The analysis plan was frozen before any association was computed. Its main choices:",
       "question": "Question",
-      "questionValue": "Do climate conditions in the seasons that matter for apricots explain year-to-year changes in regional production beyond each region's own level and trend?",
+      "questionValue": "Do climate conditions in the seasons that matter for cotton explain year-to-year changes in regional yield beyond each region's own level and trend?",
       "outcome": "Outcome",
-      "outcomeValue": "Natural log of production. Under leave one year out and forward chaining, climate models predict what each region's own mean and trend leave over, with that mean and trend fitted on the training years only. Under leave one region out they predict the region's detrended anomaly.",
+      "outcomeValue": "Natural log of yield (tonnes per sown hectare). Under leave one year out and forward chaining, climate models predict what each region's own mean and trend leave over, with that mean and trend fitted on the training years only. Under leave one region out they predict the region's detrended anomaly.",
       "baselines": "Baselines",
       "loroBaselines": "Baselines for an unseen region",
       "models": "Climate models, simplest first",
@@ -1388,7 +1386,7 @@
       "methodsLink": "How each method works, step by step"
     },
     "thresholds": {
-      "intro": "Every agronomic value behind the features, as set in config/agro_thresholds.yaml. A provisional value still needs a source specific to apricots in Uzbekistan or an agronomist's confirmation.",
+      "intro": "Every agronomic value behind the features, as set in config/agro_thresholds.yaml. A provisional value still needs a source specific to cotton in Uzbekistan or an agronomist's confirmation.",
       "summary": "{{provisional}} of {{total}} values are provisional.",
       "windowsTitle": "Season windows",
       "windowsCaption": "Season windows used to compute the climate features",
@@ -1398,7 +1396,7 @@
       "colDays": "Days",
       "colStatus": "Status",
       "prevYear": "{{date}}, previous year",
-      "daysNote": "Day counts are for a non-leap year. Dates in the calendar year before the harvest are marked “previous year”.",
+      "daysNote": "Day counts are for a non-leap year. Dates in the calendar year before the harvest (the winter window) are marked “previous year”.",
       "valuesTitle": "Thresholds and settings",
       "valuesCaption": "Agronomic thresholds and settings with their sources",
       "colSetting": "Setting",
@@ -1407,41 +1405,32 @@
     },
     "limitations": {
       "intro": "Everything known that limits what the results can show ({{n}} items).",
-      "heatUnsourced": "The heat-day threshold has no apricot-specific source yet.",
       "items": {
         "short_panel": {
           "title": "Few observations",
           "body": "Only {{regions}} regions and {{rows}} region-years are available, so the tests have little power: a real but modest climate effect can go undetected, and one extreme year can dominate a result."
         },
-        "production_not_yield": {
-          "title": "Production, not yield",
-          "body": "The outcome is total apricot production. Regional orchard area is not published, so changes in area and orchard management are mixed with the effect of weather; yield per hectare would be the more climate-sensitive outcome."
-        },
         "associational": {
           "title": "Associations, not causes",
-          "body": "All results describe associations in observational data. They cannot show that a climate condition caused a change in production."
+          "body": "All results describe associations in observational data. They cannot show that a climate condition caused a change in yield."
         },
         "reanalysis": {
-          "title": "Reanalysis, not orchard weather",
-          "body": "Temperatures come from ERA5-Land reanalysis grid cells, not from weather stations in orchards, so frost and heat counts are approximate. Against NASA POWER the coldest bloom night differs by {{gap}} °C (median over {{n}} region-years), and POWER counts {{ratio}} times as many frost days."
+          "title": "Reanalysis, not field weather",
+          "body": "Temperatures come from ERA5-Land reanalysis grid cells, not from weather stations in cotton fields, so cold and heat counts are approximate. Against NASA POWER the hottest flowering day differs by {{gap}} °C (median over {{n}} region-years); POWER counts {{cold}} times as many cold nights at sowing and {{heat}} times as many heat days."
         },
         "fixed_windows": {
           "title": "Fixed season windows",
-          "body": "Season windows use the same calendar dates in every region and year. In warm years and in the south, bloom can start before the window opens, so some frost events fall outside it."
+          "body": "Season windows use the same calendar dates in every region and year. Sowing starts earlier in the south and in warm springs, so some cold nights and heat days fall outside the stage they are meant to measure."
         },
         "provisional_thresholds": {
           "title": "Provisional thresholds",
-          "body": "{{n}} of {{total}} agronomic thresholds and windows are provisional until they are confirmed for apricots in Uzbekistan.",
+          "body": "{{n}} of {{total}} agronomic thresholds and windows are provisional until they are confirmed for cotton in Uzbekistan.",
           "bodyVerified": "All agronomic thresholds and windows have been confirmed."
-        },
-        "orchard_weights": {
-          "title": "Orchard weighting",
-          "body": "Regional climate is a weighted mean of grid cells: each district's fruit-orchard area is spread over its farmed land. {{unmatched}} of {{districts}} districts have no boundary and are left out; they hold at most {{share}} of a region's fruit area. The weights are fixed, so orchard expansion within a region is not followed."
         },
         "single_shock": {
           "title": "One large shock",
-          "body": "In {{year}} production in {{region}} changed by {{change}}, the largest fall in the panel. A single region-year like this can drive errors, skill and explanations. It is kept as a real event, and the analysis is repeated without it.",
-          "bodyOther": "In {{year}} production in {{region}} changed by {{change}}. A single region-year like this can drive errors, skill and explanations. It is kept as a real event, and the analysis is repeated without it."
+          "body": "In {{year}} the yield in {{region}} was {{change}} below the region's own trend, the farthest from trend in the panel. A single region-year like this can drive errors, skill and explanations. It is kept as reported, and the analysis is repeated without it.",
+          "bodyOther": "In {{year}} the yield in {{region}} was {{change}} above the region's own trend, the farthest from trend in the panel. A single region-year like this can drive errors, skill and explanations. It is kept as reported, and the analysis is repeated without it."
         },
         "loro_optimistic": {
           "title": "Leave one region out is still optimistic",
@@ -1465,19 +1454,31 @@
         },
         "humidity_proxy": {
           "title": "Approximate humidity",
-          "body": "Relative humidity is estimated from monthly mean temperature and dew point with the Magnus formula. The formula is non-linear, so monthly inputs bias the estimate; it is only a rough proxy for wet, disease-prone springs."
+          "body": "Relative humidity is estimated from monthly mean temperature and dew point with the Magnus formula. The formula is non-linear, so monthly inputs bias the estimate; it is only a rough proxy for humid spells at flowering."
         },
         "faostat_estimates": {
           "title": "Older FAOSTAT figures are estimates",
           "body": "FAOSTAT figures for Uzbekistan are official only from {{from}}; earlier years are mostly estimated, imputed or taken from other organisations, so the long national companion series is less reliable before then."
         },
-        "methodology_change": {
-          "title": "Possible change in statistical methods",
-          "body": "SIAT's national fruit-and-berry production rises by {{jump}} in {{year}}, far outside the earlier year-to-year range. This may be a change in methods or a preliminary figure, and it could affect apricot figures in later releases. That year is not part of the panel."
-        },
         "siat_licence": {
-          "title": "Licence of the production data",
-          "body": "SIAT publishes no licence text. Written permission from the Statistics Agency is needed before any commercial use of the production data."
+          "title": "Licence of the cotton data",
+          "body": "SIAT publishes no licence text. Written permission from the Statistics Agency is needed before any commercial use of the production and area data."
+        },
+        "yield_sown_area": {
+          "title": "Yield per sown hectare",
+          "body": "Yield is production divided by sown area, because harvested area is not published. Fields lost to cold, hail or water shortage before harvest therefore lower the yield too, and resown fields are not visible."
+        },
+        "irrigation_water": {
+          "title": "Irrigation water is not in the data",
+          "body": "Cotton in Uzbekistan is grown under irrigation, so the water actually delivered to fields can matter more than rain. No regional series of irrigation water is used, so dry years with enough water and dry years without it are treated alike."
+        },
+        "cotton_weights": {
+          "title": "Cotton-area weighting",
+          "body": "Regional climate is a weighted mean of grid cells: each district's cotton area (mean of {{from}}–{{to}}, the years with district figures) is spread over its cropland. {{unmatched}} of {{districts}} districts have no boundary and are left out; they hold at most {{share}} of a region's cotton area. The weights are fixed, so shifts of cotton between districts are not followed."
+        },
+        "policy_change": {
+          "title": "Cotton area and farming changed",
+          "body": "Total cotton sown area fell by {{change}} from {{from}} to {{to}}, and the way cotton is grown and procured changed over these years. Region trends absorb gradual change, but a sudden shift in one year can look like a weather effect."
         }
       }
     },
@@ -1528,7 +1529,7 @@
     "tables": {
       "panel": {
         "title": "Region-year panel",
-        "body": "Production and every climate feature, one row per region and harvest year."
+        "body": "Yield, production, sown area and every climate feature, one row per region and harvest year."
       },
       "skill": {
         "title": "Model skill",
@@ -1565,11 +1566,11 @@
   "planned": {
     "scenarios": {
       "title": "Scenarios",
-      "body": "Planned module: production under climate scenarios such as warmer springs or less rain. Scenario results will show their uncertainty, warn when inputs leave the range seen in training, and be labelled exploratory, not a forecast."
+      "body": "Planned module: cotton yields under climate scenarios such as hotter summers or less rain. Scenario results will show their uncertainty, warn when inputs leave the range seen in training, and be labelled exploratory, not a forecast."
     },
     "assistant": {
       "title": "Recommendations assistant",
-      "body": "Planned module: answers about apricot growing drawn from a curated library of citable agronomic sources, with a citation on every answer and no uncited advice."
+      "body": "Planned module: answers about cotton growing drawn from a curated library of citable agronomic sources, with a citation on every answer and no uncited advice."
     },
     "flagNote": "Not built yet. This page is visible only because its feature flag is on in this build; it computes nothing."
   },

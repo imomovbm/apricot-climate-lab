@@ -7,7 +7,7 @@
 After the first release on GitHub Pages, Bekzod asked for a different look: a white design with
 blue buttons, set in Times New Roman, laid out like an admin dashboard he had seen on
 bootstrapmade.com; 3D animations or graphs where they suit the results, a 3D map of Uzbekistan
-in different colours and a 3D apricot; a page that says what information is still needed to
+in different colours and a 3D apricot (a 3D cotton boll since the switch to cotton, ADR 0019); a page that says what information is still needed to
 show that the research matters; better Uzbek names for technical terms. He also reported that
 choosing another model on the Model comparison page seemed to do nothing, and that the Style
 guide said some files could not be loaded.
@@ -20,13 +20,13 @@ template code, markup, icons or images are copied.
   buttons, links, the active menu item and focus (`web/src/styles/tokens.css`). Cards use a
   "Title | qualifier" heading; stat cards have a round tinted icon disc; navigation is a sidebar
   grouped into Analysis and Reference. Everything is our own React and Tailwind code with our own
-  line icons (`web/src/components/ui/Icon.tsx`). The apricot orange is decoration only (logo, 3D
-  fruit); ADR 0012's model colours are unchanged.
+  line icons (`web/src/components/ui/Icon.tsx`). The crop colour (`--crop`) is decoration only
+  (logo, 3D cotton boll); ADR 0012's model colours are unchanged.
 - **Typeface.** Times New Roman for all text, with Liberation Serif and Tinos (same metrics) as
   fallbacks; IBM Plex Mono for code. These serif faces draw the Uzbek marks U+02BB and U+02BC at
   a normal width, so ADR 0013's apostrophe font was removed. The type scale is one step larger
   than before because a serif with a small x-height reads smaller.
-- **3D views.** three.js (WebGL 2) draws: a decorative apricot on the Overview (labelled as an
+- **3D views.** three.js (WebGL 2) draws: a decorative cotton boll on the Overview (labelled as an
   illustration, not data); Uzbekistan's regions as blocks on the Overview (height = production in
   the latest year, colour = region identity only, with a ranked list as the legend) and in the
   Data explorer (height and colour both show the selected value; a flat 2D map is one click away);
@@ -49,8 +49,8 @@ template code, markup, icons or images are copied.
 - **Size.** three.js is its own `three` chunk, downloaded only by pages with a 3D view.
   `npm run size` gives it a 160 kB gzip budget and fails if it ever enters the first-load
   JavaScript (ADR 0016).
-- **Evidence page** (`/evidence`). The case for relevance is split into three claims (apricots
-  matter to Uzbekistan, the weather hazard is real, its effect on harvests can be measured); each
+- **Evidence page** (`/evidence`). The case for relevance is split into three claims (cotton
+  matters to Uzbekistan, the weather hazard is real, its effect on yields can be measured); each
   piece of evidence has a status (available, partly, missing), a priority, why it matters, what it
   would show, who holds it and what the project has now. Figures in these sentences come from
   `overview.json`. The list mirrors `docs/DATA_GAPS.md`.

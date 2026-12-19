@@ -18,7 +18,7 @@ export function productionByRegion(panel: PanelArtifact, year: number) {
 }
 
 /**
- * Uzbekistan in 3D: each region a block in its own colour, as tall as its apricot production
+ * Uzbekistan in 3D: each region a block in its own colour, as tall as its raw cotton production
  * in the latest harvest year (linear from zero). The ranked list beside it is the legend and
  * gives every value as text.
  */

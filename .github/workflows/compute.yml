@@ -1,0 +1,97 @@
+name: compute
+
+# Recomputes the analysis results (results/v1/*.json) on GitHub's runners, one job per stage,
+# and commits them to the branch it was started on. Start it by hand from the Actions tab
+# ("Run workflow"). A single runner stops after 6 hours, which is not enough for loyo_all with
+# 199 shuffles; run that test with compute-perm.yml instead. The web artifacts and the report
+# are built afterwards with `lab.run report` and `lab.export.web` (they need the raw boundaries).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compute-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        task:
+          - main
+          - companions
+          - sensitivity
+          - perm loro_all
+          - perm loro_hist
+          - perm loyo_ridge
+          - perm loro_ridge
+          - perm c1_ridge
+          - perm c2_ridge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install (locked)
+        run: uv sync --locked
+      - name: Run ${{ matrix.task }}
+        run: |
+          start=$(date +%s)
+          uv run python -m lab.run ${{ matrix.task }} --jobs 4
+          echo "took $(( $(date +%s) - start )) s"
+      - name: Name the artifact
+        id: name
+        run: echo "slug=$(echo '${{ matrix.task }}' | tr ' ' '_')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ steps.name.outputs.slug }}
+          path: |
+            results/v1/*.json
+          retention-days: 7
+
+  collect:
+    needs: stage
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download every stage's files
+        uses: actions/download-artifact@v4
+        with:
+          path: /tmp/stages
+      - name: Keep only the files each stage wrote
+        run: |
+          set -euo pipefail
+          take() { cp "/tmp/stages/results-$1/$2" results/v1/ || echo "missing: $1/$2"; }
+          take main evaluation_loyo.json
+          take main evaluation_loro.json
+          take main evaluation_forward.json
+          take main correlations.json
+          take main explain_loyo.json
+          take main twoway_fe.json
+          for f in /tmp/stages/results-companions/companion_*.json; do cp "$f" results/v1/ || true; done
+          take sensitivity sensitivity.json
+          for p in loro_all loro_hist loyo_ridge loro_ridge c1_ridge c2_ridge; do
+            if [ -f "/tmp/stages/results-perm_$p/permutation_$p.json" ]; then
+              take "perm_$p" "permutation_$p.json"
+            else
+              echo "permutation $p missing"
+            fi
+          done
+          git status --short
+      - name: Commit to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/v1
+          git commit -m "Cotton results computed in GitHub Actions (run ${{ github.run_id }})"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

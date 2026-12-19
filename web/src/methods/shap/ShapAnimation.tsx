@@ -23,16 +23,16 @@ function star(cx: number, cy: number, r: number): string {
 }
 
 export interface ShapRowContext {
-  /** Region-year being explained, e.g. "Bukhara 2021". */
+  /** Region-year being explained, e.g. "Khorezm 2017". */
   name: string;
-  /** Observed log production and the region's mean-and-trend baseline for that year. */
+  /** Observed log yield and the region's mean-and-trend baseline for that year. */
   observed: number;
   trend: number;
 }
 
 /**
  * Waterfall from the model's average prediction to its prediction for one region-year, feature
- * by feature, then back to production in thousand tonnes.
+ * by feature, then back to yield in tonnes per hectare.
  */
 export function ShapAnimation({
   waterfall: w,
@@ -43,7 +43,7 @@ export function ShapAnimation({
   waterfall: Waterfall;
   model: string;
   row: ShapRowContext;
-  /** Feature name with its value in this region-year, e.g. "Bloom frost days = 4.0 days". */
+  /** Feature name with its value in this region-year, e.g. "Heat days in flowering = 41.0 days". */
   featureLabel: (feature: string, column: number) => string;
 }) {
   const { t, i18n } = useTranslation();
@@ -53,7 +53,7 @@ export function ShapAnimation({
   const steps = useMemo(() => shapSteps(w), [w]);
   const style = modelStyle[model] ?? modelStyle.random_forest!;
   const actual = row.observed - row.trend;
-  const kt = (logValue: number) => fixed(Math.exp(logValue), lang, 1);
+  const level = (logValue: number) => fixed(Math.exp(logValue), lang, 2);
 
   const wide = width >= 640;
   const fontSize = wide ? chart.font : 11;
@@ -112,10 +112,10 @@ export function ShapAnimation({
       case "production":
         return t("methods.shap.stepProduction", {
           trend: fixed(row.trend, lang, 2),
-          trendKt: kt(row.trend),
+          trendLevel: level(row.trend),
           pred: signed(w.prediction, lang, 3),
-          predKt: kt(row.trend + w.prediction),
-          observedKt: kt(row.observed),
+          predLevel: level(row.trend + w.prediction),
+          observedLevel: level(row.observed),
         });
     }
   });
@@ -280,9 +280,9 @@ export function ShapAnimation({
         {f.showProduction && (
           <text x={labelW + 12} y={axisY + 70} fill="var(--text-1)" className="tabular">
             {t("methods.shap.productionLine", {
-              trendKt: kt(row.trend),
-              predKt: kt(row.trend + w.prediction),
-              observedKt: kt(row.observed),
+              trendLevel: level(row.trend),
+              predLevel: level(row.trend + w.prediction),
+              observedLevel: level(row.observed),
             })}
           </text>
         )}

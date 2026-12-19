@@ -3,8 +3,10 @@
 Usage:
     uv run python -m lab.run main            # evaluations, correlations, explain, two-way FE
     uv run python -m lab.run sensitivity     # pre-specified sensitivity analyses (LOYO)
-    uv run python -m lab.run companions      # C1 stone fruit, C2 national
+    uv run python -m lab.run companions      # C1 regional production, C2 national
     uv run python -m lab.run perm NAME       # one permutation test (see PERMUTATIONS)
+    uv run python -m lab.run perm NAME --shard K/N        # only the K-th of N ranges of shuffles
+    uv run python -m lab.run perm NAME --merge-shards N   # join the N shards, write the result
     uv run python -m lab.run report          # decision, docs/RESULTS_V1.md, web data
 
 Every JSON file in results/v1/ carries a provenance block.
@@ -107,10 +109,11 @@ def twoway_fe(panel: pd.DataFrame) -> dict:
     import statsmodels.formula.api as smf
 
     core = analysis.feature_sets()["core"]
-    df = panel[["log_production", "region_key", "year", *core]].copy()
+    y = analysis.primary_outcome()
+    df = panel[[y, "region_key", "year", *core]].copy()
     for c in core:
         df[c] = (df[c] - df[c].mean()) / df[c].std()
-    formula = "log_production ~ " + " + ".join(core) + " + C(region_key) + C(year)"
+    formula = f"{y} ~ " + " + ".join(core) + " + C(region_key) + C(year)"
     res = smf.ols(formula, data=df).fit(
         cov_type="cluster", cov_kwds={"groups": pd.factorize(df["region_key"])[0]}
     )
@@ -176,12 +179,13 @@ def stage_main() -> None:
     t0 = time.time()
     panel = load_panel()
     sets = analysis.feature_sets()
+    outcome = analysis.primary_outcome()
     results = {}
     for scheme in ("loyo", "loro", "forward"):
         d = analysis.design(panel, scheme)
         ev = analysis.evaluate(d)
         results[scheme] = ev
-        write_json(f"evaluation_{scheme}", evaluation_payload(ev, panel, "log_production"), panel)
+        write_json(f"evaluation_{scheme}", evaluation_payload(ev, panel, outcome), panel)
         print(f"{scheme}: best baseline {ev.best_baseline}; selection {ev.selection}", flush=True)
         print(ev.table[["mse", "skill", "skill_ci_low", "skill_ci_high"]].round(4).to_string())
         print(f"  {time.time() - t0:.0f}s", flush=True)
@@ -190,7 +194,7 @@ def stage_main() -> None:
     corr = correlation.suite(
         panel,
         [f for f in sets["full"] if not f.endswith("_lag1")],
-        "log_production",
+        outcome,
         n_perm=int(cc["permutations"]),
         n_boot=int(cc["bootstrap_resamples"]),
         seed=analysis.seed(),
@@ -199,7 +203,7 @@ def stage_main() -> None:
     write_json(
         "correlations",
         {
-            "outcome": "log_production",
+            "outcome": outcome,
             "n_tests": len(corr),
             "fdr_q": cc["fdr"]["q"],
             "rows": corr.to_dict(orient="records"),
@@ -214,6 +218,15 @@ def stage_main() -> None:
     print(f"main done in {time.time() - t0:.0f}s", flush=True)
 
 
+def largest_shock(panel: pd.DataFrame) -> tuple[str, int]:
+    """Region-year farthest from its region's linear trend in the primary outcome (S03)."""
+    y = panel[analysis.primary_outcome()].to_numpy(dtype=float)
+    regions = panel["region_key"].to_numpy().astype(str)
+    resid = analysis.own_trend_anomaly(y, regions, panel["year"].to_numpy())
+    k = int(np.argmax(np.abs(resid)))
+    return str(regions[k]), int(panel["year"].iloc[k])
+
+
 def sensitivity_cases(panel: pd.DataFrame) -> list[dict]:
     sets = analysis.feature_sets()
     core, full = sets["core"], sets["full"]
@@ -226,25 +239,43 @@ def sensitivity_cases(panel: pd.DataFrame) -> list[dict]:
     def tag(v: float) -> str:
         return ("m" if v < 0 else "") + f"{abs(v):.1f}".replace(".", "p")
 
+    def grid(case_id: str, label: str, feature: str, prefix: str, block: dict, key: str) -> list:
+        primary = float(block[key]["value"])
+        out = []
+        for v in block["sensitivity_values"]["value"]:
+            if float(v) == primary:
+                continue
+            col = f"{prefix}{tag(float(v))}"
+            out.append(
+                {
+                    "id": f"{case_id}{tag(float(v))}",
+                    "label": f"{label} {v} deg C",
+                    "sets": {"core": swap(core, feature, col), "full": swap(full, feature, col)},
+                }
+            )
+        return out
+
+    shock_region, shock_year = largest_shock(panel)
     cases = [
         {
             "id": "S01",
-            "label": "drop Tashkent city and Karakalpakstan",
-            "rows": ~panel["region_key"].isin(["tashkent_city", "karakalpakstan"]),
+            "label": "drop Karakalpakstan and Khorezm",
+            "rows": ~panel["region_key"].isin(["karakalpakstan", "khorezm"]),
         },
     ]
     for y in sorted(panel["year"].unique()):
         cases.append({"id": f"S02-{y}", "label": f"drop {y}", "rows": panel["year"] != y})
+    lagged = [f"{c}_lag1" for c in core]
     cases += [
         {
             "id": "S03",
-            "label": "drop Bukhara 2021",
-            "rows": ~((panel["region_key"] == "bukhara") & (panel["year"] == 2021)),
+            "label": f"drop the largest shock ({shock_region} {shock_year})",
+            "rows": ~((panel["region_key"] == shock_region) & (panel["year"] == shock_year)),
         },
         {
             "id": "S05",
-            "label": "without lagged features",
-            "sets": {"core": core, "full": [c for c in full if not c.endswith("_lag1")]},
+            "label": "with lagged core features",
+            "sets": {"core": core, "full": [*full, *lagged]},
         },
         {
             "id": "S06",
@@ -255,60 +286,61 @@ def sensitivity_cases(panel: pd.DataFrame) -> list[dict]:
             "id": "S07",
             "label": "ERA5 instead of CHIRPS precipitation",
             "sets": {
-                "core": swap(core, "mar_may_precip_anomaly_chirps", "era5m_mar_may_precip_anomaly"),
-                "full": [c for c in full if "chirps" not in c],
+                "core": swap(
+                    swap(core, "sowing_precip_anomaly_chirps", "era5m_sowing_precip_anomaly"),
+                    "winter_precip_anomaly_chirps",
+                    "era5m_winter_precip_anomaly",
+                ),
+                "full": [c for c in full if "chirps" not in c] + ["era5m_harvest_precip_anomaly"],
             },
         },
         {"id": "S08", "label": "NASA POWER daily temperatures", "panel": "panel_power"},
     ]
-    primary_frost = float(th["frost_day_thresholds"]["bloom_frost_day"]["value"])
-    for v in th["frost_day_thresholds"]["sensitivity_values"]["value"]:
-        if float(v) == primary_frost:
-            continue
-        col = f"bloom_frost_days_below_{tag(float(v))}"
-        cases.append(
-            {
-                "id": f"S09-frost{tag(float(v))}",
-                "label": f"frost threshold {v} deg C",
-                "sets": {
-                    "core": swap(core, "bloom_frost_days", col),
-                    "full": swap(full, "bloom_frost_days", col),
-                },
-            }
-        )
-    primary_heat = float(th["heat"]["heat_day"]["value"])
-    for v in th["heat"]["sensitivity_values"]["value"]:
-        if float(v) == primary_heat:
-            continue
-        col = f"fruitdev_heat_days_above_{tag(float(v))}"
-        cases.append(
-            {
-                "id": f"S09-heat{tag(float(v))}",
-                "label": f"heat threshold {v} deg C",
-                "sets": {
-                    "core": swap(core, "fruitdev_heat_days", col),
-                    "full": swap(full, "fruitdev_heat_days", col),
-                },
-            }
-        )
+    cases += grid(
+        "S09-cold",
+        "cold-night threshold",
+        "sowing_cold_days",
+        "sowing_cold_days_below_",
+        th["cold"],
+        "sowing_cold_night",
+    )
+    cases += grid(
+        "S09-heat",
+        "heat threshold",
+        "flowering_heat_days",
+        "flowering_heat_days_above_",
+        th["heat"],
+        "heat_day",
+    )
+    cases += grid(
+        "S09-frost",
+        "autumn frost threshold",
+        "autumn_frost_days",
+        "autumn_frost_days_below_",
+        th["frost_day_thresholds"],
+        "autumn_frost_day",
+    )
     cases += [
         {
             "id": "S10",
-            "label": "bloom window from 15 Feb (frost days)",
+            "label": "sowing window from 15 Apr (cold nights)",
             "sets": {
-                "core": swap(core, "bloom_frost_days", "bloom_frost_days_feb15"),
-                "full": swap(full, "bloom_frost_days", "bloom_frost_days_feb15"),
+                "core": swap(core, "sowing_cold_days", "sowing_cold_days_shifted"),
+                "full": swap(full, "sowing_cold_days", "sowing_cold_days_shifted"),
             },
         },
         {
             "id": "S11",
-            "label": "fruit-area covariate",
-            "sets": {"core": [*core, "log_fruit_area_ha"], "full": [*full, "log_fruit_area_ha"]},
+            "label": "cotton-area covariate",
+            "sets": {
+                "core": [*core, "log_cotton_area_ha"],
+                "full": [*full, "log_cotton_area_ha"],
+            },
         },
         {
             "id": "S12a",
-            "label": "orchard weights without farmland mask",
-            "panel": "panel_orchard_unmasked",
+            "label": "cotton weights without cropland mask",
+            "panel": "panel_cotton_unmasked",
         },
         {"id": "S12b", "label": "plain area-weighted means", "panel": "panel_area"},
     ]
@@ -368,10 +400,11 @@ def _complete(panel: pd.DataFrame, sets: dict[str, list[str]]) -> pd.DataFrame:
 def stage_companions() -> None:
     c = config.load("analysis")["companions"]
     sets = analysis.feature_sets()
-    # C1 stone fruit
-    p1 = _complete(load_panel(c["c1_stone_fruit"]["panel"]), sets)
-    ev1 = analysis.evaluate(analysis.design(p1, "loyo", outcome=c["c1_stone_fruit"]["outcome"]))
-    write_json("companion_c1", evaluation_payload(ev1, p1, "log_stone_fruit"), p1)
+    # C1 regional production (yield x area)
+    c1 = c["c1_production"]
+    p1 = _complete(load_panel(c1["panel"]), sets)
+    ev1 = analysis.evaluate(analysis.design(p1, "loyo", outcome=c1["outcome"]))
+    write_json("companion_c1", evaluation_payload(ev1, p1, c1["outcome"]), p1)
     print("C1", ev1.best_baseline, ev1.selection, flush=True)
     # C2 national, forward chaining with its own test years
     cfg2 = c["c2_national"]
@@ -411,7 +444,31 @@ PERMUTATIONS = {
 }
 
 
-def stage_perm(name: str, n_jobs: int) -> None:
+def _shard_path(name: str, k: int, n_shards: int) -> Path:
+    return OUT / "permutation_checkpoints" / f"{name}.shard{k:02d}of{n_shards:02d}.npz"
+
+
+def _merge_shards(name: str, n_shards: int, models: list[str], n: int) -> None:
+    """Join shard files, in order, into the test's checkpoint (as if one run had made it)."""
+    parts = []
+    for k in range(n_shards):
+        with np.load(_shard_path(name, k, n_shards)) as z:
+            if list(z["models"]) != models:
+                raise ValueError(f"shard {k} of {name} was run with other models")
+            parts.append(z["skills"])
+    skills = np.vstack(parts)
+    if len(skills) != n:
+        raise ValueError(f"{name}: shards hold {len(skills)} permutations, the plan needs {n}")
+    ckpt = OUT / "permutation_checkpoints" / f"{name}.npz"
+    ckpt.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(ckpt, skills=skills, models=np.array(models))
+
+
+def stage_perm(
+    name: str, n_jobs: int, shard: tuple[int, int] | None = None, merge: int | None = None
+) -> None:
+    """One permutation test. ``shard=(k, n)`` computes only the k-th of n consecutive ranges of
+    shuffles and stores it; ``merge=n`` joins n stored shards and writes the result file."""
     from lab.validation.splits import forward_chaining
 
     panel_key, scheme, which, shuffle = PERMUTATIONS[name]
@@ -422,8 +479,9 @@ def stage_perm(name: str, n_jobs: int) -> None:
         panel = load_panel()
         d = analysis.design(panel, scheme)
     elif panel_key == "c1":
-        panel = _complete(load_panel(c["companions"]["c1_stone_fruit"]["panel"]), sets)
-        d = analysis.design(panel, scheme, outcome=c["companions"]["c1_stone_fruit"]["outcome"])
+        c1 = c["companions"]["c1_production"]
+        panel = _complete(load_panel(c1["panel"]), sets)
+        d = analysis.design(panel, scheme, outcome=c1["outcome"])
     else:
         cfg2 = c["companions"]["c2_national"]
         panel = _complete(load_panel(cfg2["panel"]), sets)
@@ -442,7 +500,7 @@ def stage_perm(name: str, n_jobs: int) -> None:
             else int(pt["permutations_all_models"][scheme])
         )
     elif panel_key == "c1":
-        n = int(c["companions"]["c1_stone_fruit"]["permutation"]["n"])
+        n = int(c["companions"]["c1_production"]["permutation"]["n"])
     elif panel_key == "c2":
         n = int(c["companions"]["c2_national"]["permutation"]["n"])
     else:
@@ -451,13 +509,30 @@ def stage_perm(name: str, n_jobs: int) -> None:
     bar = analysis.mse_bar(ev)
     observed = ev.table.loc[[s.name for s in chosen], "skill"]
     t0 = time.time()
+    seed = analysis.seed() + 1000
+    if shard is not None:
+        k, n_shards = shard
+        size = -(-n // n_shards)
+        lo, hi = min(k * size, n), min((k + 1) * size, n)
+        orders = perm.null_orders(d, n, shuffle, seed)[lo:hi]
+        part = perm.null_skills_range(d, chosen, bar, orders, n_jobs)
+        out = _shard_path(name, k, n_shards)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(out, skills=part, models=np.array([s.name for s in chosen]))
+        print(
+            f"{name}: shard {k} of {n_shards}, permutations {lo}-{hi - 1}, {time.time() - t0:.0f}s",
+            flush=True,
+        )
+        return
+    if merge is not None:
+        _merge_shards(name, merge, [s.name for s in chosen], n)
     null = perm.null_skills(
         d,
         chosen,
         bar,
         n,
         shuffle,
-        analysis.seed() + 1000,
+        seed,
         n_jobs,
         checkpoint=OUT / "permutation_checkpoints" / f"{name}.npz",
     )
@@ -495,6 +570,8 @@ def main() -> None:
     parser.add_argument("stage", choices=["main", "sensitivity", "companions", "perm", "report"])
     parser.add_argument("name", nargs="?")
     parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--shard", help="perm only: compute shard K of N, written as K/N")
+    parser.add_argument("--merge-shards", type=int, help="perm only: join N stored shards")
     args = parser.parse_args()
     provenance.git_state()  # record the commit this run starts from
     if args.stage == "main":
@@ -504,7 +581,11 @@ def main() -> None:
     elif args.stage == "companions":
         stage_companions()
     elif args.stage == "perm":
-        stage_perm(args.name, args.jobs)
+        shard = None
+        if args.shard:
+            k, n_shards = args.shard.split("/")
+            shard = (int(k), int(n_shards))
+        stage_perm(args.name, args.jobs, shard=shard, merge=args.merge_shards)
     else:
         from lab.report import main as report_main
 

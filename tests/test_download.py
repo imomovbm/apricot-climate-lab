@@ -18,8 +18,8 @@ def sandbox(tmp_path, monkeypatch):
 
 def test_sha256_matches_hashlib(tmp_path):
     p = tmp_path / "x.bin"
-    p.write_bytes(b"apricot" * 1000)
-    assert download.sha256_of(p) == hashlib.sha256(b"apricot" * 1000).hexdigest()
+    p.write_bytes(b"cotton" * 1000)
+    assert download.sha256_of(p) == hashlib.sha256(b"cotton" * 1000).hexdigest()
 
 
 def test_existing_file_is_verified_not_downloaded(sandbox):

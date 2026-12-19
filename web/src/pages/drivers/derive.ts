@@ -84,14 +84,16 @@ export function windowWeights(
 }
 
 /**
- * Position of a date on a season axis that starts on 1 June of the year before harvest, in days
+ * Position of a date on a season axis that starts on 1 November of the year before harvest, in days
  * from that start (non-leap year: the windows are defined by month and day).
  */
 const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-export const SEASON_START_MONTH = 6;
+export const SEASON_START_MONTH = 11;
+/** Months on the axis: November before the season to October of the harvest year. */
+const SEASON_LENGTH = 12;
 export function seasonDay(month: number, day: number, offset: number): number {
   let d = 0;
-  // months from June of year -1 up to (month, offset)
+  // months from November of year -1 up to (month, offset)
   let m = SEASON_START_MONTH;
   let y = -1;
   while (!(m === month && y === offset)) {
@@ -101,16 +103,16 @@ export function seasonDay(month: number, day: number, offset: number): number {
       m = 1;
       y += 1;
     }
-    if (y > 0 && m > SEASON_START_MONTH) return Number.NaN;
+    if (d > 366) return Number.NaN;
   }
   return d + day - 1;
 }
 
-/** Months shown on the season axis: June of the year before harvest to July of the harvest year. */
+/** Months shown on the season axis: November of the year before harvest to October of it. */
 export function seasonMonths(): { month: number; offset: number; start: number; days: number }[] {
   const out = [];
   let start = 0;
-  for (let k = 0; k < 14; k++) {
+  for (let k = 0; k < SEASON_LENGTH; k++) {
     const month = ((SEASON_START_MONTH - 1 + k) % 12) + 1;
     const offset = k < 12 - SEASON_START_MONTH + 1 ? -1 : 0;
     const days = MONTH_DAYS[month - 1]!;

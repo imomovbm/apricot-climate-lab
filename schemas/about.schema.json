@@ -53,8 +53,8 @@
           "title": "Rows",
           "type": "integer"
         },
-        "missing_production": {
-          "title": "Missing Production",
+        "missing_values": {
+          "title": "Missing Values",
           "type": "integer"
         },
         "regions_sum_minus_national_kt": {
@@ -83,17 +83,24 @@
           "title": "Faostat Official From",
           "type": "integer"
         },
+        "faostat_vs_siat_pct": {
+          "title": "Faostat Vs Siat Pct",
+          "type": "number"
+        },
         "era5_vs_chirps_ratio": {
           "title": "Era5 Vs Chirps Ratio",
           "type": "number"
         },
-        "fruit_production_jump_pct": {
-          "title": "Fruit Production Jump Pct",
+        "area_change_pct": {
+          "title": "Area Change Pct",
           "type": "number"
         },
-        "fruit_production_jump_year": {
-          "title": "Fruit Production Jump Year",
-          "type": "integer"
+        "district_years": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "District Years",
+          "type": "array"
         },
         "districts": {
           "title": "Districts",
@@ -119,15 +126,16 @@
         "regions",
         "years",
         "rows",
-        "missing_production",
+        "missing_values",
         "regions_sum_minus_national_kt",
         "top3_share_pct",
         "flagged_jumps",
         "faostat_years",
         "faostat_official_from",
+        "faostat_vs_siat_pct",
         "era5_vs_chirps_ratio",
-        "fruit_production_jump_pct",
-        "fruit_production_jump_year",
+        "area_change_pct",
+        "district_years",
         "districts",
         "districts_unmatched",
         "max_unmatched_area_share",

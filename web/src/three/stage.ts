@@ -35,7 +35,7 @@ export interface StageOptions {
     maxDistance?: number;
   };
   shadows?: boolean;
-  /** Soft studio reflections (RoomEnvironment); used by the apricot's velvet skin. */
+  /** Soft studio reflections (RoomEnvironment); used by the cotton boll's soft lint. */
   environment?: boolean;
   reducedMotion: boolean;
 }

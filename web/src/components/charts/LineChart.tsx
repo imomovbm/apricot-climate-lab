@@ -46,7 +46,7 @@ export interface LineChartProps {
   formatAxisY?: (v: number) => string;
   /** Horizontal reference line (e.g. 0 for anomalies). */
   reference?: number;
-  /** Shaded x-range, e.g. the years with apricot data. */
+  /** Shaded x-range, e.g. the years with cotton data. */
   band?: Band;
   ariaLabel: string;
   directLabels?: boolean;

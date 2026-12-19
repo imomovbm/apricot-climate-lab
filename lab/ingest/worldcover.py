@@ -1,9 +1,9 @@
 """ESA WorldCover 2021 (v200) land cover at reduced resolution, for an agricultural-land mask.
 
-WorldCover maps orchards ("perennial woody crops") as tree cover or shrubland, and annual crops
-as cropland (Product User Manual, class definitions). Inside a district, the share of tree cover
-plus cropland tells where the farmed land is; ADR 0009 uses it to spread a district's fruit area
-over its grid cells instead of spreading it evenly over mountains and desert.
+WorldCover maps annual crops such as cotton as cropland (Product User Manual, class
+definitions). Inside a district, the cropland share tells where the farmed land is; ADR 0009 uses
+it to spread a district's cotton area over its grid cells instead of spreading it evenly over
+mountains and desert. Tree cover and shrubland shares are kept for the audit.
 
 Tiles are 3 x 3 deg Cloud-Optimised GeoTIFFs on AWS (s3://esa-worldcover, CC BY 4.0). Only the
 32x overview (about 300 m pixels) is read, which is enough for cell fractions at 0.1 deg. Each

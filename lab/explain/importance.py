@@ -19,24 +19,25 @@ from lab.methods.models import ModelSpec
 from lab.validation.cv import Design, ModelRun, _tune, prepare
 
 GROUPS = {
-    "frost": ["bloom_frost_days", "bloom_min_tmin"],
-    "chill": ["winter_chill_portions"],
+    "cold": ["sowing_cold_days", "sowing_frost_days"],
+    "heat": ["flowering_heat_days", "flowering_max_tmax"],
     "temperature": [
-        "bloom_mean_t_anomaly",
-        "gdd0_to_bloom_end",
-        "winter_mean_t_anomaly",
-        "fruitdev_heat_days",
-        "fruitdev_mean_t_anomaly",
-        "preharvest_heat_days",
+        "sowing_mean_t_anomaly",
+        "squaring_mean_t_anomaly",
+        "season_dd60_anomaly",
+        "flowering_mean_t_anomaly",
+        "harvest_mean_t_anomaly",
     ],
+    "frost": ["autumn_frost_days"],
     "precipitation": [
-        "mar_may_precip_anomaly_chirps",
+        "sowing_precip_anomaly_chirps",
+        "harvest_precip_anomaly_chirps",
         "winter_precip_anomaly_chirps",
-        "era5m_mar_may_precip_anomaly",
+        "era5m_sowing_precip_anomaly",
+        "era5m_harvest_precip_anomaly",
         "era5m_winter_precip_anomaly",
     ],
-    "humidity": ["era5m_bloom_rh"],
-    "lag": ["prev_summer_t_anomaly", "prev_summer_heat_days"],
+    "humidity": ["era5m_flowering_rh"],
 }
 
 

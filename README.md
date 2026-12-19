@@ -1,16 +1,19 @@
-# Apricot–Climate Lab
+# Cotton–Climate Lab
 
 Research code for the PhD project *"Iqlim o'zgarishining qishloq xo'jaligi mahsulotlariga ta'sirini
 sun'iy intellekt yordamida aniqlash"* (detecting the impact of climate change on agricultural
-products with AI), starting with **apricot in Uzbekistan**.
+products with AI), with **raw cotton in Uzbekistan** as the crop (switched from apricot on
+2026-12-19, [ADR 0019](docs/decisions/0019-switch-crop-to-cotton.md)).
 
-The lab **tests** whether year-to-year climate variability is associated with apricot production
-across Uzbekistan's 14 regions, compares statistical and machine-learning methods against simple
+The lab **tests** whether year-to-year climate variability is associated with raw-cotton yield
+across Uzbekistan's 13 cotton-growing regions, compares statistical and machine-learning methods against simple
 baselines under strict validation, and reports whatever the evidence shows. Everything is
 associational, not causal.
 
-Status: **Phases 0–5 complete.** Result v1: *no climate signal detected at this data scale*. No
-model beats each region's own mean and trend by more than its uncertainty. The full account is in
+Status: **cotton results v1 complete** (analysis plan v2.0). Result: *no climate signal
+detected at this data scale*. No model predicts held-out years better than last year's yield by
+more than its uncertainty, although warm sowing springs go with higher yields once each region's
+level and trend are removed. The full account is in
 [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md), the numbers in
 [`docs/RESULTS_V1.md`](docs/RESULTS_V1.md) and the work log in
 [`docs/PROGRESS.md`](docs/PROGRESS.md).
@@ -91,24 +94,29 @@ Raw data is never committed; these scripts download it, verify checksums and reb
 uv run python -m lab.ingest.fetch_raw      # SIAT, CHIRPS, ERA5 tile, boundaries, FAOSTAT (~430 MB)
 uv run python -m lab.ingest.era5           # Uzbekistan subset of the ERA5 monthly tile
 uv run python -m lab.ingest.crosswalk      # region crosswalk, verified by area
-uv run python -m lab.ingest.districts      # district crosswalk for orchard weights
+uv run python -m lab.ingest.districts      # district crosswalk for cotton-area weights
 uv run python -m lab.ingest.era5land       # hourly ERA5-Land 1991-2024 (1-2 h, network bound)
-uv run python -m lab.ingest.worldcover     # farmland share per cell
+uv run python -m lab.ingest.worldcover     # cropland share per cell
 uv run python -m lab.ingest.power          # NASA POWER daily, second source
 uv run python -m lab.features.daily        # daily reductions in local time
 uv run python -m lab.features.build        # seasonal features
 uv run python -m lab.panel                 # panels in data/processed/ + data dictionary
+uv run python -m lab.audit.cotton          # data audit: docs/DATA_AUDIT.md
 uv run python -m lab.run main              # LOYO, LORO, forward; correlations; explanations
 uv run python -m lab.run perm loyo_all     # permutation tests (also loro_all, loro_hist,
                                            #   loyo_ridge, loro_ridge, c1_ridge, c2_ridge)
-uv run python -m lab.run companions        # stone fruit and national companions
+uv run python -m lab.run companions        # regional production and national companions
 uv run python -m lab.run sensitivity       # sensitivity analyses
 uv run python -m lab.run report            # decision and docs/RESULTS_V1.md
 uv run python -m lab.export.web            # app artifacts in results/v1/web
 ```
 
 The permutation tests take several hours on four cores; they save checkpoints and resume when
-rerun. On Windows, the same commands work in PowerShell.
+rerun. A long test can also be split: `uv run python -m lab.run perm loyo_all --shard K/N` on
+N machines, then `--merge-shards N` on one, uses the same shuffles as a single run. The workflows
+`.github/workflows/compute.yml` and `compute-perm.yml` run these stages on GitHub's runners
+(started by hand from the Actions tab).
+On Windows, the same commands work in PowerShell.
 
 ## Repository layout
 
@@ -122,7 +130,7 @@ web/        React + TypeScript app (static build; Uzbek and English)
 deploy/     nginx config, security headers, smoke test (Dockerfile and compose.yaml at the root)
 schemas/    JSON schemas of the app artifacts, generated from lab/export/schemas.py
 results/    versioned run artifacts
-docs/       DATA_AUDIT, DATA_SOURCES, DATA_GAPS, ANALYSIS_PLAN, RESULTS_V1, REVIEW_NOTES,
+docs/       DATA_AUDIT, DATA_SOURCES, DATA_GAPS, ANALYSIS_PLAN, RESULTS_V1, GLOSSARY_UZ,
             FINAL_REPORT, DEPLOY, PROGRESS, decisions/ (ADRs)
 ```
 

@@ -117,7 +117,7 @@ class Series(BaseModel):
 
 def create_app() -> FastAPI:
     app = FastAPI(
-        title="Apricot climate lab API",
+        title="Cotton climate lab API",
         version=API_VERSION,
         description="Read-only access to the pre-registered analysis results (associations only).",
         docs_url="/api/docs",

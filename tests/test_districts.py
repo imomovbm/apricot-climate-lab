@@ -36,7 +36,7 @@ def test_committed_district_crosswalk_is_consistent():
         .all()
     )
     share = (
-        matched.groupby("region_key")["fruit_area_ha_2015_2021"].sum()
-        / df.groupby("region_key")["fruit_area_ha_2015_2021"].sum()
+        matched.groupby("region_key")["cotton_area_ha_2015_2021"].sum()
+        / df.groupby("region_key")["cotton_area_ha_2015_2021"].sum()
     )
     assert share.min() >= 0.95

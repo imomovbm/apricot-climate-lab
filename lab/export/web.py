@@ -83,14 +83,14 @@ def regions() -> list[dict]:
 
 
 THEMES: list[tuple[str, str]] = [
-    (r"^(production_kt|log_production)$", "outcome"),
-    (r"^(fruit_area_ha|log_fruit_area_ha|stone_fruit_kt)$", "covariate"),
-    (r"^bloom_frost_days|^bloom_min_tmin", "frost"),
-    (r"chill", "chill"),
+    (r"^(production_kt|log_production|yield_t_ha|log_yield)$", "outcome"),
+    (r"^(cotton_area_ha|log_cotton_area_ha)$", "covariate"),
+    (r"^sowing_cold_days|^sowing_frost_days", "cold"),
+    (r"^autumn_frost_days", "frost"),
     (r"heat_days|max_tmax", "heat"),
     (r"precip", "precipitation"),
     (r"_rh$", "humidity"),
-    (r"_t$|_t_|_t_anomaly|gdd|mean_t", "temperature"),
+    (r"_t$|_t_|_t_anomaly|dd60|mean_t", "temperature"),
 ]
 
 
@@ -108,7 +108,7 @@ def kind_of(key: str) -> str:
         return "anomaly"
     if "days" in base or "hours" in base:
         return "count"
-    if "portions" in base or "gdd" in base:
+    if "dd60" in base:
         return "index"
     return "level"
 
@@ -118,8 +118,10 @@ def decimals_of(key: str, unit: str) -> int:
         return 0
     if "precip" in key and "anomaly" not in key:
         return 0
-    if "gdd" in key or "chill_hours" in key:
+    if "dd60" in key:
         return 0
+    if key == "yield_t_ha":
+        return 2
     return 1 if "log" not in key else 2
 
 
@@ -128,16 +130,16 @@ def explorer_columns() -> list[str]:
     sets = config.load("analysis")["features"]
     full = list(dict.fromkeys(sets["full"] + sets["core"]))
     levels = [
-        "bloom_mean_t",
-        "winter_mean_t",
-        "fruitdev_mean_t",
-        "prev_summer_mean_t",
-        "fruitdev_max_tmax",
-        "winter_chill_hours",
-        "mar_may_precip_chirps_mm",
+        "sowing_mean_t",
+        "squaring_mean_t",
+        "flowering_mean_t",
+        "harvest_mean_t",
+        "season_dd60",
+        "sowing_precip_chirps_mm",
+        "harvest_precip_chirps_mm",
         "winter_precip_chirps_mm",
     ]
-    outcome = ["production_kt", "log_production", "fruit_area_ha", "stone_fruit_kt"]
+    outcome = ["yield_t_ha", "log_yield", "production_kt", "cotton_area_ha"]
     return outcome + full + [c for c in levels if c not in full]
 
 
@@ -148,8 +150,8 @@ CREDITS: list[tuple[str, list[str]]] = [
     (r"ERA5 monthly", ["copernicus"]),
     (r"CHIRPS", ["chirps_wfp"]),
     (r"NASA POWER", ["nasa_power"]),
-    (r"orchard-weighted", ["worldcover"]),
-    (r"district fruit-area", ["siat", "codab"]),
+    (r"cotton-area weighted", ["worldcover"]),
+    (r"district cotton-area", ["siat", "codab"]),
 ]
 
 

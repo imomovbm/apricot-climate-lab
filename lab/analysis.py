@@ -1,7 +1,7 @@
 """Phase 2 analyses: designs built from a panel, evaluation of baselines and models.
 
-See docs/ANALYSIS_PLAN.md (v1.0) for the pre-registered design. This module only computes; the
-command-line runner is lab.run and the reports are written by lab.report.
+See docs/ANALYSIS_PLAN.md (v2.0, cotton) for the pre-registered design. This module only
+computes; the command-line runner is lab.run and the reports are written by lab.report.
 """
 
 from __future__ import annotations
@@ -25,6 +25,10 @@ def cfg() -> dict:
 
 def seed() -> int:
     return int(cfg()["seed"])
+
+
+def primary_outcome() -> str:
+    return str(cfg()["outcomes"]["primary"])
 
 
 def feature_sets() -> dict[str, list[str]]:
@@ -59,11 +63,12 @@ def own_trend_anomaly(y: np.ndarray, groups: np.ndarray, years: np.ndarray) -> n
 def design(
     panel: pd.DataFrame,
     scheme: str,
-    outcome: str = "log_production",
+    outcome: str | None = None,
     sets: dict[str, list[str]] | None = None,
     unit_col: str = "region_key",
 ) -> Design:
     sets = feature_sets() if sets is None else sets
+    outcome = primary_outcome() if outcome is None else outcome
     X = matrices(panel, sets)
     regions = panel[unit_col].to_numpy().astype(str)
     years = panel["year"].to_numpy()

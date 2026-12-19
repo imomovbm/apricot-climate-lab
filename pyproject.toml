@@ -1,7 +1,7 @@
 [project]
-name = "apricot-climate-lab"
+name = "cotton-climate-lab"
 version = "0.1.0"
-description = "Testing whether climate variability is associated with apricot production in Uzbekistan, with statistical and machine-learning methods compared side by side."
+description = "Testing whether climate variability is associated with raw cotton yield in Uzbekistan, with statistical and machine-learning methods compared side by side."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "Proprietary (research use; data under their own licences, see docs/DATA_SOURCES.md)" }

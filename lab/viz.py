@@ -1,6 +1,6 @@
 """Shared matplotlib style for figures in docs/ (the web app has its own chart components).
 
-Palette: Okabe-Ito for categorical series (colour-blind safe), one muted apricot accent.
+Palette: Okabe-Ito for categorical series (colour-blind safe), one muted cotton-green accent.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ OKABE_ITO = [
     "#D55E00",
     "#CC79A7",
 ]
-ACCENT = "#C2603A"  # muted apricot / terracotta
+ACCENT = "#2F7D4A"  # muted cotton-leaf green (the web token --crop)
 INK = "#1F2328"
 MUTED = "#6E7781"
 GRID = "#D0D7DE"

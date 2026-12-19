@@ -15,10 +15,26 @@ class Column:
     group: str
 
 
-E5L = "ERA5-Land hourly 2 m temperature (Open-Meteo open data), orchard-weighted"
-E5M = "ERA5 monthly grid 0.25 deg (Hugging Face copy), orchard-weighted"
-CHIRPS = "CHIRPS via WFP, dekadal, district fruit-area weighted"
-SIAT = "SIAT, National Statistics Committee"
+E5L = "ERA5-Land hourly 2 m temperature (Open-Meteo open data), cotton-area weighted"
+E5M = "ERA5 monthly grid 0.25 deg (Hugging Face copy), cotton-area weighted"
+CHIRPS = "CHIRPS via WFP, dekadal, district cotton-area weighted"
+SIAT = "SIAT, Statistics Agency"
+FAO = "FAOSTAT QCL item 328 (seed cotton, unginned)"
+NORMAL = "minus its 1991-2020 regional mean"
+PCT = "% of normal - 100"
+
+
+def _t(desc: str) -> Column:
+    return Column("deg C", E5L, desc, "daily")
+
+
+def _m(unit: str, desc: str) -> Column:
+    return Column(unit, E5M, desc, "monthly")
+
+
+def _r(unit: str, desc: str) -> Column:
+    return Column(unit, CHIRPS, desc, "rainfall")
+
 
 EXACT: dict[str, Column] = {
     "region_key": Column("-", "crosswalk", "Region identifier used across the project", "id"),
@@ -27,36 +43,26 @@ EXACT: dict[str, Column] = {
     "name_en": Column("-", "SIAT", "Region name, English", "id"),
     "year": Column("-", "-", "Harvest year", "id"),
     "unit": Column("-", "-", "Spatial unit (region key, or 'uzbekistan')", "id"),
-    "production_kt": Column("thousand t", SIAT + ", 1.03.03.0052", "Apricot production", "outcome"),
-    "log_production": Column(
-        "ln(thousand t)", "derived", "Natural log of production_kt", "outcome"
+    "production_kt": Column(
+        "thousand t", SIAT + ", 1.03.03.0073", "Raw (seed) cotton production", "outcome"
     ),
-    "stone_fruit_kt": Column(
-        "thousand t", SIAT + ", 1.03.03.0048", "Stone-fruit production", "covariate"
+    "cotton_area_ha": Column(
+        "ha", SIAT + ", 1.03.03.0069", "Cotton sown area, all categories of farms", "covariate"
     ),
-    "log_stone_fruit": Column(
-        "ln(thousand t)", "derived", "Natural log of stone_fruit_kt", "outcome"
-    ),
-    "fruit_area_ha": Column(
-        "ha",
-        SIAT + ", 1.03.03.0020",
-        "Fruit-and-berry area (all fruit, not apricot only)",
-        "covariate",
-    ),
-    "log_fruit_area_ha": Column(
-        "ln(ha)",
+    "yield_t_ha": Column(
+        "t/ha",
         "derived",
-        "Natural log of fruit_area_ha (missing where the area is 0)",
-        "covariate",
+        "Seed-cotton yield: production_kt x 1000 / cotton_area_ha (regional); FAOSTAT yield / 1000 (national)",
+        "outcome",
     ),
-    "production_t": Column(
-        "t", "FAOSTAT QCL item 526", "Apricot production, Uzbekistan", "outcome"
+    "log_yield": Column("ln(t/ha)", "derived", "Natural log of yield_t_ha", "outcome"),
+    "log_production": Column(
+        "ln(t)", "derived", "Natural log of production (thousand t regional, t national)", "outcome"
     ),
-    "area_ha": Column(
-        "ha", "FAOSTAT QCL item 526", "Apricot area harvested, Uzbekistan", "covariate"
-    ),
-    "yield_kg_ha": Column("kg/ha", "FAOSTAT QCL item 526", "Apricot yield, Uzbekistan", "outcome"),
-    "log_yield": Column("ln(kg/ha)", "derived", "Natural log of yield_kg_ha", "outcome"),
+    "log_cotton_area_ha": Column("ln(ha)", "derived", "Natural log of cotton_area_ha", "covariate"),
+    "production_t": Column("t", FAO, "Seed-cotton production, Uzbekistan", "outcome"),
+    "area_ha": Column("ha", FAO, "Seed-cotton area harvested, Uzbekistan", "covariate"),
+    "yield_kg_ha": Column("kg/ha", FAO, "Seed-cotton yield, Uzbekistan", "outcome"),
     "flag_production": Column(
         "-",
         "FAOSTAT",
@@ -71,161 +77,119 @@ EXACT: dict[str, Column] = {
         "True when production, area and yield are all official (flag A)",
         "quality",
     ),
-    "bloom_frost_days": Column(
+    # Daily temperature features (ERA5-Land), computed per cell and then weighted.
+    "sowing_cold_days": Column(
         "days",
         E5L,
-        "Days in the bloom window (Mar-Apr) with daily minimum below the bloom frost threshold (-2.8 deg C)",
+        "Days in sowing and emergence (Apr-May) with daily minimum below the cold-night threshold (10 deg C)",
         "daily",
     ),
-    "bloom_frost_days_feb15": Column(
+    "sowing_cold_days_shifted": Column(
         "days",
         E5L,
-        "As bloom_frost_days, with the bloom window shifted to 15 Feb - 30 Apr (sensitivity)",
+        "As sowing_cold_days, counted from 15 Apr to 31 May (sensitivity window)",
         "daily",
     ),
-    "bloom_min_tmin": Column(
-        "deg C", E5L, "Lowest daily minimum in the bloom window (per cell, then averaged)", "daily"
+    "sowing_frost_days": Column(
+        "days", E5L, "Days in Apr-May with daily minimum below 0 deg C (late spring frost)", "daily"
     ),
-    "bloom_mean_t": Column("deg C", E5L, "Mean temperature in the bloom window", "daily"),
-    "gdd0_to_bloom_end": Column(
+    "sowing_mean_t": _t("Mean temperature in sowing and emergence (Apr-May)"),
+    "squaring_mean_t": _t("Mean temperature in squaring (Jun)"),
+    "flowering_heat_days": Column(
+        "days",
+        E5L,
+        "Days in flowering and boll set (Jul-Aug) with daily maximum above the heat threshold (35 deg C)",
+        "daily",
+    ),
+    "flowering_mean_t": _t("Mean temperature in flowering and boll set (Jul-Aug)"),
+    "flowering_max_tmax": _t("Highest daily maximum in flowering and boll set"),
+    "harvest_mean_t": _t("Mean temperature in boll opening and harvest (Sep-Oct)"),
+    "autumn_frost_days": Column(
+        "days",
+        E5L,
+        "Days in boll opening and harvest (Sep-Oct) with daily minimum below 0 deg C",
+        "daily",
+    ),
+    "season_dd60": Column(
         "deg C days",
         E5L,
-        "Growing degree days above 0 deg C from 1 Jan to the end of the bloom window",
+        "Cotton heat units Apr-Oct: sum of max(0, (Tmax + Tmin) / 2 - 15.6 deg C)",
         "daily",
     ),
-    "winter_mean_t": Column("deg C", E5L, "Mean temperature Dec (previous year) - Feb", "daily"),
-    "winter_chill_portions": Column(
-        "chill portions",
-        E5L,
-        "Dynamic Model chill accumulated 1 Nov (previous year) - 28 Feb, from hourly data",
-        "daily",
-    ),
-    "winter_chill_hours": Column(
-        "hours", E5L, "Hours between 0 and 7.2 deg C, 1 Nov (previous year) - 28 Feb", "daily"
-    ),
-    "fruitdev_heat_days": Column(
-        "days",
-        E5L,
-        "Days in fruit development (May-Jun) with daily maximum above the heat threshold (35 deg C, no apricot source)",
-        "daily",
-    ),
-    "fruitdev_mean_t": Column(
-        "deg C", E5L, "Mean temperature in fruit development (May-Jun)", "daily"
-    ),
-    "fruitdev_max_tmax": Column(
-        "deg C", E5L, "Highest daily maximum in fruit development", "daily"
-    ),
-    "preharvest_heat_days": Column(
-        "days", E5L, "Days in the pre-harvest window (Jun-Jul) above the heat threshold", "daily"
-    ),
-    "prev_summer_mean_t": Column(
-        "deg C",
-        E5L,
-        "Mean temperature Jun-Aug of the previous year (flower-bud formation)",
-        "daily",
-    ),
-    "prev_summer_heat_days": Column(
-        "days", E5L, "Days Jun-Aug of the previous year above the heat threshold", "daily"
-    ),
-    "bloom_mean_t_anomaly": Column(
-        "deg C", E5L, "bloom_mean_t minus its 1991-2020 regional mean", "daily"
-    ),
-    "winter_mean_t_anomaly": Column(
-        "deg C", E5L, "winter_mean_t minus its 1991-2020 regional mean", "daily"
-    ),
-    "fruitdev_mean_t_anomaly": Column(
-        "deg C", E5L, "fruitdev_mean_t minus its 1991-2020 regional mean", "daily"
-    ),
-    "prev_summer_t_anomaly": Column(
-        "deg C", E5L, "prev_summer_mean_t minus its 1991-2020 regional mean", "daily"
-    ),
-    "era5m_winter_mean_t": Column(
-        "deg C", E5M, "Mean of monthly means Dec (previous year) - Feb, weighted by days", "monthly"
-    ),
-    "era5m_bloom_mean_t": Column("deg C", E5M, "Mean of monthly means Mar-Apr", "monthly"),
-    "era5m_bloom_min_monthly_mean_t": Column(
-        "deg C",
-        E5M,
-        "Lower of the March and April monthly means (monthly fallback for frost)",
-        "monthly",
-    ),
-    "era5m_fruitdev_mean_t": Column("deg C", E5M, "Mean of monthly means May-Jun", "monthly"),
-    "era5m_prev_summer_mean_t": Column(
-        "deg C", E5M, "Mean of monthly means Jun-Aug of the previous year", "monthly"
-    ),
-    "era5m_mar_may_precip_mm": Column("mm", E5M, "Precipitation total Mar-May", "monthly"),
-    "era5m_winter_precip_mm": Column(
-        "mm", E5M, "Precipitation total Dec (previous year) - Feb", "monthly"
-    ),
-    "era5m_bloom_rh": Column(
+    "sowing_mean_t_anomaly": _t(f"sowing_mean_t {NORMAL}"),
+    "squaring_mean_t_anomaly": _t(f"squaring_mean_t {NORMAL}"),
+    "flowering_mean_t_anomaly": _t(f"flowering_mean_t {NORMAL}"),
+    "harvest_mean_t_anomaly": _t(f"harvest_mean_t {NORMAL}"),
+    "season_dd60_anomaly": Column("deg C days", E5L, f"season_dd60 {NORMAL}", "daily"),
+    # ERA5 monthly grid.
+    "era5m_sowing_mean_t": _m("deg C", "Mean of monthly means Apr-May, weighted by days"),
+    "era5m_squaring_mean_t": _m("deg C", "Monthly mean of June"),
+    "era5m_flowering_mean_t": _m("deg C", "Mean of monthly means Jul-Aug"),
+    "era5m_harvest_mean_t": _m("deg C", "Mean of monthly means Sep-Oct"),
+    "era5m_season_mean_t": _m("deg C", "Mean of monthly means Apr-Oct"),
+    "era5m_sowing_precip_mm": _m("mm", "Precipitation total Apr-May"),
+    "era5m_harvest_precip_mm": _m("mm", "Precipitation total Sep-Oct"),
+    "era5m_winter_precip_mm": _m("mm", "Precipitation total Nov (previous year) - Mar"),
+    "era5m_flowering_rh": _m(
         "%",
-        E5M,
-        "Relative humidity Mar-Apr from monthly mean temperature and dewpoint (Magnus); biased by averaging, descriptive only",
-        "monthly",
+        "Relative humidity Jul-Aug from monthly mean temperature and dewpoint (Magnus); biased by averaging, descriptive only",
     ),
-    "era5m_winter_mean_t_anomaly": Column(
-        "deg C", E5M, "era5m_winter_mean_t minus its 1991-2020 regional mean", "monthly"
+    "era5m_sowing_mean_t_anomaly": _m("deg C", f"era5m_sowing_mean_t {NORMAL}"),
+    "era5m_squaring_mean_t_anomaly": _m("deg C", f"era5m_squaring_mean_t {NORMAL}"),
+    "era5m_flowering_mean_t_anomaly": _m("deg C", f"era5m_flowering_mean_t {NORMAL}"),
+    "era5m_harvest_mean_t_anomaly": _m("deg C", f"era5m_harvest_mean_t {NORMAL}"),
+    "era5m_season_mean_t_anomaly": _m("deg C", f"era5m_season_mean_t {NORMAL}"),
+    "era5m_sowing_precip_anomaly": _m(
+        PCT, "Apr-May precipitation relative to its 1991-2020 regional mean"
     ),
-    "era5m_bloom_mean_t_anomaly": Column(
-        "deg C", E5M, "era5m_bloom_mean_t minus its 1991-2020 regional mean", "monthly"
+    "era5m_harvest_precip_anomaly": _m(
+        PCT, "Sep-Oct precipitation relative to its 1991-2020 regional mean"
     ),
-    "era5m_fruitdev_mean_t_anomaly": Column(
-        "deg C", E5M, "era5m_fruitdev_mean_t minus its 1991-2020 regional mean", "monthly"
+    "era5m_winter_precip_anomaly": _m(
+        PCT, "Nov-Mar precipitation relative to its 1991-2020 regional mean"
     ),
-    "era5m_prev_summer_t_anomaly": Column(
-        "deg C", E5M, "era5m_prev_summer_mean_t minus its 1991-2020 regional mean", "monthly"
+    # CHIRPS rainfall.
+    "sowing_precip_chirps_mm": _r("mm", "Rainfall total over the dekads starting 1 Apr - 31 May"),
+    "harvest_precip_chirps_mm": _r("mm", "Rainfall total over the dekads starting 1 Sep - 31 Oct"),
+    "winter_precip_chirps_mm": _r(
+        "mm", "Rainfall total over the dekads starting 1 Nov (previous year) - 31 Mar"
     ),
-    "era5m_mar_may_precip_anomaly": Column(
-        "% of normal - 100",
-        E5M,
-        "Mar-May precipitation relative to its 1991-2020 regional mean",
-        "monthly",
+    "sowing_precip_anomaly_chirps": _r(
+        PCT, "Apr-May rainfall relative to its 1991-2020 regional mean"
     ),
-    "era5m_winter_precip_anomaly": Column(
-        "% of normal - 100",
-        E5M,
-        "Dec-Feb precipitation relative to its 1991-2020 regional mean",
-        "monthly",
+    "harvest_precip_anomaly_chirps": _r(
+        PCT, "Sep-Oct rainfall relative to its 1991-2020 regional mean"
     ),
-    "mar_may_precip_chirps_mm": Column(
-        "mm", CHIRPS, "Rainfall total over the dekads starting 1 Mar - 31 May", "rainfall"
-    ),
-    "winter_precip_chirps_mm": Column(
-        "mm",
-        CHIRPS,
-        "Rainfall total over the dekads starting 1 Dec (previous year) - end Feb",
-        "rainfall",
-    ),
-    "mar_may_precip_anomaly_chirps": Column(
-        "% of normal - 100",
-        CHIRPS,
-        "Mar-May rainfall relative to its 1991-2020 regional mean",
-        "rainfall",
-    ),
-    "winter_precip_anomaly_chirps": Column(
-        "% of normal - 100",
-        CHIRPS,
-        "Dec-Feb rainfall relative to its 1991-2020 regional mean",
-        "rainfall",
+    "winter_precip_anomaly_chirps": _r(
+        PCT, "Nov-Mar rainfall relative to its 1991-2020 regional mean"
     ),
 }
 
 PATTERNS: list[tuple[str, Column]] = [
     (
-        r"bloom_frost_days_below_(m?\d+p\d)",
+        r"sowing_cold_days_below_(m?\d+p\d)",
         Column(
             "days",
             E5L,
-            "Bloom-window frost days below the threshold in the name (m = minus, p = point); threshold sensitivity",
+            "Sowing-window cold nights below the threshold in the name (m = minus, p = point); threshold sensitivity",
             "daily",
         ),
     ),
     (
-        r"fruitdev_heat_days_above_(\d+p\d)",
+        r"flowering_heat_days_above_(\d+p\d)",
         Column(
             "days",
             E5L,
-            "Fruit-development heat days above the threshold in the name; threshold sensitivity",
+            "Flowering-window heat days above the threshold in the name; threshold sensitivity",
+            "daily",
+        ),
+    ),
+    (
+        r"autumn_frost_days_below_(m?\d+p\d)",
+        Column(
+            "days",
+            E5L,
+            "Harvest-window frost days below the threshold in the name; threshold sensitivity",
             "daily",
         ),
     ),

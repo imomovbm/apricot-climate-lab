@@ -44,8 +44,8 @@
   --tint-purple: #efe9ff;
   --tint-purple-ink: #6343c0;
 
-  /* Brand secondary: the fruit itself (logo, 3D apricot, production scale). */
-  --apricot: #f39a35;
+  /* Brand secondary: the cotton plant (logo, 3D boll, production scale). */
+  --crop: #2f7d4a;
 
   /* Okabe-Ito categorical set (colour-blind safe). "Black" is the neutral ink of the theme. */
   --oi-black: #1b2437;
@@ -64,9 +64,9 @@
   --div-low: #2b6a99;
   --div-mid: #f1f3f7;
   --div-high: #b5532a;
-  /* Sequential scale (production): apricot, light to dark. */
-  --seq-low: #fdf1e5;
-  --seq-high: #8a3a12;
+  /* Sequential scale (production): cotton-leaf green, light to dark. */
+  --seq-low: #eef6ec;
+  --seq-high: #1d5634;
   --missing: #d5dbe6;
 
   --shadow-card: 0 0 30px rgb(1 41 112 / 0.08);
@@ -105,7 +105,7 @@
   --tint-purple: #2a2150;
   --tint-purple-ink: #b69cff;
 
-  --apricot: #f6a74a;
+  --crop: #5fbf7f;
 
   --oi-black: #e6e3dd;
   --oi-orange: #e69f00;
@@ -121,8 +121,8 @@
   --div-low: #5b9bd0;
   --div-mid: #26324d;
   --div-high: #e07a4a;
-  --seq-low: #2a2420;
-  --seq-high: #f0b080;
+  --seq-low: #1d2a24;
+  --seq-high: #8fdcaa;
   --missing: #2e3a55;
 
   --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 6px 24px rgb(0 0 0 / 0.35);

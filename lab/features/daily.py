@@ -1,4 +1,4 @@
-"""Daily temperatures and winter chill from the hourly ERA5-Land archive.
+"""Daily temperatures from the hourly ERA5-Land archive.
 
 Days are local calendar days in Uzbekistan time (UTC+5, no daylight saving), so a night frost
 counts on one day. A day needs at least ``MIN_HOURS`` valid hours, otherwise it is missing.
@@ -18,7 +18,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from lab.features import chill, windows
 from lab.ingest import era5land
 from lab.paths import INTERIM
 
@@ -105,10 +104,6 @@ def _daily_path(year: int) -> Path:
     return CACHE / f"daily_v{CACHE_VERSION}_{year}.npz"
 
 
-def _chill_path(year: int) -> Path:
-    return CACHE / f"chill_v{CACHE_VERSION}_{year}.npz"
-
-
 def build_year(archive: HourlyArchive, year: int) -> None:
     """Cache daily values for a calendar year.
 
@@ -138,22 +133,6 @@ def build_year(archive: HourlyArchive, year: int) -> None:
     )
 
 
-def build_chill(archive: HourlyArchive, harvest_year: int) -> None:
-    path = _chill_path(harvest_year)
-    if path.exists():
-        return
-    start, end = windows.chill_season().dates(harvest_year)
-    hourly = archive.local(start, end + pd.Timedelta(days=1))
-    CACHE.mkdir(parents=True, exist_ok=True)
-    era5land.save_npz(
-        path,
-        {
-            "chill_portions": chill.dynamic_model(hourly).astype(np.float32),
-            "chilling_hours": chill.chilling_hours(hourly).astype(np.float32),
-        },
-    )
-
-
 def load_daily(years: range | list[int]) -> Daily:
     parts, dates = [], []
     for year in years:
@@ -174,11 +153,6 @@ def load_daily(years: range | list[int]) -> Daily:
     )
 
 
-def load_chill(harvest_year: int) -> dict[str, np.ndarray]:
-    with np.load(_chill_path(harvest_year)) as z:
-        return {k: z[k] for k in ("chill_portions", "chilling_hours")}
-
-
 def cells() -> pd.DataFrame:
     """Grid cells of the cached daily files (i, j, lat, lon), in array order."""
     first = sorted(CACHE.glob(f"daily_v{CACHE_VERSION}_*.npz"))[0]
@@ -196,10 +170,7 @@ def build(first_year: int, last_year: int) -> None:
             print(f"{year}: no hourly file yet, skipped", flush=True)
             continue
         build_year(archive, year)
-        start, _ = windows.chill_season().dates(year)
-        if HourlyArchive.available(start.year):
-            build_chill(archive, year)
-        print(f"{year}: daily and chill cached", flush=True)
+        print(f"{year}: daily cached", flush=True)
 
 
 def main() -> None:

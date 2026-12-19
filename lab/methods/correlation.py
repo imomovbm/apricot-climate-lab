@@ -2,7 +2,7 @@
 
 Two views of every feature-outcome pair:
 - ``pooled``: across all region-years. This mixes differences between regions (warmer regions,
-  bigger orchards) with year-to-year variation, so it is descriptive only.
+  bigger cotton fields) with year-to-year variation, so it is descriptive only.
 - ``within``: partial correlation after removing each region's mean and linear trend from both
   the outcome and the feature (region fixed effects + trends). This is the year-to-year
   association the climate question is about.

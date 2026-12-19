@@ -14,17 +14,21 @@ def _daily(tmin: np.ndarray, tmax: np.ndarray, start: str = "2020-01-01") -> Dai
 
 
 def test_windows_follow_config_and_calendar():
-    assert [str(d.date()) for d in windows.phenological("winter_dormancy").dates(2024)] == [
-        "2023-12-01",
-        "2024-02-29",
+    assert [str(d.date()) for d in windows.phenological("winter_recharge").dates(2024)] == [
+        "2023-11-01",
+        "2024-03-31",
     ]
-    assert [str(d.date()) for d in windows.phenological("previous_summer").dates(2021)] == [
-        "2020-06-01",
-        "2020-08-31",
+    assert [str(d.date()) for d in windows.phenological("sowing_emergence").dates(2021)] == [
+        "2021-04-01",
+        "2021-05-31",
     ]
-    assert [str(d.date()) for d in windows.chill_season().dates(2021)] == [
-        "2020-11-01",
-        "2021-02-28",
+    assert [str(d.date()) for d in windows.phenological("growing_season").dates(2021)] == [
+        "2021-04-01",
+        "2021-10-31",
+    ]
+    assert [str(d.date()) for d in windows.sowing_shifted().dates(2021)] == [
+        "2021-04-15",
+        "2021-05-31",
     ]
 
 
@@ -37,42 +41,55 @@ def test_daily_reduction_needs_enough_hours():
     assert tmean[0, 0] == pytest.approx(11.5)
 
 
-def test_frost_and_heat_days_count_only_inside_windows():
-    n = 731  # 2020-2021
-    tmin = np.full((1, n), 5.0, dtype=np.float32)
-    tmax = np.full((1, n), 20.0, dtype=np.float32)
+def test_cold_heat_and_frost_days_count_only_inside_windows():
+    n = 366  # 2020
+    tmin = np.full((1, n), 15.0, dtype=np.float32)
+    tmax = np.full((1, n), 25.0, dtype=np.float32)
     d = _daily(tmin, tmax)
     idx = {str(x.date()): k for k, x in enumerate(d.dates)}
-    tmin[0, idx["2021-03-10"]] = -3.0  # bloom frost below -2.8
-    tmin[0, idx["2021-03-11"]] = -2.5  # below 0 and -2.2 only
-    tmin[0, idx["2021-02-20"]] = -5.0  # only in the shifted window (from 15 Feb)
-    tmin[0, idx["2021-05-10"]] = -9.0  # after bloom: not counted
-    tmax[0, idx["2021-05-20"]] = 36.0  # heat day in fruit development
-    tmax[0, idx["2020-07-01"]] = 39.0  # previous summer heat day
-    f = temperature.harvest_year(d, 2021)
-    assert f.loc[0, "bloom_frost_days"] == 1
-    assert f.loc[0, "bloom_frost_days_below_0p0"] == 2
-    assert f.loc[0, "bloom_frost_days_below_m4p4"] == 0
-    assert f.loc[0, "bloom_frost_days_feb15"] == 2
-    assert f.loc[0, "bloom_min_tmin"] == -3.0
-    assert f.loc[0, "fruitdev_heat_days"] == 1
-    assert f.loc[0, "fruitdev_heat_days_above_38p0"] == 0
-    assert f.loc[0, "prev_summer_heat_days"] == 1
+    tmin[0, idx["2020-04-05"]] = 8.0  # cold night in sowing, before the shifted window
+    tmin[0, idx["2020-05-10"]] = 4.0  # cold night below 5 and 10, inside the shifted window
+    tmin[0, idx["2020-03-20"]] = -4.0  # before sowing: not counted
+    tmax[0, idx["2020-07-15"]] = 36.0  # heat day in flowering (above 35 only)
+    tmax[0, idx["2020-08-15"]] = 41.0  # heat day above every threshold
+    tmax[0, idx["2020-06-15"]] = 42.0  # squaring, not flowering
+    tmin[0, idx["2020-10-20"]] = -1.0  # autumn frost below 0, not below -2.2
+    tmin[0, idx["2020-11-05"]] = -5.0  # after harvest: not counted
+    f = temperature.harvest_year(d, 2020)
+    assert f.loc[0, "sowing_cold_days"] == 2
+    assert f.loc[0, "sowing_cold_days_below_5p0"] == 1
+    assert f.loc[0, "sowing_cold_days_shifted"] == 1
+    assert f.loc[0, "sowing_frost_days"] == 0
+    assert f.loc[0, "flowering_heat_days"] == 2
+    assert f.loc[0, "flowering_heat_days_above_40p0"] == 1
+    assert f.loc[0, "flowering_max_tmax"] == 41.0
+    assert f.loc[0, "autumn_frost_days"] == 1
+    assert f.loc[0, "autumn_frost_days_below_m2p2"] == 0
+
+
+def test_cotton_heat_units_use_the_base_temperature():
+    n = 366
+    tmin = np.full((1, n), 15.6, dtype=np.float32)
+    tmax = np.full((1, n), 25.6, dtype=np.float32)  # (Tmax + Tmin) / 2 - 15.6 = 5 per day
+    f = temperature.harvest_year(_daily(tmin, tmax), 2020)
+    days = (pd.Timestamp("2020-10-31") - pd.Timestamp("2020-04-01")).days + 1
+    assert f.loc[0, "season_dd60"] == pytest.approx(5.0 * days, rel=1e-5)
 
 
 def test_missing_day_makes_window_feature_missing():
-    n = 731
-    tmin = np.full((2, n), 5.0, dtype=np.float32)
-    tmax = np.full((2, n), 20.0, dtype=np.float32)
+    n = 366
+    tmin = np.full((2, n), 15.0, dtype=np.float32)
+    tmax = np.full((2, n), 25.0, dtype=np.float32)
     d = _daily(tmin, tmax)
-    k = int(np.where(d.dates == pd.Timestamp("2021-04-01"))[0][0])
+    k = int(np.where(d.dates == pd.Timestamp("2020-04-20"))[0][0])
     d.tmin[1, k] = np.nan
-    f = temperature.harvest_year(d, 2021)
-    assert np.isfinite(f.loc[0, "bloom_frost_days"]) and np.isnan(f.loc[1, "bloom_frost_days"])
+    f = temperature.harvest_year(d, 2020)
+    assert np.isfinite(f.loc[0, "sowing_cold_days"]) and np.isnan(f.loc[1, "sowing_cold_days"])
+    assert np.isfinite(f.loc[1, "flowering_heat_days"])
 
 
 def test_threshold_tags():
-    assert temperature.threshold_tag(-2.8) == "m2p8"
+    assert temperature.threshold_tag(-2.2) == "m2p2"
     assert temperature.threshold_tag(35.0) == "35p0"
     assert temperature.threshold_tag(0.0) == "0p0"
 
@@ -80,12 +97,12 @@ def test_threshold_tags():
 def test_anomalies_need_enough_normal_years():
     years = np.arange(1991, 2025)
     df = pd.DataFrame(
-        {"unit": "a", "year": years, "bloom_mean_t": np.where(years <= 2020, 10.0, 12.0)}
+        {"unit": "a", "year": years, "sowing_mean_t": np.where(years <= 2020, 10.0, 12.0)}
     )
     out = temperature.add_anomalies(df, (1991, 2020))
-    assert out.loc[out["year"] == 2024, "bloom_mean_t_anomaly"].item() == pytest.approx(2.0)
+    assert out.loc[out["year"] == 2024, "sowing_mean_t_anomaly"].item() == pytest.approx(2.0)
     short = temperature.add_anomalies(df[df["year"] >= 2000], (1991, 2020))
-    assert short["bloom_mean_t_anomaly"].isna().all()
+    assert short["sowing_mean_t_anomaly"].isna().all()
 
 
 def test_aggregate_renormalises_over_missing_cells():

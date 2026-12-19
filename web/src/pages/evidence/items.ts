@@ -20,7 +20,7 @@ export interface EvidenceItem {
 
 export const CLAIMS: { key: Claim; icon: string; tint: "blue" | "orange" | "purple" }[] = [
   { key: "matters", icon: "money", tint: "blue" },
-  { key: "hazard", icon: "frost", tint: "orange" },
+  { key: "hazard", icon: "heat", tint: "orange" },
   { key: "measurable", icon: "scale", tint: "purple" },
 ];
 
@@ -29,14 +29,14 @@ export const ITEMS: EvidenceItem[] = [
   { key: "farmers", claim: "matters", status: "missing", priority: "medium", icon: "people" },
   { key: "prices", claim: "matters", status: "missing", priority: "medium", icon: "scenarios" },
   { key: "policy", claim: "matters", status: "missing", priority: "medium", icon: "document" },
-  { key: "losses", claim: "hazard", status: "missing", priority: "high", icon: "frost" },
-  { key: "bloom", claim: "hazard", status: "missing", priority: "high", icon: "bloom" },
+  { key: "losses", claim: "hazard", status: "missing", priority: "high", icon: "heat" },
+  { key: "phenology", claim: "hazard", status: "missing", priority: "high", icon: "boll" },
   { key: "stations", claim: "hazard", status: "missing", priority: "medium", icon: "drivers" },
   { key: "climate", claim: "hazard", status: "have", priority: "medium", icon: "calendar" },
-  { key: "yield", claim: "measurable", status: "missing", priority: "high", icon: "scale" },
+  { key: "yield", claim: "measurable", status: "partial", priority: "high", icon: "scale" },
   { key: "history", claim: "measurable", status: "partial", priority: "high", icon: "clock" },
   { key: "extremes", claim: "measurable", status: "partial", priority: "medium", icon: "alert" },
-  { key: "orchards", claim: "measurable", status: "partial", priority: "medium", icon: "tree" },
+  { key: "fields", claim: "measurable", status: "partial", priority: "medium", icon: "map" },
   { key: "irrigation", claim: "measurable", status: "missing", priority: "medium", icon: "drop" },
   { key: "varieties", claim: "measurable", status: "missing", priority: "low", icon: "leaf" },
   { key: "protection", claim: "measurable", status: "missing", priority: "low", icon: "shield" },

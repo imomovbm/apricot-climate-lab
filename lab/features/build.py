@@ -48,13 +48,8 @@ def era5land(years: range) -> pd.DataFrame:
     for year in years:
         if not (daily.CACHE / f"daily_v{daily.CACHE_VERSION}_{year}.npz").exists():
             continue
-        d = _daily_padded([year - 1, year], len(cells))
-        chill_file = daily.CACHE / f"chill_v{daily.CACHE_VERSION}_{year}.npz"
-        ch = daily.load_chill(year) if chill_file.exists() else None
-        f = temperature.harvest_year(d, year, ch)
-        if ch is None:
-            f["winter_chill_portions"] = np.nan
-            f["winter_chill_hours"] = np.nan
+        d = _daily_padded([year], len(cells))
+        f = temperature.harvest_year(d, year)
         for scheme, ws in w.items():
             r = weights.aggregate(f.to_numpy(), ws)
             r.columns = f.columns
@@ -76,7 +71,7 @@ def nasa_power(years: range) -> pd.DataFrame:
     out = []
     first = d.dates.min().year
     for year in years:
-        if year - 1 < first:
+        if year < first:
             continue
         f = temperature.harvest_year(d, year)
         r = weights.aggregate(f.to_numpy(), ws)

@@ -48,18 +48,18 @@ def test_unknown_or_unsafe_artifact_names_are_rejected(client, name):
 
 
 def test_series_returns_one_variable_for_one_region(client):
-    r = client.get("/api/v1/series", params={"region": "bukhara", "variable": "production_kt"})
+    r = client.get("/api/v1/series", params={"region": "bukhara", "variable": "yield_t_ha"})
     assert r.status_code == 200
     body = r.json()
     assert body["source"] == "panel"
     years = [p["year"] for p in body["points"]]
-    assert years == sorted(years) and len(years) == 8
-    assert body["variable"]["key"] == "production_kt"
+    assert years == sorted(years) and len(years) == 15
+    assert body["variable"]["key"] == "yield_t_ha"
 
 
 def test_series_reads_the_climate_history_for_the_country(client):
     r = client.get(
-        "/api/v1/series", params={"region": "uzbekistan", "variable": "bloom_mean_t_anomaly"}
+        "/api/v1/series", params={"region": "uzbekistan", "variable": "sowing_mean_t_anomaly"}
     )
     assert r.status_code == 200
     assert r.json()["source"] == "history"
@@ -70,10 +70,10 @@ def test_series_reads_the_climate_history_for_the_country(client):
     ("region", "variable"),
     [
         ("bukhara", "no_such_variable"),
-        ("atlantis", "production_kt"),
-        ("uzbekistan", "production_kt"),
-        ("BUKHARA", "production_kt"),
-        ("bukhara;drop", "production_kt"),
+        ("atlantis", "yield_t_ha"),
+        ("uzbekistan", "yield_t_ha"),
+        ("BUKHARA", "yield_t_ha"),
+        ("bukhara;drop", "yield_t_ha"),
     ],
 )
 def test_series_validates_its_inputs(client, region, variable):

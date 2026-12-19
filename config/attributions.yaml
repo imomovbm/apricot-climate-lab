@@ -3,7 +3,7 @@
 # source named here is in the licence register.
 - source: siat
   short: "Statistics Agency of Uzbekistan (SIAT)"
-  text: "Source: National Statistics Committee of the Republic of Uzbekistan (SIAT, siat.stat.uz), indicators 1.03.03.0052 (apricot), 1.03.03.0048 (stone fruit) and 1.03.03.0020 (fruit-and-berry area)."
+  text: "Source: Statistics Agency under the President of the Republic of Uzbekistan (SIAT, siat.stat.uz), indicators 1.03.03.0073 (raw cotton production) and 1.03.03.0069 (cotton sown area)."
   licence: "No licence text published; ODIN 2023 rates the licence open. Written confirmation needed before commercial use (ADR 0007)."
   licence_short: "no licence text published"
   url: "https://siat.stat.uz"

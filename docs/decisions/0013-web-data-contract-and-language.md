@@ -16,7 +16,7 @@ chosen typeface draws the Uzbek apostrophes too wide.
   generated from those schemas (`web/scripts/gen-types.mjs`). CI fails if the committed schemas,
   artifacts or TypeScript types drift apart.
 - **No figures in translation strings.** Sentences that quote a value (thresholds, windows, the
-  normal period, the Bukhara 2021 fall, the ERA5-Land vs NASA POWER gap, counts of years) take it
+  normal period, the largest region-year shock, the ERA5-Land vs NASA POWER gap, counts of years) take it
   as a placeholder from `overview.json` (`facts`) or another artifact. Thresholds come from the
   config through the export, never from the UI.
 - **No analysis in the browser.** Views that need derived data (correlation scatter points and

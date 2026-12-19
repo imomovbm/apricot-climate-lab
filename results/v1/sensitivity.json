@@ -1,13 +1,13 @@
 {
  "provenance": {
-  "created_utc": "2026-12-16T22:55:36+00:00",
-  "config_sha256": "bdce4b86d4d068de0b995c61cd88284419162241cab2346e89ecb2a6f45aad3b",
-  "panel_sha256": "61810263201ac829a304ff5e74eeede41b1ad23f8850435eac19202b616d7488",
+  "created_utc": "2026-12-19T09:56:38+00:00",
+  "config_sha256": "ffe90342ecaaa7de255ae6dcd5404cbb26ce505efb5db9c053518a095126916c",
+  "panel_sha256": "11a0f7238592373ace96ff421e921f70b765fbbd8f8244647ba826254590f1be",
   "git": {
-   "sha": "8e8cf3f24dc49ab4117ae5de567b12c283dac140",
+   "sha": "b3656c291612689ad79c95b1bb1908a6e8d262c6",
    "dirty": false
   },
-  "seed": 20261216,
+  "seed": 20261219,
   "versions": {
    "python": "3.13.18",
    "numpy": "2.5.5",
@@ -24,23 +24,23 @@
  "cases": [
   {
    "id": "S01",
-   "label": "drop Tashkent city and Karakalpakstan",
-   "n_rows": 96,
-   "best_baseline": "region_mean_trend",
+   "label": "drop Karakalpakstan and Khorezm",
+   "n_rows": 165,
+   "best_baseline": "persistence",
    "selected": "ridge",
-   "selected_skill": -0.0643099835,
+   "selected_skill": -0.0790346732,
    "selected_skill_ci": [
-    -0.3454319527,
-    0.0108801176
+    -0.7594062097,
+    0.1919524251
    ],
-   "max_skill": -0.0223878126,
-   "max_skill_model": "lasso",
+   "max_skill": 0.1300120436,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0609858678,
-     "skill": -0.1755758815,
+     "mse": 0.0403883855,
+     "skill": -0.3868209217,
      "skill_ci": [
       null,
       null
@@ -49,8 +49,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0518774404,
-     "skill": 0.0,
+     "mse": 0.0336495357,
+     "skill": -0.1554282141,
      "skill_ci": [
       null,
       null
@@ -59,8 +59,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.0735009024,
-     "skill": -0.4168182124,
+     "mse": 0.0291229998,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -69,101 +69,1123 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0703975562,
-     "skill": -0.3569974854,
+     "mse": 0.0385684022,
+     "skill": -0.3243279343,
      "skill_ci": [
-      -1.7874039752,
-      0.1555106288
+      -1.1392900581,
+      0.0724462597
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0552136778,
-     "skill": -0.0643099835,
+     "mse": 0.0314247266,
+     "skill": -0.0790346732,
      "skill_ci": [
-      -0.3454319527,
-      0.0108801176
+      -0.7594062097,
+      0.1919524251
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0530388629,
-     "skill": -0.0223878126,
+     "mse": 0.0383616937,
+     "skill": -0.3172301571,
      "skill_ci": [
-      -0.2710307305,
-      0.0
+      -1.195111491,
+      -0.0073490867
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0534863589,
-     "skill": -0.0310138363,
+     "mse": 0.0384884352,
+     "skill": -0.3215820958,
      "skill_ci": [
-      -0.283771282,
-      0.0
+      -1.1965393906,
+      0.011331242
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.0810658549,
-     "skill": -0.562641762,
+     "mse": 0.0387705082,
+     "skill": -0.3312676713,
      "skill_ci": [
-      -1.7857969236,
-      -0.1614658047
+      -1.1768741928,
+      0.0565065444
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.055503898,
-     "skill": -0.0699043272,
+     "mse": 0.0313369501,
+     "skill": -0.07602068,
      "skill_ci": [
-      -0.3793588749,
-      0.0792652103
+      -0.7260515486,
+      0.1354785397
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0533438365,
-     "skill": -0.028266545,
+     "mse": 0.0276363646,
+     "skill": 0.0510467773,
      "skill_ci": [
-      -0.2541198474,
-      0.0371497572
+      -0.4404836503,
+      0.2757017572
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0554632032,
-     "skill": -0.069119886,
+     "mse": 0.0253366591,
+     "skill": 0.1300120436,
      "skill_ci": [
-      -0.4119000695,
-      0.0380694105
+      -0.3537438247,
+      0.3249302023
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0531235304,
-     "skill": -0.0240198814,
+     "mse": 0.0271025534,
+     "skill": 0.0693763149,
      "skill_ci": [
-      -0.2811401579,
-      0.0232024305
+      -0.4697333475,
+      0.2501501499
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.1162083693,
-     "skill": -1.2400559528,
+     "mse": 0.0655908689,
+     "skill": -1.2522016688,
      "skill_ci": [
-      -3.530637464,
-      -0.4391004715
+      -2.8651782264,
+      -0.431786958
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2010",
+   "label": "drop 2010",
+   "n_rows": 182,
+   "best_baseline": "persistence",
+   "selected": "ridge",
+   "selected_skill": -0.0280486011,
+   "selected_skill_ci": [
+    -0.6766357323,
+    0.225974042
+   ],
+   "max_skill": 0.0883931565,
+   "max_skill_model": "random_forest",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0391641495,
+     "skill": -0.4393104597,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.03161644,
+     "skill": -0.1619267453,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0272103557,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.035970167,
+     "skill": -0.3219293234,
+     "skill_ci": [
+      -1.2047545387,
+      0.0613303963
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0279735681,
+     "skill": -0.0280486011,
+     "skill_ci": [
+      -0.6766357323,
+      0.225974042
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0333068179,
+     "skill": -0.2240493421,
+     "skill_ci": [
+      -1.1072174252,
+      0.0809875912
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0319197308,
+     "skill": -0.1730729007,
+     "skill_ci": [
+      -0.9395274371,
+      0.091194825
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0352722856,
+     "skill": -0.2962816838,
+     "skill_ci": [
+      -1.1900633201,
+      0.0543217826
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0307442606,
+     "skill": -0.1298735291,
+     "skill_ci": [
+      -0.9418383664,
+      0.1247864348
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0257047215,
+     "skill": 0.0553331312,
+     "skill_ci": [
+      -0.5133060026,
+      0.2638634262
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0248051464,
+     "skill": 0.0883931565,
+     "skill_ci": [
+      -0.506153768,
+      0.3056840727
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0255822323,
+     "skill": 0.0598346956,
+     "skill_ci": [
+      -0.5403429138,
+      0.2834193241
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0513498668,
+     "skill": -0.8871442699,
+     "skill_ci": [
+      -2.8784986366,
+      -0.1008537508
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2011",
+   "label": "drop 2011",
+   "n_rows": 182,
+   "best_baseline": "persistence",
+   "selected": "ridge",
+   "selected_skill": -0.1231689726,
+   "selected_skill_ci": [
+    -0.7991630238,
+    0.1406778404
+   ],
+   "max_skill": 0.0997187574,
+   "max_skill_model": "random_forest",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0395088246,
+     "skill": -0.4239994299,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.031336261,
+     "skill": -0.1294392628,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0277449722,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0353754615,
+     "skill": -0.2750224165,
+     "skill_ci": [
+      -1.0684674699,
+      0.0494655327
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.031162292,
+     "skill": -0.1231689726,
+     "skill_ci": [
+      -0.7991630238,
+      0.1406778404
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0340444855,
+     "skill": -0.2270506262,
+     "skill_ci": [
+      -1.0143176607,
+      0.0035649345
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0345685908,
+     "skill": -0.2459407231,
+     "skill_ci": [
+      -1.0620676808,
+      -0.0061456827
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0350544994,
+     "skill": -0.2634541174,
+     "skill_ci": [
+      -1.1065474678,
+      0.0627036187
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0288193863,
+     "skill": -0.0387246401,
+     "skill_ci": [
+      -0.6290880469,
+      0.1127230495
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0263847627,
+     "skill": 0.0490254431,
+     "skill_ci": [
+      -0.499262776,
+      0.2221547542
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0249782781,
+     "skill": 0.0997187574,
+     "skill_ci": [
+      -0.4250336059,
+      0.2629701426
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0268231532,
+     "skill": 0.0332247239,
+     "skill_ci": [
+      -0.5470527541,
+      0.2017167402
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0514209945,
+     "skill": -0.8533446027,
+     "skill_ci": [
+      -2.292615694,
+      -0.2847842159
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2012",
+   "label": "drop 2012",
+   "n_rows": 182,
+   "best_baseline": "persistence",
+   "selected": "ridge",
+   "selected_skill": -0.0383938442,
+   "selected_skill_ci": [
+    -0.6866758089,
+    0.2269896471
+   ],
+   "max_skill": 0.1340038771,
+   "max_skill_model": "random_forest",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.039629596,
+     "skill": -0.4016978748,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0317339612,
+     "skill": -0.1224294579,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0282725663,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0367723087,
+     "skill": -0.3006356882,
+     "skill_ci": [
+      -1.1334489729,
+      0.0548207362
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0293580588,
+     "skill": -0.0383938442,
+     "skill_ci": [
+      -0.6866758089,
+      0.2269896471
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0364488531,
+     "skill": -0.2891950739,
+     "skill_ci": [
+      -1.1125311441,
+      -0.030417971
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.03710198,
+     "skill": -0.3122961546,
+     "skill_ci": [
+      -1.1368371523,
+      -0.0447401644
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0358454211,
+     "skill": -0.2678516976,
+     "skill_ci": [
+      -1.1010973648,
+      0.074595215
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0301305087,
+     "skill": -0.0657153813,
+     "skill_ci": [
+      -0.703182393,
+      0.1171133706
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0260655536,
+     "skill": 0.078061987,
+     "skill_ci": [
+      -0.4507469801,
+      0.268201625
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0244839328,
+     "skill": 0.1340038771,
+     "skill_ci": [
+      -0.3748007946,
+      0.3096025219
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0274636974,
+     "skill": 0.0286096741,
+     "skill_ci": [
+      -0.5218633076,
+      0.2096597234
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0409434062,
+     "skill": -0.4481673106,
+     "skill_ci": [
+      -1.4741009146,
+      -0.0886279744
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2013",
+   "label": "drop 2013",
+   "n_rows": 182,
+   "best_baseline": "persistence",
+   "selected": "ridge",
+   "selected_skill": -0.0323675847,
+   "selected_skill_ci": [
+    -0.6295455557,
+    0.2207404036
+   ],
+   "max_skill": 0.1071589095,
+   "max_skill_model": "random_forest",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0392772938,
+     "skill": -0.4054174024,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0320305154,
+     "skill": -0.146113681,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0279470667,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0351054164,
+     "skill": -0.2561395723,
+     "skill_ci": [
+      -1.0183304087,
+      0.0869917601
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0288516457,
+     "skill": -0.0323675847,
+     "skill_ci": [
+      -0.6295455557,
+      0.2207404036
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0315543038,
+     "skill": -0.1290739093,
+     "skill_ci": [
+      -0.8259731044,
+      0.1396354325
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0331148043,
+     "skill": -0.1849116297,
+     "skill_ci": [
+      -0.9002984643,
+      0.099729716
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0347049109,
+     "skill": -0.2418087148,
+     "skill_ci": [
+      -1.0629233933,
+      0.0948255711
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0288992786,
+     "skill": -0.0340719819,
+     "skill_ci": [
+      -0.6722584634,
+      0.1488460755
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.025444655,
+     "skill": 0.0895411205,
+     "skill_ci": [
+      -0.41504679,
+      0.2810150392
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0249522895,
+     "skill": 0.1071589095,
+     "skill_ci": [
+      -0.3918091499,
+      0.283315664
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0269463226,
+     "skill": 0.0358085559,
+     "skill_ci": [
+      -0.5378997867,
+      0.2304865147
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0741864881,
+     "skill": -1.6545357692,
+     "skill_ci": [
+      -4.7441096374,
+      -0.3967759494
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2014",
+   "label": "drop 2014",
+   "n_rows": 182,
+   "best_baseline": "persistence",
+   "selected": "ridge",
+   "selected_skill": 0.0588139959,
+   "selected_skill_ci": [
+    -0.4589302224,
+    0.2657801675
+   ],
+   "max_skill": 0.1219366645,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0396442057,
+     "skill": -0.4161341916,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0320963461,
+     "skill": -0.1465164281,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0279946674,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0386804712,
+     "skill": -0.3817085459,
+     "skill_ci": [
+      -1.1445637305,
+      -0.0095504293
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0263481892,
+     "skill": 0.0588139959,
+     "skill_ci": [
+      -0.4589302224,
+      0.2657801675
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0274556874,
+     "skill": 0.0192529551,
+     "skill_ci": [
+      -0.5367781601,
+      0.2318784087
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0268793966,
+     "skill": 0.039838689,
+     "skill_ci": [
+      -0.4919022556,
+      0.2515580857
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0386477874,
+     "skill": -0.380541042,
+     "skill_ci": [
+      -1.1889680136,
+      0.0164290915
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0290414138,
+     "skill": -0.037390921,
+     "skill_ci": [
+      -0.6008213447,
+      0.1339944357
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0245810911,
+     "skill": 0.1219366645,
+     "skill_ci": [
+      -0.3494765061,
+      0.2999578418
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0252262121,
+     "skill": 0.0988922372,
+     "skill_ci": [
+      -0.3739937672,
+      0.2718154156
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0266892161,
+     "skill": 0.0466321422,
+     "skill_ci": [
+      -0.4156886229,
+      0.2118778092
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0657106579,
+     "skill": -1.3472562432,
+     "skill_ci": [
+      -4.1112206901,
+      -0.2186255845
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2015",
+   "label": "drop 2015",
+   "n_rows": 182,
+   "best_baseline": "persistence",
+   "selected": "ridge",
+   "selected_skill": 0.0102249484,
+   "selected_skill_ci": [
+    -0.632166189,
+    0.2129430255
+   ],
+   "max_skill": 0.2058969067,
+   "max_skill_model": "random_forest",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0395322404,
+     "skill": -0.3361862118,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.031998747,
+     "skill": -0.081554806,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0295858766,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0342608726,
+     "skill": -0.1580144487,
+     "skill_ci": [
+      -0.9418645096,
+      0.1252042775
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0292833625,
+     "skill": 0.0102249484,
+     "skill_ci": [
+      -0.632166189,
+      0.2129430255
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0362443334,
+     "skill": -0.2250552486,
+     "skill_ci": [
+      -1.0698456243,
+      0.0385415743
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0365113078,
+     "skill": -0.2340789587,
+     "skill_ci": [
+      -1.0775191237,
+      0.0326062947
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0343913949,
+     "skill": -0.1624260927,
+     "skill_ci": [
+      -0.9903890909,
+      0.1226170608
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0291194881,
+     "skill": 0.0157638909,
+     "skill_ci": [
+      -0.6025906744,
+      0.1533915041
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0259617795,
+     "skill": 0.1224941594,
+     "skill_ci": [
+      -0.3255235662,
+      0.2563287844
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0234942361,
+     "skill": 0.2058969067,
+     "skill_ci": [
+      -0.228675249,
+      0.3382712593
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0255486018,
+     "skill": 0.136459529,
+     "skill_ci": [
+      -0.3895228405,
+      0.2860481203
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0533569356,
+     "skill": -0.8034596816,
+     "skill_ci": [
+      -2.6150291133,
+      -0.0648957483
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S02-2016",
+   "label": "drop 2016",
+   "n_rows": 182,
+   "best_baseline": "persistence",
+   "selected": "ridge",
+   "selected_skill": 0.02492878,
+   "selected_skill_ci": [
+    -0.7451859498,
+    0.3013361491
+   ],
+   "max_skill": 0.1351490839,
+   "max_skill_model": "svr",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0338954926,
+     "skill": -0.4759984209,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0262096661,
+     "skill": -0.1413147551,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0229644504,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0329194308,
+     "skill": -0.4334952588,
+     "skill_ci": [
+      -1.7970901616,
+      0.091715977
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0223919747,
+     "skill": 0.02492878,
+     "skill_ci": [
+      -0.7451859498,
+      0.3013361491
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0285135791,
+     "skill": -0.2416399512,
+     "skill_ci": [
+      -1.2399530823,
+      0.0634100773
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0279165649,
+     "skill": -0.2156426288,
+     "skill_ci": [
+      -1.1509526623,
+      0.0674920664
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0335887672,
+     "skill": -0.4626418931,
+     "skill_ci": [
+      -1.8825419175,
+      0.0848985059
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.021962542,
+     "skill": 0.0436286707,
+     "skill_ci": [
+      -0.689817821,
+      0.2462428541
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.019860826,
+     "skill": 0.1351490839,
+     "skill_ci": [
+      -0.4889578621,
+      0.301585876
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0216080641,
+     "skill": 0.0590646093,
+     "skill_ci": [
+      -0.6577407674,
+      0.3053583166
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0243719479,
+     "skill": -0.061290273,
+     "skill_ci": [
+      -0.767972906,
+      0.1932269389
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0322163879,
+     "skill": -0.4028808586,
+     "skill_ci": [
+      -2.1207074997,
+      0.2170287381
      ]
     }
    ]
@@ -171,22 +1193,22 @@
   {
    "id": "S02-2017",
    "label": "drop 2017",
-   "n_rows": 98,
-   "best_baseline": "region_mean_trend",
+   "n_rows": 182,
+   "best_baseline": "persistence",
    "selected": "ridge",
-   "selected_skill": -0.0013840686,
+   "selected_skill": 0.1493698201,
    "selected_skill_ci": [
-    -0.2646080164,
-    0.0660429883
+    -0.3794356854,
+    0.3051101438
    ],
-   "max_skill": 0.1087168195,
+   "max_skill": 0.2100162791,
    "max_skill_model": "svr",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0548682999,
-     "skill": -0.1774230632,
+     "mse": 0.0374539036,
+     "skill": -0.2867932292,
      "skill_ci": [
       null,
       null
@@ -195,8 +1217,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0466003271,
-     "skill": 0.0,
+     "mse": 0.0294922786,
+     "skill": -0.0132579187,
      "skill_ci": [
       null,
       null
@@ -205,8 +1227,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.0634713448,
-     "skill": -0.3620364653,
+     "mse": 0.0291063885,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -215,101 +1237,101 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0792256728,
-     "skill": -0.7001098003,
+     "mse": 0.0319455681,
+     "skill": -0.0975448952,
      "skill_ci": [
-      -1.7486462459,
-      -0.153593342
+      -0.7114072118,
+      0.0945950748
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0466648251,
-     "skill": -0.0013840686,
+     "mse": 0.0247587725,
+     "skill": 0.1493698201,
      "skill_ci": [
-      -0.2646080164,
-      0.0660429883
+      -0.3794356854,
+      0.3051101438
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0477584019,
-     "skill": -0.0248512165,
+     "mse": 0.0293092569,
+     "skill": -0.0069698923,
      "skill_ci": [
-      -0.2841960177,
-      0.0
+      -0.6314301643,
+      0.1448346818
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0484190472,
-     "skill": -0.0390280548,
+     "mse": 0.0290038326,
+     "skill": 0.0035234835,
      "skill_ci": [
-      -0.2956277401,
-      0.0
+      -0.6333397087,
+      0.1569948062
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.093478388,
-     "skill": -1.0059599122,
+     "mse": 0.0324440398,
+     "skill": -0.1146707466,
      "skill_ci": [
-      -2.1837469839,
-      -0.5512590363
+      -0.7460784041,
+      0.069389051
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0469239285,
-     "skill": -0.0069441884,
+     "mse": 0.0261536235,
+     "skill": 0.1014473155,
      "skill_ci": [
-      -0.3793230966,
-      0.0961415064
+      -0.4699778283,
+      0.2243988088
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0415340877,
-     "skill": 0.1087168195,
+     "mse": 0.0229935731,
+     "skill": 0.2100162791,
      "skill_ci": [
-      -0.1414831393,
-      0.1858329278
+      -0.1795873471,
+      0.3269556801
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0458860908,
-     "skill": 0.0153268512,
+     "mse": 0.0247098456,
+     "skill": 0.1510507877,
      "skill_ci": [
-      -0.245765929,
-      0.114172152
+      -0.3545432911,
+      0.3124075354
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0475776722,
-     "skill": -0.0209729242,
+     "mse": 0.0245397649,
+     "skill": 0.156894203,
      "skill_ci": [
-      -0.2417999026,
-      0.0688138039
+      -0.2863488016,
+      0.310066072
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.0746513166,
-     "skill": -0.6019483391,
+     "mse": 0.0429143887,
+     "skill": -0.4743975799,
      "skill_ci": [
-      -2.512860496,
-      0.0441805807
+      -1.8258073106,
+      -0.0742624141
      ]
     }
    ]
@@ -317,22 +1339,22 @@
   {
    "id": "S02-2018",
    "label": "drop 2018",
-   "n_rows": 98,
-   "best_baseline": "region_mean_trend",
-   "selected": "ridge",
-   "selected_skill": -0.0864380538,
+   "n_rows": 182,
+   "best_baseline": "persistence",
+   "selected": "ols_fe_trend",
+   "selected_skill": 0.0773615472,
    "selected_skill_ci": [
-    -0.469364824,
-    0.0118227563
+    -0.3180494711,
+    0.264104499
    ],
-   "max_skill": -0.0207074259,
+   "max_skill": 0.1349121265,
    "max_skill_model": "svr",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0751165975,
-     "skill": -0.2120236952,
+     "mse": 0.031236256,
+     "skill": -0.5026681885,
      "skill_ci": [
       null,
       null
@@ -341,8 +1363,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.061976179,
-     "skill": 0.0,
+     "mse": 0.0218073045,
+     "skill": -0.0490739602,
      "skill_ci": [
       null,
       null
@@ -351,8 +1373,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.0825414415,
-     "skill": -0.3318252721,
+     "mse": 0.0207871946,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -361,101 +1383,101 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0844857707,
-     "skill": -0.3631974744,
+     "mse": 0.019179065,
+     "skill": 0.0773615472,
      "skill_ci": [
-      -1.6259032668,
-      0.1089271805
+      -0.3180494711,
+      0.264104499
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0673332793,
-     "skill": -0.0864380538,
+     "mse": 0.0200160838,
+     "skill": 0.0370954693,
      "skill_ci": [
-      -0.469364824,
-      0.0118227563
+      -0.4123024888,
+      0.1935559319
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0646239772,
-     "skill": -0.042722837,
+     "mse": 0.0211921024,
+     "skill": -0.0194787152,
      "skill_ci": [
-      -0.3457451299,
-      0.0
+      -0.4578349861,
+      0.1028870351
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0639650933,
-     "skill": -0.0320915927,
+     "mse": 0.020446143,
+     "skill": 0.0164068116,
      "skill_ci": [
-      -0.3190313788,
-      0.0
+      -0.4021533584,
+      0.1457823063
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.0944530617,
-     "skill": -0.5240220214,
+     "mse": 0.0207245001,
+     "skill": 0.0030160159,
      "skill_ci": [
-      -1.4681578694,
-      -0.1499390218
+      -0.5214860692,
+      0.1843207381
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.068454342,
-     "skill": -0.1045266589,
+     "mse": 0.0218828332,
+     "skill": -0.0527073807,
      "skill_ci": [
-      -0.4123634655,
-      0.0402936247
+      -0.6563990199,
+      0.1020346823
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0632595462,
-     "skill": -0.0207074259,
+     "mse": 0.01798275,
+     "skill": 0.1349121265,
      "skill_ci": [
-      -0.2807424634,
-      0.0859900909
+      -0.3033130083,
+      0.2810523564
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0645255189,
-     "skill": -0.0411341884,
+     "mse": 0.0188191307,
+     "skill": 0.0946767438,
      "skill_ci": [
-      -0.3226111938,
-      0.0855140655
+      -0.3967462602,
+      0.2734797707
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0632964659,
-     "skill": -0.0213031344,
+     "mse": 0.021373313,
+     "skill": -0.0281961284,
      "skill_ci": [
-      -0.3291287911,
-      0.1033505114
+      -0.4782966439,
+      0.1311568831
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.0942277002,
-     "skill": -0.5203857624,
+     "mse": 0.0393776604,
+     "skill": -0.89432298,
      "skill_ci": [
-      -2.4117389887,
-      0.0826642672
+      -2.0470213627,
+      -0.4737629365
      ]
     }
    ]
@@ -463,22 +1485,22 @@
   {
    "id": "S02-2019",
    "label": "drop 2019",
-   "n_rows": 98,
-   "best_baseline": "region_mean_trend",
+   "n_rows": 182,
+   "best_baseline": "persistence",
    "selected": "ridge",
-   "selected_skill": -0.054586832,
+   "selected_skill": -0.3893577013,
    "selected_skill_ci": [
-    -0.1776979392,
-    -0.0178903795
+    -1.0992088238,
+    0.0411594466
    ],
-   "max_skill": 0.0320714515,
-   "max_skill_model": "svr",
+   "max_skill": -0.137444237,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0767353906,
-     "skill": -0.3664780221,
+     "mse": 0.0380695659,
+     "skill": -0.8256465951,
      "skill_ci": [
       null,
       null
@@ -487,8 +1509,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0561555981,
-     "skill": 0.0,
+     "mse": 0.0297956165,
+     "skill": -0.4288648832,
      "skill_ci": [
       null,
       null
@@ -497,8 +1519,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.0875320242,
-     "skill": -0.5587408425,
+     "mse": 0.020852648,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -507,101 +1529,101 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.087460757,
-     "skill": -0.5574717388,
+     "mse": 0.0341406866,
+     "skill": -0.6372350662,
      "skill_ci": [
-      -1.7067305423,
-      -0.0043212703
+      -1.5406443705,
+      -0.1116373496
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0592209543,
-     "skill": -0.054586832,
+     "mse": 0.0289717872,
+     "skill": -0.3893577013,
      "skill_ci": [
-      -0.1776979392,
-      -0.0178903795
+      -1.0992088238,
+      0.0411594466
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0561555981,
-     "skill": 0.0,
+     "mse": 0.0324930045,
+     "skill": -0.5582195799,
      "skill_ci": [
-      -0.1360727532,
-      0.0
+      -1.3721448528,
+      -0.0623796977
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0561555981,
-     "skill": 0.0,
+     "mse": 0.0316252882,
+     "skill": -0.5166077781,
      "skill_ci": [
-      -0.1360727532,
-      0.0
+      -1.4034424689,
+      -0.0326631787
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.1189722457,
-     "skill": -1.1186177302,
+     "mse": 0.0342907429,
+     "skill": -0.6444310953,
      "skill_ci": [
-      -2.558746432,
-      -0.3991905877
+      -1.6394829403,
+      -0.1030211512
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0606123588,
-     "skill": -0.0793644963,
+     "mse": 0.0273589326,
+     "skill": -0.3120123882,
      "skill_ci": [
-      -0.3181632367,
-      -0.0024736865
+      -1.1237224725,
+      0.0613082869
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0543546065,
-     "skill": 0.0320714515,
+     "mse": 0.0254084469,
+     "skill": -0.2184757941,
      "skill_ci": [
-      -0.1125407989,
-      0.1040105283
+      -0.7997807127,
+      0.1591161455
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0616121413,
-     "skill": -0.0971682855,
+     "mse": 0.0237187243,
+     "skill": -0.137444237,
      "skill_ci": [
-      -0.2664556756,
-      -0.0366834852
+      -0.7177866964,
+      0.2283243562
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0586532486,
-     "skill": -0.0444773205,
+     "mse": 0.0264743167,
+     "skill": -0.269590159,
      "skill_ci": [
-      -0.1836238727,
-      -0.0169623707
+      -0.9042183172,
+      0.0966083575
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.0851729107,
-     "skill": -0.5167305425,
+     "mse": 0.0543210187,
+     "skill": -1.6049937924,
      "skill_ci": [
-      -1.580250912,
-      -0.1387585996
+      -4.2893490476,
+      -0.4378114808
      ]
     }
    ]
@@ -609,22 +1631,22 @@
   {
    "id": "S02-2020",
    "label": "drop 2020",
-   "n_rows": 98,
-   "best_baseline": "region_mean_trend",
+   "n_rows": 182,
+   "best_baseline": "persistence",
    "selected": "ridge",
-   "selected_skill": -0.1045068584,
+   "selected_skill": -0.03778812,
    "selected_skill_ci": [
-    -0.4787932717,
-    -0.0071891899
+    -0.7235595326,
+    0.1998406515
    ],
-   "max_skill": 0.0152864865,
-   "max_skill_model": "svr",
+   "max_skill": 0.1044888742,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0773290989,
-     "skill": -0.4593644395,
+     "mse": 0.0389579892,
+     "skill": -0.3988295771,
      "skill_ci": [
       null,
       null
@@ -633,8 +1655,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0529882028,
-     "skill": 0.0,
+     "mse": 0.0319958531,
+     "skill": -0.1488464017,
      "skill_ci": [
       null,
       null
@@ -643,8 +1665,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.0793932291,
-     "skill": -0.4983189626,
+     "mse": 0.0278504185,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -653,101 +1675,101 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0778344727,
-     "skill": -0.4689019167,
+     "mse": 0.0338560004,
+     "skill": -0.2156370425,
      "skill_ci": [
-      -1.5794981061,
-      0.0288821451
+      -1.0262540828,
+      0.0780434262
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0585258334,
-     "skill": -0.1045068584,
+     "mse": 0.0289028335,
+     "skill": -0.03778812,
      "skill_ci": [
-      -0.4787932717,
-      -0.0071891899
+      -0.7235595326,
+      0.1998406515
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0553002291,
-     "skill": -0.0436328488,
+     "mse": 0.036173382,
+     "skill": -0.2988451831,
      "skill_ci": [
-      -0.2823773558,
-      0.0
+      -1.0995933629,
+      -0.0184457687
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0557900921,
-     "skill": -0.0528776054,
+     "mse": 0.0359834362,
+     "skill": -0.2920249712,
      "skill_ci": [
-      -0.3128134166,
-      0.0
+      -1.0835810901,
+      -0.0100011054
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.1114667865,
-     "skill": -1.1036151543,
+     "mse": 0.0340602868,
+     "skill": -0.2229721694,
      "skill_ci": [
-      -2.2805465732,
-      -0.3896032451
+      -1.1018333254,
+      0.0717727828
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.060621054,
-     "skill": -0.1440481235,
+     "mse": 0.0288121377,
+     "skill": -0.0345315892,
      "skill_ci": [
-      -0.4412512269,
-      -0.0426174584
+      -0.754629484,
+      0.1650920075
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0521781994,
-     "skill": 0.0152864865,
+     "mse": 0.0259606974,
+     "skill": 0.067852521,
      "skill_ci": [
-      -0.1720830853,
-      0.0531001962
+      -0.5105123799,
+      0.2696485028
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0577420075,
-     "skill": -0.0897143975,
+     "mse": 0.0249403596,
+     "skill": 0.1044888742,
      "skill_ci": [
-      -0.339396913,
-      -0.0149051013
+      -0.5123020808,
+      0.2992421083
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0582458591,
-     "skill": -0.0992231479,
+     "mse": 0.0269298449,
+     "skill": 0.033054212,
      "skill_ci": [
-      -0.3144898311,
-      -0.0105204861
+      -0.6244217961,
+      0.2125576694
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.0901788498,
-     "skill": -0.701866547,
+     "mse": 0.0530681739,
+     "skill": -0.9054713239,
      "skill_ci": [
-      -2.175338433,
-      -0.2740040487
+      -2.1587536253,
+      -0.4301542594
      ]
     }
    ]
@@ -755,22 +1777,22 @@
   {
    "id": "S02-2021",
    "label": "drop 2021",
-   "n_rows": 98,
-   "best_baseline": "region_mean_trend",
-   "selected": "lasso",
-   "selected_skill": -0.038651601,
+   "n_rows": 182,
+   "best_baseline": "persistence",
+   "selected": "ols_fe_trend",
+   "selected_skill": -0.0616005727,
    "selected_skill_ci": [
-    -0.1621214484,
-    0.0
+    -0.9447010227,
+    0.2113797011
    ],
-   "max_skill": 0.1088680797,
+   "max_skill": 0.1227108077,
    "max_skill_model": "svr",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0595424258,
-     "skill": -0.7089540675,
+     "mse": 0.0354350031,
+     "skill": -0.1669328604,
      "skill_ci": [
       null,
       null
@@ -779,8 +1801,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.034841443,
-     "skill": 0.0,
+     "mse": 0.0306858281,
+     "skill": -0.010534726,
      "skill_ci": [
       null,
       null
@@ -789,8 +1811,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.0545388832,
-     "skill": -0.5653451293,
+     "mse": 0.0303659313,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -799,101 +1821,101 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.061747962,
-     "skill": -0.7722561593,
+     "mse": 0.0322364901,
+     "skill": -0.0616005727,
      "skill_ci": [
-      -1.8590132802,
-      -0.0012786207
+      -0.9447010227,
+      0.2113797011
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0540159541,
-     "skill": -0.550336305,
+     "mse": 0.0274864225,
+     "skill": 0.0948269543,
      "skill_ci": [
-      -1.5408530349,
-      -0.0050603864
+      -0.5126596891,
+      0.2195370134
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0361881206,
-     "skill": -0.038651601,
+     "mse": 0.0329098392,
+     "skill": -0.0837750653,
      "skill_ci": [
-      -0.1621214484,
-      0.0
+      -0.8528997754,
+      0.0280019589
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0370875871,
-     "skill": -0.0644675947,
+     "mse": 0.03310621,
+     "skill": -0.0902418794,
      "skill_ci": [
-      -0.1718274264,
-      0.0
+      -0.930038421,
+      0.0521242224
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.0989817339,
-     "skill": -1.8409194711,
+     "mse": 0.0323421375,
+     "skill": -0.0650797174,
      "skill_ci": [
-      -3.3141242757,
-      -0.7051861014
+      -0.9833716344,
+      0.1955998319
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0387383373,
-     "skill": -0.111846524,
+     "mse": 0.0294259388,
+     "skill": 0.030955497,
      "skill_ci": [
-      -0.3030726286,
-      0.1223630349
+      -0.640462861,
+      0.145001499
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.031048322,
-     "skill": 0.1088680797,
+     "mse": 0.0266397034,
+     "skill": 0.1227108077,
      "skill_ci": [
-      -0.0323053439,
-      0.2152913693
+      -0.4359682555,
+      0.2523378558
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0374021747,
-     "skill": -0.0734967156,
+     "mse": 0.0279424565,
+     "skill": 0.0798090055,
      "skill_ci": [
-      -0.2281607764,
-      0.0928040673
+      -0.6579473523,
+      0.2398869471
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0392622679,
-     "skill": -0.126884091,
+     "mse": 0.0293599693,
+     "skill": 0.0331279808,
      "skill_ci": [
-      -0.3125225222,
-      -0.0010157274
+      -0.6564455244,
+      0.1811259288
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.052001007,
-     "skill": -0.4925043988,
+     "mse": 0.0355982435,
+     "skill": -0.1723086341,
      "skill_ci": [
-      -1.4459741942,
-      -0.0763201951
+      -1.1106415342,
+      0.0985052373
      ]
     }
    ]
@@ -901,22 +1923,22 @@
   {
    "id": "S02-2022",
    "label": "drop 2022",
-   "n_rows": 98,
+   "n_rows": 182,
    "best_baseline": "region_mean_trend",
    "selected": "ridge",
-   "selected_skill": -0.0014057381,
+   "selected_skill": 0.0844906313,
    "selected_skill_ci": [
-    -0.2147878482,
-    0.0507916833
+    -0.3275763412,
+    0.2105022212
    ],
-   "max_skill": 0.0927894195,
-   "max_skill_model": "xgboost",
+   "max_skill": 0.1739776997,
+   "max_skill_model": "svr",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.075567112,
-     "skill": -0.3484047454,
+     "mse": 0.0350034115,
+     "skill": -0.1352468205,
      "skill_ci": [
       null,
       null
@@ -925,7 +1947,7 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0560418615,
+     "mse": 0.0308333051,
      "skill": 0.0,
      "skill_ci": [
       null,
@@ -935,8 +1957,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.0782699637,
-     "skill": -0.3966339021,
+     "mse": 0.0349955766,
+     "skill": -0.1349927154,
      "skill_ci": [
       null,
       null
@@ -945,101 +1967,101 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0735781148,
-     "skill": -0.3129134696,
+     "mse": 0.0373410044,
+     "skill": -0.2110607125,
      "skill_ci": [
-      -1.3514907723,
-      0.1139107435
+      -0.9810734795,
+      0.0730752325
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0561206417,
-     "skill": -0.0014057381,
+     "mse": 0.0282281796,
+     "skill": 0.0844906313,
      "skill_ci": [
-      -0.2147878482,
-      0.0507916833
+      -0.3275763412,
+      0.2105022212
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.057968236,
-     "skill": -0.03437385,
+     "mse": 0.0357380189,
+     "skill": -0.1590719456,
      "skill_ci": [
-      -0.2656739352,
-      0.0460907988
+      -0.7049277083,
+      -0.0339979423
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0581240217,
-     "skill": -0.0371536593,
+     "mse": 0.0364713884,
+     "skill": -0.1828569235,
      "skill_ci": [
-      -0.2797511157,
-      0.0504659254
+      -0.7322881287,
+      -0.0381309907
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.0852242098,
-     "skill": -0.5207241072,
+     "mse": 0.0365379628,
+     "skill": -0.1850160978,
      "skill_ci": [
-      -1.1877345381,
-      -0.1513452602
+      -0.9173894847,
+      0.0646447226
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0603180723,
-     "skill": -0.0763038689,
+     "mse": 0.0290893074,
+     "skill": 0.056562137,
      "skill_ci": [
-      -0.3519363187,
-      0.0978266458
+      -0.2723684939,
+      0.147282951
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0527542766,
-     "skill": 0.05866302,
+     "mse": 0.0254689976,
+     "skill": 0.1739776997,
      "skill_ci": [
-      -0.1663285071,
-      0.1903590217
+      -0.1966920879,
+      0.31989009
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0520969413,
-     "skill": 0.0703923827,
+     "mse": 0.0260834344,
+     "skill": 0.1540500017,
      "skill_ci": [
-      -0.1439510111,
-      0.17138739
+      -0.1807237272,
+      0.2854473599
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0508417697,
-     "skill": 0.0927894195,
+     "mse": 0.0255625777,
+     "skill": 0.1709426642,
      "skill_ci": [
-      -0.1365705851,
-      0.1808460336
+      -0.180394809,
+      0.2757130383
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.0678408015,
-     "skill": -0.2105379755,
+     "mse": 0.0471730418,
+     "skill": -0.5299378927,
      "skill_ci": [
-      -0.9392879093,
-      0.0491231139
+      -2.2072322044,
+      0.1215150943
      ]
     }
    ]
@@ -1047,22 +2069,22 @@
   {
    "id": "S02-2023",
    "label": "drop 2023",
-   "n_rows": 98,
-   "best_baseline": "region_mean_trend",
-   "selected": "ols_fe_trend",
-   "selected_skill": -0.1156085099,
+   "n_rows": 182,
+   "best_baseline": "persistence",
+   "selected": "ridge",
+   "selected_skill": -0.137090627,
    "selected_skill_ci": [
-    -1.0182692826,
-    0.3025689596
+    -0.8151538943,
+    0.0762361963
    ],
-   "max_skill": 0.0969523392,
+   "max_skill": -0.0045966702,
    "max_skill_model": "svr",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0764773638,
-     "skill": -0.1417871869,
+     "mse": 0.0316111379,
+     "skill": -0.2417770398,
      "skill_ci": [
       null,
       null
@@ -1071,8 +2093,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0669804012,
-     "skill": 0.0,
+     "mse": 0.0286530521,
+     "skill": -0.1255748658,
      "skill_ci": [
       null,
       null
@@ -1081,8 +2103,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.0888770747,
-     "skill": -0.3269116508,
+     "mse": 0.0254563717,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -1091,101 +2113,101 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0747239055,
-     "skill": -0.1156085099,
+     "mse": 0.033471886,
+     "skill": -0.3148726127,
      "skill_ci": [
-      -1.0182692826,
-      0.3025689596
+      -1.0721784813,
+      0.0362739857
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0724789215,
-     "skill": -0.0820914817,
+     "mse": 0.0289462016,
+     "skill": -0.137090627,
      "skill_ci": [
-      -0.556689536,
-      -0.0026627894
+      -0.8151538943,
+      0.0762361963
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0709600337,
-     "skill": -0.0594148809,
+     "mse": 0.0305401441,
+     "skill": -0.1997053015,
      "skill_ci": [
-      -0.5522506748,
-      0.0
+      -0.9586803254,
+      -0.0002054876
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0711159155,
-     "skill": -0.0617421551,
+     "mse": 0.0297368654,
+     "skill": -0.1681501887,
      "skill_ci": [
-      -0.5548020888,
-      0.0
+      -0.9018014367,
+      0.0312269613
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.1063052773,
-     "skill": -0.5871101912,
+     "mse": 0.0332606887,
+     "skill": -0.3065761718,
      "skill_ci": [
-      -1.2670718602,
-      -0.3437424969
+      -1.1028344672,
+      0.0515117389
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0682917634,
-     "skill": -0.0195782979,
+     "mse": 0.0288975502,
+     "skill": -0.1351794562,
      "skill_ci": [
-      -0.4951425322,
-      0.0604602857
+      -0.798299217,
+      0.0420721996
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0604864946,
-     "skill": 0.0969523392,
+     "mse": 0.0255733862,
+     "skill": -0.0045966702,
      "skill_ci": [
-      -0.3900200344,
-      0.213545196
+      -0.5451692988,
+      0.1568817888
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0688302001,
-     "skill": -0.0276170185,
+     "mse": 0.026529263,
+     "skill": -0.0421462762,
      "skill_ci": [
-      -0.5155693598,
-      0.0368244202
+      -0.6291250774,
+      0.1637389931
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.068194942,
-     "skill": -0.0181327798,
+     "mse": 0.0267999063,
+     "skill": -0.0527779287,
      "skill_ci": [
-      -0.4748585678,
-      0.0550802109
+      -0.6261486432,
+      0.1265148937
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.1042719104,
-     "skill": -0.5567525513,
+     "mse": 0.0496909875,
+     "skill": -0.9520058912,
      "skill_ci": [
-      -1.5917544577,
-      -0.1659149032
+      -2.7156000712,
+      -0.2982621539
      ]
     }
    ]
@@ -1193,22 +2215,22 @@
   {
    "id": "S02-2024",
    "label": "drop 2024",
-   "n_rows": 98,
-   "best_baseline": "region_mean_trend",
-   "selected": "ols_fe_trend",
-   "selected_skill": 0.1318828827,
+   "n_rows": 182,
+   "best_baseline": "persistence",
+   "selected": "ridge",
+   "selected_skill": -0.1376988122,
    "selected_skill_ci": [
-    -0.0687159002,
-    0.3321410219
+    -0.9290127635,
+    0.2314330089
    ],
-   "max_skill": 0.1318828827,
-   "max_skill_model": "ols_fe_trend",
+   "max_skill": -0.0075546594,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0774680157,
-     "skill": -0.4782833939,
+     "mse": 0.0376085024,
+     "skill": -0.579514935,
      "skill_ci": [
       null,
       null
@@ -1217,8 +2239,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0524040357,
-     "skill": 0.0,
+     "mse": 0.0308317353,
+     "skill": -0.2948983158,
      "skill_ci": [
       null,
       null
@@ -1227,8 +2249,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.0847105804,
-     "skill": -0.6164896337,
+     "mse": 0.0238101594,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -1237,124 +2259,124 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0454928404,
-     "skill": 0.1318828827,
+     "mse": 0.0328170082,
+     "skill": -0.3782775522,
      "skill_ci": [
-      -0.0687159002,
-      0.3321410219
+      -1.3177520592,
+      0.1036251
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0553419532,
-     "skill": -0.0560628105,
+     "mse": 0.0270887901,
+     "skill": -0.1376988122,
      "skill_ci": [
-      -0.2755726943,
-      0.0266850444
+      -0.9290127635,
+      0.2314330089
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0552080599,
-     "skill": -0.0535077923,
+     "mse": 0.0298672576,
+     "skill": -0.2543913336,
      "skill_ci": [
-      -0.2432914325,
-      0.0
+      -1.155193429,
+      0.1051874534
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0553928616,
-     "skill": -0.0570342703,
+     "mse": 0.0300332473,
+     "skill": -0.2613627152,
      "skill_ci": [
-      -0.259325768,
-      0.0
+      -1.1600274798,
+      0.1012578017
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.072228204,
-     "skill": -0.3782946884,
+     "mse": 0.0334758415,
+     "skill": -0.4059478121,
      "skill_ci": [
-      -0.7512407831,
-      -0.1007864028
+      -1.4047642495,
+      0.0741641794
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0578585559,
-     "skill": -0.1040858824,
+     "mse": 0.0282912463,
+     "skill": -0.188200625,
      "skill_ci": [
-      -0.3397689603,
-      0.10497331
+      -1.0299718168,
+      0.1212894019
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0545148467,
-     "skill": -0.0402795518,
+     "mse": 0.0254703878,
+     "skill": -0.0697277288,
      "skill_ci": [
-      -0.1655877972,
-      0.0835197468
+      -0.7558342158,
+      0.2548548488
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0563285713,
-     "skill": -0.0748899504,
+     "mse": 0.0239900371,
+     "skill": -0.0075546594,
      "skill_ci": [
-      -0.3010078287,
-      0.0473187588
+      -0.7050951023,
+      0.2936867824
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0590545779,
-     "skill": -0.1269089703,
+     "mse": 0.027079274,
+     "skill": -0.1372991481,
      "skill_ci": [
-      -0.3613721329,
-      0.0384123752
+      -0.9633254162,
+      0.2129278769
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.1032325194,
-     "skill": -0.9699345313,
+     "mse": 0.0541979802,
+     "skill": -1.2762544018,
      "skill_ci": [
-      -3.1248400168,
-      -0.0776797928
+      -3.7801441429,
+      -0.218358299
      ]
     }
    ]
   },
   {
    "id": "S03",
-   "label": "drop Bukhara 2021",
-   "n_rows": 111,
-   "best_baseline": "region_mean_trend",
+   "label": "drop the largest shock (surkhandarya 2016)",
+   "n_rows": 194,
+   "best_baseline": "persistence",
    "selected": "ridge",
-   "selected_skill": -0.0988110099,
+   "selected_skill": -0.1083520248,
    "selected_skill_ci": [
-    -0.2030200869,
-    0.0035489962
+    -1.0954030721,
+    0.2371709069
    ],
-   "max_skill": 0.1232950546,
-   "max_skill_model": "svr",
+   "max_skill": -0.0203716232,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0548811631,
-     "skill": -0.6309966651,
+     "mse": 0.0332184821,
+     "skill": -0.6413243188,
      "skill_ci": [
       null,
       null
@@ -1363,8 +2385,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0336488506,
-     "skill": 0.0,
+     "mse": 0.0259155764,
+     "skill": -0.2804879413,
      "skill_ci": [
       null,
       null
@@ -1373,8 +2395,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.0514322119,
-     "skill": -0.5284983274,
+     "mse": 0.0202388289,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -1383,124 +2405,124 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0460122774,
-     "skill": -0.3674249369,
+     "mse": 0.0278103767,
+     "skill": -0.3741099726,
      "skill_ci": [
-      -1.1929156836,
-      0.0803909495
+      -1.4285315297,
+      0.1184892265
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0369737275,
-     "skill": -0.0988110099,
+     "mse": 0.022431747,
+     "skill": -0.1083520248,
      "skill_ci": [
-      -0.2030200869,
-      0.0035489962
+      -1.0954030721,
+      0.2371709069
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0342691904,
-     "skill": -0.0184356896,
+     "mse": 0.0230158963,
+     "skill": -0.1372148233,
      "skill_ci": [
-      -0.1270375644,
-      0.0
+      -1.1340759296,
+      0.1704633454
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.035428411,
-     "skill": -0.0528862169,
+     "mse": 0.0234074659,
+     "skill": -0.1565622697,
      "skill_ci": [
-      -0.1562601353,
-      0.0
+      -1.1781160471,
+      0.1646229167
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.0740195421,
-     "skill": -1.1997643549,
+     "mse": 0.0284420944,
+     "skill": -0.4053231301,
      "skill_ci": [
-      -2.1073022642,
-      -0.6006319205
+      -1.4736567624,
+      0.0757951939
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0373384506,
-     "skill": -0.1096501065,
+     "mse": 0.0224324403,
+     "skill": -0.1083862788,
      "skill_ci": [
-      -0.2774227273,
-      0.0624559518
+      -0.9854361461,
+      0.1878379814
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0295001137,
-     "skill": 0.1232950546,
+     "mse": 0.0217729744,
+     "skill": -0.0758020848,
      "skill_ci": [
-      0.0266285359,
-      0.2248187595
+      -0.8309726005,
+      0.2002692181
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0358620095,
-     "skill": -0.0657721977,
+     "mse": 0.0206511267,
+     "skill": -0.0203716232,
      "skill_ci": [
-      -0.2412625911,
-      0.0620579872
+      -0.7936775509,
+      0.2821607892
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.036002807,
-     "skill": -0.0699565175,
+     "mse": 0.0228805982,
+     "skill": -0.130529749,
      "skill_ci": [
-      -0.2237953081,
-      0.036866621
+      -0.9369992192,
+      0.2139578762
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.0394460584,
-     "skill": -0.1722854618,
+     "mse": 0.0516318757,
+     "skill": -1.5511296065,
      "skill_ci": [
-      -0.59159541,
-      0.072337862
+      -5.5913754893,
+      0.0097042792
      ]
     }
    ]
   },
   {
    "id": "S05",
-   "label": "without lagged features",
-   "n_rows": 112,
-   "best_baseline": "region_mean_trend",
-   "selected": "knn",
-   "selected_skill": -0.0840731615,
+   "label": "with lagged core features",
+   "n_rows": 195,
+   "best_baseline": "persistence",
+   "selected": "svr",
+   "selected_skill": 0.0001203626,
    "selected_skill_ci": [
-    -0.3568117416,
-    0.0767444682
+    -0.5566493412,
+    0.1819421864
    ],
-   "max_skill": 0.0893173896,
-   "max_skill_model": "svr",
+   "max_skill": 0.1148162465,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0701760372,
-     "skill": -0.4090508682,
+     "mse": 0.0368793798,
+     "skill": -0.4214080494,
      "skill_ci": [
       null,
       null
@@ -1509,8 +2531,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0498037642,
-     "skill": 0.0,
+     "mse": 0.0297010834,
+     "skill": -0.1447415677,
      "skill_ci": [
       null,
       null
@@ -1519,8 +2541,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.07684209,
-     "skill": -0.5428972318,
+     "mse": 0.0259456669,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -1529,101 +2551,101 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0668773974,
-     "skill": -0.3428181262,
+     "mse": 0.0316575675,
+     "skill": -0.2201485363,
      "skill_ci": [
-      -1.2047937872,
-      0.1061057241
+      -0.9561485717,
+      0.1150989677
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0592860508,
-     "skill": -0.1903929692,
+     "mse": 0.0327796742,
+     "skill": -0.2633968642,
      "skill_ci": [
-      -0.6135022973,
-      0.0094565102
+      -1.2495423871,
+      0.1068185008
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0624737014,
-     "skill": -0.2543971795,
+     "mse": 0.0324019739,
+     "skill": -0.248839509,
      "skill_ci": [
-      -0.8383021123,
-      0.0
+      -1.1234269506,
+      0.0705110455
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0652217172,
-     "skill": -0.3095740485,
+     "mse": 0.0351007728,
+     "skill": -0.3528568344,
      "skill_ci": [
-      -0.8708925841,
-      -0.0356393198
+      -1.3750086804,
+      0.0203368148
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.0930246969,
-     "skill": -0.8678246176,
+     "mse": 0.032122159,
+     "skill": -0.2380548583,
      "skill_ci": [
-      -1.7858488007,
-      -0.332777132
+      -1.0360936291,
+      0.0882686171
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0539909242,
-     "skill": -0.0840731615,
+     "mse": 0.0330966874,
+     "skill": -0.2756152106,
      "skill_ci": [
-      -0.3568117416,
-      0.0767444682
+      -1.2953352674,
+      0.0326142285
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.045355422,
-     "skill": 0.0893173896,
+     "mse": 0.025942544,
+     "skill": 0.0001203626,
      "skill_ci": [
-      -0.0171693294,
-      0.1910216635
+      -0.5566493412,
+      0.1819421864
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0516375842,
-     "skill": -0.0368209112,
+     "mse": 0.0229666828,
+     "skill": 0.1148162465,
      "skill_ci": [
-      -0.2033679079,
-      0.0984986333
+      -0.3697380971,
+      0.3034339578
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0511410658,
-     "skill": -0.0268514155,
+     "mse": 0.0261082935,
+     "skill": -0.0062679659,
      "skill_ci": [
-      -0.1495663558,
-      0.0681387449
+      -0.583205648,
+      0.1872843457
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.1033275344,
-     "skill": -1.0746932679,
+     "mse": 0.0574977965,
+     "skill": -1.2160847394,
      "skill_ci": [
-      -1.9275709795,
-      -0.7157251157
+      -2.7707869762,
+      -0.6153711462
      ]
     }
    ]
@@ -1631,22 +2653,22 @@
   {
    "id": "S06",
    "label": "ERA5 monthly + CHIRPS only",
-   "n_rows": 112,
-   "best_baseline": "region_mean_trend",
+   "n_rows": 195,
+   "best_baseline": "persistence",
    "selected": "ols_fe_trend",
-   "selected_skill": 0.0502876118,
+   "selected_skill": -0.1043692834,
    "selected_skill_ci": [
-    -0.198151351,
-    0.2215220189
+    -0.6659166821,
+    0.1336298392
    ],
-   "max_skill": 0.0502876118,
-   "max_skill_model": "ols_fe_trend",
+   "max_skill": 0.0789120866,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0701760372,
-     "skill": -0.4090508682,
+     "mse": 0.0368793798,
+     "skill": -0.4214080494,
      "skill_ci": [
       null,
       null
@@ -1655,8 +2677,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0498037642,
-     "skill": 0.0,
+     "mse": 0.0297010834,
+     "skill": -0.1447415677,
      "skill_ci": [
       null,
       null
@@ -1665,8 +2687,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.07684209,
-     "skill": -0.5428972318,
+     "mse": 0.0259456669,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -1675,101 +2697,101 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0472992519,
-     "skill": 0.0502876118,
+     "mse": 0.0286535976,
+     "skill": -0.1043692834,
      "skill_ci": [
-      -0.198151351,
-      0.2215220189
+      -0.6659166821,
+      0.1336298392
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0529586816,
-     "skill": -0.0633469654,
+     "mse": 0.0271118517,
+     "skill": -0.044947189,
      "skill_ci": [
-      -0.2058235342,
-      0.0160487809
+      -0.6355957971,
+      0.2232378848
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0557996129,
-     "skill": -0.1203894667,
+     "mse": 0.0303790442,
+     "skill": -0.1708715862,
      "skill_ci": [
-      -0.3895191317,
-      -0.0331695607
+      -0.8600265722,
+      0.1081728434
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0566594612,
-     "skill": -0.1376541927,
+     "mse": 0.0304326492,
+     "skill": -0.1729376342,
      "skill_ci": [
-      -0.3643440246,
-      -0.043565323
+      -0.8648259633,
+      0.1033200605
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.0676081294,
-     "skill": -0.3574903509,
+     "mse": 0.0297551796,
+     "skill": -0.1468265461,
      "skill_ci": [
-      -0.9074269074,
-      -0.0011203993
+      -0.7811595274,
+      0.1022958398
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0534369443,
-     "skill": -0.0729499097,
+     "mse": 0.0271128305,
+     "skill": -0.0449849157,
      "skill_ci": [
-      -0.2948928303,
-      0.1003238115
+      -0.6176031558,
+      0.1830934237
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0484625123,
-     "skill": 0.0269307351,
+     "mse": 0.0253000198,
+     "skill": 0.024884585,
      "skill_ci": [
-      -0.1414220559,
-      0.1389589987
+      -0.4947151355,
+      0.2654937165
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0475628816,
-     "skill": 0.0449942426,
+     "mse": 0.0238982402,
+     "skill": 0.0789120866,
      "skill_ci": [
-      -0.0697818489,
-      0.1513647028
+      -0.3983586025,
+      0.2821465189
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0583149068,
-     "skill": -0.1708935596,
+     "mse": 0.0260064052,
+     "skill": -0.002340981,
      "skill_ci": [
-      -0.9931499002,
-      0.125152626
+      -0.5389650853,
+      0.2041579143
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.0576447414,
-     "skill": -0.1574374397,
+     "mse": 0.0364191882,
+     "skill": -0.4036713095,
      "skill_ci": [
-      -0.4575535108,
-      0.1278050254
+      -1.1744589897,
+      -0.1309317168
      ]
     }
    ]
@@ -1777,22 +2799,22 @@
   {
    "id": "S07",
    "label": "ERA5 instead of CHIRPS precipitation",
-   "n_rows": 112,
-   "best_baseline": "region_mean_trend",
+   "n_rows": 195,
+   "best_baseline": "persistence",
    "selected": "ridge",
-   "selected_skill": -0.093251666,
+   "selected_skill": -0.0323991649,
    "selected_skill_ci": [
-    -0.4016841313,
-    0.0201639531
+    -0.6131840986,
+    0.1848250145
    ],
-   "max_skill": 0.0623873548,
-   "max_skill_model": "svr",
+   "max_skill": 0.1268597805,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0701760372,
-     "skill": -0.4090508682,
+     "mse": 0.0368793798,
+     "skill": -0.4214080494,
      "skill_ci": [
       null,
       null
@@ -1801,8 +2823,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0498037642,
-     "skill": 0.0,
+     "mse": 0.0297010834,
+     "skill": -0.1447415677,
      "skill_ci": [
       null,
       null
@@ -1811,8 +2833,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.07684209,
-     "skill": -0.5428972318,
+     "mse": 0.0259456669,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -1821,101 +2843,101 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0754729993,
-     "skill": -0.5154075281,
+     "mse": 0.0333493828,
+     "skill": -0.2853546202,
      "skill_ci": [
-      -1.5403419325,
-      0.010222843
+      -1.13450041,
+      0.0879463743
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0544480482,
-     "skill": -0.093251666,
+     "mse": 0.0267862849,
+     "skill": -0.0323991649,
      "skill_ci": [
-      -0.4016841313,
-      0.0201639531
+      -0.6131840986,
+      0.1848250145
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0529169775,
-     "skill": -0.0625095982,
+     "mse": 0.03037828,
+     "skill": -0.170842133,
      "skill_ci": [
-      -0.2928431333,
-      0.0
+      -0.8633026891,
+      0.1033240458
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0523799365,
-     "skill": -0.0517264564,
+     "mse": 0.030281994,
+     "skill": -0.1671310714,
      "skill_ci": [
-      -0.2532304779,
-      0.0
+      -0.84426669,
+      0.1052640046
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.1011792377,
-     "skill": -1.0315580412,
+     "mse": 0.0334881588,
+     "skill": -0.2907033357,
      "skill_ci": [
-      -2.029753384,
-      -0.4673456776
+      -1.214117683,
+      0.0971906338
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0478059409,
-     "skill": 0.0401139016,
+     "mse": 0.0272143505,
+     "skill": -0.0488977071,
      "skill_ci": [
-      -0.0946385846,
-      0.1409401582
+      -0.6779678398,
+      0.1489708958
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0466966391,
-     "skill": 0.0623873548,
+     "mse": 0.023777922,
+     "skill": 0.0835494011,
      "skill_ci": [
-      -0.0259490334,
-      0.1497241546
+      -0.4196851258,
+      0.2678605807
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0518124301,
-     "skill": -0.0403316075,
+     "mse": 0.0226542053,
+     "skill": 0.1268597805,
      "skill_ci": [
-      -0.199491117,
-      0.0601026553
+      -0.3160557004,
+      0.2943243396
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0507385219,
-     "skill": -0.0187688155,
+     "mse": 0.0248551799,
+     "skill": 0.0420296375,
      "skill_ci": [
-      -0.2081138988,
-      0.0716868992
+      -0.4806537741,
+      0.2038599198
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.1202387869,
-     "skill": -1.4142509849,
+     "mse": 0.0417246713,
+     "skill": -0.6081556678,
      "skill_ci": [
-      -4.1008522129,
-      -0.3159781865
+      -1.5546669971,
+      -0.2536295783
      ]
     }
    ]
@@ -1923,22 +2945,22 @@
   {
    "id": "S08",
    "label": "NASA POWER daily temperatures",
-   "n_rows": 112,
-   "best_baseline": "region_mean_trend",
+   "n_rows": 195,
+   "best_baseline": "persistence",
    "selected": "ridge",
-   "selected_skill": -0.0514558528,
+   "selected_skill": -0.1463292484,
    "selected_skill_ci": [
-    -0.1704648516,
-    0.0004650105
+    -0.7695759324,
+    0.0891296318
    ],
-   "max_skill": 0.0152973307,
+   "max_skill": 0.0199937312,
    "max_skill_model": "svr",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0701760372,
-     "skill": -0.4090508682,
+     "mse": 0.0368793798,
+     "skill": -0.4214080494,
      "skill_ci": [
       null,
       null
@@ -1947,8 +2969,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0498037642,
-     "skill": 0.0,
+     "mse": 0.0297010834,
+     "skill": -0.1447415677,
      "skill_ci": [
       null,
       null
@@ -1957,8 +2979,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.07684209,
-     "skill": -0.5428972318,
+     "mse": 0.0259456669,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -1967,124 +2989,124 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.08750289,
-     "skill": -0.7569533408,
+     "mse": 0.0331185392,
+     "skill": -0.2764574269,
      "skill_ci": [
-      -2.0352093596,
-      -0.1015816105
+      -1.0756486306,
+      0.0732025116
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0523664594,
-     "skill": -0.0514558528,
+     "mse": 0.0297422768,
+     "skill": -0.1463292484,
      "skill_ci": [
-      -0.1704648516,
-      0.0004650105
+      -0.7695759324,
+      0.0891296318
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0522864369,
-     "skill": -0.049849096,
+     "mse": 0.0329838874,
+     "skill": -0.2712676663,
      "skill_ci": [
-      -0.2470964651,
+      -1.0356251141,
       0.0
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0550000029,
-     "skill": -0.1043342562,
+     "mse": 0.033338072,
+     "skill": -0.2849186768,
      "skill_ci": [
-      -0.3023608513,
-      0.0
+      -1.0813183557,
+      -0.0441173037
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.0991476844,
-     "skill": -0.9907668813,
+     "mse": 0.0333024115,
+     "skill": -0.2835442472,
      "skill_ci": [
-      -1.9162199627,
-      -0.414541934
+      -1.0891929775,
+      0.0488315325
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0527940515,
-     "skill": -0.0600413898,
+     "mse": 0.029165665,
+     "skill": -0.1241054259,
      "skill_ci": [
-      -0.2748925163,
-      0.0934363455
+      -0.6616852305,
+      0.0615154565
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0490418996,
-     "skill": 0.0152973307,
+     "mse": 0.0254269162,
+     "skill": 0.0199937312,
      "skill_ci": [
-      -0.0948481549,
-      0.1029696234
+      -0.4833192148,
+      0.2335238648
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0535114351,
-     "skill": -0.0744455954,
+     "mse": 0.0330646305,
+     "skill": -0.2743796717,
      "skill_ci": [
-      -0.2470481979,
-      0.0202965208
+      -1.0491292588,
+      -0.0206342387
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0555273871,
-     "skill": -0.1149234983,
+     "mse": 0.0313025532,
+     "skill": -0.2064655465,
      "skill_ci": [
-      -0.4951687715,
-      0.04935197
+      -0.9507986328,
+      0.0242077306
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.1268794905,
-     "skill": -1.5475883686,
+     "mse": 0.0378798353,
+     "skill": -0.4599676856,
      "skill_ci": [
-      -4.6033889718,
-      -0.2806237432
+      -1.3611257349,
+      -0.0820257721
      ]
     }
    ]
   },
   {
-   "id": "S09-frost0p0",
-   "label": "frost threshold 0.0 deg C",
-   "n_rows": 112,
-   "best_baseline": "region_mean_trend",
+   "id": "S09-cold5p0",
+   "label": "cold-night threshold 5.0 deg C",
+   "n_rows": 195,
+   "best_baseline": "persistence",
    "selected": "ridge",
-   "selected_skill": -0.0587386286,
+   "selected_skill": -0.1017988447,
    "selected_skill_ci": [
-    -0.1978188104,
-    0.0113363817
+    -0.7047422094,
+    0.1622956885
    ],
-   "max_skill": 0.0967386012,
-   "max_skill_model": "svr",
+   "max_skill": 0.1328458878,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0701760372,
-     "skill": -0.4090508682,
+     "mse": 0.0368793798,
+     "skill": -0.4214080494,
      "skill_ci": [
       null,
       null
@@ -2093,8 +3115,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0498037642,
-     "skill": 0.0,
+     "mse": 0.0297010834,
+     "skill": -0.1447415677,
      "skill_ci": [
       null,
       null
@@ -2103,143 +3125,7 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.07684209,
-     "skill": -0.5428972318,
-     "skill_ci": [
-      null,
-      null
-     ]
-    },
-    {
-     "name": "ols_fe_trend",
-     "kind": "statistical",
-     "mse": 0.0803842575,
-     "skill": -0.6140197176,
-     "skill_ci": [
-      -1.7706149439,
-      -0.01303323
-     ]
-    },
-    {
-     "name": "ridge",
-     "kind": "statistical",
-     "mse": 0.0527291691,
-     "skill": -0.0587386286,
-     "skill_ci": [
-      -0.1978188104,
-      0.0113363817
-     ]
-    },
-    {
-     "name": "lasso",
-     "kind": "statistical",
-     "mse": 0.0533011035,
-     "skill": -0.0702223873,
-     "skill_ci": [
-      -0.2477045527,
-      0.0
-     ]
-    },
-    {
-     "name": "elastic_net",
-     "kind": "statistical",
-     "mse": 0.0551057204,
-     "skill": -0.106456937,
-     "skill_ci": [
-      -0.2930115985,
-      0.0
-     ]
-    },
-    {
-     "name": "mixed_random_intercept",
-     "kind": "statistical",
-     "mse": 0.0972012868,
-     "skill": -0.9516855465,
-     "skill_ci": [
-      -1.8438543611,
-      -0.439524949
-     ]
-    },
-    {
-     "name": "knn",
-     "kind": "ml",
-     "mse": 0.0526447578,
-     "skill": -0.0570437511,
-     "skill_ci": [
-      -0.2471256462,
-      0.0862596658
-     ]
-    },
-    {
-     "name": "svr",
-     "kind": "ml",
-     "mse": 0.0449858178,
-     "skill": 0.0967386012,
-     "skill_ci": [
-      -0.0083134316,
-      0.2144510713
-     ]
-    },
-    {
-     "name": "random_forest",
-     "kind": "ml",
-     "mse": 0.0522521437,
-     "skill": -0.0491605307,
-     "skill_ci": [
-      -0.1995224238,
-      0.0389934575
-     ]
-    },
-    {
-     "name": "xgboost",
-     "kind": "ml",
-     "mse": 0.0514703917,
-     "skill": -0.0334638849,
-     "skill_ci": [
-      -0.2242687177,
-      0.0876277485
-     ]
-    },
-    {
-     "name": "mlp",
-     "kind": "ml",
-     "mse": 0.1362041397,
-     "skill": -1.7348161691,
-     "skill_ci": [
-      -5.0075856826,
-      -0.4614225285
-     ]
-    }
-   ]
-  },
-  {
-   "id": "S09-frostm2p2",
-   "label": "frost threshold -2.2 deg C",
-   "n_rows": 112,
-   "best_baseline": "region_mean_trend",
-   "selected": "ridge",
-   "selected_skill": -0.0645094274,
-   "selected_skill_ci": [
-    -0.2403729074,
-    0.0137970814
-   ],
-   "max_skill": 0.1005467777,
-   "max_skill_model": "svr",
-   "models": [
-    {
-     "name": "region_mean",
-     "kind": "baseline",
-     "mse": 0.0701760372,
-     "skill": -0.4090508682,
-     "skill_ci": [
-      null,
-      null
-     ]
-    },
-    {
-     "name": "region_mean_trend",
-     "kind": "baseline",
-     "mse": 0.0498037642,
+     "mse": 0.0259456669,
      "skill": 0.0,
      "skill_ci": [
       null,
@@ -2247,259 +3133,103 @@
      ]
     },
     {
-     "name": "persistence",
-     "kind": "baseline",
-     "mse": 0.07684209,
-     "skill": -0.5428972318,
-     "skill_ci": [
-      null,
-      null
-     ]
-    },
-    {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.06636886,
-     "skill": -0.332607305,
+     "mse": 0.0387113818,
+     "skill": -0.4920172179,
      "skill_ci": [
-      -1.1692229159,
-      0.1030736563
+      -1.2959729149,
+      -0.087751092
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0530165766,
-     "skill": -0.0645094274,
+     "mse": 0.0285869058,
+     "skill": -0.1017988447,
      "skill_ci": [
-      -0.2403729074,
-      0.0137970814
+      -0.7047422094,
+      0.1622956885
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0566568934,
-     "skill": -0.1376026346,
+     "mse": 0.0290148683,
+     "skill": -0.1182934091,
      "skill_ci": [
-      -0.3663562899,
-      0.0
+      -0.7224792675,
+      0.1251662565
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.055298582,
-     "skill": -0.1103293668,
+     "mse": 0.0295024293,
+     "skill": -0.1370850229,
      "skill_ci": [
-      -0.3002456955,
-      0.0
+      -0.7521722238,
+      0.107774985
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.0903428906,
-     "skill": -0.8139771557,
+     "mse": 0.0387490712,
+     "skill": -0.4934698484,
      "skill_ci": [
-      -1.6555013427,
-      -0.3250454583
+      -1.3845931941,
+      -0.1083649572
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0528717969,
-     "skill": -0.0616024247,
+     "mse": 0.0266434258,
+     "skill": -0.0268930803,
      "skill_ci": [
-      -0.2617022957,
-      0.0892918626
+      -0.5287244408,
+      0.1286024989
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0447961562,
-     "skill": 0.1005467777,
+     "mse": 0.0244965223,
+     "skill": 0.055853049,
      "skill_ci": [
-      -0.0021393787,
-      0.2098409001
+      -0.4030299353,
+      0.2534751111
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0519830389,
-     "skill": -0.0437572279,
+     "mse": 0.0224988918,
+     "skill": 0.1328458878,
      "skill_ci": [
-      -0.1999384744,
-      0.0522925005
+      -0.3293214453,
+      0.3153698734
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0504314987,
-     "skill": -0.0126041574,
+     "mse": 0.0260604351,
+     "skill": -0.0044234037,
      "skill_ci": [
-      -0.1974171322,
-      0.0829328417
+      -0.5461151971,
+      0.1780200801
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.0973710648,
-     "skill": -0.9550944845,
+     "mse": 0.0463598747,
+     "skill": -0.7868060545,
      "skill_ci": [
-      -2.9932806938,
-      -0.0140194481
-     ]
-    }
-   ]
-  },
-  {
-   "id": "S09-frostm4p4",
-   "label": "frost threshold -4.4 deg C",
-   "n_rows": 112,
-   "best_baseline": "region_mean_trend",
-   "selected": "ridge",
-   "selected_skill": -0.0655357514,
-   "selected_skill_ci": [
-    -0.2284326095,
-    0.0105857629
-   ],
-   "max_skill": 0.0927457125,
-   "max_skill_model": "svr",
-   "models": [
-    {
-     "name": "region_mean",
-     "kind": "baseline",
-     "mse": 0.0701760372,
-     "skill": -0.4090508682,
-     "skill_ci": [
-      null,
-      null
-     ]
-    },
-    {
-     "name": "region_mean_trend",
-     "kind": "baseline",
-     "mse": 0.0498037642,
-     "skill": 0.0,
-     "skill_ci": [
-      null,
-      null
-     ]
-    },
-    {
-     "name": "persistence",
-     "kind": "baseline",
-     "mse": 0.07684209,
-     "skill": -0.5428972318,
-     "skill_ci": [
-      null,
-      null
-     ]
-    },
-    {
-     "name": "ols_fe_trend",
-     "kind": "statistical",
-     "mse": 0.0721192899,
-     "skill": -0.4480690562,
-     "skill_ci": [
-      -1.4562243788,
-      0.0357112306
-     ]
-    },
-    {
-     "name": "ridge",
-     "kind": "statistical",
-     "mse": 0.0530676914,
-     "skill": -0.0655357514,
-     "skill_ci": [
-      -0.2284326095,
-      0.0105857629
-     ]
-    },
-    {
-     "name": "lasso",
-     "kind": "statistical",
-     "mse": 0.0521589967,
-     "skill": -0.0472902506,
-     "skill_ci": [
-      -0.2361283454,
-      0.0
-     ]
-    },
-    {
-     "name": "elastic_net",
-     "kind": "statistical",
-     "mse": 0.0554767847,
-     "skill": -0.1139074635,
-     "skill_ci": [
-      -0.32182507,
-      0.0
-     ]
-    },
-    {
-     "name": "mixed_random_intercept",
-     "kind": "statistical",
-     "mse": 0.0979252599,
-     "skill": -0.9662220588,
-     "skill_ci": [
-      -2.0109888213,
-      -0.3800123815
-     ]
-    },
-    {
-     "name": "knn",
-     "kind": "ml",
-     "mse": 0.0537979831,
-     "skill": -0.0801991364,
-     "skill_ci": [
-      -0.2792898837,
-      0.0458553446
-     ]
-    },
-    {
-     "name": "svr",
-     "kind": "ml",
-     "mse": 0.0451846786,
-     "skill": 0.0927457125,
-     "skill_ci": [
-      -0.0089010241,
-      0.2233064323
-     ]
-    },
-    {
-     "name": "random_forest",
-     "kind": "ml",
-     "mse": 0.0517246541,
-     "skill": -0.0385691705,
-     "skill_ci": [
-      -0.1847499398,
-      0.0561669854
-     ]
-    },
-    {
-     "name": "xgboost",
-     "kind": "ml",
-     "mse": 0.0502338757,
-     "skill": -0.0086361232,
-     "skill_ci": [
-      -0.1459611812,
-      0.0926964568
-     ]
-    },
-    {
-     "name": "mlp",
-     "kind": "ml",
-     "mse": 0.0802236471,
-     "skill": -0.6107948523,
-     "skill_ci": [
-      -1.2538923426,
-      -0.3032935916
+      -2.1782688176,
+      -0.1852473399
      ]
     }
    ]
@@ -2507,22 +3237,22 @@
   {
    "id": "S09-heat32p0",
    "label": "heat threshold 32.0 deg C",
-   "n_rows": 112,
-   "best_baseline": "region_mean_trend",
+   "n_rows": 195,
+   "best_baseline": "persistence",
    "selected": "ridge",
-   "selected_skill": -0.0804075243,
+   "selected_skill": -0.0242859954,
    "selected_skill_ci": [
-    -0.3228683269,
-    0.0123161842
+    -0.6480265836,
+    0.2255153503
    ],
-   "max_skill": 0.0762199546,
-   "max_skill_model": "svr",
+   "max_skill": 0.1328801607,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0701760372,
-     "skill": -0.4090508682,
+     "mse": 0.0368793798,
+     "skill": -0.4214080494,
      "skill_ci": [
       null,
       null
@@ -2531,8 +3261,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0498037642,
-     "skill": 0.0,
+     "mse": 0.0297010834,
+     "skill": -0.1447415677,
      "skill_ci": [
       null,
       null
@@ -2541,8 +3271,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.07684209,
-     "skill": -0.5428972318,
+     "mse": 0.0259456669,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -2551,101 +3281,101 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0618337769,
-     "skill": -0.241548262,
+     "mse": 0.031265887,
+     "skill": -0.2050523529,
      "skill_ci": [
-      -1.0437826771,
-      0.1800245973
+      -0.959735815,
+      0.1602543485
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0538083616,
-     "skill": -0.0804075243,
+     "mse": 0.0265757833,
+     "skill": -0.0242859954,
      "skill_ci": [
-      -0.3228683269,
-      0.0123161842
+      -0.6480265836,
+      0.2255153503
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0529169762,
-     "skill": -0.0625095707,
+     "mse": 0.0317259474,
+     "skill": -0.2227840413,
      "skill_ci": [
-      -0.2928430045,
-      0.0
+      -0.9943575998,
+      0.0690653166
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0553053995,
-     "skill": -0.1104662529,
+     "mse": 0.0325776722,
+     "skill": -0.2556112865,
      "skill_ci": [
-      -0.3061288558,
-      0.0
+      -1.031360259,
+      0.0211441938
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.0911488002,
-     "skill": -0.8301588555,
+     "mse": 0.0318002486,
+     "skill": -0.2256477619,
      "skill_ci": [
-      -1.7338247861,
-      -0.3096534513
+      -1.0187847713,
+      0.110370209
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0553484602,
-     "skill": -0.1113308602,
+     "mse": 0.0262558452,
+     "skill": -0.0119549158,
      "skill_ci": [
-      -0.3833609207,
-      0.0571620704
+      -0.5722383599,
+      0.148684504
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0460077236,
-     "skill": 0.0762199546,
+     "mse": 0.0238480436,
+     "skill": 0.0808467697,
      "skill_ci": [
-      -0.0242798495,
-      0.1771433007
+      -0.412366265,
+      0.2728801395
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.052694758,
-     "skill": -0.0580476966,
+     "mse": 0.0224980025,
+     "skill": 0.1328801607,
      "skill_ci": [
-      -0.2294687277,
-      0.058421896
+      -0.3311435602,
+      0.3157213687
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0523682202,
-     "skill": -0.0514912069,
+     "mse": 0.0254853048,
+     "skill": 0.0177433151,
      "skill_ci": [
-      -0.206368689,
-      0.0400094618
+      -0.4878821779,
+      0.1869934826
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.1493058605,
-     "skill": -1.9978830479,
+     "mse": 0.0510482616,
+     "skill": -0.9675062402,
      "skill_ci": [
-      -5.0850592086,
-      -0.6124013357
+      -3.0078729221,
+      -0.1470755596
      ]
     }
    ]
@@ -2653,22 +3383,22 @@
   {
    "id": "S09-heat38p0",
    "label": "heat threshold 38.0 deg C",
-   "n_rows": 112,
-   "best_baseline": "region_mean_trend",
+   "n_rows": 195,
+   "best_baseline": "persistence",
    "selected": "ridge",
-   "selected_skill": -0.0554860407,
+   "selected_skill": -0.0066458507,
    "selected_skill_ci": [
-    -0.2090920435,
-    0.0306329855
+    -0.5834305754,
+    0.2314580961
    ],
-   "max_skill": 0.1093826795,
-   "max_skill_model": "svr",
+   "max_skill": 0.132120023,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0701760372,
-     "skill": -0.4090508682,
+     "mse": 0.0368793798,
+     "skill": -0.4214080494,
      "skill_ci": [
       null,
       null
@@ -2677,8 +3407,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0498037642,
-     "skill": 0.0,
+     "mse": 0.0297010834,
+     "skill": -0.1447415677,
      "skill_ci": [
       null,
       null
@@ -2687,8 +3417,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.07684209,
-     "skill": -0.5428972318,
+     "mse": 0.0259456669,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -2697,124 +3427,416 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0737383975,
-     "skill": -0.4805788003,
+     "mse": 0.0323066265,
+     "skill": -0.2451646217,
      "skill_ci": [
-      -1.3714387315,
-      -0.0475929202
+      -0.8813834993,
+      0.0438348767
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0525671779,
-     "skill": -0.0554860407,
+     "mse": 0.0261180979,
+     "skill": -0.0066458507,
      "skill_ci": [
-      -0.2090920435,
-      0.0306329855
+      -0.5834305754,
+      0.2314580961
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.050020411,
-     "skill": -0.0043500078,
+     "mse": 0.0317152125,
+     "skill": -0.2223702936,
      "skill_ci": [
-      -0.1098674805,
-      0.0768303498
+      -0.9768997848,
+      0.039605259
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0491689691,
-     "skill": 0.0127459277,
+     "mse": 0.0317630657,
+     "skill": -0.2242146559,
      "skill_ci": [
-      -0.0840265217,
-      0.0940705289
+      -0.9658746341,
+      0.0336548127
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.0912734278,
-     "skill": -0.8326612286,
+     "mse": 0.0323674452,
+     "skill": -0.2475087006,
      "skill_ci": [
-      -1.6694496557,
-      -0.3490778107
+      -1.007307504,
+      0.0666711921
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0548362795,
-     "skill": -0.1010468859,
+     "mse": 0.0268460941,
+     "skill": -0.0347043393,
      "skill_ci": [
-      -0.3271385882,
-      0.0540379803
+      -0.6425787379,
+      0.1579636926
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0443560951,
-     "skill": 0.1093826795,
+     "mse": 0.0239771383,
+     "skill": 0.0758711885,
      "skill_ci": [
-      0.0003410414,
-      0.2330673662
+      -0.4283841833,
+      0.2775009506
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0513810411,
-     "skill": -0.0316698316,
+     "mse": 0.0225177248,
+     "skill": 0.132120023,
      "skill_ci": [
-      -0.1925295261,
-      0.0642114195
+      -0.3317804789,
+      0.3139988022
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0632134516,
-     "skill": -0.269250479,
+     "mse": 0.0254174794,
+     "skill": 0.0203574476,
      "skill_ci": [
-      -1.0539452416,
-      -0.0067259789
+      -0.4837535895,
+      0.1946060456
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.0905734256,
-     "skill": -0.8186060223,
+     "mse": 0.0969899625,
+     "skill": -2.7381950078,
      "skill_ci": [
-      -1.977713341,
-      -0.3044569976
+      -7.2973906591,
+      -0.5908584305
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S09-heat40p0",
+   "label": "heat threshold 40.0 deg C",
+   "n_rows": 195,
+   "best_baseline": "persistence",
+   "selected": "ridge",
+   "selected_skill": -0.0058667599,
+   "selected_skill_ci": [
+    -0.5835400482,
+    0.2296093866
+   ],
+   "max_skill": 0.1310556308,
+   "max_skill_model": "random_forest",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0368793798,
+     "skill": -0.4214080494,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0297010834,
+     "skill": -0.1447415677,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0259456669,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0338114668,
+     "skill": -0.3031642969,
+     "skill_ci": [
+      -0.9579693891,
+      -0.0098094577
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0260978839,
+     "skill": -0.0058667599,
+     "skill_ci": [
+      -0.5835400482,
+      0.2296093866
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0309139062,
+     "skill": -0.1914862809,
+     "skill_ci": [
+      -0.933587991,
+      0.0803223882
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0319182373,
+     "skill": -0.2301952922,
+     "skill_ci": [
+      -0.9767015506,
+      0.0366486513
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0334811846,
+     "skill": -0.2904345356,
+     "skill_ci": [
+      -1.0058396412,
+      0.0016919925
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.027042279,
+     "skill": -0.0422657138,
+     "skill_ci": [
+      -0.674731621,
+      0.1527500701
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.0238560365,
+     "skill": 0.0805387037,
+     "skill_ci": [
+      -0.4268578881,
+      0.2827497543
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0225453412,
+     "skill": 0.1310556308,
+     "skill_ci": [
+      -0.3342500098,
+      0.3127730541
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0240683502,
+     "skill": 0.0723556936,
+     "skill_ci": [
+      -0.4221450575,
+      0.2384431451
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0796790912,
+     "skill": -2.070998001,
+     "skill_ci": [
+      -6.3515120405,
+      -0.5011158029
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S09-frostm2p2",
+   "label": "autumn frost threshold -2.2 deg C",
+   "n_rows": 195,
+   "best_baseline": "persistence",
+   "selected": "ridge",
+   "selected_skill": 0.0445421364,
+   "selected_skill_ci": [
+    -0.4898090613,
+    0.2638258344
+   ],
+   "max_skill": 0.145528993,
+   "max_skill_model": "random_forest",
+   "models": [
+    {
+     "name": "region_mean",
+     "kind": "baseline",
+     "mse": 0.0368793798,
+     "skill": -0.4214080494,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "region_mean_trend",
+     "kind": "baseline",
+     "mse": 0.0297010834,
+     "skill": -0.1447415677,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "persistence",
+     "kind": "baseline",
+     "mse": 0.0259456669,
+     "skill": 0.0,
+     "skill_ci": [
+      null,
+      null
+     ]
+    },
+    {
+     "name": "ols_fe_trend",
+     "kind": "statistical",
+     "mse": 0.0311846835,
+     "skill": -0.201922604,
+     "skill_ci": [
+      -0.9196395462,
+      0.1323003852
+     ]
+    },
+    {
+     "name": "ridge",
+     "kind": "statistical",
+     "mse": 0.0247899915,
+     "skill": 0.0445421364,
+     "skill_ci": [
+      -0.4898090613,
+      0.2638258344
+     ]
+    },
+    {
+     "name": "lasso",
+     "kind": "statistical",
+     "mse": 0.0295726901,
+     "skill": -0.1397930219,
+     "skill_ci": [
+      -0.8224391016,
+      0.1018126903
+     ]
+    },
+    {
+     "name": "elastic_net",
+     "kind": "statistical",
+     "mse": 0.0302860379,
+     "skill": -0.1672869314,
+     "skill_ci": [
+      -0.8593458452,
+      0.0635102058
+     ]
+    },
+    {
+     "name": "mixed_random_intercept",
+     "kind": "statistical",
+     "mse": 0.0316440343,
+     "skill": -0.2196269381,
+     "skill_ci": [
+      -1.0034032589,
+      0.1065431662
+     ]
+    },
+    {
+     "name": "knn",
+     "kind": "ml",
+     "mse": 0.0274475551,
+     "skill": -0.057885896,
+     "skill_ci": [
+      -0.6966659184,
+      0.1368729124
+     ]
+    },
+    {
+     "name": "svr",
+     "kind": "ml",
+     "mse": 0.023851826,
+     "skill": 0.0807009847,
+     "skill_ci": [
+      -0.4199309921,
+      0.2842001475
+     ]
+    },
+    {
+     "name": "random_forest",
+     "kind": "ml",
+     "mse": 0.0221698201,
+     "skill": 0.145528993,
+     "skill_ci": [
+      -0.3115406001,
+      0.318908729
+     ]
+    },
+    {
+     "name": "xgboost",
+     "kind": "ml",
+     "mse": 0.0240211725,
+     "skill": 0.0741740192,
+     "skill_ci": [
+      -0.3893100018,
+      0.2553651821
+     ]
+    },
+    {
+     "name": "mlp",
+     "kind": "ml",
+     "mse": 0.0526380677,
+     "skill": -1.0287806759,
+     "skill_ci": [
+      -2.9567058188,
+      -0.2799433577
      ]
     }
    ]
   },
   {
    "id": "S10",
-   "label": "bloom window from 15 Feb (frost days)",
-   "n_rows": 112,
-   "best_baseline": "region_mean_trend",
-   "selected": "ridge",
-   "selected_skill": -0.0731593516,
+   "label": "sowing window from 15 Apr (cold nights)",
+   "n_rows": 195,
+   "best_baseline": "persistence",
+   "selected": "knn",
+   "selected_skill": -0.0397113478,
    "selected_skill_ci": [
-    -0.273554498,
-    0.005420192
+    -0.6670820165,
+    0.1439796632
    ],
-   "max_skill": 0.09524349,
-   "max_skill_model": "svr",
+   "max_skill": 0.1310667807,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0701760372,
-     "skill": -0.4090508682,
+     "mse": 0.0368793798,
+     "skill": -0.4214080494,
      "skill_ci": [
       null,
       null
@@ -2823,8 +3845,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0498037642,
-     "skill": 0.0,
+     "mse": 0.0297010834,
+     "skill": -0.1447415677,
      "skill_ci": [
       null,
       null
@@ -2833,8 +3855,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.07684209,
-     "skill": -0.5428972318,
+     "mse": 0.0259456669,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -2843,124 +3865,124 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0732650227,
-     "skill": -0.4710739999,
+     "mse": 0.0350149126,
+     "skill": -0.3495476016,
      "skill_ci": [
-      -1.5001678212,
-      0.0320064332
+      -1.0999201893,
+      -0.0519467956
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0534473753,
-     "skill": -0.0731593516,
+     "mse": 0.0301983046,
+     "skill": -0.1639055078,
      "skill_ci": [
-      -0.273554498,
-      0.005420192
+      -0.8415141153,
+      0.0963411799
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0521098741,
-     "skill": -0.046303926,
+     "mse": 0.0303120401,
+     "skill": -0.1682891094,
      "skill_ci": [
-      -0.2312034575,
-      0.0
+      -0.864437887,
+      0.0649890493
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0515202223,
-     "skill": -0.0344644246,
+     "mse": 0.0304203984,
+     "skill": -0.1724654632,
      "skill_ci": [
-      -0.1856143629,
-      0.0
+      -0.8482356196,
+      0.0607323251
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.0997253252,
-     "skill": -1.0023652165,
+     "mse": 0.0354522497,
+     "skill": -0.366403484,
      "skill_ci": [
-      -2.0710925131,
-      -0.3807715798
+      -1.199462539,
+      -0.0629009971
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0535853082,
-     "skill": -0.0759288788,
+     "mse": 0.0269760043,
+     "skill": -0.0397113478,
      "skill_ci": [
-      -0.2835651052,
-      0.0557518298
+      -0.6670820165,
+      0.1439796632
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0450602799,
-     "skill": 0.09524349,
+     "mse": 0.0244667474,
+     "skill": 0.0570006355,
      "skill_ci": [
-      -0.0149865756,
-      0.2246613654
+      -0.4484677581,
+      0.261115052
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0513820145,
-     "skill": -0.0316893779,
+     "mse": 0.0225450519,
+     "skill": 0.1310667807,
      "skill_ci": [
-      -0.1800193886,
-      0.0610299313
+      -0.3345911885,
+      0.3142767851
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0489819404,
-     "skill": 0.0165012401,
+     "mse": 0.0258998217,
+     "skill": 0.0017669715,
      "skill_ci": [
-      -0.122395705,
-      0.1128666222
+      -0.5523780616,
+      0.1832146297
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.0880289132,
-     "skill": -0.7675152575,
+     "mse": 0.0546748237,
+     "skill": -1.1072814923,
      "skill_ci": [
-      -2.4194691484,
-      -0.0849232819
+      -2.5502998538,
+      -0.4250229086
      ]
     }
    ]
   },
   {
    "id": "S11",
-   "label": "fruit-area covariate",
-   "n_rows": 112,
-   "best_baseline": "region_mean_trend",
+   "label": "cotton-area covariate",
+   "n_rows": 195,
+   "best_baseline": "persistence",
    "selected": "ridge",
-   "selected_skill": -0.0856418463,
+   "selected_skill": -0.0043806987,
    "selected_skill_ci": [
-    -0.2970492327,
-    0.0186045182
+    -0.6370807463,
+    0.237769803
    ],
-   "max_skill": 0.0652629214,
-   "max_skill_model": "svr",
+   "max_skill": 0.1334369706,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0701760372,
-     "skill": -0.4090508682,
+     "mse": 0.0368793798,
+     "skill": -0.4214080494,
      "skill_ci": [
       null,
       null
@@ -2969,8 +3991,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0498037642,
-     "skill": 0.0,
+     "mse": 0.0297010834,
+     "skill": -0.1447415677,
      "skill_ci": [
       null,
       null
@@ -2979,8 +4001,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.07684209,
-     "skill": -0.5428972318,
+     "mse": 0.0259456669,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -2989,124 +4011,124 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0676154317,
-     "skill": -0.3576369719,
+     "mse": 0.0319016327,
+     "skill": -0.2295553182,
      "skill_ci": [
-      -1.1590315633,
-      0.0374697715
+      -1.0557134358,
+      0.1384849348
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0540690506,
-     "skill": -0.0856418463,
+     "mse": 0.0260593271,
+     "skill": -0.0043806987,
      "skill_ci": [
-      -0.2970492327,
-      0.0186045182
+      -0.6370807463,
+      0.237769803
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0573808103,
-     "skill": -0.1521380187,
+     "mse": 0.0314549544,
+     "skill": -0.2123394062,
      "skill_ci": [
-      -0.3974598457,
-      0.0
+      -0.9559355583,
+      0.0258922795
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0576246257,
-     "skill": -0.1570335412,
+     "mse": 0.0309701875,
+     "skill": -0.1936554813,
      "skill_ci": [
-      -0.3953016531,
-      0.0
+      -0.9258875628,
+      0.0484390497
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.097868954,
-     "skill": -0.9650915054,
+     "mse": 0.0313164491,
+     "skill": -0.2070011239,
      "skill_ci": [
-      -1.8423308231,
-      -0.462814541
+      -1.0490318701,
+      0.1421825208
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0538660871,
-     "skill": -0.0815665824,
+     "mse": 0.0265832184,
+     "skill": -0.0245725614,
      "skill_ci": [
-      -0.3680395662,
-      0.074330962
+      -0.6423466505,
+      0.1700049761
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0465534251,
-     "skill": 0.0652629214,
+     "mse": 0.0240274462,
+     "skill": 0.0739322182,
      "skill_ci": [
-      -0.0261934111,
-      0.1740863317
+      -0.4294636667,
+      0.2787819609
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0518148213,
-     "skill": -0.04037962,
+     "mse": 0.0224835557,
+     "skill": 0.1334369706,
      "skill_ci": [
-      -0.1963065549,
-      0.0656846148
+      -0.3312270813,
+      0.3169722544
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.051506018,
-     "skill": -0.0341792191,
+     "mse": 0.023974398,
+     "skill": 0.0759768079,
      "skill_ci": [
-      -0.1602274348,
-      0.0363896903
+      -0.4079321145,
+      0.2496522588
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.1364770328,
-     "skill": -1.7402955354,
+     "mse": 0.0440746423,
+     "skill": -0.6987284396,
      "skill_ci": [
-      -4.2957357674,
-      -0.479262923
+      -2.1387076368,
+      -0.1475353091
      ]
     }
    ]
   },
   {
    "id": "S12a",
-   "label": "orchard weights without farmland mask",
-   "n_rows": 112,
-   "best_baseline": "region_mean_trend",
+   "label": "cotton weights without cropland mask",
+   "n_rows": 195,
+   "best_baseline": "persistence",
    "selected": "ridge",
-   "selected_skill": -0.0622251634,
+   "selected_skill": -0.0349464446,
    "selected_skill_ci": [
-    -0.2357265324,
-    0.0163967569
+    -0.6319119804,
+    0.1986539441
    ],
-   "max_skill": 0.0687988167,
-   "max_skill_model": "svr",
+   "max_skill": 0.0917355132,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0701760372,
-     "skill": -0.4090508682,
+     "mse": 0.0368793798,
+     "skill": -0.4214080494,
      "skill_ci": [
       null,
       null
@@ -3115,8 +4137,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0498037642,
-     "skill": 0.0,
+     "mse": 0.0297010834,
+     "skill": -0.1447415677,
      "skill_ci": [
       null,
       null
@@ -3125,8 +4147,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.07684209,
-     "skill": -0.5428972318,
+     "mse": 0.0259456669,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -3135,101 +4157,101 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0614099517,
-     "skill": -0.233038358,
+     "mse": 0.0316562555,
+     "skill": -0.2200979703,
      "skill_ci": [
-      -0.8825664885,
-      0.1073222444
+      -0.9663845348,
+      0.1115767553
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0529028116,
-     "skill": -0.0622251634,
+     "mse": 0.0268523757,
+     "skill": -0.0349464446,
      "skill_ci": [
-      -0.2357265324,
-      0.0163967569
+      -0.6319119804,
+      0.1986539441
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0522917724,
-     "skill": -0.0499562264,
+     "mse": 0.0316364448,
+     "skill": -0.2193344227,
      "skill_ci": [
-      -0.2475453546,
-      0.0
+      -0.9735677521,
+      0.0341467615
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0549607834,
-     "skill": -0.1035467756,
+     "mse": 0.0321255509,
+     "skill": -0.2381855906,
      "skill_ci": [
-      -0.3000721842,
-      0.0
+      -0.9920147524,
+      0.0194703682
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.0874124243,
-     "skill": -0.7551368981,
+     "mse": 0.0321382358,
+     "skill": -0.2386744932,
      "skill_ci": [
-      -1.5363133724,
-      -0.2937007251
+      -1.0379419854,
+      0.08802861
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0515638119,
-     "skill": -0.0353396511,
+     "mse": 0.027402778,
+     "skill": -0.0561600953,
      "skill_ci": [
-      -0.2378681162,
-      0.1075073324
+      -0.6145434627,
+      0.1074172048
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0463773242,
-     "skill": 0.0687988167,
+     "mse": 0.0243500449,
+     "skill": 0.0614985928,
      "skill_ci": [
-      -0.0332955351,
-      0.1969642497
+      -0.4366384695,
+      0.2810613422
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0498561478,
-     "skill": -0.0010517997,
+     "mse": 0.0235655278,
+     "skill": 0.0917355132,
      "skill_ci": [
-      -0.1155627884,
-      0.0906721174
+      -0.3950440449,
+      0.2848179771
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0513823517,
-     "skill": -0.031696148,
+     "mse": 0.0235790115,
+     "skill": 0.0912158254,
      "skill_ci": [
-      -0.1563280258,
-      0.0426602181
+      -0.4160159591,
+      0.2820781111
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.1006310186,
-     "skill": -1.0205504567,
+     "mse": 0.0434236881,
+     "skill": -0.6736393096,
      "skill_ci": [
-      -2.9814523595,
-      -0.2190580863
+      -1.6748800953,
+      -0.1803992051
      ]
     }
    ]
@@ -3237,22 +4259,22 @@
   {
    "id": "S12b",
    "label": "plain area-weighted means",
-   "n_rows": 112,
-   "best_baseline": "region_mean_trend",
-   "selected": "ols_fe_trend",
-   "selected_skill": -0.1374389723,
+   "n_rows": 195,
+   "best_baseline": "persistence",
+   "selected": "ridge",
+   "selected_skill": -0.0965101428,
    "selected_skill_ci": [
-    -0.7166903217,
-    0.2112343387
+    -0.7241088677,
+    0.1222978302
    ],
-   "max_skill": 0.0558550318,
-   "max_skill_model": "svr",
+   "max_skill": 0.0823397453,
+   "max_skill_model": "random_forest",
    "models": [
     {
      "name": "region_mean",
      "kind": "baseline",
-     "mse": 0.0701760372,
-     "skill": -0.4090508682,
+     "mse": 0.0368793798,
+     "skill": -0.4214080494,
      "skill_ci": [
       null,
       null
@@ -3261,8 +4283,8 @@
     {
      "name": "region_mean_trend",
      "kind": "baseline",
-     "mse": 0.0498037642,
-     "skill": 0.0,
+     "mse": 0.0297010834,
+     "skill": -0.1447415677,
      "skill_ci": [
       null,
       null
@@ -3271,8 +4293,8 @@
     {
      "name": "persistence",
      "kind": "baseline",
-     "mse": 0.07684209,
-     "skill": -0.5428972318,
+     "mse": 0.0259456669,
+     "skill": 0.0,
      "skill_ci": [
       null,
       null
@@ -3281,101 +4303,101 @@
     {
      "name": "ols_fe_trend",
      "kind": "statistical",
-     "mse": 0.0566487424,
-     "skill": -0.1374389723,
+     "mse": 0.0318759838,
+     "skill": -0.228566754,
      "skill_ci": [
-      -0.7166903217,
-      0.2112343387
+      -0.957177204,
+      0.0933746354
      ]
     },
     {
      "name": "ridge",
      "kind": "statistical",
-     "mse": 0.0534434044,
-     "skill": -0.0730796198,
+     "mse": 0.0284496869,
+     "skill": -0.0965101428,
      "skill_ci": [
-      -0.266586091,
-      0.0194775094
+      -0.7241088677,
+      0.1222978302
      ]
     },
     {
      "name": "lasso",
      "kind": "statistical",
-     "mse": 0.0536812595,
-     "skill": -0.0778554665,
+     "mse": 0.0302312794,
+     "skill": -0.1651764231,
      "skill_ci": [
-      -0.3500206821,
-      0.0
+      -0.8833122225,
+      0.0946862847
      ]
     },
     {
      "name": "elastic_net",
      "kind": "statistical",
-     "mse": 0.0528983025,
-     "skill": -0.062134625,
+     "mse": 0.0300533715,
+     "skill": -0.158319482,
      "skill_ci": [
-      -0.2915845963,
-      0.0
+      -0.8682363722,
+      0.0921058798
      ]
     },
     {
      "name": "mixed_random_intercept",
      "kind": "statistical",
-     "mse": 0.082413805,
-     "skill": -0.6547706042,
+     "mse": 0.0320792805,
+     "skill": -0.2364022309,
      "skill_ci": [
-      -1.4375884189,
-      -0.2154092077
+      -1.0077540977,
+      0.0761313237
      ]
     },
     {
      "name": "knn",
      "kind": "ml",
-     "mse": 0.0522302301,
-     "skill": -0.0487205308,
+     "mse": 0.0270343572,
+     "skill": -0.0419603885,
      "skill_ci": [
-      -0.2415199839,
-      0.0664494974
+      -0.529619026,
+      0.1258152547
      ]
     },
     {
      "name": "svr",
      "kind": "ml",
-     "mse": 0.0470219734,
-     "skill": 0.0558550318,
+     "mse": 0.0252006931,
+     "skill": 0.02871284,
      "skill_ci": [
-      -0.0354223078,
-      0.1475173898
+      -0.4959954452,
+      0.2773605616
      ]
     },
     {
      "name": "random_forest",
      "kind": "ml",
-     "mse": 0.0513466198,
-     "skill": -0.0309786938,
+     "mse": 0.0238093073,
+     "skill": 0.0823397453,
      "skill_ci": [
-      -0.1242137046,
-      0.0429860394
+      -0.4169863787,
+      0.2836444331
      ]
     },
     {
      "name": "xgboost",
      "kind": "ml",
-     "mse": 0.0485362919,
-     "skill": 0.0254493287,
+     "mse": 0.026857572,
+     "skill": -0.0351467203,
      "skill_ci": [
-      -0.0413124198,
-      0.1064897955
+      -0.5707197635,
+      0.2067024678
      ]
     },
     {
      "name": "mlp",
      "kind": "ml",
-     "mse": 0.1934921375,
-     "skill": -2.885090624,
+     "mse": 0.0365075308,
+     "skill": -0.4070762144,
      "skill_ci": [
-      -9.2494274015,
-      -0.2457359007
+      -1.1509381319,
+      -0.0168175829
      ]
     }
    ]

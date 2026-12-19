@@ -63,7 +63,7 @@ class Region(Strict):
 
 
 VariableGroup = Literal[
-    "outcome", "covariate", "frost", "temperature", "chill", "heat", "precipitation", "humidity"
+    "outcome", "covariate", "cold", "frost", "temperature", "heat", "precipitation", "humidity"
 ]
 
 
@@ -94,11 +94,11 @@ class PanelArtifact(Strict):
     variables: list[Variable]
     rows: Table
     history_years: list[int]
-    # Climate series 1992-2024 per unit (regions and 'uzbekistan'), not modelled.
+    # Climate series 1991-2024 per unit (regions and 'uzbekistan'), not modelled.
     history: Table
     # Theil-Sen slope per decade of each history series with 95% interval (descriptive).
     trends: Table
-    # FAOSTAT national apricot production, area and yield, with flags.
+    # FAOSTAT national seed-cotton production, area and yield, with flags.
     national_production: Table
 
 
@@ -293,12 +293,13 @@ class Window(Strict):
 
 
 class Shock(Strict):
-    """The region-year the plan treats as a known shock (sensitivity case drop_region_year)."""
+    """The region-year farthest from its region's log-yield trend (sensitivity S03)."""
 
     region_key: str
     year: int
-    production_kt: float
-    change: float
+    yield_t_ha: float
+    change: float | None  # yield change from the previous year (None in the first year)
+    vs_trend: float  # yield relative to the region's trend, exp(residual) - 1
     largest_fall: bool
 
 
@@ -306,25 +307,32 @@ class SourceGap(Strict):
     """ERA5-Land (primary) against NASA POWER (secondary) on the same region-years."""
 
     n: int
-    bloom_min_tmin_median_abs_diff: float
-    bloom_min_tmin_mean_diff: float
-    bloom_frost_days_ratio: float
+    max_tmax_median_abs_diff: float
+    max_tmax_mean_diff: float
+    cold_days_ratio: float
+    heat_days_ratio: float
+    cold_days_spearman: float
+    heat_days_spearman: float
 
 
-class Period(Strict):
-    """Day-of-year span written MM-DD; `start` falls in the previous year when after `end`."""
+class AreaChange(Strict):
+    """Total cotton sown area of the panel regions, first and last panel year (SIAT)."""
 
-    start: str
-    end: str
+    first_year: int
+    last_year: int
+    first_ha: float
+    last_ha: float
+    change: float
 
 
 class Facts(Strict):
     normal_period: list[int]
-    chill_period: Period
+    dd_base: float
     thresholds: list[Threshold]
     windows: list[Window]
     shock: Shock
     source_gap: SourceGap
+    area_change: AreaChange
 
 
 class Overview(Strict):
@@ -421,7 +429,7 @@ class Explain(Strict):
 class Jump(Strict):
     region: str  # region_key
     year: int
-    dlog: float  # change in ln(production) from the previous year
+    dlog: float  # change in ln(yield) from the previous year
     change: float  # the same change as a proportion, exp(dlog) - 1
 
 
@@ -429,15 +437,16 @@ class DataFacts(Strict):
     regions: int
     years: list[int]
     rows: int
-    missing_production: int
+    missing_values: int
     regions_sum_minus_national_kt: float
     top3_share_pct: float
     flagged_jumps: list[Jump]
     faostat_years: list[int]
     faostat_official_from: int
+    faostat_vs_siat_pct: float
     era5_vs_chirps_ratio: float
-    fruit_production_jump_pct: float
-    fruit_production_jump_year: int
+    area_change_pct: float
+    district_years: list[int]
     districts: int
     districts_unmatched: int
     max_unmatched_area_share: float

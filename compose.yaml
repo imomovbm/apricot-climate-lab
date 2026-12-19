@@ -3,14 +3,14 @@
 # nginx serves the static app and forwards /api/ to the API container, so the browser sees one
 # origin and CORS stays closed. Put a TLS-terminating proxy (or your host's HTTPS) in front for
 # a public deployment. See docs/DEPLOY.md.
-name: apricot-climate-lab
+name: cotton-climate-lab
 
 services:
   web:
     build:
       context: .
       target: web
-    image: apricot-climate-lab-web
+    image: cotton-climate-lab-web
     ports:
       - "${ACL_PORT:-8080}:8080"
     depends_on:
@@ -27,7 +27,7 @@ services:
     build:
       context: .
       target: api
-    image: apricot-climate-lab-api
+    image: cotton-climate-lab-api
     environment:
       # Planned modules stay off (ADR 0015); 1 turns a namespace on (it answers 501).
       ACL_FEATURE_SCENARIOS: "${ACL_FEATURE_SCENARIOS:-0}"

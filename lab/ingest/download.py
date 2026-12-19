@@ -23,7 +23,7 @@ import requests
 
 from lab.paths import RAW_MANIFEST, ROOT
 
-USER_AGENT = "apricot-climate-lab/0.1 (academic research; contact via project repository)"
+USER_AGENT = "cotton-climate-lab/0.1 (academic research; contact via project repository)"
 CHUNK = 1 << 20
 MANIFEST_FIELDS = ["path", "url", "sha256", "bytes", "retrieved_at_utc"]
 
