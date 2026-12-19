@@ -69,7 +69,8 @@ docker compose down
 ## GitHub Pages
 
 The `pages` workflow builds the site and publishes it on every push to `main` (and on demand
-from the Actions tab). The address is `https://imomovbm.github.io/apricot-climate-lab/`.
+from the Actions tab). The address is `https://imomovbm.github.io/cotton-climate-lab/`
+(until 2026-12-19 the repository was `apricot-climate-lab`; Pages does not redirect the old path).
 
 1. Pages is free for public repositories; a private one needs a paid plan. Making the repository
    public shows all code, docs and committed result data (SIAT, FAOSTAT figures included) to
@@ -80,7 +81,7 @@ from the Actions tab). The address is `https://imomovbm.github.io/apricot-climat
 
 How it differs from the other hosts:
 
-- The workflow reads the site path from Pages (`/apricot-climate-lab/`, or `/` on a custom
+- The workflow reads the site path from Pages (`/cotton-climate-lab/`, or `/` on a custom
   domain) and builds with it as `VITE_BASE`.
 - Pages sends no custom headers. The build puts the Content-Security-Policy and Referrer-Policy
   into the page as meta tags instead (`VITE_META_CSP=1`). `frame-ancestors`, `X-Frame-Options`,

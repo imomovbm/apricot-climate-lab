@@ -28,8 +28,8 @@ Requirements: Git and Node.js 22+. For the API and the pipeline also
 The results the app shows are committed in `results/v1/web`, so the app runs straight away:
 
 ```bash
-git clone https://github.com/imomovbm/apricot-climate-lab.git
-cd apricot-climate-lab/web
+git clone https://github.com/imomovbm/cotton-climate-lab.git
+cd cotton-climate-lab/web
 npm ci
 npm run dev            # http://localhost:5173 (Uzbek by default; English in the header)
 ```
@@ -37,7 +37,7 @@ npm run dev            # http://localhost:5173 (Uzbek by default; English in the
 ### 2. Or run the deployable stack with Docker
 
 ```bash
-cd apricot-climate-lab
+cd cotton-climate-lab
 docker compose up --build -d   # http://localhost:8080: the app, with the API under /api/
 deploy/smoke-test.sh           # 15 checks: routes, artifacts, headers, caching, API
 docker compose down
@@ -46,7 +46,7 @@ docker compose down
 ### 3. Or build the static site for any web host
 
 ```bash
-cd apricot-climate-lab/web
+cd cotton-climate-lab/web
 npm run build          # static site in web/dist/ (includes .htaccess for Apache hosting)
 npm run preview        # serve that build on http://localhost:4173 with the production headers
 ```
@@ -57,7 +57,7 @@ Shared hosting: upload everything in `web/dist/`, the hidden `.htaccess` include
 ### 4. The API without Docker (optional)
 
 ```bash
-cd apricot-climate-lab
+cd cotton-climate-lab
 uv sync
 uv run uvicorn api.main:app --port 8000                       # docs at /api/docs
 ACL_WEB_DIST=web/dist uv run uvicorn api.main:app --port 8000  # API and the built app

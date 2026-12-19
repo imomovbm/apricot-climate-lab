@@ -1,7 +1,7 @@
 name: pages
 
 # Publishes the static site (web/dist) to GitHub Pages, e.g.
-# https://imomovbm.github.io/apricot-climate-lab/. Needs a public repository (or a paid plan)
+# https://imomovbm.github.io/cotton-climate-lab/. Needs a public repository (or a paid plan)
 # and Settings > Pages > Source set to "GitHub Actions". See docs/DEPLOY.md.
 
 on:
@@ -37,7 +37,7 @@ jobs:
         run: npm ci
       - name: Build for the Pages sub-path (copies results/v1/web into the app)
         env:
-          # "/apricot-climate-lab" on github.io, "" on a custom domain.
+          # "/cotton-climate-lab" on github.io, "" on a custom domain.
           VITE_BASE: ${{ steps.pages.outputs.base_path }}/
           # Pages sends no custom headers, so the policy goes into the page itself.
           VITE_META_CSP: "1"
