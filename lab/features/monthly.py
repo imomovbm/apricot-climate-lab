@@ -55,39 +55,31 @@ def _cols(arrays: dict[str, np.ndarray], months: list[pd.Period]) -> np.ndarray:
 
 
 def harvest_year(arrays: dict[str, np.ndarray], year: int) -> pd.DataFrame:
-    def mean_t(win: windows.Window) -> np.ndarray:
-        months = win.months(year)
+    def mean_t(key: str) -> np.ndarray:
+        months = windows.phenological(key).months(year)
         days = np.array([m.days_in_month for m in months], dtype=float)
         return arrays["temperature_c"][:, _cols(arrays, months)] @ (days / days.sum())
 
-    def total(var: str, win: windows.Window) -> np.ndarray:
-        return arrays[var][:, _cols(arrays, win.months(year))].sum(axis=1)
+    def total(var: str, key: str) -> np.ndarray:
+        return arrays[var][:, _cols(arrays, windows.phenological(key).months(year))].sum(axis=1)
 
-    bloom = windows.phenological("bloom")
+    flowering = windows.phenological("flowering_boll_set")
     f = {
-        "winter_mean_t": mean_t(windows.phenological("winter_dormancy")),
-        "bloom_mean_t": mean_t(bloom),
-        "bloom_min_monthly_mean_t": arrays["temperature_c"][
-            :, _cols(arrays, bloom.months(year))
-        ].min(axis=1),
-        "fruitdev_mean_t": mean_t(windows.phenological("fruit_development")),
-        "prev_summer_mean_t": mean_t(windows.phenological("previous_summer")),
-        "mar_may_precip_mm": total("precipitation_mm", spring_rain_window()),
-        "winter_precip_mm": total("precipitation_mm", windows.phenological("winter_dormancy")),
-        "bloom_rh": arrays["rh"][:, _cols(arrays, bloom.months(year))].mean(axis=1),
+        "sowing_mean_t": mean_t("sowing_emergence"),
+        "squaring_mean_t": mean_t("squaring"),
+        "flowering_mean_t": mean_t("flowering_boll_set"),
+        "harvest_mean_t": mean_t("boll_opening_harvest"),
+        "season_mean_t": mean_t("growing_season"),
+        "sowing_precip_mm": total("precipitation_mm", "sowing_emergence"),
+        "harvest_precip_mm": total("precipitation_mm", "boll_opening_harvest"),
+        "winter_precip_mm": total("precipitation_mm", "winter_recharge"),
+        "flowering_rh": arrays["rh"][:, _cols(arrays, flowering.months(year))].mean(axis=1),
     }
     return pd.DataFrame(f)
 
 
-def spring_rain_window() -> windows.Window:
-    """March-May, the spring rainfall window of the core feature list."""
-    bloom = windows.phenological("bloom")
-    fruit = windows.phenological("fruit_development")
-    return windows.Window("spring_rain", bloom.start_month, 1, fruit.start_month, None)
-
-
 def regional(years: range, scheme: weights.Scheme) -> pd.DataFrame:
-    """Long table (unit, year, features) of orchard- or area-weighted regional values."""
+    """Long table (unit, year, features) of cotton- or area-weighted regional values."""
     cells, arrays = cell_frame(load())
     w = weights.grid_weights(cells["lat"].to_numpy(), cells["lon"].to_numpy(), scheme)
     parts = []

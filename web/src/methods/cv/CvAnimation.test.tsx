@@ -7,6 +7,7 @@ import type { AnimCv } from "../../types/artifacts";
 import { CvAnimation } from "./CvAnimation";
 
 const data = artifact<AnimCv>("anim_cv.json");
+const firstYear = data.schemes.find((s) => s.scheme === "loyo")?.folds[0]?.name ?? "";
 
 describe("CvAnimation", () => {
   beforeEach(async () => {
@@ -15,7 +16,8 @@ describe("CvAnimation", () => {
 
   it("describes the first fold and passes axe", async () => {
     const { container } = render(<CvAnimation data={data} view="loyo" unitName={(k) => k} />);
-    expect(screen.getByText(/Test year 2017/)).toBeTruthy();
+    expect(firstYear).toMatch(/^\d{4}$/);
+    expect(screen.getByText(new RegExp(`Test year ${firstYear}`))).toBeTruthy();
     expect(screen.getByRole("img", { name: /Grid of region-years/ })).toBeTruthy();
     expect(await axeViolations(container)).toEqual([]);
   });

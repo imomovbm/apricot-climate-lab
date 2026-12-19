@@ -40,12 +40,13 @@ describe("climate drivers data", () => {
     }
   });
 
-  it("places the season windows on a June-to-July axis", () => {
+  it("places the season windows on a November-to-October axis", () => {
     const months = seasonMonths();
-    expect(months[0]).toMatchObject({ month: 6, offset: -1, start: 0 });
-    expect(months.at(-1)).toMatchObject({ month: 7, offset: 0 });
-    expect(seasonDay(6, 1, -1)).toBe(0);
-    expect(seasonDay(1, 1, 0)).toBe(30 + 31 + 31 + 30 + 31 + 30 + 31);
+    expect(months[0]).toMatchObject({ month: 11, offset: -1, start: 0 });
+    expect(months.at(-1)).toMatchObject({ month: 10, offset: 0 });
+    expect(months).toHaveLength(12);
+    expect(seasonDay(11, 1, -1)).toBe(0);
+    expect(seasonDay(1, 1, 0)).toBe(30 + 31);
     for (const w of ex.windows) {
       const a = seasonDay(w.start_month, w.start_day, w.start_offset);
       const b = seasonDay(w.end_month, w.end_day, w.end_offset);

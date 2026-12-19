@@ -1,14 +1,15 @@
-"""Orchard weights: how much each climate grid cell or rainfall district counts in its region.
+"""Cotton weights: how much each climate grid cell or rainfall district counts in its region.
 
-ADR 0009. Three schemes:
+ADR 0009 (revised for cotton in ADR 0019). Three schemes:
 
-- ``orchard`` (primary): each district's mean fruit-and-berry area (SIAT, 2015-2021) is spread
-  over the grid cells whose centres fall inside its COD-AB polygon, in proportion to each cell's
-  share of farmed land (ESA WorldCover tree cover + cropland), so mountain and desert cells of a
-  district count little. A district with no farmed land in its cells spreads evenly; a district
-  without a cell centre gives its weight to the cell nearest to it. Regions without district
-  data (Tashkent city) fall back to the ``area`` scheme.
-- ``orchard_unmasked`` (sensitivity): as ``orchard`` but spread evenly within each district.
+- ``cotton`` (primary): each district's mean cotton sown area (SIAT, 2015-2021, the years with
+  district data) is spread over the grid cells whose centres fall inside its COD-AB polygon, in
+  proportion to each cell's share of cropland (ESA WorldCover), so mountain and desert cells of
+  a district count little. A
+  district with no cropland in its cells spreads evenly; a district without a cell centre gives
+  its weight to the cell nearest to it. Regions without district data fall back to the ``area``
+  scheme.
+- ``cotton_unmasked`` (sensitivity): as ``cotton`` but spread evenly within each district.
 - ``area`` (sensitivity): every cell whose centre falls inside the region counts in proportion
   to its area (cos latitude); a region without a cell centre takes the nearest cell.
 
@@ -30,19 +31,19 @@ from lab.spatial import regions
 
 NATIONAL = "uzbekistan"
 EQUAL_AREA_CRS = 6933
-Scheme = Literal["orchard", "orchard_unmasked", "area"]
-SCHEMES: tuple[Scheme, ...] = ("orchard", "orchard_unmasked", "area")
+Scheme = Literal["cotton", "cotton_unmasked", "area"]
+SCHEMES: tuple[Scheme, ...] = ("cotton", "cotton_unmasked", "area")
 
 
-def farmed_share(lat: np.ndarray, lon: np.ndarray) -> np.ndarray:
-    """WorldCover tree cover + cropland share of each grid box (0.1 or 0.25 deg grids)."""
+def cropland_share(lat: np.ndarray, lon: np.ndarray) -> np.ndarray:
+    """WorldCover cropland share of each grid box (0.1 or 0.25 deg grids)."""
     step = float(np.min(np.diff(np.unique(np.round(lat, 4)))))
     tag = {0.1: "0p1", 0.25: "0p25"}[round(step, 2)]
     table = pd.read_parquet(INTERIM / f"worldcover_fractions_{tag}.parquet")
     lookup = dict(
         zip(
             zip(table["lat"].round(2), table["lon"].round(2), strict=True),
-            table["frac_agricultural"],
+            table["frac_crop"],
             strict=True,
         )
     )
@@ -51,14 +52,14 @@ def farmed_share(lat: np.ndarray, lon: np.ndarray) -> np.ndarray:
 
 
 def districts() -> gpd.GeoDataFrame:
-    """COD-AB district polygons of matched SIAT districts, with mean fruit area 2015-2021."""
+    """COD-AB district polygons of matched SIAT districts, with mean cotton area 2015-2021."""
     dc = pd.read_csv(REFERENCE / "district_crosswalk.csv")
     dc = dc[dc["match"] != "unmatched"]
     path = ROOT / config.source("codab_boundaries")["dest"]
     g = gpd.read_file(f"zip://{path}!uzb_admin2.geojson")[["adm2_pcode", "geometry"]]
     out = g.merge(dc, left_on="adm2_pcode", right_on="codab_adm2_pcode", how="inner")
     return out[
-        ["region_key", "district_soato", "adm2_pcode", "fruit_area_ha_2015_2021", "geometry"]
+        ["region_key", "district_soato", "adm2_pcode", "cotton_area_ha_2015_2021", "geometry"]
     ].reset_index(drop=True)
 
 
@@ -108,7 +109,7 @@ def _area_weights(lat: np.ndarray, lon: np.ndarray, keys: list[str] | None) -> p
     return pd.concat([rows, pd.DataFrame(extra)], ignore_index=True) if extra else rows
 
 
-def _orchard_rows(lat: np.ndarray, lon: np.ndarray, masked: bool) -> pd.DataFrame:
+def _cotton_rows(lat: np.ndarray, lon: np.ndarray, masked: bool) -> pd.DataFrame:
     d = districts()
     pts = _points(lat, lon)
     joined = gpd.sjoin(
@@ -116,11 +117,11 @@ def _orchard_rows(lat: np.ndarray, lon: np.ndarray, masked: bool) -> pd.DataFram
     ).drop(columns="index_right")
     within = pd.Series(1.0, index=joined.index)
     if masked:
-        share = pd.Series(farmed_share(lat, lon)[joined["cell"].to_numpy()], index=joined.index)
+        share = pd.Series(cropland_share(lat, lon)[joined["cell"].to_numpy()], index=joined.index)
         total = share.groupby(joined["district_soato"]).transform("sum")
         within = share.where(total > 0, 1.0)
     within = within / within.groupby(joined["district_soato"]).transform("sum")
-    area = d.set_index("district_soato")["fruit_area_ha_2015_2021"]
+    area = d.set_index("district_soato")["cotton_area_ha_2015_2021"]
     region_of = d.set_index("district_soato")["region_key"]
     rows = pd.DataFrame(
         {
@@ -137,7 +138,7 @@ def _orchard_rows(lat: np.ndarray, lon: np.ndarray, masked: bool) -> pd.DataFram
             {
                 "unit": sel["region_key"].iloc[0],
                 "cell": _nearest_cell(sel.geometry, lat, lon),
-                "weight": float(sel["fruit_area_ha_2015_2021"].iloc[0]),
+                "weight": float(sel["cotton_area_ha_2015_2021"].iloc[0]),
                 "fallback": True,
             }
         )
@@ -146,15 +147,15 @@ def _orchard_rows(lat: np.ndarray, lon: np.ndarray, masked: bool) -> pd.DataFram
 
 
 def grid_weights(
-    lat: np.ndarray, lon: np.ndarray, scheme: Scheme = "orchard", *, national: bool = False
+    lat: np.ndarray, lon: np.ndarray, scheme: Scheme = "cotton", *, national: bool = False
 ) -> pd.DataFrame:
     """Weights of grid cells (given by their centre coordinates) for each region or nationally."""
     lat = np.asarray(lat, dtype=float)
     lon = np.asarray(lon, dtype=float)
     if scheme == "area":
         rows = _area_weights(lat, lon, None)
-    elif scheme in ("orchard", "orchard_unmasked"):
-        rows = _orchard_rows(lat, lon, masked=scheme == "orchard")
+    elif scheme in ("cotton", "cotton_unmasked"):
+        rows = _cotton_rows(lat, lon, masked=scheme == "cotton")
         missing = sorted(set(regions()["region_key"]) - set(rows["unit"]))
         if missing and not national:
             fb = _area_weights(lat, lon, missing).assign(fallback=True)
@@ -169,14 +170,14 @@ def grid_weights(
 def chirps_district_weights(available_pcodes: set[str]) -> pd.DataFrame:
     """Weights of CHIRPS admin-2 units (WFP pcode "UZ" + SOATO digits 3-7) within each region.
 
-    Returns (unit, pcode, weight, coverage): coverage is the share of the region's district fruit
+    Returns (unit, pcode, weight, coverage): coverage is the share of the region's district cotton
     area that has a CHIRPS unit. Regions without district data are absent (use admin 1).
     """
     dc = pd.read_csv(REFERENCE / "district_crosswalk.csv")
     dc["pcode"] = "UZ" + dc["district_soato"].astype(str).str[2:]
-    total = dc.groupby("region_key")["fruit_area_ha_2015_2021"].sum()
-    dc = dc[dc["pcode"].isin(available_pcodes) & (dc["fruit_area_ha_2015_2021"] > 0)]
-    out = dc.rename(columns={"region_key": "unit", "fruit_area_ha_2015_2021": "weight"})[
+    total = dc.groupby("region_key")["cotton_area_ha_2015_2021"].sum()
+    dc = dc[dc["pcode"].isin(available_pcodes) & (dc["cotton_area_ha_2015_2021"] > 0)]
+    out = dc.rename(columns={"region_key": "unit", "cotton_area_ha_2015_2021": "weight"})[
         ["unit", "pcode", "weight"]
     ].copy()
     covered = out.groupby("unit")["weight"].sum()

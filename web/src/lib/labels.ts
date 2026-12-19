@@ -5,14 +5,15 @@ import { fixed } from "./format";
 
 /** Season windows named in the UI -> keys of facts.windows (config/agro_thresholds.yaml). */
 export const WINDOW_KEYS = {
-  bloom: "bloom",
-  winter: "winter_dormancy",
-  fruitdev: "fruit_development",
-  preharvest: "harvest_preharvest",
-  prevSummer: "previous_summer",
+  winter: "winter_recharge",
+  sowing: "sowing_emergence",
+  squaring: "squaring",
+  flowering: "flowering_boll_set",
+  harvest: "boll_opening_harvest",
+  season: "growing_season",
 } as const;
 
-export type WindowName = keyof typeof WINDOW_KEYS | "chill" | "spring" | "toBloomEnd";
+export type WindowName = keyof typeof WINDOW_KEYS;
 
 /** Thresholds, windows and data-quality figures exported with the overview artifact. */
 export function useFacts(): Facts | undefined {
@@ -21,23 +22,21 @@ export function useFacts(): Facts | undefined {
 
 /** Which season window a climate variable belongs to (by its pipeline key). */
 export function windowOf(key: string): WindowName | null {
-  const base = key.replace(/_lag1$/, "");
-  if (base.startsWith("gdd0_to_bloom_end")) return "toBloomEnd";
-  if (base.includes("chill")) return "chill";
-  if (base.startsWith("bloom_") || base === "era5m_bloom_rh") return "bloom";
-  if (base.startsWith("winter_") || base.startsWith("era5m_winter")) return "winter";
-  if (base.startsWith("fruitdev_")) return "fruitdev";
-  if (base.startsWith("preharvest_")) return "preharvest";
-  if (base.startsWith("prev_summer_")) return "prevSummer";
-  if (base.startsWith("mar_may_") || base.startsWith("era5m_mar_may")) return "spring";
+  const base = key.replace(/_lag1$/, "").replace(/^era5m_/, "");
+  if (base === "autumn_frost_days") return "harvest";
+  for (const name of Object.keys(WINDOW_KEYS) as WindowName[]) {
+    if (base.startsWith(`${name}_`)) return name;
+  }
   return null;
 }
 
 /** Threshold key a variable depends on, if any. */
 export function thresholdOf(key: string): string | null {
   const base = key.replace(/_lag1$/, "");
-  if (base === "bloom_frost_days") return "bloom_frost_day";
+  if (base === "sowing_cold_days") return "sowing_cold_night";
+  if (base === "sowing_frost_days" || base === "autumn_frost_days") return "autumn_frost_day";
   if (base.endsWith("heat_days")) return "heat_day";
+  if (base.startsWith("season_dd60")) return "dd_base";
   return null;
 }
 
@@ -52,16 +51,13 @@ export function useLabels() {
 
   const threshold = (key: string) => facts?.thresholds.find((x) => x.key === key);
   const params = {
-    frost: fixed(threshold("bloom_frost_day")?.value, lang, 1),
+    cold: fixed(threshold("sowing_cold_night")?.value, lang, 0),
+    frost: fixed(threshold("autumn_frost_day")?.value, lang, 0),
     heat: fixed(threshold("heat_day")?.value, lang, 0),
+    base: fixed(threshold("dd_base")?.value, lang, 1),
   };
 
   const month = (m: number) => t(`months.m${m}`);
-
-  const dayMonth = (mmdd: string) => {
-    const [mm, dd] = mmdd.split("-").map(Number);
-    return t("windows.dayMonth", { day: dd, month: month(mm ?? 1) });
-  };
 
   /** Month span of a configured window, e.g. "March–April". */
   const span = (name: keyof typeof WINDOW_KEYS): string => {
@@ -70,28 +66,13 @@ export function useLabels() {
   };
 
   const window = (name: WindowName): string => {
-    if (name === "spring") {
-      return t("windows.range", { name: t("windows.spring"), from: month(3), to: month(5) });
-    }
-    if (name === "toBloomEnd") return t("windows.toBloomEnd");
-    if (name === "chill") {
-      const p = facts?.chill_period;
-      return p
-        ? t("windows.range", {
-            name: t("windows.chill"),
-            from: dayMonth(p.start),
-            to: dayMonth(p.end),
-          })
-        : t("windows.chill");
-    }
     const w = facts?.windows.find((x) => x.key === WINDOW_KEYS[name]);
-    return w
-      ? t("windows.range", {
-          name: t(`windows.${name}`),
-          from: month(w.start_month),
-          to: month(w.end_month),
-        })
-      : t(`windows.${name}`);
+    if (!w) return t(`windows.${name}`);
+    return t("windows.range", {
+      name: t(`windows.${name}`),
+      from: month(w.start_month),
+      to: month(w.end_month),
+    });
   };
 
   const variable = (key: string) => t(`vars.${key}`, params);

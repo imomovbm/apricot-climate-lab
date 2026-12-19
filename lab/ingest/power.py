@@ -1,8 +1,8 @@
-"""NASA POWER daily temperatures at the main orchard districts (second daily source, ADR 0005).
+"""NASA POWER daily temperatures at the main cotton districts (second daily source, ADR 0005).
 
-For each region, the districts with the most fruit-and-berry area are taken until they hold at
-least half of the region's area (at most three); each is queried at a point inside its COD-AB
-polygon. Tashkent city, which has no district data, is queried at a point inside the city.
+For each region, the districts with the most cotton area are taken until they hold at least half
+of the region's area (at most three); each is queried at a point inside its COD-AB polygon. A
+region without district data is queried at a point inside the region.
 POWER values are daily in local solar time, MERRA-2 based, 0.5 x 0.625 deg.
 
 Requests are paced (one at a time, with a pause), each file is downloaded once and recorded in
@@ -45,8 +45,8 @@ def select_points() -> pd.DataFrame:
     d = districts()
     rows = []
     for key, grp in d.groupby("region_key"):
-        grp = grp.sort_values("fruit_area_ha_2015_2021", ascending=False)
-        share = grp["fruit_area_ha_2015_2021"].cumsum() / grp["fruit_area_ha_2015_2021"].sum()
+        grp = grp.sort_values("cotton_area_ha_2015_2021", ascending=False)
+        share = grp["cotton_area_ha_2015_2021"].cumsum() / grp["cotton_area_ha_2015_2021"].sum()
         n = min(MAX_POINTS, int(np.searchsorted(share.to_numpy(), MIN_SHARE)) + 1)
         for _, r in grp.head(n).iterrows():
             lat, lon = _inside(gpd.GeoSeries([r.geometry], crs=4326))
@@ -56,7 +56,7 @@ def select_points() -> pd.DataFrame:
                     "district_soato": int(r["district_soato"]),
                     "lat": lat,
                     "lon": lon,
-                    "fruit_area_ha_2015_2021": float(r["fruit_area_ha_2015_2021"]),
+                    "cotton_area_ha_2015_2021": float(r["cotton_area_ha_2015_2021"]),
                 }
             )
     regs = regions()
@@ -68,12 +68,12 @@ def select_points() -> pd.DataFrame:
                 "district_soato": -1,
                 "lat": lat,
                 "lon": lon,
-                "fruit_area_ha_2015_2021": 1.0,
+                "cotton_area_ha_2015_2021": 1.0,
             }
         )
     out = pd.DataFrame(rows)
-    out["weight"] = out["fruit_area_ha_2015_2021"] / out.groupby("region_key")[
-        "fruit_area_ha_2015_2021"
+    out["weight"] = out["cotton_area_ha_2015_2021"] / out.groupby("region_key")[
+        "cotton_area_ha_2015_2021"
     ].transform("sum")
     out["point_id"] = [
         f"{k}_{abs(s)}" if s > 0 else f"{k}_city"

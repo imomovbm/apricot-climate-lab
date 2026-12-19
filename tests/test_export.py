@@ -78,11 +78,14 @@ def test_overview_facts_follow_the_config():
     overview = json.loads((WEB / "overview.json").read_text(encoding="utf-8"))
     facts = overview["facts"]
     agro = config.load("agro_thresholds")
-    frost = next(t for t in facts["thresholds"] if t["key"] == "bloom_frost_day")
-    assert frost["value"] == agro["frost_day_thresholds"]["bloom_frost_day"]["value"]
-    bloom = next(w for w in facts["windows"] if w["key"] == "bloom")
-    assert bloom["start_month"] == agro["phenological_windows"]["bloom"]["value"]["start_month"]
-    assert -1 < facts["shock"]["change"] < 0
+    frost = next(t for t in facts["thresholds"] if t["key"] == "autumn_frost_day")
+    assert frost["value"] == agro["frost_day_thresholds"]["autumn_frost_day"]["value"]
+    cold = next(t for t in facts["thresholds"] if t["key"] == "sowing_cold_night")
+    assert cold["value"] == agro["cold"]["sowing_cold_night"]["value"]
+    sow = next(w for w in facts["windows"] if w["key"] == "sowing_emergence")
+    pheno = agro["phenological_windows"]["sowing_emergence"]["value"]
+    assert sow["start_month"] == pheno["start_month"]
+    assert facts["shock"]["change"] > -1 and facts["shock"]["vs_trend"] != 0
 
 
 def test_climate_trends_are_complete():
@@ -141,10 +144,10 @@ def test_season_windows_follow_the_config():
 
     th = config.load("agro_thresholds")["phenological_windows"]
     rows = {w["key"]: w for w in seasons.window_table()}
-    for key in seasons.PHENOLOGICAL:
+    for key in seasons.TIMELINE_ORDER:
         assert rows[key]["start_month"] == th[key]["value"]["start_month"]
         assert rows[key]["end_month"] == th[key]["value"]["end_month"]
-    assert rows["chill_season"]["start_offset"] == -1
+    assert rows["winter_recharge"]["start_offset"] == -1
     assert all(w["days"] > 0 for w in rows.values())
 
 
@@ -159,17 +162,18 @@ def test_about_follows_the_config_and_audit():
     statuses = {t["status"] for t in about["thresholds"]}
     assert statuses <= {"provisional", "verified"}
     keys = {t["key"] for t in about["thresholds"]}
-    assert {"frost_day_thresholds.bloom_frost_day", "heat.heat_day"} <= keys
+    expected = {
+        "frost_day_thresholds.autumn_frost_day",
+        "heat.heat_day",
+        "cold.sowing_cold_night",
+    }
+    assert expected <= keys
     assert len({c["key"] for c in about["caveats"]}) == len(about["caveats"])
     regions = {r["key"] for r in _artifact("panel.json")["regions"]}
     assert {j["region"] for j in about["data"]["flagged_jumps"]} <= regions
     shock = next(c["values"] for c in about["caveats"] if c["key"] == "single_shock")
-    jump = next(
-        j
-        for j in about["data"]["flagged_jumps"]
-        if (j["region"], j["year"]) == (shock["region"], shock["year"])
-    )
-    assert jump["change"] == pytest.approx(shock["change"], abs=1e-3)
+    assert shock["region"] in regions
+    assert 0 < abs(shock["vs_trend"]) < 1
 
 
 def test_reproducibility_bundle_hashes_match_the_files():

@@ -1,0 +1,81 @@
+name: compute-perm-shards
+
+# Runs one long permutation test as parallel shards on GitHub's runners and joins them in order,
+# which uses the same shuffles as a single run (lab.run perm NAME --shard K/N, then
+# --merge-shards N). The merged result file is kept as an artifact and printed in the merge job's
+# log (gzip + base64, on lines that start with "B64 "); nothing is committed. Start it by hand
+# from the Actions tab ("Run workflow").
+
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Permutation test to run
+        type: choice
+        default: loyo_all
+        options: [loyo_all, loro_all, loro_hist, loyo_ridge, loro_ridge, c1_ridge, c2_ridge]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compute-perm-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TEST: ${{ inputs.test }}
+  SHARDS: "17"
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install (locked)
+        run: uv sync --locked
+      - name: Shard ${{ matrix.k }}
+        run: uv run python -m lab.run perm "$TEST" --shard "${{ matrix.k }}/$SHARDS" --jobs 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.k }}
+          path: results/v1/permutation_checkpoints/*.shard*.npz
+          retention-days: 7
+
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install (locked)
+        run: uv sync --locked
+      - name: Download the shards
+        uses: actions/download-artifact@v4
+        with:
+          path: /tmp/shards
+          merge-multiple: true
+      - name: Join the shards and write the result
+        run: |
+          mkdir -p results/v1/permutation_checkpoints
+          cp /tmp/shards/*.npz results/v1/permutation_checkpoints/
+          uv run python -m lab.run perm "$TEST" --merge-shards "$SHARDS" --jobs 4
+      - name: Print the result file
+        run: |
+          gzip -9c "results/v1/permutation_$TEST.json" | base64 -w 0 | fold -w 2000 | sed 's/^/B64 /'
+          echo
+          echo "END"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: permutation-${{ env.TEST }}
+          path: results/v1/permutation_${{ env.TEST }}.json
+          retention-days: 7

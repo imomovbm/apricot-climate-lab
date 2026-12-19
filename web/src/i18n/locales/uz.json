@@ -1,7 +1,7 @@
 {
   "app": {
-    "title": "Oʻrik va iqlim laboratoriyasi",
-    "tagline": "Oʻzbekistonda iqlim va oʻrik yetishtirish",
+    "title": "Paxta va iqlim laboratoriyasi",
+    "tagline": "Oʻzbekistonda iqlim va paxta xomashyosi",
     "skip": "Asosiy mazmunga oʻtish"
   },
   "nav": {
@@ -109,25 +109,25 @@
   },
   "units": {
     "thousand t": "ming t",
-    "ln(thousand t)": "ln(ming t)",
     "ha": "ga",
     "days": "kun",
     "deg C": "°C",
     "deg C days": "°C·kun",
-    "chill portions": "sovuq birliklari",
-    "hours": "soat",
     "mm": "mm",
     "%": "%",
     "% of normal - 100": "meʼyorga nisbatan %",
     "t": "t",
-    "kg/ha": "kg/ga"
+    "kg/ha": "kg/ga",
+    "t/ha": "t/ga",
+    "ln(t/ha)": "ln(t/ga)",
+    "ln(t)": "ln(t)"
   },
   "groups": {
-    "outcome": "Yetishtirish",
-    "covariate": "Bogʻlar",
-    "frost": "Bahorgi sovuq",
+    "outcome": "Hosildorlik va yetishtirish",
+    "covariate": "Ekin maydoni",
+    "frost": "Qora sovuq",
     "temperature": "Harorat",
-    "chill": "Qishki sovuq yigʻindisi",
+    "cold": "Sovuq tunlar",
     "heat": "Issiqlik",
     "precipitation": "Yogʻingarchilik",
     "humidity": "Namlik",
@@ -164,56 +164,54 @@
     "forwardShort": "Ketma-ket"
   },
   "vars": {
-    "production_kt": "Oʻrik yetishtirish",
-    "log_production": "Oʻrik yetishtirish (log)",
-    "fruit_area_ha": "Meva va rezavor maydoni",
-    "stone_fruit_kt": "Danakli mevalar yetishtirish",
-    "bloom_frost_days": "Gullashdagi sovuq kunlar ({{frost}} °C dan past)",
-    "bloom_min_tmin": "Gullashdagi eng sovuq tun",
-    "bloom_mean_t_anomaly": "Gullash davri harorat anomaliyasi",
-    "gdd0_to_bloom_end": "Gullash oxirigacha issiqlik (daraja-kunlar)",
-    "winter_mean_t_anomaly": "Qishki harorat anomaliyasi",
-    "winter_chill_portions": "Qishki sovuq yigʻindisi (Dinamik model)",
-    "fruitdev_heat_days": "Meva oʻsishidagi issiq kunlar ({{heat}} °C dan yuqori)",
-    "fruitdev_mean_t_anomaly": "Meva oʻsishi davri harorat anomaliyasi",
-    "preharvest_heat_days": "Hosil oldidan issiq kunlar",
-    "prev_summer_t_anomaly": "Oʻtgan yoz harorat anomaliyasi",
-    "prev_summer_heat_days": "Oʻtgan yozdagi issiq kunlar",
-    "mar_may_precip_anomaly_chirps": "Bahorgi yogʻin anomaliyasi (CHIRPS)",
+    "yield_t_ha": "Paxta hosildorligi",
+    "log_yield": "Paxta hosildorligi (log)",
+    "production_kt": "Paxta xomashyosi yetishtirish",
+    "cotton_area_ha": "Paxta ekin maydoni",
+    "sowing_cold_days": "Ekish davridagi sovuq tunlar ({{cold}} °C dan past)",
+    "sowing_frost_days": "Ekish davridagi qora sovuq tunlar ({{frost}} °C dan past)",
+    "sowing_mean_t_anomaly": "Ekish davri harorat anomaliyasi",
+    "squaring_mean_t_anomaly": "Shonalash davri harorat anomaliyasi",
+    "season_dd60_anomaly": "Mavsumiy issiqlik birliklari anomaliyasi (asos {{base}} °C)",
+    "flowering_heat_days": "Gullash davridagi issiq kunlar ({{heat}} °C dan yuqori)",
+    "flowering_mean_t_anomaly": "Gullash davri harorat anomaliyasi",
+    "flowering_max_tmax": "Gullash davridagi eng issiq kun",
+    "harvest_mean_t_anomaly": "Koʻsak ochilishi davri harorat anomaliyasi",
+    "autumn_frost_days": "Kuzgi qora sovuq kunlar ({{frost}} °C dan past)",
+    "sowing_precip_anomaly_chirps": "Ekish davri yogʻin anomaliyasi (CHIRPS)",
+    "harvest_precip_anomaly_chirps": "Terim davri yogʻin anomaliyasi (CHIRPS)",
     "winter_precip_anomaly_chirps": "Qishki yogʻin anomaliyasi (CHIRPS)",
-    "era5m_mar_may_precip_anomaly": "Bahorgi yogʻin anomaliyasi (ERA5)",
+    "era5m_sowing_precip_anomaly": "Ekish davri yogʻin anomaliyasi (ERA5)",
     "era5m_winter_precip_anomaly": "Qishki yogʻin anomaliyasi (ERA5)",
-    "era5m_bloom_rh": "Gullashdagi nisbiy namlik (ERA5)",
-    "bloom_frost_days_lag1": "Gullashdagi sovuq kunlar, oldingi yil",
-    "bloom_mean_t_anomaly_lag1": "Gullash harorat anomaliyasi, oldingi yil",
-    "winter_chill_portions_lag1": "Qishki sovuq yigʻindisi, oldingi yil",
-    "mar_may_precip_anomaly_chirps_lag1": "Bahorgi yogʻin anomaliyasi, oldingi yil",
-    "fruitdev_heat_days_lag1": "Meva oʻsishidagi issiq kunlar, oldingi yil",
-    "prev_summer_t_anomaly_lag1": "Oʻtgan yoz anomaliyasi, bir yil oldin",
-    "bloom_mean_t": "Gullash davri oʻrtacha harorati",
-    "winter_mean_t": "Qishki oʻrtacha harorat",
-    "fruitdev_mean_t": "Meva oʻsishi davri oʻrtacha harorati",
-    "prev_summer_mean_t": "Oʻtgan yozgi oʻrtacha harorat",
-    "fruitdev_max_tmax": "Meva oʻsishidagi eng issiq kun",
-    "winter_chill_hours": "Qishki sovuq soatlar",
-    "mar_may_precip_chirps_mm": "Bahorgi yogʻin, mart–may",
-    "winter_precip_chirps_mm": "Qishki yogʻin, dekabr–fevral"
+    "era5m_flowering_rh": "Gullash davridagi nisbiy namlik (ERA5)",
+    "sowing_cold_days_lag1": "Ekish davridagi sovuq tunlar, oldingi yil",
+    "season_dd60_anomaly_lag1": "Mavsumiy issiqlik birliklari anomaliyasi, oldingi yil",
+    "flowering_heat_days_lag1": "Gullash davridagi issiq kunlar, oldingi yil",
+    "autumn_frost_days_lag1": "Kuzgi qora sovuq kunlar, oldingi yil",
+    "sowing_precip_anomaly_chirps_lag1": "Ekish davri yogʻin anomaliyasi, oldingi yil",
+    "winter_precip_anomaly_chirps_lag1": "Qishki yogʻin anomaliyasi, oldingi yil",
+    "sowing_mean_t": "Ekish davri oʻrtacha harorati",
+    "squaring_mean_t": "Shonalash davri oʻrtacha harorati",
+    "flowering_mean_t": "Gullash davri oʻrtacha harorati",
+    "harvest_mean_t": "Koʻsak ochilishi davri oʻrtacha harorati",
+    "season_dd60": "Mavsumiy issiqlik birliklari (DD60)",
+    "sowing_precip_chirps_mm": "Ekish davridagi yogʻin",
+    "harvest_precip_chirps_mm": "Terim davridagi yogʻin",
+    "winter_precip_chirps_mm": "Qishki yogʻin (namlik toʻplash davri)"
   },
   "windows": {
     "range": "{{name}}: {{from}}–{{to}}",
     "dayMonth": "{{day}}-{{month}}",
-    "bloom": "Gullash",
-    "winter": "Qish",
-    "chill": "Qishki sovuq yigʻindisi",
-    "fruitdev": "Meva oʻsishi",
-    "preharvest": "Hosil oldidan",
-    "prevSummer": "Oldingi yoz",
-    "spring": "Bahorgi yogʻin",
-    "toBloomEnd": "1-yanvardan gullash oxirigacha"
+    "winter": "Qishki namlik toʻplash",
+    "sowing": "Chigit ekish va unib chiqish",
+    "squaring": "Shonalash",
+    "flowering": "Gullash va koʻsak tugish",
+    "harvest": "Koʻsak ochilishi va terim",
+    "season": "Vegetatsiya davri"
   },
   "overview": {
-    "title": "Ob-havo Oʻzbekistondagi oʻrik hosilini tushuntira oladimi?",
-    "lead": "Bu laboratoriya oʻrik uchun muhim fasllardagi sharoit (qishki sovuq yigʻindisi, gullash paytidagi sovuq, bahorgi yogʻin, yozgi issiqlik) hududlarda oʻrik yetishtirishning yildan-yilga oʻzgarishini har bir hududning oʻz darajasi va trendidan tashqari tushuntira oladimi, shuni tekshiradi. Saytdagi barcha raqamlar oldindan roʻyxatdan oʻtkazilgan tahlildan olingan (reja v{{plan}}).",
+    "title": "Ob-havo Oʻzbekistondagi paxta hosildorligini tushuntira oladimi?",
+    "lead": "Bu laboratoriya paxta uchun muhim fasllardagi sharoit (ekish davridagi sovuq tunlar, gullash paytidagi issiq, mavsumiy issiqlik birliklari, kuzgi qora sovuq, yogʻin) hududlarda paxta hosildorligining yildan-yilga oʻzgarishini har bir hududning oʻz darajasi va trendidan tashqari tushuntira oladimi, shuni tekshiradi. Saytdagi barcha raqamlar oldindan roʻyxatdan oʻtkazilgan tahlildan olingan (reja v{{plan}}).",
     "verdictHeading": "Xulosa",
     "coverageHeading": "Maʼlumotlar qamrovi",
     "regions": "{{n}} ta hudud",
@@ -228,24 +226,24 @@
     "skillHow1": "Har bir qator bitta model. Nuqta uning yaxshilanishini koʻrsatadi: 0 bashoratlar eng yaxshi oddiy bazaviy model bilan teng ekanini, musbat qiymat kichikroq xatoni, manfiy qiymat kattaroq xatoni bildiradi. Chiziq 95% oraliq.",
     "skillHow2": "Model iqlim taʼsirini faqat butun oraligʻi noldan oʻngda boʻlsa koʻrsatadi. Grafik chetida kesilgan oraliqlar strelka bilan belgilangan.",
     "selectedNote": "bir standart xato qoidasi tanlagan",
-    "nationalTitle": "Respublika boʻyicha oʻrik yetishtirish {{y0}} yildagi {{a}} ming t dan {{y1}} yilda {{b}} ming t ga oʻzgardi",
-    "nationalSubtitle": "FAOSTAT, ming tonna. Toʻldirilgan nuqtalar: rasmiy maʼlumotlar; boʻsh nuqtalar: FAO baholari. Soya berilgan yillar uchun hududiy maʼlumotlar mavjud.",
+    "nationalTitle": "Respublika boʻyicha paxta xomashyosi yetishtirish {{y0}} yildagi {{a}} ming t dan {{y1}} yilda {{b}} ming t ga oʻzgardi",
+    "nationalSubtitle": "FAOSTAT, paxta xomashyosi (chigitli paxta), ming tonna. Toʻldirilgan nuqtalar: rasmiy maʼlumotlar; boʻsh nuqtalar: FAO baholari. Soya berilgan yillar uchun hududiy maʼlumotlar mavjud.",
     "regionalYears": "hududiy maʼlumot",
     "nationalHow": "Hududiy tahlil faqat soya berilgan yillarni qamraydi. Uzunroq respublika qatori qoʻshimcha tahlilda (C2) ishlatiladi.",
     "limitsHeading": "Bu maʼlumotlar nimani koʻrsata oladi va nimani yoʻq",
     "limit1": "Har bir hudud uchun {{n}} ta hosil yili ({{from}}–{{to}}): kichik taʼsirlarni aniqlab boʻlmaydi, bitta keskin yil natijani belgilab qoʻyishi mumkin.",
-    "limit2": "Natija koʻrsatkichi hosildorlik emas, yetishtirish hajmi, shuning uchun bogʻlar kengayishi va ob-havo taʼsiri aralashadi. Hududlar boʻyicha oʻrik maydoni eʼlon qilinmaydi.",
+    "limit2": "Natija koʻrsatkichi ekilgan gektar boshiga hosildorlik (yetishtirish hajmi ekin maydoniga boʻlingan). Yigʻib olingan maydon eʼlon qilinmaydi, shuning uchun terimgacha nobud boʻlgan maydonlar ham hosildorlikni pasaytiradi.",
     "limit3": "Natijalar sabab-oqibatni emas, bogʻliqlikni koʻrsatadi.",
-    "limit4": "Davrlar va chegaralar (masalan, {{window}} oylarida {{frost}} °C dan past sovuq) agronom tasdiqlamaguncha vaqtinchalik.",
-    "limit5": "Iqlim maʼlumotlari meteostansiyalardan emas, reanalizdan (ERA5-Land) olingan. NASA POWER bilan solishtirganda gullash davrining eng sovuq kechasi {{gap}} °C ga farq qiladi ({{n}} ta hudud-yil boʻyicha mediana), POWER esa {{ratio}} marta koʻp sovuq kun sanaydi.",
-    "limit6": "{{region}}, {{year}} ({{change}}) yildan-yilga eng katta pasayish; u haqiqiy sovuq zarbasi sifatida saqlangan va tahlil usiz ham takrorlangan.",
+    "limit4": "Davrlar va chegaralar (masalan, {{window}} oylarida {{heat}} °C dan yuqori issiq kunlar) agronom tasdiqlamaguncha vaqtinchalik.",
+    "limit5": "Iqlim maʼlumotlari meteostansiyalardan emas, reanalizdan (ERA5-Land) olingan. NASA POWER bilan solishtirganda gullash davrining eng issiq kuni {{gap}} °C ga farq qiladi ({{n}} ta hudud-yil boʻyicha mediana), POWER esa {{ratio}} marta koʻp issiq kun sanaydi.",
+    "limit6": "{{region}}, {{year}} oʻz trendidan eng uzoq turgan hudud-yil (undan {{change}} past); u maʼlumot berilganidek saqlangan va tahlil usiz ham takrorlangan.",
     "next": "Batafsil oʻrganish",
-    "limit4Verified": "Davrlar va chegaralar (masalan, {{window}} oylarida {{frost}} °C dan past sovuq) agronom tomonidan tasdiqlangan.",
-    "limit6Other": "{{region}}, {{year}} ({{change}}) haqiqiy sovuq zarbasi sifatida saqlangan; tahlil usiz ham takrorlangan.",
+    "limit4Verified": "Davrlar va chegaralar (masalan, {{window}} oylarida {{heat}} °C dan yuqori issiq kunlar) agronom tomonidan tasdiqlangan.",
+    "limit6Other": "{{region}}, {{year}} oʻz trendidan eng uzoq turgan hudud-yil (undan {{change}} yuqori); u maʼlumot berilganidek saqlangan va tahlil usiz ham takrorlangan.",
     "limitsMore": "Barcha cheklovlar va usullar",
     "statRegions": "Hududlar",
     "statRegionsQ": "panelda",
-    "statRegionsCaption": "Viloyatlar, Qoraqalpogʻiston Respublikasi va Toshkent shahri",
+    "statRegionsCaption": "Viloyatlar va Qoraqalpogʻiston Respublikasi; Toshkent shahrida paxta yetishtirilmaydi",
     "statYears": "Hosil yillari",
     "statYearsQ": "hududiy maʼlumot",
     "statFeatures": "Iqlim belgilari",
@@ -257,21 +255,21 @@
     "verdictQ": "tahlil rejasi v{{plan}}",
     "ctaModels": "Modellarni solishtirish",
     "ctaEvidence": "Yana qanday dalillar kerak",
-    "apricotAria": "Rasm: barg bilan 3D oʻrik, sekin aylanmoqda",
-    "apricotCaption": "Bezak rasm, maʼlumot emas",
     "ruleTitle": "Qaror qoidasi",
     "ruleQ": "tahlildan oldin belgilangan",
     "skill3d": "Barcha sxemalar 3D koʻrinishda",
     "skillAll": "Barcha sxemalarni solishtirish",
     "limitsQ": "natijalardan iqtibos keltirishdan oldin oʻqing",
-    "map3dTitle": "Hududlar boʻyicha oʻrik yetishtirish",
+    "map3dTitle": "Hududlar boʻyicha paxta xomashyosi yetishtirish",
     "map3dQ": "{{year}} yil hosili, 3D",
     "map3dQFlat": "{{year}} yil hosili",
-    "map3dAria": "Oʻzbekiston hududlarining 3D xaritasi. Har bir hudud {{year}} yildagi oʻrik yetishtirish hajmiga mutanosib ravishda koʻtarilgan; eng kattasi {{region}}, {{value}}. Xarita yonidagi roʻyxatda barcha qiymatlar berilgan.",
+    "map3dAria": "Oʻzbekiston hududlarining 3D xaritasi. Har bir hudud {{year}} yildagi paxta xomashyosi yetishtirish hajmiga mutanosib ravishda koʻtarilgan; eng kattasi {{region}}, {{value}}. Xarita yonidagi roʻyxatda barcha qiymatlar berilgan.",
     "map3dNote": "Balandlik yetishtirish hajmini koʻrsatadi; ranglar faqat hududlarni bir-biridan ajratadi.",
     "map3dNoteFlat": "Rang yetishtirish hajmini koʻrsatadi: hudud qanchalik toʻq boʻlsa, shuncha koʻp yetishtirilgan.",
     "map3dList": "{{year}} yilda yetishtirish, kattasidan boshlab",
-    "map3dUnit": "Oʻlchov birligi: {{unit}}"
+    "map3dUnit": "Oʻlchov birligi: {{unit}}",
+    "cottonAria": "Rasm: gulyonbargchalari va bargi bilan ochilgan 3D paxta koʻsagi, sekin aylanmoqda",
+    "cottonCaption": "Rasm, maʼlumot emas"
   },
   "verdict": {
     "detected": "Iqlim taʼsiri aniqlandi",
@@ -300,7 +298,7 @@
     "diverging": "Ikki tomonlama: anomaliyalar va korrelyatsiyalar",
     "sequential": "Ketma-ket: yetishtirish hajmi",
     "type": "Tipografiya",
-    "typeSample": "Oʻrik yetishtirish, ming tonna",
+    "typeSample": "Paxta xomashyosi yetishtirish, ming tonna",
     "numbers": "Jadval raqamlari: 0123456789",
     "spacing": "Oraliqlar (4 px toʻr) va burchak radiuslari",
     "components": "Komponentlar",
@@ -310,7 +308,7 @@
     "states": "Holatlar",
     "charts": "Grafiklar",
     "lineExample": "Gullash davri harorat anomaliyasi, Oʻzbekiston, {{from}}–{{to}}",
-    "mapExample": "Hududlar boʻyicha oʻrik yetishtirish, {{year}}",
+    "mapExample": "Hududlar boʻyicha paxta xomashyosi yetishtirish, {{year}}",
     "motion": "Harakat: boshqaruv elementlari uchun 150 ms, panellar uchun 200 ms, koʻpi bilan 300 ms; kamaytirilgan harakat rejimida animatsiya bosqichlarga aylanadi.",
     "tints": "Belgi fonlari (koʻrsatkich kartalari)",
     "regionColours": "Hudud ranglari (3D xarita)",
@@ -353,7 +351,7 @@
   },
   "explorer": {
     "title": "Maʼlumotlar",
-    "lead": "Tahlilda foydalanilgan hududiy oʻrik yetishtirish va mavsumiy iqlim belgilari ({{from}}–{{to}}), iqlim maʼlumotlari esa {{histFrom}} yildan boshlab. Koʻrsatkich, yil va hududni tanlang: xarita, reyting va qator birga yangilanadi.",
+    "lead": "Tahlilda foydalanilgan hududiy paxta hosildorligi, yetishtirish hajmi, ekin maydoni va mavsumiy iqlim belgilari ({{from}}–{{to}}), iqlim maʼlumotlari esa {{histFrom}} yildan boshlab. Koʻrsatkich, yil va hududni tanlang: xarita, reyting va qator birga yangilanadi.",
     "controls": "Boshqaruv",
     "variable": "Koʻrsatkich",
     "year": "Yil",
@@ -393,12 +391,11 @@
     "artifact": "Artefakt",
     "artifactValue": "{{file}}, natijalar {{version}}, kommit {{sha}}, {{date}} da yaratilgan",
     "qualityHeading": "Sifat boʻyicha izohlar",
-    "qualityShock": "{{region}}, {{year}} yil: yetishtirish oldingi yilga nisbatan {{change}} ga kamayib, {{value}} ming t ga tushdi, bu paneldagi eng katta pasayish. U haqiqiy sovuq zarbasi sifatida saqlangan va tahlil usiz ham takrorlangan.",
-    "qualityShockOther": "{{region}}, {{year}} yil: yetishtirish oldingi yilga nisbatan {{change}} ga kamayib, {{value}} ming t ga tushdi. U haqiqiy sovuq zarbasi sifatida saqlangan va tahlil usiz ham takrorlangan.",
-    "qualityProduction": "Hosildorlik emas, yetishtirish hajmi: bu qatorda bogʻlar kengayishi va ob-havo taʼsiri aralashgan, hududlar boʻyicha oʻrik maydoni esa eʼlon qilinmaydi.",
-    "qualityArea": "Meva va rezavor maydoni faqat oʻrikni emas, barcha mevalarni qamraydi.",
-    "qualityReanalysis": "Reanaliz, stansiya maʼlumoti emas. Xuddi shu {{n}} ta hudud-yilda NASA POWER bilan solishtirganda gullash davrining eng sovuq kechasi {{gap}} °C ga farq qiladi (mutlaq farq medianasi), POWER esa {{ratio}} marta koʻp sovuq kun sanaydi.",
-    "qualityWeights": "Kataklar qishloq xoʻjaligi yerlari ulushi boʻyicha vaznlanib oʻrtachalanadi, shuning uchun togʻ va choʻllar kamroq hisobga olinadi.",
+    "qualityShock": "{{region}}, {{year}} yil: hosildorlik hududning oʻz trendidan {{change}} past boʻlib, {{value}} t/ga ni tashkil etdi; bu paneldagi trenddan eng katta ogʻish. U maʼlumot berilganidek saqlangan va tahlil usiz ham takrorlangan.",
+    "qualityShockOther": "{{region}}, {{year}} yil: hosildorlik hududning oʻz trendidan {{change}} yuqori boʻlib, {{value}} t/ga ni tashkil etdi; bu paneldagi trenddan eng katta ogʻish. U maʼlumot berilganidek saqlangan va tahlil usiz ham takrorlangan.",
+    "qualityArea": "Paxta ekin maydoni {{from}}–{{to}} yillarda {{change}} ga qisqardi. Tahlilda hosildorlik ishlatiladi, shuning uchun maydonning bu oʻzgarishi ob-havo taʼsiri deb hisoblanmaydi.",
+    "qualityReanalysis": "Reanaliz, stansiya maʼlumoti emas. Xuddi shu {{n}} ta hudud-yilda NASA POWER bilan solishtirganda gullash davrining eng issiq kuni {{gap}} °C ga farq qiladi (mutlaq farq medianasi), POWER esa {{ratio}} marta koʻp issiq kun sanaydi.",
+    "qualityWeights": "Kataklar har bir tumanning ekin yerlariga taqsimlangan paxta maydoni boʻyicha vaznlanib oʻrtachalanadi, shuning uchun togʻ va choʻllar kamroq hisobga olinadi.",
     "qualityThreshold": "Chegara {{status}}. Manba: {{source}}",
     "qualityChirps": "CHIRPS yogʻingarchiligi sunʼiy yoʻldosh baholarini stansiya maʼlumotlari bilan birlashtiradi va oʻn kunlik davrlar boʻyicha jamlanadi; u ERA5 yogʻinlaridan farq qiladi, shuning uchun ikkalasi ham berilgan.",
     "qualityHumidity": "Nisbiy namlik oylik oʻrtacha harorat va shudring nuqtasidan hisoblanadi, bu uni siljitadi; uni taxminiy koʻrsatkich sifatida oʻqing.",
@@ -409,11 +406,12 @@
     "map3dNoteZero": "Balandlik ham, rang ham qiymatni koʻrsatadi; balandlik noldan boshlanadi.",
     "map3dNoteRange": "Balandlik barcha yillardagi eng kichik qiymatdan ({{lo}}) eng kattasigacha ({{hi}}) oʻlchanadi, shuning uchun noldan boshlanmaydi.",
     "map3dNoteAnomaly": "Balandlik qiymatning meʼyordan qanchalik uzoqligini (har ikki tomonga) koʻrsatadi; rang esa uning meʼyordan yuqori yoki pastligini bildiradi.",
-    "map3dHow": "3D xaritada har bir hudud qiymati oshgani sari koʻtariladigan blok koʻrinishida; shkala barcha yillar uchun bitta, shuning uchun yillarni ijro etganda oʻzgarish koʻrinadi. Xaritani burish uchun sichqoncha bilan torting, qiymatni koʻrish uchun kursorni hudud ustiga olib boring; aniq qiymatlar tekis xarita va reytingda berilgan."
+    "map3dHow": "3D xaritada har bir hudud qiymati oshgani sari koʻtariladigan blok koʻrinishida; shkala barcha yillar uchun bitta, shuning uchun yillarni ijro etganda oʻzgarish koʻrinadi. Xaritani burish uchun sichqoncha bilan torting, qiymatni koʻrish uchun kursorni hudud ustiga olib boring; aniq qiymatlar tekis xarita va reytingda berilgan.",
+    "qualityYield": "Hosildorlik yetishtirish hajmining ekin maydoniga nisbati. Yigʻib olingan maydon eʼlon qilinmaydi, shuning uchun terimgacha nobud boʻlgan maydonlar ham hosildorlikni pasaytiradi."
   },
   "corr": {
     "title": "Korrelyatsiya laboratoriyasi",
-    "lead": "Har bir iqlim belgisi oʻrik yetishtirish bilan qanday bogʻliqligi jami {{n}} xil tekshirilgan (uchta usul, umumiy va hududlar ichida, shu yil va oldingi yil). p-qiymatlar panel tuzilishini saqlaydigan {{perm}} ta permutatsiyadan, oraliqlar butun hududlarni qayta tanlashdan olingan; Benjamini–Xoxberg tuzatishi barcha {{n}} ta testni birga qamraydi.",
+    "lead": "Har bir iqlim belgisi paxta hosildorligi bilan qanday bogʻliqligi jami {{n}} xil tekshirilgan (uchta usul, umumiy va hududlar ichida, shu yil va oldingi yil). p-qiymatlar panel tuzilishini saqlaydigan {{perm}} ta permutatsiyadan, oraliqlar butun hududlarni qayta tanlashdan olingan; Benjamini–Xoxberg tuzatishi barcha {{n}} ta testni birga qamraydi.",
     "controls": "Korrelyatsiya sozlamalari",
     "viewLabel": "Xom yoki trendsiz",
     "view_within": "Hududlar ichida (trendsiz)",
@@ -435,9 +433,9 @@
     "heatTitleNone": "Hech bir korrelyatsiya FDR tuzatishidan oʻtmadi ({{n}} ta test)",
     "heatTitleSome": "{{n}} ta korrelyatsiyadan {{k}} tasi FDR tuzatishidan oʻtdi",
     "heatSubtitle": "{{view}}, n = {{n}} ta hudud-yil. Kataklarda r; * belgisi: {{mark}}. Tarqalish grafigini koʻrish uchun katakni tanlang.",
-    "heatHow1": "Har bir qator iqlim belgisi (oldingi yil qatorlari xuddi shu belgining bir mavsum oldingi qiymati); har bir ustun korrelyatsiya usuli. Toʻq sariq kataklar yetishtirish bilan birga oʻzgaradi, koʻk kataklar unga teskari; katak qanchalik och boʻlsa, bogʻliqlik shunchalik kuchsiz. Tanlangan usul ustuni toʻliq rangda koʻrsatiladi.",
-    "viewHow_within": "Hududlar ichida: avval yetishtirishdan ham, belgidan ham har bir hududning oʻrtachasi va chiziqli trendi olib tashlanadi (hudud oʻrtachalari va trendlari boʻyicha xususiy korrelyatsiya), shuning uchun faqat yildan-yilga ogʻishlar solishtiriladi. Iqlim savoli aynan shu koʻrinishga tegishli.",
-    "viewHow_pooled": "Umumiy: barcha hudud-yillar birga. Bu hududlar orasidagi farqlarni (issiqroq hududlar, kattaroq bogʻlar) yildan-yilga oʻzgarishlar bilan aralashtiradi, shuning uchun faqat tavsifiy.",
+    "heatHow1": "Har bir qator iqlim belgisi (oldingi yil qatorlari xuddi shu belgining bir mavsum oldingi qiymati); har bir ustun korrelyatsiya usuli. Toʻq sariq kataklar hosildorlik bilan birga oʻzgaradi, koʻk kataklar unga teskari; katak qanchalik och boʻlsa, bogʻliqlik shunchalik kuchsiz. Tanlangan usul ustuni toʻliq rangda koʻrsatiladi.",
+    "viewHow_within": "Hududlar ichida: avval hosildorlikdan ham, belgidan ham har bir hududning oʻrtachasi va chiziqli trendi olib tashlanadi (hudud oʻrtachalari va trendlari boʻyicha xususiy korrelyatsiya), shuning uchun faqat yildan-yilga ogʻishlar solishtiriladi. Iqlim savoli aynan shu koʻrinishga tegishli.",
+    "viewHow_pooled": "Umumiy: barcha hudud-yillar birga. Bu hududlar orasidagi farqlarni (issiqroq hududlar, boshqacha tuproq va suv taʼminoti) yildan-yilga oʻzgarishlar bilan aralashtiradi, shuning uchun faqat tavsifiy.",
     "heatHow2": "FDR yoqilganda * belgisi Benjamini–Xoxberg q-qiymati {{q}} dan oshmaydigan korrelyatsiyalarni belgilaydi. FDR oʻchirilganda * tuzatishsiz p < {{q}} ni belgilaydi: almashtirish testlar soni hisobga olinganda qancha koʻrinadigan bogʻliqlik yoʻqolishini koʻrsatadi.",
     "legend": "Korrelyatsiya r",
     "intervalTitle": "{{n}} ta korrelyatsiya oraligʻidan {{k}} tasi nolni oʻz ichiga olmaydi",
@@ -451,11 +449,11 @@
     "scatterHow2": "Soyali qism butun hududlarni {{boot}} marta qayta tanlab qayta qurilgan chiziqlarning 95% oraligʻi. U qiyalik qanchalik barqaror ekanini koʻrsatadi; testning oʻzi permutatsiya p-qiymati.",
     "pairLabel": "Belgi",
     "residualOf": "{{name}}, ogʻish",
-    "residualOutcome": "Yetishtirish: ogʻish (ln birliklarda)",
-    "outcomeAxis": "Yetishtirish, ln(ming t)",
+    "residualOutcome": "Hosildorlik: ogʻish (ln birliklarida)",
+    "outcomeAxis": "Hosildorlik, ln(t/ga)",
     "lagTitle": "{{n}} ta belgidan {{k}} tasida oldingi yil qiymatlari shu yil qiymatlariga qaraganda kuchliroq bogʻliq",
     "lagSubtitle": "{{method}}, {{view}}. Toʻldirilgan: shu hosil yili; halqa: bir yil oldin.",
-    "lagHow": "Oʻrik gul kurtaklari hosildan oldingi yozda shakllanadi, shuning uchun oldingi mavsum ham muhim boʻlishi mumkin. Har bir belgi ikki marta koʻrsatilgan: hosil yili uchun va bir yil oldin. Ikki nuqtani va ularning oraliqlarini solishtiring.",
+    "lagHow": "Bir mavsum keyingisiga taʼsir qoldirishi mumkin (tuproq namligi, shoʻrlanish, zararkunandalar), shuning uchun oldingi mavsum ham muhim boʻlishi mumkin. Har bir belgi ikki marta koʻrsatilgan: hosil yili uchun va bir yil oldin. Ikki nuqtani va ularning oraliqlarini solishtiring.",
     "lagSame": "shu yil",
     "lagPrev": "oldingi yil",
     "ladderTitleNone": "Barcha {{n}} ta p-qiymat Benjamini–Xoxberg chizigʻidan yuqorida",
@@ -587,12 +585,12 @@
     "regression": {
       "title": "Chiziqli regressiya",
       "short": "Hudud darajalari va trendlaridan keyin har bir iqlim belgisining toʻgʻri chiziqli taʼsiri.",
-      "idea": "Chiziqli regressiya nuqtalarga eng yaqin turgan toʻgʻri chiziqni (bir nechta belgi boʻlsa, tekislikni) chizadi. Bu yerda har bir hudud avval oʻz darajasi va trendini oladi, shuning uchun chiziq qolgan qismni tushuntiradi: {{feature}} koʻproq boʻlgan yillarda yetishtirish hudud trendi kutganidan pastroq boʻlganmi.",
+      "idea": "Chiziqli regressiya nuqtalarga eng yaqin turgan toʻgʻri chiziqni (bir nechta belgi boʻlsa, tekislikni) chizadi. Bu yerda har bir hudud avval oʻz darajasi va trendini oladi, shuning uchun chiziq qolgan qismni tushuntiradi: {{feature}} koʻproq boʻlgan yillarda hosildorlik hudud trendi kutganidan pastroq boʻlganmi.",
       "animTitle": "Gradiyent tushish chiziqni eng kichik kvadratlar yechimiga olib boradi",
       "animSubtitle": "{{n}} ta hudud-yil. Har bir qadam chiziqni oʻrtacha kvadratik xato boʻyicha pastga siljitadi (qadam kattaligi {{rate}}); kvadratlar — eng kichik kvadratlar usuli (EKKU) jami boʻyicha imkon qadar kichraytiradigan kvadrat qoldiqlar.",
-      "howToRead": "Har bir nuqta — hudud-yil: {{feature}} va yetishtirish, ikkalasi ham hududning oʻz trendiga nisbatan. Koʻk chiziq — joriy moslama; har bir kvadratning tomoni bitta qoldiq, yuzasi esa oʻsha hudud-yilning kvadrat xatosi. {{example}} (qoldiq {{exampleResidual}}) eng katta kvadratga ega: kvadratga oshirish bitta keskin yilni koʻplab oddiy yillar bilan teng ogʻirlikka keltiradi. Oʻngdagi panel iteratsiyalar boʻyicha oʻrtacha kvadratik xatoni kuzatadi.",
+      "howToRead": "Har bir nuqta — hudud-yil: {{feature}} va hosildorlik, ikkalasi ham hududning oʻz trendiga nisbatan. Koʻk chiziq — joriy moslama; har bir kvadratning tomoni bitta qoldiq, yuzasi esa oʻsha hudud-yilning kvadrat xatosi. {{example}} (qoldiq {{exampleResidual}}) eng katta kvadratga ega: kvadratga oshirish bitta keskin yilni koʻplab oddiy yillar bilan teng ogʻirlikka keltiradi. Oʻngdagi panel iteratsiyalar boʻyicha oʻrtacha kvadratik xatoni kuzatadi.",
       "xLabel": "{{feature}}, hudud trendiga nisbatan",
-      "yLabel": "Log yetishtirish, hudud oʻrtachasi va trendisiz",
+      "yLabel": "Log hosildorlik, hudud oʻrtachasi va trendisiz",
       "iteration": "Iteratsiya",
       "mseLabel": "Oʻrtacha kvadratik xato",
       "scrubber": "Iteratsiya",
@@ -601,25 +599,25 @@
       "frameLabel": "Moslangan chiziqli tarqalish grafigi. {{caption}}",
       "coefTitle": "Asosiy belgilar koeffitsiyentlari, har bir yilni navbat bilan chiqarib qayta moslangan",
       "coefSubtitle": "{{p}} ta asosiy belgi boʻyicha hudud effektlari va trendlari bilan regressiya. Nuqta: barcha {{n}} ta hudud-yil; chiziq: bir yilni chetda qoldirishdagi {{folds}} ta moslama oraligʻi.",
-      "coefNote": "Standartlashtirilgan: belgi hudud trendiga nisbatan bir standart chetlanishga oʻzgarganda log yetishtirishning oʻzgarishi. Bogʻliqlik, sabab emas; oʻzaro bogʻliq belgilar hissani boʻlishadi.",
+      "coefNote": "Standartlashtirilgan: belgi hudud trendiga nisbatan bir standart chetlanishga oʻzgarganda log hosildorlikning oʻzgarishi. Bogʻliqlik, sabab emas; oʻzaro bogʻliq belgilar hissani boʻlishadi.",
       "coefAxis": "Standartlashtirilgan koeffitsiyent",
-      "math1": "r hudud va t yildagi log yetishtirish: hudud darajasi αᵣ, hudud trendi βᵣt, γ koeffitsiyentli iqlim belgilari x va xato ε.",
+      "math1": "r hudud va t yildagi log hosildorlik: hudud darajasi αᵣ, hudud trendi βᵣt, γ koeffitsiyentli iqlim belgilari x va xato ε.",
       "math2": "Ichki oʻzgartirilgan maʼlumotlarda (tilda: hudud oʻrtachasi va trendi olib tashlangan) eng kichik kvadratlar toʻliq tenglama bilan bir xil γ ni beradi.",
       "math3": "Gradiyent tushish: har bir qadam γ ni oʻrtacha kvadratik xato qiyaligiga qarshi, η qadam kattaligi bilan siljitadi.",
       "assumptions": [
-        "Har bir belgining taʼsiri toʻgʻri chiziq: {{feature}} bir birlikka oshishi birinchi boʻladimi yoki beshinchi, log yetishtirishni bir xil miqdorda oʻzgartiradi.",
-        "Hudud darajalari va chiziqli trendlar sekin oʻzgaradigan hamma narsani (bogʻ maydoni, narxlar, navlar) qamrab oladi, shuning uchun trend atrofidagi tebranishlar iqlim signalini olib yuradi.",
+        "Har bir belgining taʼsiri toʻgʻri chiziq: {{feature}} bir birlikka oshishi birinchi boʻladimi yoki beshinchi, log hosildorlikni bir xil miqdorda oʻzgartiradi.",
+        "Hudud darajalari va chiziqli trendlar sekin oʻzgaradigan hamma narsani (ekin maydoni, navlar, narxlar, sugʻorish) qamrab oladi, shuning uchun trend atrofidagi tebranishlar iqlim signalini olib yuradi.",
         "Xatolar oʻrtacha holda yoʻqoladi: hech bir hudud-yil ustunlik qilmaydi va xatolar belgilarga bogʻliq emas."
       ],
       "strengths": [
-        "Oson oʻqiladi: bir belgili koʻrinishda {{feature}} bir birlikka oshishi trendga nisbatan {{effect}} yetishtirish bilan bogʻliq.",
+        "Oson oʻqiladi: bir belgili koʻrinishda {{feature}} bir birlikka oshishi trendga nisbatan {{effect}} hosildorlik bilan bogʻliq.",
         "{{n}} ta hudud-yil uchun atigi {{p}} ta koeffitsiyent, shuning uchun model haddan tashqari moslashishga kam imkon topadi.",
         "Bahoni qism boʻyicha tekshirish mumkin: grafik bir yil chetda qoldirilganda har bir koeffitsiyent qanchalik siljishini koʻrsatadi."
       ],
       "weaknesses": [
-        "Toʻgʻri chiziqlar chegaralarni sezmaydi: gulni nobud qiladigan sovuq yengil sovuqdan ikki baravardan ham koʻproq zarar keltiradi.",
+        "Toʻgʻri chiziqlar chegaralarni sezmaydi: gullashda koʻsaklarni toʻkadigan jazirama shunchaki iliq haftadan ikki baravardan ham koʻproq zarar keltiradi.",
         "Kvadrat xatolar {{example}} kabi bitta keskin yilga chiziqni kuchli tortishga imkon beradi.",
-        "Oʻzaro bogʻliq belgilar (sovuq kunlari va gullash harorati) hissani beqaror boʻlishadi, shuning uchun bitta koeffitsiyentni alohida oʻqish qiyin."
+        "Oʻzaro bogʻliq belgilar (issiq kunlar va eng issiq kun) hissani beqaror boʻlishadi, shuning uchun bitta koeffitsiyentni alohida oʻqish qiyin."
       ]
     },
     "penalized": {
@@ -663,9 +661,9 @@
     "knn": {
       "title": "K eng yaqin qoʻshnilar",
       "short": "Hudud-yilni eng oʻxshash oʻtgan mavsumlar asosida bashorat qiladi.",
-      "idea": "K eng yaqin qoʻshnilar usuli tenglama moslamaydi. Hudud-yilni bashorat qilish uchun u iqlim belgilari eng yaqin boʻlgan K ta oʻquv hudud-yilini topadi va ularning yetishtirishi oʻz hududi trendidan qanchalik yuqori yoki past boʻlganini oʻrtachalaydi. Kichik K alohida mavsumlarga yaqindan ergashadi; katta K esa bazaviy modelga tomon oʻrtachalaydi.",
+      "idea": "K eng yaqin qoʻshnilar usuli tenglama moslamaydi. Hudud-yilni bashorat qilish uchun u iqlim belgilari eng yaqin boʻlgan K ta oʻquv hudud-yilini topadi va ularning hosildorligi oʻz hududi trendidan qanchalik yuqori yoki past boʻlganini oʻrtachalaydi. Kichik K alohida mavsumlarga yaqindan ergashadi; katta K esa bazaviy modelga tomon oʻrtachalaydi.",
       "animTitle": "Aylana K ta qoʻshnini qamraguncha kattalashadi; ularning oʻrtachasi — bashorat",
-      "animSubtitle": "{{fold}} qismida {{example}} {{train}} ta oʻquv hudud-yili asosida bashorat qilinmoqda. Rang: har bir hudud-yilning qoldigʻi (yetishtirish hudud trendiga nisbatan).",
+      "animSubtitle": "{{fold}} qismida {{example}} {{train}} ta oʻquv hudud-yili asosida bashorat qilinmoqda. Rang: har bir hudud-yilning qoldigʻi (hosildorlik hudud trendiga nisbatan).",
       "howToRead": "Har bir nuqta — ikki standartlashtirilgan belgi, {{f0}} va {{f1}} boʻyicha joylashtirilgan oʻquv hudud-yili; yulduzcha — {{example}}. Aylana ichidagi nuqtalar uning qoʻshnilari. Yuqori oʻng paneldagi uchburchak ularning oʻrtacha qoldigʻi, yaʼni KNN bahosi; u yerdagi yulduzcha haqiqatda nima boʻlganini koʻrsatadi. Pastki oʻng panel har bir qatʼiy K uchun bir yilni chetda qoldirish xatosini koʻrsatadi: toʻliq model (toʻliq chiziq) va ushbu ikki belgili koʻrinish (nuqtali chiziq); vertikal uzuq chiziq — tanlashda eng koʻp tanlangan K.",
       "axis": "{{name}} (standartlashtirilgan)",
       "scrubber": "Qoʻshnilar soni K",
@@ -711,7 +709,7 @@
       "short": "Har biri hudud-yillarning qayta tanlanmasida oʻstirilgan yuzlab qaror daraxtlarini oʻrtachalaydi.",
       "idea": "Qaror daraxti hudud-yillarni qayta-qayta ikkiga ajratadi: har safar bitta belgi va bitta chegara tanlanadi, shunda har bir guruh ichidagi qoldiqlar imkon qadar oʻxshash boʻladi; bashorat esa guruhning oʻrtachasi. Bitta daraxt beqaror: tanlanma biroz oʻzgarsa, daraxt ham boshqacha chiqadi. Tasodifiy oʻrmon koʻplab daraxtni, har birini qatorlarning bootstrap tanlanmasida oʻstiradi va ularni oʻrtachalaydi. Daraxt koʻrmagan qatorlar, yaʼni uning tanlanmadan tashqari (OOB) qatorlari, yangi maʼlumotdagi xatoni ichki baholash imkonini beradi.",
       "animTitle": "Bitta daraxt tekislikni qadamma-qadam boʻladi; oʻrmon yuzlab shunday daraxtni oʻrtachalaydi",
-      "animSubtitle": "{{trees}} ta daraxtdan 1-daraxt: {{rows}} ta hudud-yilning bootstrap tanlanmasida oʻstirilgan, chuqurligi koʻpi bilan {{depth}}, har bir bargda kamida {{leaf}} ta qator. Rang: qoldiq (yetishtirish hudud trendiga nisbatan).",
+      "animSubtitle": "{{trees}} ta daraxtdan 1-daraxt: {{rows}} ta hudud-yilning bootstrap tanlanmasida oʻstirilgan, chuqurligi koʻpi bilan {{depth}}, har bir bargda kamida {{leaf}} ta qator. Rang: qoldiq (hosildorlik hudud trendiga nisbatan).",
       "howToRead": "Har bir nuqta ikki belgi, {{f0}} (x) va {{f1}} (y) boʻyicha joylashtirilgan hudud-yil; qalin chegarali nuqta {{example}}. Birinchi qadamda nuqta kattaligi har bir qator tanlanmaga necha marta tushganini koʻrsatadi, ichi boʻsh nuqtalar esa umuman tanlanmagan. Soʻng har bir boʻlinish bitta qutini bitta belgi boʻyicha ikkiga ajratadi; qutilar oʻrtacha qoldigʻi rangiga boʻyaladi, oʻngdagi daraxt ham ular bilan birga oʻsadi. Oxirgi boʻlinishdan keyin fon butun oʻrmonning tekislikdagi istalgan nuqta uchun bashoratini, chiziq esa har bir daraxtning {{example}} uchun ovozini koʻrsatadi: haqiqiy qoldiq {{actual}}, oʻrmon oʻrtachasi {{pred}}. Oxirgi panel daraxtlar qoʻshilgan sari OOB xatosini koʻrsatadi: barcha {{n}} ta belgi bilan (toʻliq chiziq) va ushbu ikki belgili koʻrinishda (nuqtali chiziq).",
       "frameLabel": "Ikki belgi boʻyicha tasodifiy oʻrmon. {{caption}}",
       "scrubber": "Qadam",
@@ -821,7 +819,7 @@
       "stepHidden": "Har bir yashirin neyron har bir kirishni oʻz ogʻirligiga koʻpaytirib, siljish qoʻshadi: z yigʻindilar {{list}}.",
       "stepRelu": "ReLU musbat yigʻindilarni saqlab, manfiylarini nolga aylantiradi, shuning uchun bu qator uchun {{units}} ta neyrondan {{active}} tasi yoqilgan. Faollashuvlar h: {{list}}.",
       "stepReluNone": "ReLU manfiy yigʻindilarni nolga aylantiradi: bu qator uchun barcha {{units}} ta neyron oʻchiq, shuning uchun tarmoq faqat chiqish siljishini qaytara oladi.",
-      "stepOutput": "Chiqish har bir faol neyronni oʻz ogʻirligiga koʻpaytirib, {{bias}} siljishga qoʻshadi: bashorat {{pred}}, yaʼni yetishtirish hudud trendiga nisbatan taxminan {{pct}}.",
+      "stepOutput": "Chiqish har bir faol neyronni oʻz ogʻirligiga koʻpaytirib, {{bias}} siljishga qoʻshadi: bashorat {{pred}}, yaʼni hosildorlik hudud trendiga nisbatan taxminan {{pct}}.",
       "stepError": "Haqiqiy qoldiq {{actual}} edi (trendga nisbatan taxminan {{actualPct}}). Xato, yaʼni bashorat minus haqiqiy qiymat, {{error}} ga teng; oʻqitish barcha qatorlar boʻyicha uning yarim kvadrati oʻrtachasini ogʻirlik jarimasi bilan birga kamaytiradi.",
       "stepBackOut": "Xatoni orqaga tarqatish chiqishdan boshlanadi: har bir chiqish ogʻirligining gradiyenti neyron faollashuvining xatoga koʻpaytmasi, {{list}}. Oʻchiq neyronlar gradiyent olmaydi.",
       "stepBackOutNone": "Xatoni orqaga tarqatish chiqishdan boshlanadi: barcha neyronlar oʻchiq boʻlgani uchun faqat chiqish siljishi gradiyent oladi, u xatoga teng: {{error}}.",
@@ -868,7 +866,7 @@
     "permutation": {
       "title": "Permutatsiya testi",
       "short": "Aralashtirilgan iqlim maʼlumotlari haqiqiy iqlimchalik yaxshi natija berishi qanchalik tez-tez uchrashini tekshiradi.",
-      "idea": "Agar iqlim yetishtirish haqida hech qanday maʼlumot bermasa, har bir hududning iqlimini boshqa yillarga bogʻlab qoʻyish modellarni yomonlashtirmasligi kerak. Permutatsiya testi aynan shuni qiladi: yetishtirish, hududlar va bazaviy modellar oʻzgarmagan holda iqlim belgilarini koʻp marta aralashtiradi va har bir aralashtirishda butun tahlilni, tanlash bilan birga, qayta bajaradi. Statistika iqlim modellaridan istalganining eng yuqori yaxshilanishi, shuning uchun eng yaxshi modelni tanlash ham test qilinadigan jarayonning bir qismi. p-qiymat haqiqiy iqlimchalik yoki undan yaxshi natija bergan aralashtirishlar ulushi.",
+      "idea": "Agar iqlim hosildorlik haqida hech qanday maʼlumot bermasa, har bir hududning iqlimini boshqa yillarga bogʻlab qoʻyish modellarni yomonlashtirmasligi kerak. Permutatsiya testi aynan shuni qiladi: hosildorlik, hududlar va bazaviy modellar oʻzgarmagan holda iqlim belgilarini koʻp marta aralashtiradi va har bir aralashtirishda butun tahlilni, tanlash bilan birga, qayta bajaradi. Statistika iqlim modellaridan istalganining eng yuqori yaxshilanishi, shuning uchun eng yaxshi modelni tanlash ham test qilinadigan jarayonning bir qismi. p-qiymat haqiqiy iqlimchalik yoki undan yaxshi natija bergan aralashtirishlar ulushi.",
       "animTitle": "Aralashtirilgan iqlim qanchalik yaxshi natija bera oladi? Nol taqsimot, har safar bitta aralashtirish",
       "animSubtitle": "{{n}} ta aralashtirish ({{shuffle}}); har birida modellar ({{models}} ta) {{scheme}} sxemasida qayta tanlanadi va tekshiriladi. Yaxshilanish {{baseline}} bazaviy modeliga nisbatan oʻlchanadi.",
       "howToRead": "Har bir ustun eng yaxshi modeli shu oraliqdagi yaxshilanishga erishgan aralashtirishlarni sanaydi; yaxshilanish 0 boʻlsa, {{baseline}} bazaviy modelidan yaxshi emas degani. Koʻk uchburchak aralashtirishlar qoʻshilayotganda oxirgisini belgilaydi. Qizil chiziq haqiqiy iqlim bilan erishilgan yaxshilanish, qizil ustunlar esa kamida shunchalik yaxshi natija bergan aralashtirishlar; ularning (1 + chiziqda yoki undan yuqoridagi aralashtirishlar) / (1 + barcha aralashtirishlar) tarzida hisoblangan ulushi p-qiymat boʻladi.",
@@ -904,7 +902,7 @@
         "loro_hist": "Barcha modellar, bir hududni chetda qoldirish, hudud tarixlari almashtirilgan",
         "loyo_ridge": "Ridge, bir yilni chetda qoldirish",
         "loro_ridge": "Ridge, bir hududni chetda qoldirish",
-        "c1_ridge": "Ridge, danakli mevalar qoʻshimcha qatori (C1)",
+        "c1_ridge": "Ridge, hududiy yetishtirish hajmi qoʻshimcha qatori (C1)",
         "c2_ridge": "Ridge, FAOSTAT respublika qatori (C2)"
       },
       "testLabel": "Test",
@@ -920,7 +918,7 @@
       "settingsItem": "{{test}}: {{n}} ta aralashtirish ({{shuffle}}); test qilingan modellar: {{models}} ta.",
       "pending": "Permutatsiya testlari hali hisoblanmoqda: har bir aralashtirish butun ichma-ich kross-validatsiyani qayta bajaradi, bu soatlab vaqt oladi. Natijalar eksport qilingach, bu boʻlim tahlil natijalaridan toʻldiriladi.",
       "math1": "T statistika M modellar ichidagi eng yaxshi yaxshilanish; yaxshilanish har bir model xatosini bazaviy model xatosi bilan solishtiradi.",
-      "math2": "Har bir π_b aralashtirish iqlim qatorlari X ni qayta tartiblaydi, yetishtirish y, hududlar va bazaviy modellar esa oʻzgarmaydi; T toʻliq ichma-ich kross-validatsiya bilan qayta hisoblanadi.",
+      "math2": "Har bir π_b aralashtirish iqlim qatorlari X ni qayta tartiblaydi, hosildorlik y, hududlar va bazaviy modellar esa oʻzgarmaydi; T toʻliq ichma-ich kross-validatsiya bilan qayta hisoblanadi.",
       "math3": "p-qiymat kuzatilgan statistikaga yetgan aralashtirishlarni sanaydi; ikkala songa bir qoʻshish uni noldan katta va toʻgʻri saqlaydi.",
       "assumptions": [
         "Nol gipotezada aralashtirilgan iqlim qatorlari haqiqiylari bilan almashinuvchan: har bir hudud ichida yoki tarixlar almashtirilgan testda hududlar orasida.",
@@ -944,27 +942,27 @@
       "short": "Bitta bashoratni har bir belgining hissasiga ajratadi.",
       "idea": "SHAP bitta bashoratni tushuntiradi. U modelning oʻrtacha bashoratidan boshlaydi va qolgan barcha belgilar qiymatini hisobga olgan holda har bir belgi uni qanchalik siljitishini soʻraydi. Hissalar oʻyinlar nazariyasidagi Shapli qiymatlari: belgilarni qoʻshish mumkin boʻlgan barcha tartiblar boʻyicha har bir belgining oʻrtacha chegaraviy taʼsiri. Ular har doim bashoratga aniq qoʻshiladi, shuning uchun ularni sharshara diagrammasi sifatida oʻqish oson.",
       "animTitle": "Oʻrtacha bashoratdan bitta hudud-yilgacha, belgima-belgi",
-      "animSubtitle": "{{model}}, barcha {{rows}} ta hudud-yilga qayta moslangan: {{row}} uchun {{n}} ta hissadan eng katta {{top}} tasi, soʻng qolganlari birgalikda. Qiymatlar hudud trendidan qoldiqlar (log yetishtirish).",
+      "animSubtitle": "{{model}}, barcha {{rows}} ta hudud-yilga qayta moslangan: {{row}} uchun {{n}} ta hissadan eng katta {{top}} tasi, soʻng qolganlari birgalikda. Qiymatlar hudud trendidan qoldiqlar (log hosildorlik).",
       "howToRead": "Romb bazaviy qiymat {{base}}, yaʼni modelning taqqoslash maʼlumotlari boʻyicha oʻrtacha bashorati (daraxt modellari uchun oʻquv qatorlari, tarmoq uchun ularning k-means xulosasi). Har bir ustun {{row}} uchun bitta belgining hissasi boʻlib, oʻsha mavsumdagi belgi qiymati bilan yozilgan: toʻq sariq ustunlar bashoratni oshiradi, koʻklari kamaytiradi, har biri oldingisi tugagan joydan boshlanadi. Uchburchak yakuniy bashorat, yulduzcha esa haqiqiy qoldiq; 0 aynan hudud trendida degani. Model shu hudud-yilga moslangani uchun bu modelning oʻquv ichidagi tushuntirishi, belgi natijaga sabab boʻlganining dalili emas.",
       "frameLabel": "SHAP sharshara diagrammasi. {{caption}}",
       "scrubber": "Hissa",
       "stage": {
         "base": "Bazaviy qiymat",
         "prediction": "Bashorat",
-        "production": "Yetishtirish"
+        "production": "Hosildorlik"
       },
       "stepBase": "{{model}} ning bazaviy qiymatidan, yaʼni taqqoslash maʼlumotlari boʻyicha oʻrtacha bashoratidan boshlaymiz: {{base}}.",
       "stepFeature": "{{feature}}: hissa {{shap}}, jami {{total}}.",
       "stepOther": "Qolgan barcha belgilar birgalikda ({{n}} ta): {{shap}}, jami {{total}}.",
       "stepPrediction": "Hissalar {{row}} uchun bashoratga qoʻshiladi: {{pred}}. Haqiqiy qoldiq {{actual}} edi.",
-      "stepProduction": "Yetishtirishga qaytamiz: oʻsha yil uchun hudud trendi ({{trendKt}} ming t) e ning {{pred}} darajasiga koʻpaytirilsa, {{predKt}} ming t chiqadi; kuzatilgan yetishtirish {{observedKt}} ming t edi.",
+      "stepProduction": "Hosildorlikka qaytamiz: oʻsha yil uchun hudud trendi ({{trendLevel}} t/ga) e ning {{pred}} darajasiga koʻpaytirilsa, {{predLevel}} t/ga chiqadi; kuzatilgan hosildorlik {{observedLevel}} t/ga edi.",
       "other": "Qolgan barcha belgilar ({{n}} ta)",
       "featureValue": "{{name}} = {{value}} {{unit}}",
       "baseLabel": "Bazaviy qiymat",
       "predictionLabel": "Bashorat f(x)",
       "zeroMark": "hudud trendi",
-      "axis": "Model chiqishi: hudud trendidan qoldiq (log yetishtirish)",
-      "productionLine": "Trend {{trendKt}} ming t → bashorat {{predKt}}, kuzatilgan {{observedKt}} ming t",
+      "axis": "Model chiqishi: hudud trendidan qoldiq (log hosildorlik)",
+      "productionLine": "Trend {{trendLevel}} t/ga → bashorat {{predLevel}}, kuzatilgan {{observedLevel}} t/ga",
       "legendUp": "Bashoratni oshiradi",
       "legendDown": "Bashoratni kamaytiradi",
       "legendPrediction": "Bashorat",
@@ -975,7 +973,7 @@
       "resultsNote": "Ularni yuqoridagi tekshiruv natijalari bilan birga oʻqing: agar model yangi yillarni bazaviy modeldan yaxshiroq bashorat qilmasa, uning tushuntirishlari isbotlangan iqlim taʼsirini emas, moslangan qonuniyatlarni tasvirlaydi. Turli modellar bir mavsumni turli belgilar bilan tushuntirishi ham mumkin.",
       "math1": "Bashorat bazaviy qiymat φ0 va har bir belgi uchun bitta hissa yigʻindisi; φ0 oʻrtacha bashorat.",
       "math2": "Belgining Shapli qiymati uning chegaraviy hissasini qolgan belgilarning barcha S qism toʻplamlari boʻyicha oʻrtachalaydi.",
-      "math3": "Modellar hudud trendi b_r(t) dan qoldiqni bashorat qiladi, shuning uchun bashorat qilingan log yetishtirish trend va f(x) yigʻindisi, ming tonnadagi yetishtirish esa uning eksponentasi.",
+      "math3": "Modellar hudud trendi b_r(t) dan qoldiqni bashorat qiladi, shuning uchun bashorat qilingan log hosildorlik trend va f(x) yigʻindisi, gektar boshiga tonnadagi hosildorlik esa uning eksponentasi.",
       "assumptions": [
         "Hissalar taqqoslash nuqtasiga nisbatan oʻlchanadi: taqqoslash maʼlumotlari boʻyicha oʻrtacha bashorat.",
         "Belgilar oʻzaro bogʻliq boʻlsa (masalan, bir nechta harorat koʻrsatkichi), hissa ular orasida tushuntiruvchiga bogʻliq ravishda taqsimlanadi.",
@@ -995,12 +993,12 @@
   },
   "compare": {
     "title": "Modellarni taqqoslash",
-    "lead": "Har bir model koʻrmagan hudud-yillarni qanchalik yaxshi bashorat qiladi, eng yaxshi oddiy bazaviy modelga nisbatan. Xatolar yetishtirishning natural logarifm birliklarida: 0,1 taxminan 10% xatoga teng. Barcha natijalar assotsiativ.",
+    "lead": "Har bir model koʻrmagan hudud-yillarni qanchalik yaxshi bashorat qiladi, eng yaxshi oddiy bazaviy modelga nisbatan. Xatolar hosildorlikning natural logarifm birliklarida: 0,1 taxminan 10% xatoga teng. Barcha natijalar assotsiativ.",
     "scheme": "Tekshirish sxemasi",
     "model": "Model",
     "schemeNote": {
       "loyo": "Har bir hosil yili navbat bilan chetda qoldiriladi va qolgan yillar asosida bashorat qilinadi. Bu qaror qoidasining asosiy sxemasi.",
-      "loro": "Har bir hudud navbat bilan chetda qoldiriladi. Maqsad oʻzgaruvchi hududning oʻz trendiga nisbatan yetishtirish, chunki koʻrilmagan hudud darajasini ob-havodan bashorat qilib boʻlmaydi.",
+      "loro": "Har bir hudud navbat bilan chetda qoldiriladi. Maqsad oʻzgaruvchi hududning oʻz trendiga nisbatan hosildorlik, chunki koʻrilmagan hudud darajasini ob-havodan bashorat qilib boʻlmaydi.",
       "forward": "Modellar faqat oldingi yillardan oʻrganib, keyingi yilni bashorat qiladi; sinov yillari {{from}}–{{to}}."
     },
     "leaderTitleNone": "Hech bir modelning yaxshilanish oraligʻi noldan yuqori emas ({{scheme}})",
@@ -1049,7 +1047,7 @@
     "scatterHow2": "Odatiy xato — barcha chetda qoldirilgan hudud-yillar boʻyicha oʻrtacha kvadratik xatoning ildizi. Shu hudud-yilni bu yerda belgilash uchun quyidagi xaritadan katakni tanlang.",
     "heatTitleError": "{{model}} qayerda adashadi: eng katta xato {{region}} {{year}} ({{error}})",
     "heatTitleGain": "{{baseline}} bilan solishtirganda {{model}} qayerda kuzatilgan qiymatga yaqinroq va qayerda uzoqroq",
-    "heatSubtitle": "Chetda qoldirilgan hudud-yillar, {{scheme}}. Qiymatlar yetishtirishning ln birliklarida.",
+    "heatSubtitle": "Chetda qoldirilgan hudud-yillar, {{scheme}}. Qiymatlar hosildorlikning ln birliklarida.",
     "errError": "Xato",
     "errGain": "Bazaviy modelga nisbatan",
     "errorLegend": "Bashorat minus kuzatilgan",
@@ -1102,14 +1100,14 @@
   "drivers": {
     "title": "Iqlim omillari",
     "lead": "Moslangan modellar qaysi iqlim belgilari va mavsumlarga tayanadi: namunadan tashqari permutatsiya ahamiyati, SHAP qiymatlari, qisman bogʻliqlik va mavsum xronologiyasi. Bular modellar nimani oʻrganganini tasvirlaydi; ular sabab emas, bogʻliqlik.",
-    "noSkillBanner": "Oldindan belgilangan qoida boʻyicha hech bir model bazaviy modeldan yaxshi emas, shuning uchun bu sahifadagi har bir grafikda yaxshilanish yoʻqligi haqida ogohlantirish bor: u bashorat qobiliyati isbotlanmagan model nimaga tayanishini koʻrsatadi, ob-havo oʻrik yetishtirishga qanday taʼsir qilishini emas.",
+    "noSkillBanner": "Oldindan belgilangan qoida boʻyicha hech bir model bazaviy modeldan yaxshi emas, shuning uchun bu sahifadagi har bir grafikda yaxshilanish yoʻqligi haqida ogohlantirish bor: u bashorat qobiliyati isbotlanmagan model nimaga tayanishini koʻrsatadi, ob-havo paxta hosildorligiga qanday taʼsir qilishini emas.",
     "noSkill": "Yaxshilanish yoʻq: {{model}} bir yilni chetda qoldirishda bazaviy modeldan yaxshi emas.",
     "unstable": "Oʻzaro bogʻliq belgilar ahamiyatni beqaror qiladi: ikki belgi bir xil maʼlumotni olib yursa, model ulardan istalganiga tayanishi mumkin.",
     "model": "Model",
     "impTitle": "{{group}}: aralashtirilganda {{model}} xatosi eng koʻp oshadi",
     "impSubtitle": "Namunadan tashqari, bir yilni chetda qoldirish: bitta belgilar guruhi aralashtirilganda oʻrtacha kvadratik xatoning oshishi, {{n}} ta qism-takror boʻyicha oʻrtacha ± 1 standart chetlanish. {{warning}}",
     "impX": "Aralashtirilganda MSE oshishi",
-    "impHow1": "Har bir qator — iqlim belgilari guruhi. Guruh qiymatlarini hudud-yillar orasida aralashtirish uning yetishtirish bilan aloqasini uzadi; model bu guruhga tayangan boʻlsa, chetda qoldirilgan yildagi xatosi oshadi.",
+    "impHow1": "Har bir qator — iqlim belgilari guruhi. Guruh qiymatlarini hudud-yillar orasida aralashtirish uning hosildorlik bilan aloqasini uzadi; model bu guruhga tayangan boʻlsa, chetda qoldirilgan yildagi xatosi oshadi.",
     "impHow2": "Nolga yaqin qiymatlar yoki noldan oʻtadigan tarqoqlik model guruhga yangi yillarni bashorat qilishga yordam beradigan tarzda tayanmasligini bildiradi. Musbat ulush — aralashtirish xatoni oshirgan qism-takrorlar ulushi.",
     "impShare": "{{share}} musbat",
     "shapTitle": "{{model}} eng koʻp tayanadigan belgi: {{feature}}",
@@ -1123,9 +1121,9 @@
     "pdSubtitle": "Qisman bogʻliqlik: bitta belgi kuzatilgan oraligʻi boʻylab oʻzgarganda, qolganlari oʻz qiymatlarida qolganda modelning oʻrtacha bashorati (ln birlik, hudud trendiga nisbatan). Namuna ichida. {{warning}}",
     "pdY": "Bashorat qilingan qoldiq",
     "pdHow1": "Tekis chiziq bashorat belgiga bogʻliq emasligini bildiradi. Pogʻonalar daraxt modellariga xos: ular belgini bir necha qiymatda boʻladi.",
-    "pdHow2": "Boshqa belgilar boʻyicha oʻrtachalash oʻzaro taʼsirlarni yashiradi, birga oʻzgaradigan belgilar (iliq qish va iliq bahor) esa egri chiziqni hech qachon uchramaydigan birikmalarni tasvirlashga majbur qilishi mumkin.",
+    "pdHow2": "Boshqa belgilar boʻyicha oʻrtachalash oʻzaro taʼsirlarni yashiradi, birga oʻzgaradigan belgilar (iliq bahor va issiq yoz) esa egri chiziqni hech qachon uchramaydigan birikmalarni tasvirlashga majbur qilishi mumkin.",
     "seasonTitle": "{{model}} uchun eng katta vazn {{window}} oynasi belgilarida",
-    "seasonSubtitle": "Chegaraviy qiymatlar konfiguratsiyasidagi mavsum oynalari, hosildan oldingi iyundan hosil yilining iyuligacha boʻlgan kalendarda. Rang va son: har bir oynada hisoblangan belgilarning oʻrtacha |SHAP| yigʻindisi. {{warning}}",
+    "seasonSubtitle": "Chegaraviy qiymatlar konfiguratsiyasidagi mavsum oynalari, mavsumdan oldingi noyabrdan hosil yilining oktyabrigacha boʻlgan kalendarda. Rang va son: har bir oynada hisoblangan belgilarning oʻrtacha |SHAP| yigʻindisi. {{warning}}",
     "seasonHow1": "Har bir ustun — iqlim belgilarini hisoblash uchun ishlatiladigan mavsum oynasi; toʻqroq ustun model bashoratlari shu oyna belgilari bilan koʻproq oʻzgarishini bildiradi. Uzuq hoshiya konfiguratsiyada hali taxminiy deb belgilangan oynalarni koʻrsatadi.",
     "seasonHow2": "Oldingi yil belgilari oldingi mavsumga tegishli va kalendar ostida keltirilgan. Yigʻindilar belgilari koʻp oynalarni afzal koʻradi, shuning uchun oynaning eng muhim belgisini ham solishtiring.",
     "seasonAria": "{{model}} uchun har bir oyna vazni bilan mavsum xronologiyasi",
@@ -1136,18 +1134,16 @@
     "harvestYear": "hosil yili",
     "yearBefore": "oldingi yil",
     "window": {
-      "previous_summer": "Oldingi yoz",
-      "chill_season": "Sovuq toʻplash mavsumi",
-      "winter_dormancy": "Qish",
-      "gdd_season": "Gullash oxirigacha issiqlik yigʻindisi",
-      "bloom": "Gullash",
-      "spring_rain": "Bahorgi yogʻingarchilik",
-      "fruit_development": "Meva oʻsishi",
-      "harvest_preharvest": "Hosil oldidan"
+      "winter_recharge": "Qishki namlik toʻplash",
+      "sowing_emergence": "Chigit ekish va unib chiqish",
+      "squaring": "Shonalash",
+      "flowering_boll_set": "Gullash va koʻsak tugish",
+      "boll_opening_harvest": "Koʻsak ochilishi va terim",
+      "growing_season": "Vegetatsiya davri"
     },
     "feTitleNone": "Klassik regressiyada har bir asosiy belgining 95% oraligʻi nolni oʻz ichiga oladi",
     "feTitleSome": "Klassik regressiyada {{m}} ta asosiy belgidan {{k}} tasining 95% oraligʻi nolni oʻz ichiga olmaydi",
-    "feSubtitle": "Ikki tomonlama qatʼiy effektlar (hudud va yil), asosiy belgilar standartlashtirilgan, standart xatolar hududlar boʻyicha klasterlangan; {{n}} ta hudud-yil, namuna ichida. Bir standart chetlanishning log yetishtirishga taʼsiri.",
+    "feSubtitle": "Ikki tomonlama qatʼiy effektlar (hudud va yil), asosiy belgilar standartlashtirilgan, standart xatolar hududlar boʻyicha klasterlangan; {{n}} ta hudud-yil, namuna ichida. Bir standart chetlanishning log hosildorlikka taʼsiri.",
     "feX": "Bir standart chetlanish uchun taʼsir (ln birlik)",
     "feHow1": "Hudud effektlari har bir hudud darajasini, yil effektlari esa bir yilda barcha hududlarga umumiy zarbalarni olib tashlaydi, shuning uchun har bir koeffitsient faqat hudud ob-havosi oʻsha yildagi umummilliy manzaradan qanchalik farq qilishidan foydalanadi.",
     "feHow2": "Bu koʻrinish namuna ichida va kross-validatsiya qilinmagan (chetda qoldirilgan yilning bashorat qilinadigan yil effekti yoʻq), shuning uchun u modellarni taqqoslashni almashtirmaydi, balki toʻldiradi.",
@@ -1157,7 +1153,7 @@
   },
   "evidence": {
     "title": "Tadqiqot dolzarbligini isbotlash uchun kerakli dalillar",
-    "lead": "Dissertatsiya mavzusining dolzarbligi uchta daʼvoga tayanadi: oʻrik Oʻzbekiston uchun muhim, ob-havo xavfi haqiqiy va uning hosilga taʼsirini oʻlchash mumkin. Bu sahifada har bir daʼvoni bugun nima tasdiqlashi, nima yetishmasligi va u kimda ekani keltirilgan.",
+    "lead": "Dissertatsiya mavzusining dolzarbligi uchta daʼvoga tayanadi: paxta Oʻzbekiston uchun muhim, ob-havo xavfi haqiqiy va uning hosildorlikka taʼsirini oʻlchash mumkin. Bu sahifada har bir daʼvoni bugun nima tasdiqlashi, nima yetishmasligi va u kimda ekani keltirilgan.",
     "verdictLabel": "Hozirgi natija",
     "verdictNotYet": "{{regions}} ta hududda {{years}} ta hosil yili bilan bu natija maʼlumotlar hajmini aks ettiradi; u ob-havo taʼsir qilmasligining isboti emas.",
     "verdictDetected": "Quyidagi dalillar taʼsir qanchalik katta va qanchalik muhim ekanini koʻrsatadi.",
@@ -1171,17 +1167,17 @@
     },
     "claims": {
       "matters": {
-        "title": "Oʻrik Oʻzbekiston uchun muhim",
-        "now": "Ilovada Statistika agentligining hududiy yetishtirish maʼlumotlari va FAOSTATning respublika qatori bor. Eksport, narxlar va oʻrikka bogʻliq aholi haqidagi maʼlumotlar hali yoʻq."
+        "title": "Paxta Oʻzbekiston uchun muhim",
+        "now": "Ilovada Statistika agentligining hududiy yetishtirish va ekin maydoni maʼlumotlari hamda FAOSTAT ning respublika qatori bor. Eksport, narxlar va paxtaga bogʻliq odamlar haqidagi maʼlumotlar hali yoʻq."
       },
       "hazard": {
         "title": "Ob-havo xavfi haqiqiy",
-        "now": "Uzoq soatlik iqlim qatori va bitta yaqqol sovuq yili ({{region}}, {{year}}) bor, lekin rasmiy zarar qaydlari, gullash sanalari va meteostansiya maʼlumotlari yoʻq."
+        "now": "Uzoq soatlik iqlim qatori va bitta yaqqol ajralib turgan yil ({{region}}, {{year}}) bor, ammo rasmiy zarar qaydlari, rivojlanish bosqichlari sanalari va stansiya maʼlumotlari yoʻq."
       },
       "measurable": {
-        "title": "Uning hosilga taʼsirini oʻlchash mumkin",
-        "now": "{{regions}} ta hududda {{years}} ta hosil yili uchun yetishtirish maʼlumotlari bilan oldindan belgilangan test iqlim taʼsirini aniqlamaydi. Hosildorlik, uzunroq qator va aniqroq taʼsir maʼlumotlari unga bu imkonni beradi.",
-        "nowDetected": "Ushbu hajmdagi maʼlumotlarda oldindan belgilangan test iqlim taʼsirini aniqlaydi. Hosildorlik, uzunroq qator va aniqroq taʼsir maʼlumotlari uning qanchalik katta ekanini koʻrsatadi."
+        "title": "Uning hosildorlikka taʼsirini oʻlchash mumkin",
+        "now": "{{regions}} ta hududda {{years}} ta hosil yili hosildorligi bilan oldindan roʻyxatdan oʻtkazilgan test iqlim signalini aniqlamaydi. Uzunroq tarix, yigʻib olingan maydon va aniqroq taʼsir maʼlumotlari unga bunday kuch beradi.",
+        "nowDetected": "Shu hajmdagi maʼlumotlarda oldindan roʻyxatdan oʻtkazilgan test iqlim signalini aniqlaydi. Uzunroq tarix, yigʻib olingan maydon va aniqroq taʼsir maʼlumotlari uning qanchalik katta ekanini koʻrsatadi."
       }
     },
     "labels": {
@@ -1202,117 +1198,117 @@
     },
     "nextTitle": "Eng foydali keyingi uch qadam",
     "nextQ": "kutilayotgan foyda tartibida",
-    "next1": "Statistika agentligidan hududlar boʻyicha oʻrik maydoni va hosildorligini hamda {{from}} yilgacha boʻlgan hududiy oʻrik maʼlumotlarini soʻrash.",
-    "next2": "Eng yomon yillar uchun sovuq va doʻl zararlari haqidagi rasmiy hujjatlarni toʻplash, {{region}}, {{year}} dan boshlab.",
-    "next3": "Bogʻdorchilik ilmiy-tadqiqot instituti va Oʻzgidrometdan bir necha bogʻ tumani uchun gullash sanalari va stansiyalarning kunlik haroratini olish.",
+    "next1": "Statistika agentligidan tumanlar boʻyicha yigʻib olingan maydon va hosildorlikni hamda {{from}} yilgacha boʻlgan hududiy paxta maʼlumotlarini soʻrash.",
+    "next2": "Eng yomon yillar uchun ob-havodan koʻrilgan zararlar (ekishdagi sovuq, issiq, doʻl, erta qora sovuq) boʻyicha rasmiy qaydlarni {{region}}, {{year}} dan boshlab yigʻish.",
+    "next3": "Paxtachilik ilmiy-tadqiqot instituti va Oʻzgidrometdan bir nechta paxtachilik tumanlari uchun ekish, gullash va koʻsak ochilishi sanalari hamda stansiyalarning kunlik haroratlarini olish.",
     "commercialTitle": "Yana kerak",
     "commercial": "Har qanday tijoriy foydalanishdan oldin Statistika agentligining maʼlumotlardan qayta foydalanishga yozma ruxsati: SIAT litsenziya eʼlon qilmaydi.",
     "sourceNote": "Shu roʻyxat manbalar haqida batafsilroq maʼlumot bilan loyiha repozitoriysidagi docs/DATA_GAPS.md faylida.",
     "items": {
       "economic": {
-        "title": "Oʻrikning iqtisodiy ahamiyati",
+        "title": "Paxtaning iqtisodiy ahamiyati",
         "why": "Dissertatsiyaning dolzarblik qismi ekin muhimligini koʻrsatishi kerak: qancha yetishtiriladi, qanchasi eksport qilinadi va qancha daromad keltiradi.",
-        "shows": "Oʻrikning Oʻzbekiston meva yetishtirish va eksportidagi ulushi hamda uning oʻzgarishi.",
+        "shows": "Paxtaning Oʻzbekiston ekin maydonlari, qishloq xoʻjaligi mahsuloti va eksportidagi (tola, ip-kalava va toʻqimachilik) ulushi va uning oʻzgarishi.",
         "holder": "Statistika agentligi (yetishtirish, eksport), bojxona xizmati (eksport hajmi va qiymati), FAOSTAT (xalqaro taqqoslash).",
-        "now": "FAOSTATning respublika boʻyicha va Statistika agentligining hududlar boʻyicha yetishtirish maʼlumotlari (ikkalasi ham Umumiy koʻrinish sahifasida); eksport va daromad maʼlumotlari yoʻq."
+        "now": "FAOSTAT dan respublika yetishtirish hajmi va Statistika agentligidan hududiy yetishtirish hamda ekin maydoni ilovada bor; eksport yoki daromad raqamlari yoʻq."
       },
       "farmers": {
-        "title": "Oʻrikka kimlar bogʻliq",
-        "why": "Sovuq hosilni nobud qilganda kimning daromadi xavf ostida ekani aniq boʻlsa, dalil kuchliroq boʻladi.",
-        "shows": "Har bir hududda nechta fermer va dehqon xoʻjaligi oʻrik yetishtiradi va bu ularning daromadining qancha qismini tashkil etadi.",
-        "holder": "Statistika agentligi (qishloq xoʻjaligi roʻyxati, uy xoʻjaliklari tadqiqotlari), Qishloq xoʻjaligi vazirligi, oʻzingiz oʻtkazadigan fermerlar soʻrovi.",
+        "title": "Paxtaga kimlar bogʻliq",
+        "why": "Ob-havo hosilni kamaytirganda kimning daromadi xavf ostida qolishi aniq boʻlsa, dalil kuchliroq boʻladi.",
+        "shows": "Har bir hududda qancha fermer xoʻjaliklari va paxta-toʻqimachilik klasterlari paxta yetishtirishi hamda terim qancha odamni ish bilan taʼminlashi.",
+        "holder": "Statistika agentligi (qishloq xoʻjaligi roʻyxati, uy xoʻjaliklari soʻrovlari), Qishloq xoʻjaligi vazirligi, klasterlarning oʻzi, oʻzingiz oʻtkazadigan fermerlar soʻrovi.",
         "now": "Toʻplanmagan."
       },
       "prices": {
         "title": "Yillar boʻyicha narxlar va eksport",
         "why": "Narxlar, eksport va fermer daromadida aks etadigan hosil zarbasi faqat statistika uchun emas, iqtisodiyot uchun ham muhim.",
-        "shows": "Ob-havo sabab boʻlgan hosil yoʻqotishlari fermerlar va eksportchilar uchun qanday moliyaviy zararga aylanishi.",
-        "holder": "Statistika agentligi (ishlab chiqaruvchi va bozor narxlari), bojxona xizmati (oylar va mamlakatlar boʻyicha eksport), bozor narxlari monitoringi.",
+        "shows": "Ob-havo sabab boʻlgan hosildorlik yoʻqotishlari fermer xoʻjaliklari va klasterlar uchun qanday pul yoʻqotishiga aylanishi.",
+        "holder": "Statistika agentligi (ishlab chiqaruvchi narxlari), tovar-xomashyo birjasi (paxta tolasi narxlari), bojxona xizmati (ip-kalava va toʻqimachilik eksporti oylar va davlatlar boʻyicha).",
         "now": "Toʻplanmagan."
       },
       "policy": {
         "title": "Davlat siyosati va iqlim hujjatlari",
-        "why": "Sovuq, issiqlik yoki suvni bogʻlar uchun xavf deb koʻrsatgan rasmiy strategiyalar bu masala faqat ushbu tadqiqot uchun emas, davlat uchun ham muhimligini koʻrsatadi.",
-        "shows": "Tadqiqot qaysi milliy maqsadlarga xizmat qilishi va davlat iqlimni bogʻdorchilik uchun xavf sifatida qayerda eʼtirof etgani.",
-        "holder": "Qishloq xoʻjaligini rivojlantirish strategiyasi, Oʻzbekistonning BMT Iqlim oʻzgarishi toʻgʻrisidagi doiraviy konvensiyasi boʻyicha milliy axborotlari va milliy belgilangan hissasi, Qishloq xoʻjaligi vazirligining bogʻdorchilik dasturlari.",
+        "why": "Issiq, suv tanqisligi yoki qora sovuqni paxta uchun xavf deb atagan rasmiy strategiyalar bu masala faqat ushbu tadqiqot uchun emas, davlat uchun ham muhimligini koʻrsatadi.",
+        "shows": "Tadqiqot qaysi milliy maqsadlarni qoʻllab-quvvatlashi va hukumat iqlimni paxta yetishtirish uchun xavf sifatida qayerda allaqachon koʻrib chiqqani.",
+        "holder": "Qishloq xoʻjaligini rivojlantirish strategiyasi, Oʻzbekistonning BMT iqlim konvensiyasi doirasidagi milliy axborotlari va milliy belgilangan hissasi, Qishloq xoʻjaligi vazirligining paxtachilik va klaster tizimi boʻyicha dasturlari.",
         "now": "Ilovada hali keltirilmagan."
       },
       "losses": {
-        "title": "Qayd etilgan sovuq va doʻl zararlari",
+        "title": "Qayd etilgan ob-havo zararlari",
         "why": "Muayyan yil va hudud uchun qayd etilgan zararlar ob-havo xavfi haqiqiy ekanining eng toʻgʻridan-toʻgʻri isbotidir.",
-        "shows": "Qaysi yillarda va hududlarda hosilning qancha qismi qanday hodisa (bahorgi sovuq, doʻl yoki issiqlik) sababli nobud boʻlgani.",
-        "holder": "Qishloq xoʻjaligi vazirligi, viloyat hokimliklari, qishloq xoʻjaligi sugʻurta kompaniyalari, Favqulodda vaziyatlar vazirligi, matbuot xabarlari.",
-        "now": "Faqat yetishtirish qatori bor; eng katta pasayish rasmiy zarar hujjati bilan emas, matbuotdagi sovuq urishi haqidagi xabarlar bilan solishtirilgan."
-      },
-      "bloom": {
-        "title": "Hududlar va yillar boʻyicha gullash sanalari",
-        "why": "Sovuq oʻrikka asosan gullash paytida va undan keyin zarar yetkazadi. Qatʼiy kalendar oraliqlari erta va kech kelgan bahorlarni oʻtkazib yuboradi.",
-        "shows": "Haqiqiy gullash vaqtiga bogʻlangan sovuq taʼsiri; bu oʻrik uchun eng ehtimoliy iqlim xavfi.",
-        "holder": "Bogʻdorchilik ilmiy-tadqiqot instituti va uning tajriba stansiyalari, Oʻzgidrometning agrometeorologik byulletenlari, xoʻjaliklar yozuvlari.",
-        "now": "Tahlil rejasidagi qatʼiy kalendar oraliqlari; agronom tasdiqlamaguncha vaqtinchalik."
+        "shows": "Qaysi yillarda va hududlarda paxta hosilining qancha qismi qaysi hodisa tufayli yoʻqotilgani: ekishdagi sovuq, issiq, doʻl yoki erta qora sovuq.",
+        "holder": "Qishloq xoʻjaligi vazirligi, viloyat hokimliklari, Qishloq xoʻjaligi sugʻurtasi jamgʻarmasi, Favqulodda vaziyatlar vazirligi, klaster hisobotlari.",
+        "now": "Faqat hosildorlik qatori; trenddan eng uzoq hudud-yil hali rasmiy zarar qaydi bilan solishtirilmagan."
       },
       "stations": {
-        "title": "Bogʻ tumanlaridagi meteostansiya maʼlumotlari",
-        "why": "Sovuq tunda reanaliz va stansiya maʼlumotlari bir necha darajaga farq qilishi mumkin, sovuq kunlar soni esa shunga bogʻliq.",
-        "shows": "Qaysi iqlim manbasi bogʻlardagi ob-havoga eng yaqin ekani; shunda sovuq va issiq kunlar soniga ishonish mumkin boʻladi.",
+        "title": "Paxtachilik tumanlaridagi meteostansiya maʼlumotlari",
+        "why": "Reanaliz va stansiya maʼlumotlari issiq kunda yoki sovuq tunda bir necha darajaga farq qilishi mumkin, issiq va sovuq kunlar soni esa shunga bogʻliq.",
+        "shows": "Qaysi iqlim manbai dala ob-havosiga eng yaqinligi, toki issiq va sovuq kunlar soniga ishonish mumkin boʻlsin.",
         "holder": "Oʻzgidromet (kunlik eng past va eng yuqori harorat), hatto bir necha tuman va bir necha yil uchun boʻlsa ham.",
-        "now": "ERA5-Land reanalizi NASA POWER bilan solishtirilgan; gullash davrining eng sovuq kechasida ular {{gap}} °C ga farq qiladi (mediana)."
+        "now": "ERA5-Land reanalizi NASA POWER bilan tekshirilgan; gullash davrining eng issiq kunida ular {{gap}} °C ga farq qiladi (mediana)."
       },
       "climate": {
         "title": "Uzoq muddatli iqlim qatori",
-        "why": "Qishki sovuq yigʻindisi, gullash paytidagi sovuq va yozgi issiqlikning oʻn yilliklar davomidagi trendlari xavf qanday oʻzgarayotganini koʻrsatadi.",
-        "shows": "Qisqa hosil panelidan qatʼi nazar, sovuqlar, issiqlik va qishki sovuq yigʻindisi oʻzgaryaptimi.",
+        "why": "Oʻn yilliklar davomida bahorgi sovuq, yozgi issiq va mavsumiy issiqlik birliklaridagi trendlar xavf qanday oʻzgarayotganini koʻrsatadi.",
+        "shows": "Sovuq tunlar, issiq va mavsum iliqligi qisqa hosil panelidan mustaqil ravishda oʻzgarayotganmi.",
         "holder": "ERA5-Land (Copernicus), NASA POWER va CHIRPS yogʻin maʼlumotlari: barchasi ochiq va hisob jarayoniga allaqachon kiritilgan.",
-        "now": "Har bir hudud uchun {{from}}–{{to}} yillar soatlik iqlim maʼlumotlari, bogʻlar joylashgan yerlarga qarab tortilgan; Maʼlumotlar sahifasiga qarang."
+        "now": "Har bir hudud uchun {{from}}–{{to}} yillarning soatlik iqlimi, paxta ekiladigan joylar boʻyicha vaznlangan; Maʼlumotlar koʻrsatkichiga qarang."
       },
       "yield": {
-        "title": "Hududlar boʻyicha oʻrik maydoni va hosildorligi",
-        "why": "Yetishtirish hajmida bogʻlar kengayishi va ob-havo taʼsiri aralashib ketadi. Gektar boshiga hosildorlik ob-havo bevosita taʼsir qiladigan koʻrsatkich.",
-        "shows": "Yangi bogʻlar hisobidan oʻsish chiqarib tashlangandan keyin noqulay ob-havo yillari hosildorlikni pasaytiradimi.",
-        "holder": "Statistika agentligi: hududiy oʻrik koʻrsatkichi asosidagi statistik hisobot shakllari (maʼlumot soʻrovi orqali).",
-        "now": "Faqat yetishtirish hajmi; oʻrik maydoni hududlar boʻyicha eʼlon qilinmaydi."
+        "title": "Yigʻib olingan maydon va tumanlar hosildorligi",
+        "why": "Ekilgan gektar boshiga hosildorlikda ob-havo nobud boʻlgan yoki qayta ekilgan maydonlar bilan aralashadi. Yigʻib olingan maydon va tumanlar hosildorligi ob-havo taʼsirini aniqroq oʻlchaydi.",
+        "shows": "Ob-havo yomon kelgan yillar yigʻib olingan dalalarda hosildorlikni pasaytiradimi va qayerda.",
+        "holder": "Statistika agentligi: tumanlar boʻyicha yetishtirish va yigʻib olingan maydon, maʼlumot soʻrovi orqali.",
+        "now": "Ekilgan gektar boshiga hududiy hosildorlik (yetishtirish hajmi ekin maydoniga boʻlingan); tumanlar boʻyicha yetishtirish eʼlon qilinmaydi."
       },
       "history": {
         "title": "Uzunroq hududiy qator",
         "why": "Har bir hudud uchun {{years}} ta hosil yili bilan oʻrtacha iqlim taʼsiri osongina aniqlanmay qolishi mumkin. Har bir qoʻshimcha yil asosiy testga yana bitta chetda qoldiriladigan yil qoʻshadi.",
         "shows": "Baʼzi modellarda koʻrilgan kichik yaxshilanish koʻproq yillarda sinalganda ham saqlanib qoladimi.",
-        "holder": "Statistika agentligining yilnomalari va arxivlari ({{from}} yilgacha boʻlgan hududiy oʻrik maʼlumotlari, agar mavjud boʻlsa).",
-        "now": "Hududlar boʻyicha danakli mevalar yetishtirish va FAOSTATning respublika qatori bilan qoʻshimcha tahlillar."
+        "holder": "Statistika agentligi yilnomalari va arxivlari ({{from}} yilgacha boʻlgan hududiy paxta maʼlumotlari).",
+        "now": "Hududiy yetishtirish hajmi va FAOSTAT respublika qatori bilan qoʻshimcha tahlillar."
       },
       "extremes": {
         "title": "Keskin yillarni tasdiqlash",
         "why": "Qisqa panelda bitta keskin hudud-yil natijani hal qilib qoʻyishi mumkin.",
-        "shows": "Eng katta pasayishlar, masalan {{region}}, {{year}} ({{change}}), hisobot xatosi emas, haqiqiy yoʻqotish ekani.",
+        "shows": "{{region}}, {{year}} (trenddan {{change}}) kabi eng katta ogʻishlar hisobot xatosi emas, haqiqiy yoʻqotish ekani.",
         "holder": "Statistika agentligi, viloyat hokimliklari hisobotlari.",
         "now": "Eʼlon qilinganidek saqlangan; har bir tahlil usiz ham takrorlangan."
       },
-      "orchards": {
-        "title": "Bogʻlar qayerda joylashgan",
-        "why": "Hududiy oʻrtachalar choʻl va togʻlarni oʻrik oʻsadigan vodiylar bilan aralashtirib yuboradi.",
-        "shows": "Iqlimni tumanlar kesimida, oʻrik aynan oʻsadigan joylarda oʻlchash.",
-        "holder": "Qishloq xoʻjaligi vazirligi, Kadastr agentligi, bogʻlarning sunʼiy yoʻldosh xaritalari.",
-        "now": "Iqlim tumanlardagi meva-rezavor maydoni va ekin yerlari ulushi boʻyicha tortilgan; tumanlar boʻyicha oʻrik maydoni mavjud emas."
-      },
       "irrigation": {
         "title": "Sugʻorish va suv taʼminoti",
-        "why": "Sugʻoriladigan bogʻlar quruq yoki issiq yillarga bardosh bera oladi, lalmi bogʻlar esa yoʻq.",
-        "shows": "Issiqlik va qurgʻoqchilik taʼsiri suvga bogʻliqmi; shunda bu ikki omil aralashib ketmaydi.",
+        "why": "Oʻzbekistonda paxta sugʻoriladi, shuning uchun dalalarga yetkazilgan suv yogʻin yoki issiq kabi muhim boʻlishi mumkin.",
+        "shows": "Issiq va qurgʻoqchilik taʼsiri suv taʼminotiga bogʻliqmi, toki ikkalasi aralashib ketmasin.",
         "holder": "Suv xoʻjaligi vazirligi, havza irrigatsiya tizimlari boshqarmalari.",
         "now": "Toʻplanmagan."
       },
       "varieties": {
-        "title": "Navlar va bogʻlar yoshi",
-        "why": "Erta gullaydigan navlar sovuqqa koʻproq duch keladi, yosh bogʻlar esa hali hosilga kirmagan.",
-        "shows": "Nega bir xil sovuq bir hududga boshqasidan koʻproq zarar yetkazadi va oʻsishning qancha qismi yangi bogʻlar hisobiga.",
-        "holder": "Qishloq xoʻjaligi vazirligi, Bogʻdorchilik ilmiy-tadqiqot instituti, koʻchatxonalar, fermerlar soʻrovi.",
+        "title": "Navlar va ekish muddatlari",
+        "why": "Ertapishar va kechpishar navlar turlicha issiq va qora sovuqqa duch keladi, ekish muddati esa butun mavsumni siljitadi.",
+        "shows": "Nega bir xil ob-havo bir hududga boshqasidan koʻproq zarar yetkazadi.",
+        "holder": "Qishloq xoʻjaligi vazirligi, paxtachilik ilmiy-tadqiqot instituti, urugʻchilik xoʻjaliklari, fermerlar soʻrovi.",
         "now": "Toʻplanmagan."
       },
       "protection": {
-        "title": "Sovuqdan himoya, zararkunandalar va kasalliklar",
-        "why": "Himoya choralari hamda zararkunanda va kasalliklar tarqalishi ham hosilni oʻzgartiradi.",
+        "title": "Zararkunandalar, kasalliklar va resurslar",
+        "why": "Zararkunandalar koʻpayishi, vilt kasalligi, oʻgʻit yoki suv tanqisligi ham hosildorlikni oʻzgartiradi.",
         "shows": "Ob-havo sabab boʻlmagan yoʻqotishlar; shunda ular ob-havoga yozib qoʻyilmaydi.",
         "holder": "Oʻsimliklar karantini va himoyasi agentligi, fermerlar soʻrovi.",
         "now": "Toʻplanmagan."
+      },
+      "phenology": {
+        "title": "Ekish, gullash va koʻsak ochilishi sanalari",
+        "why": "Sovuq paxtaga asosan unib chiqishda, issiq esa asosan gullashda zarar yetkazadi. Qatʼiy kalendar oraliqlari erta va kech mavsumlarni sezmaydi.",
+        "shows": "Haqiqiy rivojlanish bosqichlariga moslangan sovuq va issiq taʼsiri.",
+        "holder": "Paxtachilik ilmiy-tadqiqot instituti va uning stansiyalari, Oʻzgidrometning agrometeorologik byulletenlari, klaster va fermer xoʻjaliklari qaydlari.",
+        "now": "Tahlil rejasidagi qatʼiy kalendar oraliqlari, agronom tasdiqlamaguncha vaqtinchalik."
+      },
+      "fields": {
+        "title": "Paxta qayerda ekiladi",
+        "why": "Hududiy oʻrtachalar choʻl va togʻlarni paxta ekiladigan sugʻoriladigan tekisliklar bilan aralashtiradi.",
+        "shows": "Paxta haqiqatda ekiladigan joyda, dala-dala oʻlchangan iqlim.",
+        "holder": "Qishloq xoʻjaligi vazirligi, kadastr agentligi, sunʼiy yoʻldosh ekin xaritalari.",
+        "now": "Iqlim tumanlarning paxta maydoni va ekin yerlari qoplami boʻyicha vaznlangan; dala xaritalari hali ishlatilmagan."
       }
     }
   },
@@ -1335,31 +1331,33 @@
       "panel": "Panel",
       "panelValue": "{{regions}} ta hudud × {{from}}–{{to}} = {{rows}} ta hudud-yil",
       "outcome": "Natija koʻrsatkichi",
-      "outcomeValue": "Hududlar boʻyicha oʻrik yetishtirish, ming tonna; manba: Oʻzbekiston Statistika agentligi (SIAT)",
-      "missing": "Yetishmayotgan ishlab chiqarish qiymatlari",
+      "outcomeValue": "Hududlar boʻyicha paxta hosildorligi, ekilgan gektar boshiga tonna: yetishtirish hajmi (Statistika agentligi, SIAT 1.03.03.0073 koʻrsatkichi) paxta ekin maydoniga (1.03.03.0069 koʻrsatkichi) boʻlingan",
+      "missing": "Yetishmayotgan qiymatlar",
       "sum": "Hududlar yigʻindisi va respublika jami",
       "sumValue": "Eng katta farq: {{gap}} ming t",
       "top3": "Jamlanganlik",
       "top3Value": "Eng yirik uchta hudud umumiy hajmning {{share}} qismini yetishtiradi",
       "jumps": "Belgilangan keskin yillik oʻzgarishlar",
-      "jumpsCaption": "Ishlab chiqarishi oldingi yilga nisbatan odatdagidan ancha koʻp oʻzgargan hudud-yillar",
+      "jumpsCaption": "Hosildorligi oldingi yilga nisbatan odatdagidan ancha koʻp oʻzgargan hudud-yillar",
       "colChange": "Oldingi yilga nisbatan oʻzgarish",
-      "colLog": "ln(ishlab chiqarish) oʻzgarishi",
+      "colLog": "ln(hosildorlik) oʻzgarishi",
       "faostat": "Respublika qatori (FAOSTAT)",
-      "faostatValue": "{{from}}–{{to}}; rasmiy raqamlar {{official}}-yildan boshlab",
+      "faostatValue": "{{from}}–{{to}}; rasmiy maʼlumotlar {{official}} yildan; yetishtirish SIAT dan {{diff}} gacha farq qiladi",
       "rain": "Yogʻin manbalari",
       "rainValue": "ERA5 yillik yogʻini CHIRPS qiymatidan {{ratio}} marta koʻp (hududlar boʻyicha mediana)",
-      "weights": "Bogʻ maydoni boʻyicha tortish",
-      "weightsValue": "{{districts}} ta tuman; {{unmatched}} tasining chegarasi yoʻq va ular hisobga olinmagan (hudud mevali bogʻ maydonining koʻpi bilan {{share}} qismi)",
+      "weights": "Paxta maydoni boʻyicha vaznlash",
+      "weightsValue": "{{districts}} ta tuman, paxta maydoni {{from}}–{{to}} yillar boʻyicha oʻrtacha; {{unmatched}} tasining chegarasi yoʻq va ular hisobga olinmagan (hudud paxta maydonining koʻpi bilan {{share}} qismi)",
       "normal": "Iqlim meʼyori davri",
-      "explore": "Maʼlumotlar boʻlimini ochish"
+      "explore": "Maʼlumotlar boʻlimini ochish",
+      "area": "Paxta ekin maydoni",
+      "areaValue": "{{from}}–{{to}} yillarda {{change}} ga qisqardi"
     },
     "design": {
       "intro": "Tahlil rejasi hech qanday bogʻliqlik hisoblanmasdan oldin qatʼiylashtirilgan. Asosiy tanlovlar:",
       "question": "Savol",
-      "questionValue": "Oʻrik uchun muhim fasllardagi iqlim sharoiti hududlarda ishlab chiqarishning yildan-yilga oʻzgarishini har bir hududning oʻz darajasi va trendidan tashqari tushuntira oladimi?",
+      "questionValue": "Paxta uchun muhim fasllardagi iqlim sharoiti hududiy hosildorlikning yildan-yilga oʻzgarishini har bir hududning oʻz darajasi va trendidan tashqari tushuntira oladimi?",
       "outcome": "Natija",
-      "outcomeValue": "Ishlab chiqarishning natural logarifmi. Bir yilni chetda qoldirish va oldinga zanjirli tekshiruvda iqlim modellari har bir hududning oʻz oʻrtachasi va trendidan qolgan qismni bashorat qiladi; bu oʻrtacha va trend faqat oʻqitish yillarida baholanadi. Bir hududni chetda qoldirishda modellar hududning trenddan tozalangan anomaliyasini bashorat qiladi.",
+      "outcomeValue": "Hosildorlikning (ekilgan gektar boshiga tonna) natural logarifmi. Bir yilni chetda qoldirish va oldinga zanjirli tekshiruvda iqlim modellari har bir hududning oʻz oʻrtachasi va trendidan qolgan qismni bashorat qiladi; bu oʻrtacha va trend faqat oʻqitish yillarida baholanadi. Bir hududni chetda qoldirishda modellar hududning trenddan tozalangan anomaliyasini bashorat qiladi.",
       "baselines": "Bazaviy modellar",
       "loroBaselines": "Koʻrilmagan hudud uchun bazaviy modellar",
       "models": "Iqlim modellari, eng soddasidan boshlab",
@@ -1388,7 +1386,7 @@
       "methodsLink": "Har bir usul qanday ishlashi, qadamma-qadam"
     },
     "thresholds": {
-      "intro": "Belgilar ortidagi barcha agronomik qiymatlar, config/agro_thresholds.yaml faylida belgilanganidek. Vaqtinchalik qiymat hali Oʻzbekistondagi oʻrikka oid manba yoki agronom tasdigʻini talab qiladi.",
+      "intro": "Belgilar ortidagi barcha agronomik qiymatlar, config/agro_thresholds.yaml faylida belgilanganidek. Vaqtinchalik qiymat hali Oʻzbekistondagi paxtaga oid manba yoki agronom tasdigʻini talab qiladi.",
       "summary": "{{total}} ta qiymatdan {{provisional}} tasi vaqtinchalik.",
       "windowsTitle": "Mavsum oraliqlari",
       "windowsCaption": "Iqlim belgilarini hisoblashda ishlatiladigan mavsum oraliqlari",
@@ -1398,7 +1396,7 @@
       "colDays": "Kunlar",
       "colStatus": "Holat",
       "prevYear": "{{date}}, oldingi yil",
-      "daysNote": "Kunlar soni kabisa boʻlmagan yil uchun. Hosildan oldingi kalendar yilidagi sanalar “oldingi yil” deb belgilangan.",
+      "daysNote": "Kunlar soni kabisa boʻlmagan yil uchun. Hosildan oldingi kalendar yilidagi sanalar (qishki davr) “oldingi yil” deb belgilangan.",
       "valuesTitle": "Chegaraviy qiymatlar va sozlamalar",
       "valuesCaption": "Agronomik chegaraviy qiymatlar va sozlamalar, manbalari bilan",
       "colSetting": "Sozlama",
@@ -1407,41 +1405,32 @@
     },
     "limitations": {
       "intro": "Natijalar koʻrsata oladigan narsani cheklaydigan barcha maʼlum omillar ({{n}} ta).",
-      "heatUnsourced": "Issiq kun chegarasi uchun hali oʻrikka oid manba yoʻq.",
       "items": {
         "short_panel": {
           "title": "Kuzatuvlar kam",
           "body": "Faqat {{regions}} ta hudud va {{rows}} ta hudud-yil mavjud, shuning uchun testlarning kuchi past: haqiqiy, ammo kichik iqlim taʼsiri aniqlanmay qolishi, bitta keskin yil esa natijani belgilab qoʻyishi mumkin."
         },
-        "production_not_yield": {
-          "title": "Hosildorlik emas, yalpi hosil",
-          "body": "Natija koʻrsatkichi oʻrikning yalpi ishlab chiqarish hajmi. Hududlar boʻyicha bogʻ maydoni eʼlon qilinmaydi, shuning uchun maydon va bogʻ parvarishidagi oʻzgarishlar ob-havo taʼsiri bilan aralashib ketadi; gektaridan olinadigan hosil iqlimga sezgirroq koʻrsatkich boʻlardi."
-        },
         "associational": {
           "title": "Bogʻliqlik, sabab emas",
-          "body": "Barcha natijalar kuzatuv maʼlumotlaridagi bogʻliqlikni tavsiflaydi. Ular biror iqlim sharoiti ishlab chiqarish oʻzgarishiga sabab boʻlganini koʻrsata olmaydi."
+          "body": "Barcha natijalar kuzatuv maʼlumotlaridagi bogʻliqlikni tavsiflaydi. Ular biror iqlim sharoiti hosildorlik oʻzgarishiga sabab boʻlganini koʻrsata olmaydi."
         },
         "reanalysis": {
-          "title": "Reanaliz, bogʻdagi ob-havo emas",
-          "body": "Harorat bogʻlardagi meteostansiyalardan emas, ERA5-Land reanalizi kataklaridan olingan, shuning uchun sovuq va issiq kunlar soni taxminiy. NASA POWER bilan solishtirganda gullash davrining eng sovuq kechasi {{gap}} °C ga farq qiladi ({{n}} ta hudud-yil boʻyicha mediana), POWER esa {{ratio}} marta koʻp sovuq kun sanaydi."
+          "title": "Reanaliz, dala ob-havosi emas",
+          "body": "Harorat paxta dalalaridagi meteostansiyalardan emas, ERA5-Land reanalizi kataklaridan olingan, shuning uchun sovuq va issiq kunlar soni taxminiy. NASA POWER bilan solishtirganda gullash davrining eng issiq kuni {{gap}} °C ga farq qiladi ({{n}} ta hudud-yil boʻyicha mediana); POWER ekish davrida {{cold}} marta koʻp sovuq tun va {{heat}} marta koʻp issiq kun sanaydi."
         },
         "fixed_windows": {
           "title": "Qatʼiy mavsum oraliqlari",
-          "body": "Mavsum oraliqlari barcha hudud va yillarda bir xil kalendar sanalardan foydalanadi. Issiq yillarda va janubda gullash oraliq ochilishidan oldin boshlanishi mumkin, shuning uchun baʼzi sovuqlar oraliqdan tashqarida qoladi."
+          "body": "Mavsum oraliqlari barcha hudud va yillarda bir xil kalendar sanalardan foydalanadi. Janubda va iliq bahorlarda ekish ertaroq boshlanadi, shuning uchun baʼzi sovuq tunlar va issiq kunlar oʻlchanishi kerak boʻlgan bosqichdan tashqarida qoladi."
         },
         "provisional_thresholds": {
           "title": "Vaqtinchalik chegaraviy qiymatlar",
-          "body": "{{total}} ta agronomik chegaraviy qiymat va oraliqdan {{n}} tasi Oʻzbekistondagi oʻrik uchun tasdiqlanmaguncha vaqtinchalik hisoblanadi.",
+          "body": "{{total}} ta agronomik chegaraviy qiymat va oraliqdan {{n}} tasi Oʻzbekistondagi paxta uchun tasdiqlanmaguncha vaqtinchalik hisoblanadi.",
           "bodyVerified": "Barcha agronomik chegaraviy qiymatlar va oraliqlar tasdiqlangan."
-        },
-        "orchard_weights": {
-          "title": "Bogʻ maydoni boʻyicha tortish",
-          "body": "Hududiy iqlim kataklarning tortilgan oʻrtachasi sifatida hisoblanadi: har bir tumanning mevali bogʻ maydoni uning ishlov beriladigan yerlariga taqsimlanadi. {{districts}} ta tumandan {{unmatched}} tasining chegarasi yoʻq va ular hisobga olinmagan; ularga hudud mevali bogʻ maydonining koʻpi bilan {{share}} qismi toʻgʻri keladi. Vaznlar oʻzgarmas, shuning uchun hudud ichida bogʻlarning kengayishi hisobga olinmaydi."
         },
         "single_shock": {
           "title": "Bitta katta zarba",
-          "body": "{{year}}-yilda {{region}}da ishlab chiqarish keskin kamaydi (oʻzgarish: {{change}}); bu paneldagi eng katta pasayish. Bunday bitta hudud-yil xatolar, yaxshilanish va tushuntirishlarni belgilab qoʻyishi mumkin. U haqiqiy hodisa sifatida saqlangan va tahlil usiz ham takrorlangan.",
-          "bodyOther": "{{year}}-yilda {{region}}da ishlab chiqarish keskin oʻzgardi (oʻzgarish: {{change}}). Bunday bitta hudud-yil xatolar, yaxshilanish va tushuntirishlarni belgilab qoʻyishi mumkin. U haqiqiy hodisa sifatida saqlangan va tahlil usiz ham takrorlangan."
+          "body": "{{year}}-yilda {{region}}da hosildorlik hududning oʻz trendidan {{change}} past boʻldi; bu paneldagi trenddan eng katta ogʻish. Bunday bitta hudud-yil xatolar, yaxshilanish va tushuntirishlarni belgilab qoʻyishi mumkin. U maʼlumot berilganidek saqlangan va tahlil usiz ham takrorlangan.",
+          "bodyOther": "{{year}}-yilda {{region}}da hosildorlik hududning oʻz trendidan {{change}} yuqori boʻldi; bu paneldagi trenddan eng katta ogʻish. Bunday bitta hudud-yil xatolar, yaxshilanish va tushuntirishlarni belgilab qoʻyishi mumkin. U maʼlumot berilganidek saqlangan va tahlil usiz ham takrorlangan."
         },
         "loro_optimistic": {
           "title": "Bir hududni chetda qoldirish ham optimistik",
@@ -1465,19 +1454,31 @@
         },
         "humidity_proxy": {
           "title": "Namlik taxminiy",
-          "body": "Nisbiy namlik oylik oʻrtacha harorat va shudring nuqtasidan Magnus formulasi bilan baholanadi. Formula chiziqli emas, shuning uchun oylik qiymatlar bahoni siljitadi; bu nam, kasalliklarga moyil bahorlarning taxminiy koʻrsatkichi xolos."
+          "body": "Nisbiy namlik oylik oʻrtacha harorat va shudring nuqtasidan Magnus formulasi bilan baholanadi. Formula chiziqli emas, shuning uchun oylik qiymatlar bahoni siljitadi; bu gullash davridagi nam kunlarning taxminiy koʻrsatkichi xolos."
         },
         "faostat_estimates": {
           "title": "FAOSTATning oldingi raqamlari taxminiy",
           "body": "FAOSTAT maʼlumotlarida Oʻzbekiston boʻyicha raqamlar faqat {{from}}-yildan boshlab rasmiy; undan oldingi yillar asosan baholangan, toʻldirilgan yoki boshqa tashkilotlardan olingan, shuning uchun uzoq respublika qatori oʻsha yilgacha kamroq ishonchli."
         },
-        "methodology_change": {
-          "title": "Statistik usul oʻzgargan boʻlishi mumkin",
-          "body": "SIAT maʼlumotlariga koʻra, respublika boʻyicha meva-rezavor ishlab chiqarish {{year}}-yilda {{jump}} oshgan, bu avvalgi yillik oʻzgarishlar oraligʻidan ancha tashqarida. Bu usul oʻzgarishi yoki dastlabki raqam boʻlishi mumkin va keyingi nashrlarda oʻrik raqamlariga ham taʼsir qilishi mumkin. Bu yil panelga kirmaydi."
-        },
         "siat_licence": {
-          "title": "Ishlab chiqarish maʼlumotlarining litsenziyasi",
-          "body": "SIAT litsenziya matnini eʼlon qilmagan. Ishlab chiqarish maʼlumotlaridan tijorat maqsadida foydalanishdan oldin Statistika agentligining yozma ruxsati kerak."
+          "title": "Paxta maʼlumotlari litsenziyasi",
+          "body": "SIAT litsenziya matnini eʼlon qilmaydi. Yetishtirish va maydon maʼlumotlaridan har qanday tijoriy foydalanishdan oldin Statistika agentligining yozma ruxsati kerak."
+        },
+        "yield_sown_area": {
+          "title": "Ekilgan gektar boshiga hosildorlik",
+          "body": "Hosildorlik yetishtirish hajmining ekin maydoniga nisbati, chunki yigʻib olingan maydon eʼlon qilinmaydi. Shu sababli terimgacha sovuq, doʻl yoki suv tanqisligidan nobud boʻlgan maydonlar ham hosildorlikni pasaytiradi, qayta ekilgan maydonlar esa koʻrinmaydi."
+        },
+        "irrigation_water": {
+          "title": "Sugʻorish suvi maʼlumotlarda yoʻq",
+          "body": "Oʻzbekistonda paxta sugʻorib yetishtiriladi, shuning uchun dalalarga haqiqatda yetkazilgan suv yogʻindan ham muhimroq boʻlishi mumkin. Sugʻorish suvining hududiy qatori ishlatilmaydi, shuning uchun suv yetarli boʻlgan va yetmagan quruq yillar bir xil koʻriladi."
+        },
+        "cotton_weights": {
+          "title": "Paxta maydoni boʻyicha vaznlash",
+          "body": "Hududiy iqlim kataklarning tortilgan oʻrtachasi sifatida hisoblanadi: har bir tumanning paxta maydoni ({{from}}–{{to}} yillar oʻrtachasi, tuman maʼlumotlari mavjud yillar) uning ekin yerlariga taqsimlanadi. {{districts}} ta tumandan {{unmatched}} tasining chegarasi yoʻq va ular hisobga olinmagan; ularga hudud paxta maydonining koʻpi bilan {{share}} qismi toʻgʻri keladi. Vaznlar oʻzgarmas, shuning uchun paxtaning tumanlar orasida koʻchishi hisobga olinmaydi."
+        },
+        "policy_change": {
+          "title": "Paxta maydoni va xoʻjalik yuritish oʻzgardi",
+          "body": "Paxtaning umumiy ekin maydoni {{from}}–{{to}} yillarda {{change}} ga qisqardi, bu yillarda paxta yetishtirish va xarid qilish tartibi ham oʻzgardi. Hudud trendlari asta-sekin oʻzgarishni oʻziga oladi, ammo bir yildagi keskin oʻzgarish ob-havo taʼsiriga oʻxshab koʻrinishi mumkin."
         }
       }
     },
@@ -1528,7 +1529,7 @@
     "tables": {
       "panel": {
         "title": "Hudud-yil paneli",
-        "body": "Ishlab chiqarish va barcha iqlim belgilari, har bir hudud va hosil yili uchun bir qator."
+        "body": "Hosildorlik, yetishtirish hajmi, ekin maydoni va barcha iqlim belgilari, har bir hudud va hosil yili uchun bir qator."
       },
       "skill": {
         "title": "Modellar yaxshilanishi",
@@ -1565,11 +1566,11 @@
   "planned": {
     "scenarios": {
       "title": "Ssenariylar",
-      "body": "Rejalashtirilgan modul: iliqroq bahor yoki kamroq yogʻin kabi iqlim ssenariylarida ishlab chiqarish. Ssenariy natijalari oʻz noaniqligini koʻrsatadi, kiritilgan qiymatlar oʻqitishda koʻrilgan oraliqdan chiqsa ogohlantiradi va prognoz emas, izlanish natijasi deb belgilanadi."
+      "body": "Rejalashtirilgan modul: issiqroq yoz yoki kamroq yogʻin kabi iqlim ssenariylarida paxta hosildorligi. Ssenariy natijalari oʻz noaniqligini koʻrsatadi, kiritilgan qiymatlar oʻqitishda koʻrilgan oraliqdan chiqsa ogohlantiradi va prognoz emas, izlanish natijasi deb belgilanadi."
     },
     "assistant": {
       "title": "Tavsiyalar yordamchisi",
-      "body": "Rejalashtirilgan modul: iqtibos keltirish mumkin boʻlgan agronomik manbalarning tanlangan kutubxonasi asosida oʻrik yetishtirish haqidagi javoblar; har bir javobda manba koʻrsatiladi, manbasiz maslahat berilmaydi."
+      "body": "Rejalashtirilgan modul: iqtibos keltirish mumkin boʻlgan agronomik manbalarning tanlangan kutubxonasi asosida paxta yetishtirish haqidagi javoblar; har bir javobda manba koʻrsatiladi, manbasiz maslahat berilmaydi."
     },
     "flagNote": "Hali qurilmagan. Bu sahifa faqat ushbu yigʻishda uning funksiya bayrogʻi yoqilgani uchun koʻrinadi; u hech narsa hisoblamaydi."
   },

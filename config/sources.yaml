@@ -37,32 +37,25 @@ sources:
     url: https://huggingface.co/datasets/electricsheepasia/asia-climate-uzbekistan-rainfall-subnational/resolve/671a653da54a692345bdf89309ca1c5fac507ed6/data/test-00000-of-00001.parquet
     dest: data/raw/chirps_hf/test-00000-of-00001.parquet
 
-  siat_apricot:
-    description: SIAT indicator 1.03.03.0052, apricot production in all categories of farms, thousand tons
-    url: https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_369.json
-    mirror: https://siat.stat.uz/media/uploads/sdmx/sdmx_data_369.json
-    dest: data/raw/siat/sdmx_data_369.json
+  # Cotton (the lab's crop since 2026-12-19, ADR 0019). Found by searching the SIAT catalogue
+  # for "paxta" / "cotton" on 2026-12-19: production by region (2010-2025) and sown area by
+  # region and district (2010-2024). No cotton yield indicator exists on SIAT; yield is
+  # production / sown area (lab.panel).
+  siat_cotton_production:
+    description: SIAT 1.03.03.0073, raw (seed) cotton production in all categories of farms, thousand tons
+    url: https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_2389.json
+    mirror: https://siat.stat.uz/media/uploads/sdmx/sdmx_data_2389.json
+    dest: data/raw/siat/sdmx_data_2389.json
 
-  # SIAT sibling indicators found by searching the SIAT catalogue (2026-12-16).
-  # No apricot area or yield indicator exists on SIAT; these are the closest relatives.
-  siat_fruit_berry_area:
-    description: SIAT 1.03.03.0020, fruit and berry area in farms of all categories
-    url: https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_2043.json
-    dest: data/raw/siat/sdmx_data_2043.json
-
-  siat_fruit_berry_production:
-    description: SIAT 1.03.03.0043, fruit and berry production, total, all categories of farms
-    url: https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_341.json
-    dest: data/raw/siat/sdmx_data_341.json
-
-  siat_stone_fruit_production:
-    description: SIAT 1.03.03.0048, stone fruit production, total, all categories of farms
-    url: https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_350.json
-    dest: data/raw/siat/sdmx_data_350.json
+  siat_cotton_area:
+    description: SIAT 1.03.03.0069, cotton sown area in all categories of farms, hectares (regions and districts)
+    url: https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_2039.json
+    mirror: https://siat.stat.uz/media/uploads/sdmx/sdmx_data_2039.json
+    dest: data/raw/siat/sdmx_data_2039.json
 
   codab_boundaries:
     description: OCHA COD-AB administrative boundaries for Uzbekistan (admin 0-2), GeoJSON in a zip, via HDX
-    url: https://data.humdata.org/dataset/66f56d39-3f19-4798-a0df-a0ed9a4836ea/resource/6f72890d-1dde-4f90-ae76-b441d76b6846/download/uzb_admin_boundaries.geojson.zip
+    url: https://data.humdata.org/dataset/66f56d39-3f19-4798-a0df-a0ed9a4836ea/resource/8fc993bd-bf93-41cc-a9bf-032cd0c2aa83/download/uzb_admin_boundaries.geojson.zip
     landing_page: https://data.humdata.org/dataset/cod-ab-uzb
     dest: data/raw/boundaries/uzb_admin_boundaries.geojson.zip
 

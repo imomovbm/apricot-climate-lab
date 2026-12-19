@@ -119,7 +119,7 @@ function DataSection({ a }: { a: AboutData }) {
     {
       key: "missing",
       label: t("about.data.missing"),
-      value: <span className="tabular">{fixed(d.missing_production, lang, 0)}</span>,
+      value: <span className="tabular">{fixed(d.missing_values, lang, 0)}</span>,
     },
     {
       key: "sum",
@@ -139,6 +139,18 @@ function DataSection({ a }: { a: AboutData }) {
         from: d.faostat_years[0],
         to: d.faostat_years[1],
         official: d.faostat_official_from,
+        // The audit stores this difference in percent; the formatter takes a proportion.
+        diff: percent(d.faostat_vs_siat_pct / 100, lang, 1),
+      }),
+    },
+    {
+      key: "area",
+      label: t("about.data.area"),
+      // The audit stores the change in percent; the formatter takes a proportion.
+      value: t("about.data.areaValue", {
+        change: percent(Math.abs(d.area_change_pct) / 100, lang, 0),
+        from: d.years[0],
+        to: d.years[1],
       }),
     },
     {
@@ -151,6 +163,8 @@ function DataSection({ a }: { a: AboutData }) {
       label: t("about.data.weights"),
       value: t("about.data.weightsValue", {
         districts: d.districts,
+        from: d.district_years[0],
+        to: d.district_years[1],
         unmatched: d.districts_unmatched,
         share: percent(d.max_unmatched_area_share, lang, 1),
       }),

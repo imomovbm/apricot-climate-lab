@@ -15,15 +15,16 @@ export interface DataFacts {
 regions: number
 years: number[]
 rows: number
-missing_production: number
+missing_values: number
 regions_sum_minus_national_kt: number
 top3_share_pct: number
 flagged_jumps: Jump[]
 faostat_years: number[]
 faostat_official_from: number
+faostat_vs_siat_pct: number
 era5_vs_chirps_ratio: number
-fruit_production_jump_pct: number
-fruit_production_jump_year: number
+area_change_pct: number
+district_years: number[]
 districts: number
 districts_unmatched: number
 max_unmatched_area_share: number
@@ -673,18 +674,12 @@ baselines: number
 }
 export interface Facts {
 normal_period: number[]
-chill_period: Period
+dd_base: number
 thresholds: Threshold[]
 windows: Window[]
 shock: Shock
 source_gap: SourceGap
-}
-/**
- * Day-of-year span written MM-DD; `start` falls in the previous year when after `end`.
- */
-export interface Period {
-start: string
-end: string
+area_change: AreaChange
 }
 export interface Threshold {
 key: string
@@ -699,13 +694,14 @@ end_month: number
 status: ("provisional" | "verified")
 }
 /**
- * The region-year the plan treats as a known shock (sensitivity case drop_region_year).
+ * The region-year farthest from its region's log-yield trend (sensitivity S03).
  */
 export interface Shock {
 region_key: string
 year: number
-production_kt: number
-change: number
+yield_t_ha: number
+change: (number | null)
+vs_trend: number
 largest_fall: boolean
 }
 /**
@@ -713,9 +709,22 @@ largest_fall: boolean
  */
 export interface SourceGap {
 n: number
-bloom_min_tmin_median_abs_diff: number
-bloom_min_tmin_mean_diff: number
-bloom_frost_days_ratio: number
+max_tmax_median_abs_diff: number
+max_tmax_mean_diff: number
+cold_days_ratio: number
+heat_days_ratio: number
+cold_days_spearman: number
+heat_days_spearman: number
+}
+/**
+ * Total cotton sown area of the panel regions, first and last panel year (SIAT).
+ */
+export interface AreaChange {
+first_year: number
+last_year: number
+first_ha: number
+last_ha: number
+change: number
 }
 export interface Verdict {
 label: ("detected" | "not_detected" | "pending")
@@ -760,7 +769,7 @@ iso: string
 }
 export interface Variable {
 key: string
-group: ("outcome" | "covariate" | "frost" | "temperature" | "chill" | "heat" | "precipitation" | "humidity")
+group: ("outcome" | "covariate" | "cold" | "frost" | "temperature" | "heat" | "precipitation" | "humidity")
 unit: string
 kind: ("level" | "anomaly" | "count" | "index")
 source: string

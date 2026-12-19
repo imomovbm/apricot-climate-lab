@@ -1,8 +1,9 @@
-"""District crosswalk (SIAT 7-digit SOATO <-> COD-AB admin 2) and orchard weights.
+"""District crosswalk (SIAT 7-digit SOATO <-> COD-AB admin 2) and cotton-area weights.
 
-SIAT publishes fruit-and-berry area by district for 2015-2021 (other years are zero-filled; the
-districts sum to the regional totals in those years). Averaged over 2015-2021, it tells where the
-orchards of each region are, which we use to weight climate grid cells inside a region.
+SIAT publishes cotton sown area by district (indicator 1.03.03.0069) for 2015-2021 only (other
+years are zero-filled; the districts sum to the regional totals in those years). Averaged over
+2015-2021, it tells where the cotton of each region grows, which we use to weight climate grid
+cells inside a region (ADR 0019).
 
 Names differ in transliteration between SIAT (Uzbek Latin / English) and COD-AB (Russian-style
 English), so districts are matched within each region by string similarity on normalised names
@@ -30,10 +31,13 @@ from lab.paths import REFERENCE, ROOT
 from lab.spatial import crosswalk
 
 OUTPUT = REFERENCE / "district_crosswalk.csv"
-WEIGHT_YEARS = (2015, 2021)
+WEIGHT_YEARS = (2015, 2021)  # district rows are zero-filled in other years
 MIN_SCORE = 0.55
 # SIAT district SOATO -> COD-AB adm2_pcode, for pairs the automatic matcher gets wrong.
-OVERRIDES: dict[int, str] = {}
+OVERRIDES: dict[int, str] = {
+    # Boz district (Andijan) was renamed Bustan (Boston) on 30 Sep 2019; COD-AB keeps "Boz".
+    1703209: "UZB.001.006",
+}
 
 _REPLACEMENTS = [
     ("dzh", "j"),
@@ -87,17 +91,17 @@ def similarity(a_names: list[str], b_name: str) -> float:
 
 
 def _siat_districts() -> pd.DataFrame:
-    raw = siat.load("siat_fruit_berry_area").data
+    raw = siat.load("siat_cotton_area").data
     d = raw[raw["soato"].astype(str).str.len() == 7].copy()
     d = d[d["year"].between(*WEIGHT_YEARS)]
-    w = d.groupby("soato")["value"].mean().rename("fruit_area_ha_2015_2021")
-    names = pd.DataFrame(siat.parse(ROOT / config.source("siat_fruit_berry_area")["dest"]).data)
+    w = d.groupby("soato")["value"].mean().rename("cotton_area_ha_2015_2021")
+    names = pd.DataFrame(siat.parse(ROOT / config.source("siat_cotton_area")["dest"]).data)
     names = names.drop_duplicates("soato").set_index("soato")["name_en"]
     import json
 
-    js = json.loads((ROOT / config.source("siat_fruit_berry_area")["dest"]).read_text("utf-8"))
+    js = json.loads((ROOT / config.source("siat_cotton_area")["dest"]).read_text("utf-8"))
     uz = {int(r["Code"]): " ".join(r["Klassifikator"].split()) for r in js[0]["data"]}
-    out = pd.DataFrame({"fruit_area_ha_2015_2021": w})
+    out = pd.DataFrame({"cotton_area_ha_2015_2021": w})
     out["siat_name_en"] = names.reindex(out.index).map(lambda s: " ".join(str(s).split()))
     out["siat_name_uz"] = [uz.get(int(k), "") for k in out.index]
     out["region_soato"] = (out.index // 1000).astype(int)
@@ -149,7 +153,7 @@ def build() -> pd.DataFrame:
                     "codab_adm2_name": c.loc[ci, "adm2_name"] if ci is not None else "",
                     "match": how,
                     "score": round(sc, 3) if not np.isnan(sc) else np.nan,
-                    "fruit_area_ha_2015_2021": round(float(srow["fruit_area_ha_2015_2021"]), 1),
+                    "cotton_area_ha_2015_2021": round(float(srow["cotton_area_ha_2015_2021"]), 1),
                 }
             )
     return pd.DataFrame(rows).sort_values(["region_key", "district_soato"], ignore_index=True)
@@ -160,14 +164,14 @@ def main() -> None:
     df.to_csv(OUTPUT, index=False, encoding="utf-8")
     share_matched = df.groupby("region_key").apply(
         lambda g: (
-            g.loc[g["match"] != "unmatched", "fruit_area_ha_2015_2021"].sum()
-            / g["fruit_area_ha_2015_2021"].sum()
+            g.loc[g["match"] != "unmatched", "cotton_area_ha_2015_2021"].sum()
+            / g["cotton_area_ha_2015_2021"].sum()
         ),
         include_groups=False,
     )
     counts = df["match"].value_counts().to_dict()
     print(f"wrote {OUTPUT.relative_to(ROOT)}: {len(df)} districts, {counts}")
-    print("share of regional fruit area matched:", share_matched.round(3).to_dict())
+    print("share of regional cotton area matched:", share_matched.round(3).to_dict())
     low = df[(df["match"] == "unmatched") | (df["score"] < 0.75)]
     cols = ["region_key", "siat_name_en", "siat_name_uz", "codab_adm2_name", "score", "match"]
     print(low[cols].to_string())

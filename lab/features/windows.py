@@ -53,24 +53,11 @@ def _month_day(text: str) -> tuple[int, int]:
     return int(m), int(d)
 
 
-def chill_season() -> Window:
-    v = config.load("agro_thresholds")["chilling"]["accumulation_period"]["value"]
-    (sm, sd), (em, ed) = _month_day(v["start"]), _month_day(v["end"])
-    return Window("chill_season", sm, sd, em, ed, offset_start=int(v["year_offset_start"]))
-
-
-def bloom_shifted() -> Window:
-    """Sensitivity bloom window from config/analysis.yaml (``bloom_window_shift``)."""
+def sowing_shifted() -> Window:
+    """Sensitivity sowing window from config/analysis.yaml (``sowing_window_shift``)."""
     for item in config.load("analysis")["sensitivity"]:
-        if isinstance(item, dict) and "bloom_window_shift" in item:
-            v = item["bloom_window_shift"]
+        if isinstance(item, dict) and "sowing_window_shift" in item:
+            v = item["sowing_window_shift"]
             (sm, sd), (em, ed) = _month_day(v["start"]), _month_day(v["end"])
-            return Window("bloom_shifted", sm, sd, em, ed)
-    raise KeyError("bloom_window_shift not in config/analysis.yaml")
-
-
-def gdd_season() -> Window:
-    """From the GDD start date to the end of the bloom window."""
-    g = config.load("agro_thresholds")["growing_degree_days"]["start_of_accumulation"]["value"]
-    bloom = phenological("bloom")
-    return Window("gdd_season", int(g["month"]), int(g["day"]), bloom.end_month, None)
+            return Window("sowing_shifted", sm, sd, em, ed)
+    raise KeyError("sowing_window_shift not in config/analysis.yaml")

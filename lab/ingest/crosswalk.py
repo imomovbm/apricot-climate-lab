@@ -1,7 +1,7 @@
 """Build and verify data/reference/region_crosswalk.csv.
 
 Keys that must line up across sources:
-- SIAT / SOATO code (e.g. 1703)                     -> apricot production
+- SIAT / SOATO code (e.g. 1703)                     -> cotton production and area
 - WFP pcode (e.g. UZ03) in the CHIRPS rainfall data  -> rainfall
 - OCHA COD-AB pcode (e.g. UZB.001), 2026 edition     -> polygons for maps and climate aggregation
 - ISO 3166-2 code (e.g. UZ-AN), used by geoBoundaries -> cross-check only
@@ -75,7 +75,7 @@ def _clean(name: str) -> str:
 
 
 def _siat_names() -> pd.DataFrame:
-    src = config.source("siat_apricot")
+    src = config.source("siat_cotton_production")
     raw = json.loads((ROOT / src["dest"]).read_text(encoding="utf-8"))[0]["data"]
     rows: list[dict[str, Any]] = [
         {

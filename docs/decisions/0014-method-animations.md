@@ -20,7 +20,7 @@ about 1,000 elements (Canvas beyond that). ADR 0013 says the browser does no ana
   real panel, the real fold design and each model's hyperparameters as chosen most often across
   the leave-one-year-out folds. Nothing in them feeds back into the analysis. Two-feature views
   refit a method on the first two core features and the page says how many features the full
-  model uses. The worked example is Bukhara 2021 (ADR 0011). The MLP and SHAP pages, whose
+  model uses. The worked example is the region-year farthest from its own trend (ADR 0019). The MLP and SHAP pages, whose
   artifacts hold every row, add a region and year picker kept in the URL.
 - **Small, checked derivations in the browser.** Some steps need intermediate values that are
   cheaper to recompute than to export for every row and step: the MLP forward and backward pass

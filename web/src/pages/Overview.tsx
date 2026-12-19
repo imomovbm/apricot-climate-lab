@@ -4,7 +4,7 @@ import { NAV_GROUPS } from "../app/nav";
 import { DotWhisker, type DotWhiskerRow } from "../components/charts/DotWhisker";
 import { LineChart } from "../components/charts/LineChart";
 import { labelWidthFor } from "../components/charts/text";
-import { Apricot3D } from "../components/three/Apricot3D";
+import { Cotton3D } from "../components/three/Cotton3D";
 import { ChartCard, PageHeader, Panel, StatCard } from "../components/ui/Card";
 import { Icon } from "../components/ui/Icon";
 import { ErrorState, Skeleton } from "../components/ui/States";
@@ -67,7 +67,7 @@ function Stats({ o }: { o: OverviewData }) {
   );
 }
 
-/** The answer in one card, with the 3D apricot as its illustration. */
+/** The answer in one card, with the 3D cotton boll as its illustration. */
 function Hero({ o }: { o: OverviewData }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
@@ -125,9 +125,9 @@ function Hero({ o }: { o: OverviewData }) {
           </div>
         </div>
         <div className="relative min-h-72 bg-linear-to-br from-accent-soft via-surface to-tint-orange md:col-span-5">
-          <Apricot3D ariaLabel={t("overview.apricotAria")} height={340} className="h-full" />
+          <Cotton3D ariaLabel={t("overview.cottonAria")} height={340} className="h-full" />
           <p className="absolute right-4 bottom-3 left-4 text-right text-xs text-ink-3">
-            {t("overview.apricotCaption")}
+            {t("overview.cottonCaption")}
           </p>
         </div>
       </div>
@@ -344,7 +344,7 @@ function Limitations({ o }: { o: OverviewData }) {
   const regionName = useRegionName(panel?.regions);
   const lang = i18n.language;
   const f = o.facts;
-  const frost = f.thresholds.find((x) => x.key === "bloom_frost_day");
+  const heat = f.thresholds.find((x) => x.key === "heat_day");
   const [from, to] = o.coverage.years as [number, number];
   const items = [
     t("overview.limit1", { n: to - from + 1, from, to }),
@@ -355,17 +355,17 @@ function Limitations({ o }: { o: OverviewData }) {
         f.windows.some((x) => x.status === "provisional")
         ? "overview.limit4"
         : "overview.limit4Verified",
-      { frost: fixed(frost?.value, lang, 1), window: span("bloom") },
+      { heat: fixed(heat?.value, lang, 0), window: span("flowering") },
     ),
     t("overview.limit5", {
-      gap: fixed(f.source_gap.bloom_min_tmin_median_abs_diff, lang, 1),
+      gap: fixed(f.source_gap.max_tmax_median_abs_diff, lang, 1),
       n: f.source_gap.n,
-      ratio: fixed(f.source_gap.bloom_frost_days_ratio, lang, 1),
+      ratio: fixed(f.source_gap.heat_days_ratio, lang, 1),
     }),
-    t(f.shock.largest_fall ? "overview.limit6" : "overview.limit6Other", {
+    t(f.shock.vs_trend < 0 ? "overview.limit6" : "overview.limit6Other", {
       region: regionName(f.shock.region_key),
       year: f.shock.year,
-      change: percent(f.shock.change, lang, 0),
+      change: percent(Math.abs(f.shock.vs_trend), lang, 0),
     }),
   ];
   return (

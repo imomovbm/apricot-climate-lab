@@ -3,8 +3,8 @@
 # Two images from one file (ADR 0017). Both serve the committed result artifacts in
 # results/v1/web; nothing is computed at runtime and no secrets are needed.
 #
-#   docker build --target web -t apricot-climate-lab-web .   static app on nginx, port 8080
-#   docker build --target api -t apricot-climate-lab-api .   read-only JSON API, port 8000
+#   docker build --target web -t cotton-climate-lab-web .   static app on nginx, port 8080
+#   docker build --target api -t cotton-climate-lab-api .   read-only JSON API, port 8000
 #
 # `docker compose up --build` runs both (compose.yaml). Base images are pinned by version and
 # digest; update them deliberately.
