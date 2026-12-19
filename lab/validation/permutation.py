@@ -10,7 +10,8 @@ Two shuffles:
 
 Progress is written after every block of permutations so a long run can be resumed. A long
 test can also be split into shards (consecutive ranges of the same shuffles) that run on
-different machines; merged in order, the shards give exactly the matrix of a single run.
+different machines; merged in order, the shards use the same shuffles as a single run (values
+can differ in the last digits between processor types, as any rerun on other hardware can).
 """
 
 from __future__ import annotations

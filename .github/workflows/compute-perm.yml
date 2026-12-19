@@ -1,16 +1,19 @@
 name: compute-perm-shards
 
 # Runs one long permutation test as parallel shards on GitHub's runners and joins them in order,
-# which gives exactly the result of a single run (lab.run perm NAME --shard K/N, then
-# --merge-shards N). The merged result file is printed in the merge job's log (gzip + base64, on
-# lines that start with "B64 ") and kept as an artifact; nothing is committed, because the
-# compute workflow's collect job owns the results commit. It runs only when this file changes on
-# the branch below.
+# which uses the same shuffles as a single run (lab.run perm NAME --shard K/N, then
+# --merge-shards N). The merged result file is kept as an artifact and printed in the merge job's
+# log (gzip + base64, on lines that start with "B64 "); nothing is committed. Start it by hand
+# from the Actions tab ("Run workflow").
 
 on:
-  push:
-    branches: [claude/project-thread-52fdhh]
-    paths: [.github/workflows/compute-perm.yml]
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Permutation test to run
+        type: choice
+        default: loyo_all
+        options: [loyo_all, loro_all, loro_hist, loyo_ridge, loro_ridge, c1_ridge, c2_ridge]
 
 permissions:
   contents: read
@@ -20,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TEST: loyo_all
+  TEST: ${{ inputs.test }}
   SHARDS: "17"
 
 jobs:

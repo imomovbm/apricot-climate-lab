@@ -10,8 +10,10 @@ across Uzbekistan's 13 cotton-growing regions, compares statistical and machine-
 baselines under strict validation, and reports whatever the evidence shows. Everything is
 associational, not causal.
 
-Status: **Phases 0–5 complete.** Result v1: *no climate signal detected at this data scale*. No
-model beats each region's own mean and trend by more than its uncertainty. The full account is in
+Status: **cotton results v1 complete** (analysis plan v2.0). Result: *no climate signal
+detected at this data scale*. No model predicts held-out years better than last year's yield by
+more than its uncertainty, although warm sowing springs go with higher yields once each region's
+level and trend are removed. The full account is in
 [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md), the numbers in
 [`docs/RESULTS_V1.md`](docs/RESULTS_V1.md) and the work log in
 [`docs/PROGRESS.md`](docs/PROGRESS.md).
@@ -110,7 +112,11 @@ uv run python -m lab.export.web            # app artifacts in results/v1/web
 ```
 
 The permutation tests take several hours on four cores; they save checkpoints and resume when
-rerun. On Windows, the same commands work in PowerShell.
+rerun. A long test can also be split: `uv run python -m lab.run perm loyo_all --shard K/N` on
+N machines, then `--merge-shards N` on one, uses the same shuffles as a single run. The workflows
+`.github/workflows/compute.yml` and `compute-perm.yml` run these stages on GitHub's runners
+(started by hand from the Actions tab).
+On Windows, the same commands work in PowerShell.
 
 ## Repository layout
 
