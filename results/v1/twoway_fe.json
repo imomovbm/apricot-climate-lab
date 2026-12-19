@@ -1,13 +1,13 @@
 {
  "provenance": {
-  "created_utc": "2026-12-16T19:41:35+00:00",
-  "config_sha256": "bdce4b86d4d068de0b995c61cd88284419162241cab2346e89ecb2a6f45aad3b",
-  "panel_sha256": "61810263201ac829a304ff5e74eeede41b1ad23f8850435eac19202b616d7488",
+  "created_utc": "2026-12-19T09:02:30+00:00",
+  "config_sha256": "ffe90342ecaaa7de255ae6dcd5404cbb26ce505efb5db9c053518a095126916c",
+  "panel_sha256": "11a0f7238592373ace96ff421e921f70b765fbbd8f8244647ba826254590f1be",
   "git": {
-   "sha": "62c19eabf16efbd05845607aed8bdd0b027586ce",
+   "sha": "b3656c291612689ad79c95b1bb1908a6e8d262c6",
    "dirty": false
   },
-  "seed": 20261216,
+  "seed": 20261219,
   "versions": {
    "python": "3.13.18",
    "numpy": "2.5.5",
@@ -21,51 +21,51 @@
   }
  },
  "model": "two-way fixed effects (region + year), core features standardised, standard errors clustered by region; in-sample only",
- "n": 112,
+ "n": 195,
  "r2_within_note": "R2 includes the fixed effects",
- "r2": 0.9827348767,
+ "r2": 0.7679751654,
  "coefficients": [
   {
-   "feature": "bloom_frost_days",
-   "coef_per_sd": -0.0621597515,
-   "ci_low": -0.2498165315,
-   "ci_high": 0.1254970285,
-   "p": 0.5161950168
+   "feature": "sowing_cold_days",
+   "coef_per_sd": 0.0233617034,
+   "ci_low": -0.0230766717,
+   "ci_high": 0.0698000785,
+   "p": 0.3241345988
   },
   {
-   "feature": "bloom_mean_t_anomaly",
-   "coef_per_sd": -0.0011058608,
-   "ci_low": -0.23110359,
-   "ci_high": 0.2288918684,
-   "p": 0.992481025
+   "feature": "season_dd60_anomaly",
+   "coef_per_sd": -0.0173965596,
+   "ci_low": -0.0620386552,
+   "ci_high": 0.027245536,
+   "p": 0.4449998195
   },
   {
-   "feature": "winter_chill_portions",
-   "coef_per_sd": 0.1010302906,
-   "ci_low": -0.0743724525,
-   "ci_high": 0.2764330336,
-   "p": 0.2589314238
+   "feature": "flowering_heat_days",
+   "coef_per_sd": 0.0179593541,
+   "ci_low": -0.017828072,
+   "ci_high": 0.0537467803,
+   "p": 0.3253235655
   },
   {
-   "feature": "mar_may_precip_anomaly_chirps",
-   "coef_per_sd": -0.0247701746,
-   "ci_low": -0.0880839701,
-   "ci_high": 0.0385436208,
-   "p": 0.4432038942
+   "feature": "autumn_frost_days",
+   "coef_per_sd": 0.0265718057,
+   "ci_low": -0.0040033994,
+   "ci_high": 0.0571470108,
+   "p": 0.0885056076
   },
   {
-   "feature": "fruitdev_heat_days",
-   "coef_per_sd": -0.0129821613,
-   "ci_low": -0.1366476403,
-   "ci_high": 0.1106833177,
-   "p": 0.8369836966
+   "feature": "sowing_precip_anomaly_chirps",
+   "coef_per_sd": -0.0238936656,
+   "ci_low": -0.0589034167,
+   "ci_high": 0.0111160855,
+   "p": 0.1810112051
   },
   {
-   "feature": "prev_summer_t_anomaly",
-   "coef_per_sd": 0.0174183394,
-   "ci_low": -0.0702365403,
-   "ci_high": 0.1050732191,
-   "p": 0.6969253609
+   "feature": "winter_precip_anomaly_chirps",
+   "coef_per_sd": 0.0059833932,
+   "ci_low": -0.031151607,
+   "ci_high": 0.0431183934,
+   "p": 0.7521542748
   }
  ]
 }
