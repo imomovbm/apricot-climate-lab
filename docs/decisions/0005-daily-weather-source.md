@@ -4,7 +4,7 @@
 - Date: 2026-12-16
 
 ## Context
-Frost, heat and chill need daily or hourly temperatures. Phase 0 probes (one request each):
+Frost, heat and cold nights need daily or hourly temperatures. Phase 0 probes (one request each):
 - Open-Meteo Historical API works but its free tier is non-commercial and limited to 10,000
   calls/day per IP; from this shared cloud IP the quota was already used up (HTTP 429).
 - Open-Meteo's AWS open data (`s3://openmeteo`, CC BY 4.0 listing) serves ERA5-Land hourly at
@@ -14,7 +14,7 @@ Frost, heat and chill need daily or hourly temperatures. Phase 0 probes (one req
 
 ## Decision
 Primary: ERA5-Land hourly from the Open-Meteo open data bucket (no quota, no non-commercial
-restriction on the listing, hourly data allow the Dynamic chill model). Secondary for sensitivity:
+restriction on the listing, hourly data allow hour-based indices). Secondary for sensitivity:
 NASA POWER daily. The Open-Meteo API is not used for bulk downloads.
 
 ## Consequences

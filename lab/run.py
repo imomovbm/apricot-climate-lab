@@ -5,6 +5,8 @@ Usage:
     uv run python -m lab.run sensitivity     # pre-specified sensitivity analyses (LOYO)
     uv run python -m lab.run companions      # C1 regional production, C2 national
     uv run python -m lab.run perm NAME       # one permutation test (see PERMUTATIONS)
+    uv run python -m lab.run perm NAME --shard K/N        # only the K-th of N ranges of shuffles
+    uv run python -m lab.run perm NAME --merge-shards N   # join the N shards, write the result
     uv run python -m lab.run report          # decision, docs/RESULTS_V1.md, web data
 
 Every JSON file in results/v1/ carries a provenance block.
@@ -442,7 +444,31 @@ PERMUTATIONS = {
 }
 
 
-def stage_perm(name: str, n_jobs: int) -> None:
+def _shard_path(name: str, k: int, n_shards: int) -> Path:
+    return OUT / "permutation_checkpoints" / f"{name}.shard{k:02d}of{n_shards:02d}.npz"
+
+
+def _merge_shards(name: str, n_shards: int, models: list[str], n: int) -> None:
+    """Join shard files, in order, into the test's checkpoint (as if one run had made it)."""
+    parts = []
+    for k in range(n_shards):
+        with np.load(_shard_path(name, k, n_shards)) as z:
+            if list(z["models"]) != models:
+                raise ValueError(f"shard {k} of {name} was run with other models")
+            parts.append(z["skills"])
+    skills = np.vstack(parts)
+    if len(skills) != n:
+        raise ValueError(f"{name}: shards hold {len(skills)} permutations, the plan needs {n}")
+    ckpt = OUT / "permutation_checkpoints" / f"{name}.npz"
+    ckpt.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(ckpt, skills=skills, models=np.array(models))
+
+
+def stage_perm(
+    name: str, n_jobs: int, shard: tuple[int, int] | None = None, merge: int | None = None
+) -> None:
+    """One permutation test. ``shard=(k, n)`` computes only the k-th of n consecutive ranges of
+    shuffles and stores it; ``merge=n`` joins n stored shards and writes the result file."""
     from lab.validation.splits import forward_chaining
 
     panel_key, scheme, which, shuffle = PERMUTATIONS[name]
@@ -483,13 +509,30 @@ def stage_perm(name: str, n_jobs: int) -> None:
     bar = analysis.mse_bar(ev)
     observed = ev.table.loc[[s.name for s in chosen], "skill"]
     t0 = time.time()
+    seed = analysis.seed() + 1000
+    if shard is not None:
+        k, n_shards = shard
+        size = -(-n // n_shards)
+        lo, hi = min(k * size, n), min((k + 1) * size, n)
+        orders = perm.null_orders(d, n, shuffle, seed)[lo:hi]
+        part = perm.null_skills_range(d, chosen, bar, orders, n_jobs)
+        out = _shard_path(name, k, n_shards)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(out, skills=part, models=np.array([s.name for s in chosen]))
+        print(
+            f"{name}: shard {k} of {n_shards}, permutations {lo}-{hi - 1}, {time.time() - t0:.0f}s",
+            flush=True,
+        )
+        return
+    if merge is not None:
+        _merge_shards(name, merge, [s.name for s in chosen], n)
     null = perm.null_skills(
         d,
         chosen,
         bar,
         n,
         shuffle,
-        analysis.seed() + 1000,
+        seed,
         n_jobs,
         checkpoint=OUT / "permutation_checkpoints" / f"{name}.npz",
     )
@@ -527,6 +570,8 @@ def main() -> None:
     parser.add_argument("stage", choices=["main", "sensitivity", "companions", "perm", "report"])
     parser.add_argument("name", nargs="?")
     parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--shard", help="perm only: compute shard K of N, written as K/N")
+    parser.add_argument("--merge-shards", type=int, help="perm only: join N stored shards")
     args = parser.parse_args()
     provenance.git_state()  # record the commit this run starts from
     if args.stage == "main":
@@ -536,7 +581,11 @@ def main() -> None:
     elif args.stage == "companions":
         stage_companions()
     elif args.stage == "perm":
-        stage_perm(args.name, args.jobs)
+        shard = None
+        if args.shard:
+            k, n_shards = args.shard.split("/")
+            shard = (int(k), int(n_shards))
+        stage_perm(args.name, args.jobs, shard=shard, merge=args.merge_shards)
     else:
         from lab.report import main as report_main
 

@@ -1,4 +1,4 @@
-"""Apricot Climate Lab: data pipeline and methods lab.
+"""Cotton Climate Lab: data pipeline and methods lab.
 
 One BLAS/OpenMP thread per process. The matrices here are small (about 100 rows), so threads
 only add overhead, oversubscribe the CPU when the permutation test runs workers in parallel, and
