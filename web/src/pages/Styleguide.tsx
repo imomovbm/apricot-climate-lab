@@ -5,7 +5,7 @@ import { ColorLegend } from "../components/charts/ColorLegend";
 import { LineChart } from "../components/charts/LineChart";
 import { Marker } from "../components/charts/Marker";
 import { divergingScale, sequentialScale } from "../components/charts/scales";
-import { Apricot3D } from "../components/three/Apricot3D";
+import { Cotton3D } from "../components/three/Cotton3D";
 import { ChartCard, PageHeader, StatCard } from "../components/ui/Card";
 import { Icon } from "../components/ui/Icon";
 import { EmptyState, ErrorState, InsufficientData, Skeleton } from "../components/ui/States";
@@ -86,7 +86,7 @@ export function Styleguide() {
   const national = panel.data
     ? records(panel.data.history)
         .filter((r) => r.unit === "uzbekistan")
-        .map((r) => ({ x: Number(r.year), y: num(r.bloom_mean_t_anomaly) }))
+        .map((r) => ({ x: Number(r.year), y: num(r.flowering_mean_t_anomaly) }))
     : [];
 
   const hy = panel.data?.history_years ?? [];
@@ -121,7 +121,7 @@ export function Styleguide() {
             ["accent ui", "--accent-ui"],
             ["accent soft", "--accent-soft"],
             ["focus", "--focus"],
-            ["apricot", "--apricot"],
+            ["crop", "--crop"],
           ].map(([n, v]) => (
             <Swatch key={v} name={n!} varName={v!} />
           ))}
@@ -273,7 +273,7 @@ export function Styleguide() {
         <p className="measure text-sm text-ink-2">{t("styleguide.threeDNote")}</p>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="rounded-lg border border-line bg-linear-to-br from-tint-blue to-surface p-4">
-            <Apricot3D ariaLabel={t("overview.apricotAria")} height={260} />
+            <Cotton3D ariaLabel={t("overview.cottonAria")} height={260} />
           </div>
           <div className="rounded-lg border border-line bg-surface p-4 lg:col-span-2">
             {geo.data && panel.data && <RegionsMap3D panel={panel.data} geo={geo.data} />}

@@ -163,8 +163,8 @@ function EvidenceBody({ o }: { o: OverviewData }) {
     climateTo,
     region: regionName(o.facts.shock.region_key),
     year: o.facts.shock.year,
-    change: percent(o.facts.shock.change, lang, 0),
-    gap: fixed(o.facts.source_gap.bloom_min_tmin_median_abs_diff, lang, 1),
+    change: percent(Math.abs(o.facts.shock.vs_trend), lang, 0),
+    gap: fixed(o.facts.source_gap.max_tmax_median_abs_diff, lang, 1),
   };
   const counts = {
     years: formatNumber(facts.years, lang),

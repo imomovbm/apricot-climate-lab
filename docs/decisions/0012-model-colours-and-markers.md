@@ -30,7 +30,7 @@ differences and in greyscale print.
   reach 3:1 contrast on light surfaces (`web/src/design/contrast.test.ts`).
 - Baselines are grey rings with dashed lines, so they never read as competing models.
 - Charts label series directly where they can; a legend is the fallback.
-- The muted apricot accent is for interface state (selection, focus of attention), never for a
+- The interface accent is for interface state (selection, focus of attention), never for a
   model.
 
 ## Consequences
@@ -39,5 +39,5 @@ legend lookup, also in greyscale. Adding an eleventh model requires a new marker
 this table.
 
 ## Amendment (2026-12-17)
-The interface accent is now blue (ADR 0018); the apricot orange is used only for decoration (the
-logo and the 3D fruit). The model colours and markers above are unchanged.
+The interface accent is now blue (ADR 0018); the crop colour is used only for decoration (the
+logo and the 3D cotton boll). The model colours and markers above are unchanged.

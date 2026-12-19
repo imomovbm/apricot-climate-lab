@@ -27,9 +27,9 @@ import { webglAvailable } from "../three/support";
 import type { Manifest, PanelArtifact, RegionsGeo, Variable } from "../types/artifacts";
 
 const NATIONAL = "uzbekistan";
-const DEFAULT_VARIABLE = "production_kt";
+const DEFAULT_VARIABLE = "yield_t_ha";
 const STEP_MS = 800;
-/** Production and orchard area are skewed (a few regions dominate): square-root colour scale. */
+/** Production and sown area are skewed (a few regions dominate): square-root colour scale. */
 const SKEWED = new Set(["outcome", "covariate"]);
 
 type Param = "v" | "y" | "r" | "d";
@@ -68,7 +68,7 @@ function useSelection(
     () => new Set(panel.history.columns.filter((c) => c !== "unit" && c !== "year")),
     [panel.history.columns],
   );
-  const choices = panel.variables.filter((v) => !v.lag && v.key !== "log_production");
+  const choices = panel.variables.filter((v) => !v.lag && v.key !== "log_yield");
   const variable =
     choices.find((v) => v.key === params.get("v")) ??
     choices.find((v) => v.key === DEFAULT_VARIABLE) ??
@@ -129,7 +129,7 @@ function Controls({
   const groups = useMemo(() => {
     const out = new Map<string, Variable[]>();
     for (const v of panel.variables) {
-      if (v.lag || v.key === "log_production") continue;
+      if (v.lag || v.key === "log_yield") continue;
       out.set(v.group, [...(out.get(v.group) ?? []), v]);
     }
     return [...out.entries()];
@@ -697,28 +697,36 @@ function ProvenanceCard({
   const artifact = manifest?.files.find((f) => f.name === "panel.json");
 
   const notes: string[] = [];
-  if (facts && (v.group === "outcome" || v.key === "stone_fruit_kt")) {
+  if (facts && v.group === "outcome") {
     notes.push(
-      t(facts.shock.largest_fall ? "explorer.qualityShock" : "explorer.qualityShockOther", {
+      t(facts.shock.vs_trend < 0 ? "explorer.qualityShock" : "explorer.qualityShockOther", {
         region: regionName(facts.shock.region_key),
         year: facts.shock.year,
-        change: percent(Math.abs(facts.shock.change), lang, 0),
-        value: fixed(facts.shock.production_kt, lang, 1),
+        change: percent(Math.abs(facts.shock.vs_trend), lang, 0),
+        value: fixed(facts.shock.yield_t_ha, lang, 2),
       }),
     );
-    notes.push(t("explorer.qualityProduction"));
+    notes.push(t("explorer.qualityYield"));
   }
-  if (v.key === "fruit_area_ha") notes.push(t("explorer.qualityArea"));
+  if (v.key === "cotton_area_ha" && facts) {
+    notes.push(
+      t("explorer.qualityArea", {
+        change: percent(Math.abs(facts.area_change.change), lang, 0),
+        from: facts.area_change.first_year,
+        to: facts.area_change.last_year,
+      }),
+    );
+  }
   if (/ERA5-Land/.test(v.source) && facts) {
     notes.push(
       t("explorer.qualityReanalysis", {
         n: facts.source_gap.n,
-        gap: fixed(facts.source_gap.bloom_min_tmin_median_abs_diff, lang, 1),
-        ratio: fixed(facts.source_gap.bloom_frost_days_ratio, lang, 1),
+        gap: fixed(facts.source_gap.max_tmax_median_abs_diff, lang, 1),
+        ratio: fixed(facts.source_gap.heat_days_ratio, lang, 1),
       }),
     );
   }
-  if (/orchard-weighted/.test(v.source)) notes.push(t("explorer.qualityWeights"));
+  if (/cotton-area weighted/.test(v.source)) notes.push(t("explorer.qualityWeights"));
   if (/ERA5 monthly/.test(v.source)) notes.push(t("explorer.qualityEra5Monthly"));
   if (/CHIRPS/.test(v.source)) notes.push(t("explorer.qualityChirps"));
   if (v.group === "humidity") notes.push(t("explorer.qualityHumidity"));

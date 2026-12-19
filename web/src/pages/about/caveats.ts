@@ -33,7 +33,8 @@ export function caveatText(
       body = t(`${base}.body`, {
         gap: fixed(num(v.gap), lang, 1),
         n: v.n,
-        ratio: fixed(num(v.ratio), lang, 1),
+        cold: fixed(num(v.cold_ratio), lang, 1),
+        heat: fixed(num(v.heat_ratio), lang, 1),
       });
       break;
     case "provisional_thresholds":
@@ -41,22 +42,35 @@ export function caveatText(
         v.provisional === 0
           ? t(`${base}.bodyVerified`)
           : t(`${base}.body`, { n: v.provisional, total: v.total });
-      if (v.heat_unsourced === true) body += ` ${t("about.limitations.heatUnsourced")}`;
       break;
-    case "orchard_weights":
+    case "cotton_weights":
       body = t(`${base}.body`, {
         unmatched: v.unmatched,
         districts: v.districts,
         share: percent(num(v.share), lang, 1),
+        from: v.from,
+        to: v.to,
       });
       break;
-    case "single_shock":
-      body = t(v.largest_fall === true ? `${base}.body` : `${base}.bodyOther`, {
+    case "policy_change": {
+      // The audit stores this change in percent; the formatter takes a proportion.
+      const change = num(v.change);
+      body = t(`${base}.body`, {
+        change: percent(change === null ? null : Math.abs(change) / 100, lang, 0),
+        from: v.from,
+        to: v.to,
+      });
+      break;
+    }
+    case "single_shock": {
+      const vsTrend = num(v.vs_trend);
+      body = t(vsTrend !== null && vsTrend < 0 ? `${base}.body` : `${base}.bodyOther`, {
         year: v.year,
         region: regionName(String(v.region)),
-        change: percent(num(v.change), lang, 0),
+        change: percent(vsTrend === null ? null : Math.abs(vsTrend), lang, 0),
       });
       break;
+    }
     case "forward_short":
       body = t(`${base}.body`, { from: v.from, to: v.to, min: v.min_train });
       break;
@@ -66,15 +80,6 @@ export function caveatText(
     case "faostat_estimates":
       body = t(`${base}.body`, { from: v.from });
       break;
-    case "methodology_change": {
-      // The audit stores this jump in percent; the formatter takes a proportion.
-      const jump = num(v.jump);
-      body = t(`${base}.body`, {
-        jump: percent(jump === null ? null : jump / 100, lang, 0),
-        year: v.year,
-      });
-      break;
-    }
     default:
       body = t(`${base}.body`);
   }
