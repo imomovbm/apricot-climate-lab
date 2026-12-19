@@ -193,7 +193,7 @@ Each is stated on the app's Methods and limitations page, with its figure where 
 | 3 | Uzbek + English now, Russian later | Decided: Uzbek default and English shipped; Russian scaffolded and hidden. |
 | 4 | Research only or commercial | Decided: may become commercial (ADR 0007). Remaining step: SIAT's written confirmation before a commercial launch. |
 | 5 | Hosting | GitHub Pages now; own server or shared hosting later (ADR 0008, ADR 0017, `DEPLOY.md`). |
-| 6 | Repository name | The repository and site address still say "apricot-climate-lab" so the link keeps working; renaming is Bekzod's call. |
+| 6 | Repository name | Decided: renamed from `apricot-climate-lab` to `cotton-climate-lab` on 2026-12-19 (Bekzod); the site is at https://imomovbm.github.io/cotton-climate-lab/. |
 
 ## 7. What would most improve power
 

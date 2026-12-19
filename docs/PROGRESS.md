@@ -11,8 +11,9 @@ under "Next".
 3. UI languages: Uzbek (Latin, default) and English now, Russian scaffolded.
 4. The app may become commercial: ADR 0007 (licences; Open-Meteo API excluded; SIAT confirmation
    needed before a commercial release).
-5. Hosting: GitHub Pages for now (every push to `main` redeploys); Docker and shared hosting are
-   documented in `docs/DEPLOY.md` (ADR 0008, ADR 0017).
+5. Hosting: GitHub Pages for now (every push to `main` redeploys), at
+   https://imomovbm.github.io/cotton-climate-lab/ since the rename of 2026-12-19; Docker and
+   shared hosting are documented in `docs/DEPLOY.md` (ADR 0008, ADR 0017).
 6. ERA5-Land hourly primary, NASA POWER second: ADR 0005.
 7. Left to Claude: district cotton-area weights (ADR 0009) and the companion analyses, regional
    production and FAOSTAT national 1992-2024 (ADR 0010).
@@ -61,7 +62,6 @@ warm sowing springs (Apr-May) with higher yields.
    regional history, irrigation water delivered.
 3. Before a commercial launch: written confirmation from the Statistics Agency for SIAT data
    (ADR 0007).
-4. Optional: rename the repository (the GitHub Pages address would change with it).
 
 ## How the lab was built (2026-12-16 to 2026-12-18)
 The pipeline, methods lab, API, app pages, animated method explanations, exports, accessibility

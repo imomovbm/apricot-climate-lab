@@ -28,8 +28,9 @@ region-years instead of 14 x 8 = 112. Tashkent city grows no cotton.
   association between climate and cotton was computed; section 13 lists every change.
 - The region-year farthest from its own trend is kept as reported and the analysis is repeated
   without it (sensitivity S03); this replaces the apricot rule for Bukhara 2021.
-- Result paths stay `results/v1` and `/artifacts/v1`, and the repository keeps its name, so
-  links and the GitHub Pages address do not break. Renaming the repository is Bekzod's call.
+- Result paths stay `results/v1` and `/artifacts/v1`. On 2026-12-19 Bekzod also had the
+  repository renamed from `apricot-climate-lab` to `cotton-climate-lab`; the site moved to
+  https://imomovbm.github.io/cotton-climate-lab/ (Pages does not forward the old path).
 - Apricot-only material (data rows, figures, the apricot report script, review notes) is
   deleted; it stays in the git history.
 
