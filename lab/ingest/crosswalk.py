@@ -75,7 +75,7 @@ def _clean(name: str) -> str:
 
 
 def _siat_names() -> pd.DataFrame:
-    src = config.source("siat_apricot")
+    src = config.source("siat_cotton_production")
     raw = json.loads((ROOT / src["dest"]).read_text(encoding="utf-8"))[0]["data"]
     rows: list[dict[str, Any]] = [
         {

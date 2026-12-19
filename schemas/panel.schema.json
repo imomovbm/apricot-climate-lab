@@ -95,9 +95,9 @@
           "enum": [
             "outcome",
             "covariate",
+            "cold",
             "frost",
             "temperature",
-            "chill",
             "heat",
             "precipitation",
             "humidity"

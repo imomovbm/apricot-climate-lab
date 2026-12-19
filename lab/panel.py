@@ -1,15 +1,16 @@
 """Build the analysis panels from outcomes and regional climate features (Phase 1).
 
 Outputs (small, committed):
-    data/processed/panel.parquet (+ panel.csv)       primary: apricot by region, 2017-2024
-    data/processed/panel_orchard_unmasked.parquet    weights spread evenly inside districts
+    data/processed/panel.parquet (+ panel.csv)       primary: cotton by region, 2010-2024
+    data/processed/panel_cotton_unmasked.parquet     weights spread evenly inside districts
     data/processed/panel_area.parquet                plain area-weighted regional means
     data/processed/panel_power.parquet               daily temperature features from NASA POWER
-    data/processed/panel_c1_stone_fruit.parquet      companion C1: stone fruit by region 2010-2024
     data/processed/panel_c2_national.parquet         companion C2: FAOSTAT national 1992-2024
+    data/processed/climate_history.parquet           climate context series 1991-2024
     docs/DATA_DICTIONARY.md                          generated description of every column
 
-No outcome-derived quantity (detrended production, scaled values) is stored: those are computed
+Companion C1 (regional log production) uses the primary panel with another outcome column.
+No outcome-derived quantity (detrended yield, scaled values) is stored: those are computed
 inside training folds only (brief, section 3.4).
 
 Usage:
@@ -30,28 +31,28 @@ from lab.paths import DOCS, PROCESSED, REFERENCE
 from lab.spatial import crosswalk
 
 MONTHLY_RENAME = {
-    "winter_mean_t": "era5m_winter_mean_t",
-    "bloom_mean_t": "era5m_bloom_mean_t",
-    "bloom_min_monthly_mean_t": "era5m_bloom_min_monthly_mean_t",
-    "fruitdev_mean_t": "era5m_fruitdev_mean_t",
-    "prev_summer_mean_t": "era5m_prev_summer_mean_t",
-    "mar_may_precip_mm": "era5m_mar_may_precip_mm",
+    "sowing_mean_t": "era5m_sowing_mean_t",
+    "squaring_mean_t": "era5m_squaring_mean_t",
+    "flowering_mean_t": "era5m_flowering_mean_t",
+    "harvest_mean_t": "era5m_harvest_mean_t",
+    "season_mean_t": "era5m_season_mean_t",
+    "sowing_precip_mm": "era5m_sowing_precip_mm",
+    "harvest_precip_mm": "era5m_harvest_precip_mm",
     "winter_precip_mm": "era5m_winter_precip_mm",
-    "bloom_rh": "era5m_bloom_rh",
+    "flowering_rh": "era5m_flowering_rh",
 }
 MONTHLY_T_ANOMALY = {
-    "era5m_winter_mean_t": "era5m_winter_mean_t_anomaly",
-    "era5m_bloom_mean_t": "era5m_bloom_mean_t_anomaly",
-    "era5m_fruitdev_mean_t": "era5m_fruitdev_mean_t_anomaly",
-    "era5m_prev_summer_mean_t": "era5m_prev_summer_t_anomaly",
+    f"era5m_{k}_mean_t": f"era5m_{k}_mean_t_anomaly"
+    for k in ("sowing", "squaring", "flowering", "harvest", "season")
 }
 PRECIP_ANOMALY = {
-    "era5m_mar_may_precip_mm": "era5m_mar_may_precip_anomaly",
+    "era5m_sowing_precip_mm": "era5m_sowing_precip_anomaly",
+    "era5m_harvest_precip_mm": "era5m_harvest_precip_anomaly",
     "era5m_winter_precip_mm": "era5m_winter_precip_anomaly",
-    "mar_may_precip_chirps_mm": "mar_may_precip_anomaly_chirps",
+    "sowing_precip_chirps_mm": "sowing_precip_anomaly_chirps",
+    "harvest_precip_chirps_mm": "harvest_precip_anomaly_chirps",
     "winter_precip_chirps_mm": "winter_precip_anomaly_chirps",
 }
-CHILL = ["winter_chill_portions", "winter_chill_hours"]
 MIN_NORMAL_YEARS = 25
 
 
@@ -73,15 +74,15 @@ def _anomalies(df: pd.DataFrame, t_map: dict[str, str], p_map: dict[str, str]) -
     return out
 
 
-def _region_fruit_area() -> pd.Series:
-    """District fruit area 2015-2021 summed by region: the national weights (ADR 0009)."""
+def _region_cotton_area() -> pd.Series:
+    """District cotton area 2015-2021 summed by region: the national weights (ADR 0019)."""
     dc = pd.read_csv(REFERENCE / "district_crosswalk.csv")
-    return dc.groupby("region_key")["fruit_area_ha_2015_2021"].sum()
+    return dc.groupby("region_key")["cotton_area_ha_2015_2021"].sum()
 
 
 def _with_national(df: pd.DataFrame) -> pd.DataFrame:
-    """Append unit 'uzbekistan': fruit-area-weighted mean of the regions with district data."""
-    area = _region_fruit_area()
+    """Append unit 'uzbekistan': cotton-area-weighted mean of the regions with district data."""
+    area = _region_cotton_area()
     feats = [c for c in df.columns if c not in ("source", "scheme", "unit", "year")]
     parts = [df]
     for (source, scheme), g in df[df["unit"].isin(area.index)].groupby(["source", "scheme"]):
@@ -114,11 +115,8 @@ def features() -> dict[str, pd.DataFrame]:
 
 def climate_table(feats: dict[str, pd.DataFrame], variant: str) -> pd.DataFrame:
     """Join daily, monthly and rainfall features for one variant."""
-    scheme = {"primary": "orchard", "power": "orchard"}.get(variant, variant)
-    daily_t = feats[f"era5land:{scheme}"]
-    if variant == "power":
-        power = feats["power:points"]
-        daily_t = power.join(daily_t[CHILL], how="left")
+    scheme = {"primary": "cotton", "power": "cotton"}.get(variant, variant)
+    daily_t = feats["power:points"] if variant == "power" else feats[f"era5land:{scheme}"]
     rain = feats["chirps:admin1" if variant == "area" else "chirps:districts"]
     return daily_t.join(feats[f"era5m:{scheme}"], how="outer").join(rain, how="outer")
 
@@ -142,12 +140,8 @@ def _regional_outcomes(key: str, value_name: str) -> pd.DataFrame:
     ]
 
 
-def _covariates() -> pd.DataFrame:
-    area = _regional_outcomes("siat_fruit_berry_area", "fruit_area_ha")
-    stone = _regional_outcomes("siat_stone_fruit_production", "stone_fruit_kt")
-    cov = area.merge(stone[["region_key", "year", "stone_fruit_kt"]], on=["region_key", "year"])
-    cov["log_fruit_area_ha"] = np.log(cov["fruit_area_ha"].where(cov["fruit_area_ha"] > 0))
-    return cov[["region_key", "year", "fruit_area_ha", "log_fruit_area_ha", "stone_fruit_kt"]]
+def _panel_cfg() -> dict:
+    return config.load("analysis")["panel"]
 
 
 def _core_features() -> list[str]:
@@ -160,34 +154,50 @@ def _lagged_features(columns: list[str]) -> list[str]:
     variants = [
         c
         for c in columns
-        if c.startswith(("bloom_frost_days_below_", "fruitdev_heat_days_above_"))
-        or c == "bloom_frost_days_feb15"
+        if c.startswith(
+            (
+                "sowing_cold_days_below_",
+                "flowering_heat_days_above_",
+                "autumn_frost_days_below_",
+            )
+        )
+        or c == "sowing_cold_days_shifted"
     ]
     return core + [c for c in variants if c not in core]
 
 
-def regional_panel(climate: pd.DataFrame, outcome: str) -> pd.DataFrame:
+def cotton_outcomes() -> pd.DataFrame:
+    """Regional production, sown area and yield (production / sown area) for the panel years."""
+    prod = _regional_outcomes("siat_cotton_production", "production_kt")
+    area = _regional_outcomes("siat_cotton_area", "cotton_area_ha")
+    y = prod.merge(
+        area[["region_key", "year", "cotton_area_ha"]],
+        on=["region_key", "year"],
+        how="inner",
+        validate="one_to_one",
+    )
+    cfg = _panel_cfg()
+    first, last = cfg["years"]
+    y = y[y["year"].between(first, last) & ~y["region_key"].isin(cfg["exclude_regions"])].copy()
+    if (y[["production_kt", "cotton_area_ha"]] <= 0).any().any():
+        raise ValueError("zero cotton production or area in a panel region-year")
+    y["yield_t_ha"] = y["production_kt"] * 1000.0 / y["cotton_area_ha"]
+    y["log_yield"] = np.log(y["yield_t_ha"])
+    y["log_production"] = np.log(y["production_kt"])
+    y["log_cotton_area_ha"] = np.log(y["cotton_area_ha"])
+    return y
+
+
+def regional_panel(climate: pd.DataFrame) -> pd.DataFrame:
     climate = _add_lags(climate, _lagged_features(list(climate.columns)))
-    if outcome == "apricot":
-        y = _regional_outcomes("siat_apricot", "production_kt")
-        y["log_production"] = np.log(y["production_kt"])
-        y = y.merge(_covariates(), on=["region_key", "year"], how="left")
-        first, last = config.load("analysis")["panel"]["years"]
-        y = y[y["year"].between(first, last)]
-    else:
-        y = _regional_outcomes("siat_stone_fruit_production", "stone_fruit_kt")
-        # Tashkent city reports 0 for 2010-2016 (not collected, like its fruit area): dropped.
-        y = y[y["stone_fruit_kt"] > 0].copy()
-        y["log_stone_fruit"] = np.log(y["stone_fruit_kt"])
-        cov = _covariates().drop(columns="stone_fruit_kt")
-        y = y.merge(cov, on=["region_key", "year"], how="left")
+    y = cotton_outcomes()
     clim = climate.reset_index().rename(columns={"unit": "region_key"})
     panel = y.merge(clim, on=["region_key", "year"], how="left", validate="one_to_one")
     return panel.sort_values(["region_key", "year"], ignore_index=True)
 
 
 def national_panel(climate: pd.DataFrame) -> pd.DataFrame:
-    f = faostat.apricot_uzbekistan()
+    f = faostat.cotton_uzbekistan()
     wide = f.pivot_table(index="year", columns="element", values="value")
     flags = f.pivot_table(index="year", columns="element", values="flag", aggfunc="first")
     y = pd.DataFrame(
@@ -200,8 +210,9 @@ def national_panel(climate: pd.DataFrame) -> pd.DataFrame:
             "flag_yield": flags["Yield"],
         }
     ).reset_index()
+    y["yield_t_ha"] = y["yield_kg_ha"] / 1000.0
     y["log_production"] = np.log(y["production_t"])
-    y["log_yield"] = np.log(y["yield_kg_ha"])
+    y["log_yield"] = np.log(y["yield_t_ha"])
     y["official"] = (y[["flag_production", "flag_area", "flag_yield"]] == "A").all(axis=1)
     climate = _add_lags(climate, _lagged_features(list(climate.columns)))
     clim = climate.xs(NATIONAL, level="unit").reset_index()
@@ -211,8 +222,9 @@ def national_panel(climate: pd.DataFrame) -> pd.DataFrame:
 
 
 def check_primary(panel: pd.DataFrame) -> None:
-    n_regions = crosswalk()["region_key"].nunique()
-    first, last = config.load("analysis")["panel"]["years"]
+    cfg = _panel_cfg()
+    n_regions = len(set(crosswalk()["region_key"]) - set(cfg["exclude_regions"]))
+    first, last = cfg["years"]
     expected = n_regions * (last - first + 1)
     if len(panel) != expected:
         raise ValueError(f"primary panel has {len(panel)} rows, expected {expected}")
@@ -224,32 +236,34 @@ def check_primary(panel: pd.DataFrame) -> None:
 
 
 # Climate context series for the app (not modelled): primary weighting, regions and nation.
-HISTORY_FIRST = 1992  # first harvest year with a complete chill season (autumn 1991 onward)
+HISTORY_FIRST = 1991  # first year of the hourly ERA5-Land archive
 HISTORY_COLUMNS = [
-    "bloom_frost_days",
-    "bloom_min_tmin",
-    "bloom_mean_t",
-    "bloom_mean_t_anomaly",
-    "gdd0_to_bloom_end",
-    "winter_mean_t",
-    "winter_mean_t_anomaly",
-    "winter_chill_portions",
-    "winter_chill_hours",
-    "fruitdev_heat_days",
-    "fruitdev_mean_t",
-    "fruitdev_mean_t_anomaly",
-    "fruitdev_max_tmax",
-    "prev_summer_mean_t",
-    "prev_summer_t_anomaly",
-    "mar_may_precip_chirps_mm",
-    "mar_may_precip_anomaly_chirps",
+    "sowing_cold_days",
+    "sowing_frost_days",
+    "sowing_mean_t",
+    "sowing_mean_t_anomaly",
+    "squaring_mean_t",
+    "squaring_mean_t_anomaly",
+    "flowering_heat_days",
+    "flowering_mean_t",
+    "flowering_mean_t_anomaly",
+    "flowering_max_tmax",
+    "harvest_mean_t",
+    "harvest_mean_t_anomaly",
+    "autumn_frost_days",
+    "season_dd60",
+    "season_dd60_anomaly",
+    "sowing_precip_chirps_mm",
+    "sowing_precip_anomaly_chirps",
+    "harvest_precip_chirps_mm",
+    "harvest_precip_anomaly_chirps",
     "winter_precip_chirps_mm",
     "winter_precip_anomaly_chirps",
 ]
 
 
 def climate_history(feats: dict[str, pd.DataFrame]) -> pd.DataFrame:
-    """Regional and national climate series 1992-2024 (primary weighting) for context charts."""
+    """Regional and national climate series 1991-2024 (primary weighting) for context charts."""
     clim = climate_table(feats, "primary").reset_index()
     out = clim.loc[clim["year"] >= HISTORY_FIRST, ["unit", "year", *HISTORY_COLUMNS]]
     return out.sort_values(["unit", "year"], ignore_index=True)
@@ -258,22 +272,19 @@ def climate_history(feats: dict[str, pd.DataFrame]) -> pd.DataFrame:
 def build() -> dict[str, pd.DataFrame]:
     feats = features()
     panels = {
-        "panel": regional_panel(climate_table(feats, "primary"), "apricot"),
-        "panel_orchard_unmasked": regional_panel(
-            climate_table(feats, "orchard_unmasked"), "apricot"
-        ),
-        "panel_area": regional_panel(climate_table(feats, "area"), "apricot"),
-        "panel_power": regional_panel(climate_table(feats, "power"), "apricot"),
-        "panel_c1_stone_fruit": regional_panel(climate_table(feats, "primary"), "stone_fruit"),
+        "panel": regional_panel(climate_table(feats, "primary")),
+        "panel_cotton_unmasked": regional_panel(climate_table(feats, "cotton_unmasked")),
+        "panel_area": regional_panel(climate_table(feats, "area")),
+        "panel_power": regional_panel(climate_table(feats, "power")),
         "panel_c2_national": national_panel(climate_table(feats, "primary")),
     }
-    c2_first = 1992
+    c2_first = int(config.load("analysis")["companions"]["c2_national"]["first_year"])
     panels["panel_c2_national"] = panels["panel_c2_national"][
         panels["panel_c2_national"]["year"] >= c2_first
     ].reset_index(drop=True)
     order = list(panels["panel"].columns)
-    for name in ("panel_orchard_unmasked", "panel_area", "panel_power"):
-        panels[name] = panels[name][order]  # same column order as the primary panel
+    for name in ("panel_cotton_unmasked", "panel_area", "panel_power"):
+        panels[name] = panels[name].reindex(columns=order)  # same columns as the primary panel
     check_primary(panels["panel"])
     panels["climate_history"] = climate_history(feats)
     return panels

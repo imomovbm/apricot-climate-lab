@@ -1,4 +1,4 @@
-"""CHIRPS rainfall features (WFP dekadal indicators) weighted by district fruit area.
+"""CHIRPS rainfall features (WFP dekadal indicators) weighted by district cotton area.
 
 A dekad belongs to a window if it starts inside it. District units use WFP admin-2 codes
 ("UZ" + SOATO digits 3-7); one code (UZ22215) is used by two units in the WFP file, which are
@@ -10,7 +10,6 @@ from __future__ import annotations
 import pandas as pd
 
 from lab.features import weights, windows
-from lab.features.monthly import spring_rain_window
 from lab.ingest import chirps
 from lab.spatial import crosswalk
 
@@ -34,9 +33,9 @@ def _window_total(series: pd.DataFrame, key: str, win: windows.Window, year: int
 
 
 def regional(years: range, by: str = "districts") -> pd.DataFrame:
-    """Long table (unit, year, mar_may_precip_chirps_mm, winter_precip_chirps_mm).
+    """Long table (unit, year, sowing/harvest/winter precipitation totals in mm).
 
-    ``by="districts"`` weights district units by fruit area (regional unit where districts are
+    ``by="districts"`` weights district units by cotton area (regional unit where districts are
     missing); ``by="admin1"`` uses WFP's regional units (plain area means).
     """
     dist = _district_series()
@@ -47,10 +46,12 @@ def regional(years: range, by: str = "districts") -> pd.DataFrame:
     rows = []
     for year in years:
         rec: dict[str, pd.Series] = {}
-        for name, win in (
-            ("mar_may_precip_chirps_mm", spring_rain_window()),
-            ("winter_precip_chirps_mm", windows.phenological("winter_dormancy")),
+        for name, key in (
+            ("sowing_precip_chirps_mm", "sowing_emergence"),
+            ("harvest_precip_chirps_mm", "boll_opening_harvest"),
+            ("winter_precip_chirps_mm", "winter_recharge"),
         ):
+            win = windows.phenological(key)
             d_tot = _window_total(dist, "pcode", win, year)
             ww = w.assign(value=w["pcode"].map(d_tot)).dropna(subset=["value"])
             ww = ww.assign(wv=ww["weight"] * ww["value"])
@@ -66,7 +67,7 @@ def regional(years: range, by: str = "districts") -> pd.DataFrame:
 
 
 def coverage() -> pd.DataFrame:
-    """Share of each region's district fruit area that has a CHIRPS district unit."""
+    """Share of each region's district cotton area that has a CHIRPS district unit."""
     dist = _district_series()
     w = weights.chirps_district_weights(set(dist["pcode"]))
     return w.groupby("unit").agg(n_districts=("pcode", "size"), coverage=("coverage", "first"))

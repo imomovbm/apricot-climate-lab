@@ -1,7 +1,7 @@
 """Artifacts for the Methods and limitations page and the Export page.
 
 ``about.json`` is generated from the run configuration (config/analysis.yaml,
-config/agro_thresholds.yaml), the Phase 0 data audit (results/phase0/audit_summary.json), the
+config/agro_thresholds.yaml), the data audit (results/audit/audit_summary.json), the
 district crosswalk and the analysis plan's change logs, so the page cannot drift from what was
 run. ``reproducibility.json`` is the bundle offered for download: configuration files with their
 hashes, the raw-data manifest, the hashes and provenance of every result file, and the commands
@@ -22,11 +22,10 @@ from lab import config
 from lab.export import facts as export_facts
 from lab.features import seasons
 from lab.paths import CONFIG, PROCESSED, REFERENCE, RESULTS, ROOT
-from lab.spatial import crosswalk
 
 V1 = RESULTS / "v1"
 PLAN = ROOT / "docs" / "ANALYSIS_PLAN.md"
-AUDIT = RESULTS / "phase0" / "audit_summary.json"
+AUDIT = RESULTS / "audit" / "audit_summary.json"
 CONFIG_FILES = ("analysis.yaml", "agro_thresholds.yaml", "attributions.yaml")
 COMMANDS = [  # README, "Reproduce the data and results"
     "uv sync",
@@ -37,6 +36,7 @@ COMMANDS = [  # README, "Reproduce the data and results"
     "uv run python -m lab.ingest.era5land",
     "uv run python -m lab.ingest.worldcover",
     "uv run python -m lab.ingest.power",
+    "uv run python -m lab.audit.cotton",
     "uv run python -m lab.features.daily",
     "uv run python -m lab.features.build",
     "uv run python -m lab.panel",
@@ -106,43 +106,38 @@ def thresholds() -> list[dict]:
 
 def _data_facts() -> dict:
     audit = json.loads(AUDIT.read_text(encoding="utf-8"))
-    siat, climate = audit["siat_apricot"], audit["climate"]
+    siat, fao, climate = audit["siat_cotton"], audit["faostat"], audit["climate"]
     panel = pd.read_parquet(PROCESSED / "panel.parquet")
     cw = pd.read_csv(REFERENCE / "district_crosswalk.csv")
-    total = cw.groupby("region_key")["fruit_area_ha_2015_2021"].sum()
-    unmatched = (
-        cw[cw["match"] == "unmatched"].groupby("region_key")["fruit_area_ha_2015_2021"].sum()
-    )
+    col = "cotton_area_ha_2015_2021"
+    total = cw.groupby("region_key")[col].sum()
+    unmatched = cw[cw["match"] == "unmatched"].groupby("region_key")[col].sum()
     analysis = config.load("analysis")
-    # The audit names the year in the key (fruit_production_<year>_jump_pct).
-    siblings = audit["siat_siblings"]
-    jump_key = next(k for k in siblings if re.fullmatch(r"fruit_production_\d{4}_jump_pct", k))
-    # The audit names regions in English; the web app wants keys so it can show any language.
-    key_of = dict(zip(crosswalk()["name_en"], crosswalk()["region_key"], strict=True))
     return {
         "regions": int(panel["region_key"].nunique()),
         "years": [int(panel["year"].min()), int(panel["year"].max())],
         "rows": len(panel),
-        "missing_production": int(siat["missing"]),
+        "missing_values": int(siat["missing"]),
         "regions_sum_minus_national_kt": float(siat["max_abs_sum_minus_national_kt"]),
         "top3_share_pct": float(siat["top3_share_pct"]),
         "flagged_jumps": [
             {
-                "region": key_of[j["region"]],
+                "region": j["region_key"],
                 "year": int(j["year"]),
                 "dlog": float(j["dlog"]),
                 "change": round(math.expm1(float(j["dlog"])), 4),
             }
             for j in siat["flagged_jumps"]
         ],
-        "faostat_years": [int(y) for y in audit["faostat"]["years"]],
-        "faostat_official_from": int(audit["faostat"]["official_from"]),
+        "faostat_years": [int(y) for y in fao["years"]],
+        "faostat_official_from": int(fao["official_from"]),
+        "faostat_vs_siat_pct": float(fao["max_abs_diff_vs_siat_pct"]),
         "era5_vs_chirps_ratio": float(climate["era5_vs_chirps_median_ratio"]),
-        "fruit_production_jump_pct": float(siblings[jump_key]),
-        "fruit_production_jump_year": int(re.findall(r"\d{4}", jump_key)[0]),
+        "area_change_pct": float(siat["area_change_pct"]),
+        "district_years": [int(y) for y in siat["district_years"]],
         "districts": len(cw),
         "districts_unmatched": int((cw["match"] == "unmatched").sum()),
-        "max_unmatched_area_share": float((unmatched / total).max()),
+        "max_unmatched_area_share": float((unmatched / total.where(total > 0)).max()),
         "normal_period": [int(y) for y in analysis["panel"]["normal_period"]],
     }
 
@@ -177,36 +172,46 @@ def _design() -> dict:
 def _caveats(facts: dict, design: dict) -> list[dict]:
     """The full list of caveats as keys with values; the page words them in each language."""
     th = {t["key"]: t for t in thresholds()}
-    heat_source = th.get("heat.heat_day", {}).get("source", "")
     panel = pd.read_parquet(PROCESSED / "panel.parquet")
     shock, gap = export_facts.shock(panel), export_facts.source_gap(panel)
     return [
         {"key": "short_panel", "values": {"regions": facts["regions"], "rows": facts["rows"]}},
-        {"key": "production_not_yield", "values": {}},
+        {"key": "yield_sown_area", "values": {}},
+        {"key": "irrigation_water", "values": {}},
         {"key": "associational", "values": {}},
         {
             "key": "reanalysis",
             "values": {
                 "n": gap["n"],
-                "gap": gap["bloom_min_tmin_median_abs_diff"],
-                "ratio": gap["bloom_frost_days_ratio"],
+                "gap": gap["max_tmax_median_abs_diff"],
+                "cold_ratio": gap["cold_days_ratio"],
+                "heat_ratio": gap["heat_days_ratio"],
             },
         },
         {"key": "fixed_windows", "values": {}},
         {
             "key": "provisional_thresholds",
             "values": {
-                "heat_unsourced": heat_source.upper().startswith("NONE"),
                 "provisional": sum(t["status"] == "provisional" for t in th.values()),
                 "total": len(th),
             },
         },
         {
-            "key": "orchard_weights",
+            "key": "cotton_weights",
             "values": {
                 "unmatched": facts["districts_unmatched"],
                 "districts": facts["districts"],
                 "share": facts["max_unmatched_area_share"],
+                "from": facts["district_years"][0],
+                "to": facts["district_years"][1],
+            },
+        },
+        {
+            "key": "policy_change",
+            "values": {
+                "change": facts["area_change_pct"],
+                "from": facts["years"][0],
+                "to": facts["years"][1],
             },
         },
         {
@@ -214,8 +219,7 @@ def _caveats(facts: dict, design: dict) -> list[dict]:
             "values": {
                 "region": shock["region_key"],
                 "year": shock["year"],
-                "change": shock["change"],
-                "largest_fall": shock["largest_fall"],
+                "vs_trend": shock["vs_trend"],
             },
         },
         {"key": "loro_optimistic", "values": {}},
@@ -232,13 +236,6 @@ def _caveats(facts: dict, design: dict) -> list[dict]:
         {"key": "era5_precipitation", "values": {"ratio": facts["era5_vs_chirps_ratio"]}},
         {"key": "humidity_proxy", "values": {}},
         {"key": "faostat_estimates", "values": {"from": facts["faostat_official_from"]}},
-        {
-            "key": "methodology_change",
-            "values": {
-                "jump": facts["fruit_production_jump_pct"],
-                "year": facts["fruit_production_jump_year"],
-            },
-        },
         {"key": "siat_licence", "values": {}},
     ]
 

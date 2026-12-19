@@ -1,78 +1,86 @@
-# Analysis plan (pre-registration)
+# Analysis plan (pre-registration), cotton
 
-Status: **v1.0, frozen 2026-12-16 at the start of Phase 2**, before any association between
-climate and production was computed. v0.1 (Phase 0 draft) is in the git history; the changes
-made when freezing are listed in section 13. From now on every change is logged in section 14
-with its date and reason, and results are reported both ways where a change could matter.
+Status: **v2.0 for cotton, frozen 2026-12-19**, before any association between climate and
+cotton yield was computed. On 2026-12-19 Bekzod changed the lab's crop from apricot to cotton
+(ADR 0019); this plan replaces the apricot plan v1.0, which stays in the git history. The design
+(validation, metrics, decision rule) is carried over unchanged; outcomes, windows, features,
+weights, companions and sensitivity analyses are new and listed in section 13. From now on every
+change is logged in section 14 with its date and reason.
 
 Machine-readable counterpart: `config/analysis.yaml`. If the two disagree, this document wins and
 the YAML is fixed.
 
-**Transparency note.** Before freezing, the analyst saw the apricot production series (regional
-and national), the Bukhara 2021 drop and press reports of spring-2021 frosts, summary statistics
-of the climate data, and, while checking the Phase 1 pipeline, the Bukhara bloom-frost series
-2016-2021 from both daily sources next to the known 2021 drop (2017 and 2021 both had about 8
-frost days in ERA5-Land). No correlation, regression or model between any climate variable and
-production was computed or plotted. Windows and thresholds come from the brief and
-`config/agro_thresholds.yaml`, not from the data.
+**Transparency note.** Before freezing, the analyst saw the SIAT cotton production and sown-area
+series (regional and national, 2010-2025), the data audit's list of year-on-year yield changes of
+25% or more (`docs/DATA_AUDIT.md`), the FAOSTAT national series, and summary statistics of the
+climate data. The analyst also ran the apricot version of this design on the same climate data
+(result: no signal detected). No correlation, regression or model between any climate variable
+and cotton yield or production was computed or plotted. Windows and thresholds come from the
+sources cited in `config/agro_thresholds.yaml`, not from the data.
 
 ## 1. Question
 
-Is year-to-year variation in apricot production across Uzbekistan's 14 regions associated with
-climate conditions in agronomically relevant windows, beyond what region effects and trends
-explain? The analysis **tests** for a signal; "not detected at this data scale" is a valid and
-reportable result. All results are associational, not causal.
+Is year-to-year variation in cotton yield across Uzbekistan's 13 cotton-growing regions
+associated with climate conditions in agronomically relevant windows, beyond what region effects
+and trends explain? The analysis **tests** for a signal; "not detected at this data scale" is a
+valid and reportable result. All results are associational, not causal.
 
 ## 2. Units and data
 
-- Primary panel: 14 regions x 8 harvest years (2017-2024) = 112 region-years (SIAT 1.03.03.0052).
-  The national row is excluded (it duplicates the regions). `data/processed/panel.parquet`.
+- Primary panel: 13 regions x 15 harvest years (2010-2024) = 195 region-years. Production: SIAT
+  1.03.03.0073 (raw cotton, thousand t); sown area: SIAT 1.03.03.0069 (ha). Tashkent city grows no
+  cotton and the national row duplicates the regions; both are excluded.
+  `data/processed/panel.parquet`.
 - Climate: ERA5-Land hourly 2 m temperature at 0.1 deg (Open-Meteo open data on AWS) for all
-  temperature features (daily values in local time, UTC+5); ERA5 monthly (0.25 deg) for
-  monthly features, precipitation and humidity; CHIRPS dekadal rainfall (WFP) by district.
-  NASA POWER daily is the second daily source (sensitivity).
-- Spatial aggregation (ADR 0009): features are computed per grid cell, then averaged with
-  orchard weights: each district's fruit-and-berry area (SIAT, mean 2015-2021) spread over its
-  grid cells in proportion to their share of farmed land (ESA WorldCover 2021, tree cover +
-  cropland). Sensitivities: the same weights spread evenly within districts, and plain
-  area-weighted regional means. Tashkent city has no district data and uses area weights.
-- Companions (ADR 0010, section 12): stone fruit by region 2010-2024 and the FAOSTAT national
-  series.
+  temperature features (daily values in local time, UTC+5); ERA5 monthly (0.25 deg) for monthly
+  features, precipitation and humidity; CHIRPS dekadal rainfall (WFP) by district. NASA POWER
+  daily at the main cotton districts is the second daily source (sensitivity).
+- Spatial aggregation (ADR 0009, revised in ADR 0019): features are computed per grid cell, then
+  averaged with cotton weights: each district's cotton sown area (SIAT, mean 2015-2021, the years
+  with district data) spread over its grid cells in proportion to their cropland share (ESA
+  WorldCover 2021). Sensitivities: the same weights spread evenly within districts, and plain
+  area-weighted regional means.
+- Companions (section 12): regional production (C1) and the FAOSTAT national series (C2).
 
 ## 3. Outcomes
 
 | ID | Outcome | Role |
 |---|---|---|
-| Y1 | log production (log thousand t) | **primary** (leave-one-year-out, forward chaining) |
-| Y2 | within-region detrended log production: under LOYO and forward chaining the trend is fitted on training years; under LORO each region's own linear trend over its years defines the target and is never shown to the model | co-reported; **the LORO target** |
-| Y3 | log yield by region | not available (Bekzod: maybe later); added as post-plan data if it arrives |
+| Y1 | log yield, ln(t/ha), yield = production / sown area | **primary** (leave-one-year-out, forward chaining) |
+| Y2 | within-region detrended log yield: under LOYO and forward chaining the trend is fitted on training years; under LORO each region's own linear trend over its years defines the target and is never shown to the model | co-reported; **the LORO target** |
+| P1 | log production by region | companion C1 |
 | N1 | national log yield, FAOSTAT | companion C2 |
+
+Yield uses sown area because SIAT publishes no harvested area by region; FAOSTAT's national
+area is harvested area.
 
 ## 4. Features (pre-specified)
 
-Windows (provisional, `config/agro_thresholds.yaml`): winter Dec-Feb, bloom Mar-Apr, fruit
-development May-Jun, pre-harvest Jun-Jul, previous summer Jun-Aug of the year before; chill
-season 1 Nov - 28 Feb.
+Windows (provisional, `config/agro_thresholds.yaml`): winter recharge Nov (previous year) -
+Mar; sowing and emergence Apr-May; squaring Jun; flowering and boll set Jul-Aug; boll opening
+and harvest Sep-Oct; growing season Apr-Oct.
 
 - **Core set C (6 features; OLS and the mixed model):**
-  1. `bloom_frost_days`: days in the bloom window with Tmin < -2.8 deg C (ERA5-Land)
-  2. `bloom_mean_t_anomaly`: bloom-window mean temperature minus its 1991-2020 normal (ERA5-Land)
-  3. `winter_chill_portions`: Dynamic Model chill portions from hourly data (ERA5-Land)
-  4. `mar_may_precip_anomaly_chirps`: Mar-May rainfall, % of the 1991-2020 normal minus 100
-  5. `fruitdev_heat_days`: days in May-Jun with Tmax > 35 deg C (ERA5-Land)
-  6. `prev_summer_t_anomaly`: previous year's Jun-Aug mean temperature anomaly (ERA5-Land)
-- **Full set F (22 features; penalised regressions, ML models, correlation suite):** the core
-  six plus minimum bloom Tmin, GDD above 0 deg C from 1 Jan to the end of bloom, winter and
-  fruit-development mean temperature anomalies, pre-harvest heat days, previous-summer heat
-  days, winter rainfall anomaly (CHIRPS), ERA5 Mar-May and winter precipitation anomalies, bloom
-  relative humidity (ERA5 monthly, Magnus), and the one-year lags of the six core features. The
-  list is `features.full` in the YAML.
+  1. `sowing_cold_days`: days in Apr-May with Tmin < 10 deg C (ERA5-Land)
+  2. `season_dd60_anomaly`: cotton heat units Apr-Oct (base 15.6 deg C) minus the 1991-2020
+     normal (ERA5-Land)
+  3. `flowering_heat_days`: days in Jul-Aug with Tmax > 35 deg C (ERA5-Land)
+  4. `autumn_frost_days`: days in Sep-Oct with Tmin < 0 deg C (ERA5-Land)
+  5. `sowing_precip_anomaly_chirps`: Apr-May rainfall, % of the 1991-2020 normal minus 100
+  6. `winter_precip_anomaly_chirps`: Nov-Mar rainfall, % of the 1991-2020 normal minus 100
+- **Full set F (16 features; penalised regressions, ML models, correlation suite):** the core
+  six plus spring frost days (Apr-May, Tmin < 0), mean temperature anomalies of sowing, squaring,
+  flowering and harvest, the highest flowering-window Tmax, harvest rainfall anomaly (CHIRPS),
+  ERA5 Apr-May and Nov-Mar precipitation anomalies, and flowering relative humidity (ERA5
+  monthly, Magnus). The list is `features.full` in the YAML. Cotton is an annual crop, so lagged
+  features are not in F; sensitivity S05 adds the lags of the core six.
 - Anomalies use 1991-2020 normals of the same regional series (climate data only, no outcome
   information), so they are not a leakage risk. Features constant in a training fold are dropped
   inside that fold. All scaling, detrending of the outcome, feature transformations and tuning
   happen inside training folds.
-- Not available: dry-spell length (no daily precipitation in the pipeline; CHIRPS comes as
-  dekadal totals and ERA5 as monthly totals).
+- Not available: irrigation water supply (river flow, reservoir releases, water limits by
+  region). Rainfall over the districts is only a weak proxy, because the irrigation water comes
+  from mountain snowmelt outside them. Dry-spell length is not available (no daily precipitation).
 
 ## 5. Methods
 
@@ -87,21 +95,21 @@ scaled on the training regions.
 | Family | Methods | Tuning (inner loop) |
 |---|---|---|
 | Baselines | B1 region mean; B2 region mean + linear trend; B3 persistence (last year; B1 where the previous year is missing). LORO: B1' training grand mean, B2' grand mean + common trend (on Y2) | none |
-| Correlation | Pearson, Spearman, Kendall; lag 0 and 1; pooled (descriptive) and within-region (partial on region means and trends); permutation p-values (1,999 panel-respecting shuffles); 95% CIs from 2,000 cluster resamples by region; BH-FDR at q = 0.05 over all tested pairs | none |
-| Statistical | OLS with region FE + region trends (core set); ridge, lasso, elastic net (full set, within-transformed); linear mixed model on log production with a common trend and a random region intercept (core set). Two-way FE (region + year) cannot predict a held-out year and is reported in sample with region-clustered standard errors. GAM not run. | penalty on a log grid of 30 values (10^-3 to 10^3); elastic-net mixing {0.1, 0.5, 0.9} |
+| Correlation | Pearson, Spearman, Kendall; lag 0 and 1 (lag 1 for the core six); pooled (descriptive) and within-region (partial on region means and trends); permutation p-values (1,999 panel-respecting shuffles); 95% CIs from 2,000 cluster resamples by region; BH-FDR at q = 0.05 over all tested pairs | none |
+| Statistical | OLS with region FE + region trends (core set); ridge, lasso, elastic net (full set, within-transformed); linear mixed model on log yield with a common trend and a random region intercept (core set). Two-way FE (region + year) cannot predict a held-out year and is reported in sample with region-clustered standard errors. | penalty on a log grid of 30 values (10^-3 to 10^3); elastic-net mixing {0.1, 0.5, 0.9} |
 | ML | KNN, Random Forest (300 trees), XGBoost, SVR (RBF), MLP, all on B2 residuals with the full set; KNN, SVR and MLP on features standardised in the fold | K {3,5,7,9}; RF max_depth {2,3,4}, min_samples_leaf {3,5}; XGB depth {1,2,3}, learning rate {0.03, 0.1}, rounds by early stopping (patience 20, at most 400) in the inner loop; SVR C {0.1,1,10}, epsilon {0.05,0.1}; MLP hidden {(4,), (8,)}, alpha {1e-3,1e-2,1e-1}, L-BFGS |
 
 Seeds are fixed (`seed` in the YAML) and stored with every result.
 
 ## 6. Validation
 
-- **Primary: nested leave-one-year-out (LOYO)** on Y1: 8 outer folds; inner LOYO over the 7
+- **Primary: nested leave-one-year-out (LOYO)** on Y1: 15 outer folds; inner LOYO over the 14
   training years.
-- **Secondary: leave-one-region-out (LORO)** on Y2: 14 outer folds; inner loop 5 folds of whole
+- **Secondary: leave-one-region-out (LORO)** on Y2: 13 outer folds; inner loop 5 folds of whole
   regions (grouped K-fold; compute budget). Neighbouring regions share weather, so LORO is still
   optimistic.
-- **Secondary: forward chaining** on Y1: train on years before t, test t, for t = 2020-2024
-  (at least 3 training years); inner LOYO over the training years.
+- **Secondary: forward chaining** on Y1: train on years before t, test t, for t = 2015-2024
+  (at least 5 training years); inner LOYO over the training years.
 - Random K-fold is never used.
 
 ## 7. Metrics and comparison
@@ -139,7 +147,7 @@ described exactly as they are; no new label is invented after seeing them.
 
 ## 9. Explainability
 
-Grouped permutation importance, out of sample (groups: frost, chill, temperature,
+Grouped permutation importance, out of sample (groups: cold, heat, temperature, frost,
 precipitation, humidity, lag; 20 repeats per fold), SHAP for Random Forest, XGBoost and the MLP
 (model refitted on all rows with its most frequently chosen hyperparameters), partial dependence
 for the top three features. Shown only for models that beat the bar; for others, shown with an
@@ -148,20 +156,23 @@ every importance chart.
 
 ## 10. Sensitivity analyses (all pre-specified; LOYO, all models)
 
-1. Drop Tashkent city and Karakalpakstan.
+1. Drop Karakalpakstan and Khorezm (lower Amu Darya, the regions most exposed to irrigation-water
+   shortage).
 2. Drop each year in turn.
-3. Drop Bukhara 2021 (single dominant shock).
+3. Drop the single largest shock: the region-year farthest from its region's linear trend in log
+   yield (found by the pipeline with this rule, not chosen by hand).
 4. Raw (Y1) vs detrended (Y2) outcome (for models built on B2 the errors are identical; the
    difference shows in the baselines).
-5. Without the lagged features.
-6. ERA5 monthly + CHIRPS only (monthly fallbacks for frost, chill and heat).
+5. With the lagged core features added to the full set.
+6. ERA5 monthly + CHIRPS only (monthly mean temperatures stand in for cold nights, heat days and
+   frost days).
 7. ERA5 instead of CHIRPS precipitation.
-8. NASA POWER instead of ERA5-Land for the daily temperature features (chill stays ERA5-Land).
-9. Frost threshold grid (0, -2.2, -4.4 deg C besides -2.8) and heat threshold grid (32, 38 deg C
-   besides 35).
-10. Bloom window for frost days shifted to 15 Feb - 30 Apr.
-11. Log fruit-and-berry area (SIAT) as an orchard-expansion covariate.
-12. Orchard weights without the farmland mask, and plain area-weighted means.
+8. NASA POWER instead of ERA5-Land for the daily temperature features.
+9. Cold-night threshold 5 deg C (besides 10), heat threshold grid (32, 38, 40 deg C besides 35),
+   autumn frost threshold -2.2 deg C (besides 0).
+10. Sowing window for cold nights shifted to 15 Apr - 31 May (the reported current planting date).
+11. Log cotton sown area (SIAT) as a covariate (area policy changes).
+12. Cotton weights without the cropland mask, and plain area-weighted means.
 
 A sensitivity analysis that changes the decision is reported next to the headline, not in a
 footnote.
@@ -172,34 +183,33 @@ Counted and printed by the pipeline: correlation pairs (features x views x metho
 models x schemes, and sensitivity analyses. Only the correlation suite uses FDR; model-level
 claims rest on the permutation test with the max statistic.
 
-## 12. Companion analyses (ADR 0010)
+## 12. Companion analyses
 
 Reported next to the primary result, never instead of it; the decision rule applies only to the
 primary analysis.
 
-- **C1, stone fruit by region 2010-2024** (SIAT 1.03.03.0048; Tashkent city 2010-2016 reported
-  as 0 and left out): log stone-fruit production, LOYO, same models and features; permutation
-  test for ridge, P = 199.
-- **C2, national apricot (FAOSTAT)**: N1 = log yield (log production co-reported), national
-  features = fruit-area-weighted means of the regions, forward chaining with an expanding window
+- **C1, regional production 2010-2024**: log production (yield x area), LOYO, same models and
+  features; permutation test for ridge, P = 199. Area decisions are not climate, so C1 is
+  expected to be noisier than Y1.
+- **C2, national seed cotton (FAOSTAT)**: N1 = log yield (log production co-reported), national
+  features = cotton-area-weighted means of the regions, forward chaining with an expanding window
   (test years 2002-2024, at least 10 training years), inner LOYO; permutation test for ridge
-  (P = 999, climate rows shuffled across years). Pre-2017 FAOSTAT values are partly estimates; a
-  sensitivity keeps only official (flag A) years.
+  (P = 999, climate rows shuffled across years). A sensitivity keeps only official (flag A)
+  years.
 
-## 13. Changes made when freezing (v0.1 -> v1.0, before any association was computed)
+## 13. Changes from the apricot plan v1.0 (made when freezing v2.0, before any association was computed)
 
 | Change | Reason |
 |---|---|
-| Daily source fixed: ERA5-Land hourly primary, NASA POWER second | Bekzod's approval (ADR 0005) |
-| Farmland-masked orchard weights primary; unmasked and area-weighted as sensitivity | ADR 0009; WorldCover was available, so the plan's conditional applied |
-| Core feature 2 (bloom mean T anomaly) from ERA5-Land instead of ERA5 monthly | One source for all core temperature features; the ERA5 monthly version is in sensitivity 6 |
-| Region effects enter through B2 (residual models, within transformation) instead of one-hot indicators | Makes every model answer the same question ("beyond region effects and trends") and makes Y1 and Y2 errors identical for these models |
-| LORO evaluated on Y2 only | Region levels of an unseen region cannot be predicted from climate; Y2 was already defined for LORO |
-| LORO inner loop: 5 grouped folds instead of 13 | Compute budget of the permutation test |
-| Max-statistic permutations: 199 (LOYO), 99 (LORO) instead of 199 for both | Compute budget; minimum attainable p is 0.01 |
-| Two-way FE reported in sample, not cross-validated | A held-out year has no year effect to predict |
-| Dry-spell feature dropped; lags only for the core six | No daily precipitation; keeps features well below rows |
-| Companion analyses C1 and C2 added | ADR 0010 |
+| Crop changed from apricot to cotton | Bekzod's request, 2026-12-19 (ADR 0019) |
+| Primary outcome log yield instead of log production | SIAT publishes cotton sown area by region, so yield can be formed; yield is the more climate-sensitive outcome |
+| Panel 13 regions x 2010-2024 (195 region-years) instead of 14 x 2017-2024 | Cotton production and area by region exist from 2010; Tashkent city grows no cotton |
+| Cotton growth-stage windows and thresholds (sowing cold nights, heat units, flowering heat, autumn frost, sowing and winter rainfall) | Cotton biology; sources in config/agro_thresholds.yaml |
+| No lagged features in the full set | Annual crop: no carry-over through buds or wood; lags kept as sensitivity S05 |
+| Weights from district cotton area on WorldCover cropland (not fruit area on tree cover + cropland) | ADR 0019 |
+| C1 is regional log production (was stone fruit); C2 is FAOSTAT seed cotton (was apricot) | Closest available companions for cotton |
+| Forward chaining tests 2015-2024 with at least 5 training years (was 2020-2024, 3) | Longer panel |
+| Sensitivities 1, 3, 9, 10, 11 redefined for cotton | Different regions at risk, shock found by rule, cotton thresholds and windows |
 
 ## 14. Deviations log (after freezing)
 

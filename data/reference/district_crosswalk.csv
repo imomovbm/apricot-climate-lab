@@ -1,195 +1,195 @@
-region_key,district_soato,siat_name_en,siat_name_uz,codab_adm2_pcode,codab_adm2_name,match,score,fruit_area_ha_2015_2021
-andijan,1703202,Altynkul district,Oltinko‘l tumani,UZB.001.001,Altinkul,auto,1.0,1827.3
-andijan,1703203,Andijan district,Andijon tumani,UZB.001.002,Andijan,auto,1.0,4006.3
-andijan,1703206,Balykchi district,Baliqchi tumani,UZB.001.005,Balikchi,auto,1.0,1906.3
-andijan,1703209,Bustan district,Bo‘ston tumani,,,unmatched,0.4,746.9
-andijan,1703210,Bulakbashi district,Buloqboshi tumani,UZB.001.007,Bulakbashi,auto,1.0,1232.0
-andijan,1703211,Jalаquduk district,Jalaquduq tumani,UZB.001.008,Djalalkuduk,auto,0.932,2869.4
-andijan,1703214,Izbaskan district,Izboskan tumani,UZB.001.009,Izboskan,auto,1.0,1764.4
-andijan,1703217,Ulugnor district,Ulug‘nor tumani,UZB.001.016,Ulugnar,auto,0.914,713.0
-andijan,1703220,Kurgantepa district,Qo‘rg‘ontepa tumani,UZB.001.012,Kurgantepa,auto,1.0,2484.6
-andijan,1703224,Asaka district,Asaka tumani,UZB.001.004,Asaka,auto,1.0,3257.3
-andijan,1703227,Markhamat district,Marxamat tumani,UZB.001.013,Markhamat,auto,1.0,2217.7
-andijan,1703230,Shakhrikhan district,Shaxrixon tumani,UZB.001.015,Shakhrixan,auto,1.0,2366.7
-andijan,1703232,Pakhtaabad district,Paxtaobod tumani,UZB.001.014,Paxtaabad,auto,1.0,2053.7
-andijan,1703236,Khojaabad district,Xo‘jaobod tumani,UZB.001.010,Khadjaabad,auto,0.914,3094.1
-andijan,1703401,Andijan city,Andijon shahri,UZB.001.003,Andijan City,auto,1.0,979.9
-andijan,1703408,Khanabadcity,Xonobod shahri,UZB.001.011,Khanabad City,auto,0.743,132.6
-bukhara,1706204,Alat district,Olot tumani,UZB.002.001,Alat,auto,1.0,466.4
-bukhara,1706207,Bukhara district,Buxoro tumani,UZB.002.002,Bukhara,auto,1.0,2233.7
-bukhara,1706212,Vobkent district,Vobkent tumani,UZB.002.013,Vabkent,auto,0.914,1618.3
-bukhara,1706215,Gijduvan district,G‘ijduvon tumani,UZB.002.004,Gijduvan,auto,1.0,1378.9
-bukhara,1706219,Kagan district,Kogon tumani,UZB.002.006,Kagan,auto,1.0,726.0
-bukhara,1706230,Karakul district,Qorako‘l tumani,UZB.002.008,Karakul,auto,1.0,931.7
-bukhara,1706232,Qorovulbozor district,Qorovulbozor tumani,UZB.002.009,Karaulbazar,auto,0.734,190.4
-bukhara,1706240,Peshkun district,Peshku tumani,UZB.002.010,Peshku,auto,1.0,1184.4
-bukhara,1706242,Romitan district,Romitan tumani,UZB.002.011,Romitan,auto,1.0,1185.9
-bukhara,1706246,Jondor district,Jondor tumani,UZB.002.005,Jondor,auto,1.0,2040.6
-bukhara,1706258,Shafirkan district,Shofirkon tumani,UZB.002.012,Shafirkan,auto,1.0,1027.0
-bukhara,1706401,Bukhara city,Buxoro shahri,UZB.002.003,Bukhara City,auto,1.0,277.1
-bukhara,1706403,Kagan city,Kogon shahri,UZB.002.007,Kagan City,auto,1.0,17.6
-fergana,1730203,Altyaryk district,Oltiariq tumani,UZB.004.001,Altiarik,auto,0.96,1951.9
-fergana,1730206,Kushtepa district,Qo‘shtepa tumani,UZB.004.010,Kushtepa,auto,1.0,1367.7
-fergana,1730209,Baghdad district,Bog‘dod tumani,UZB.004.002,Bagdad,auto,0.909,3897.1
-fergana,1730212,Buvayda district,Buvayda tumani,UZB.004.004,Buvayda,auto,1.0,698.9
-fergana,1730215,Besharik district,Beshariq tumani,UZB.004.003,Besharik,auto,1.0,3800.4
-fergana,1730218,Kuva district,Quva tumani,UZB.004.011,Kuva,auto,1.0,5160.0
-fergana,1730221,Uchkuprik district,Uchko‘prik tumani,UZB.004.017,Uchkuprik,auto,1.0,2126.1
-fergana,1730224,Rishtan district,Rishton tumani,UZB.004.014,Rishtan,auto,1.0,3899.1
-fergana,1730226,Sokh district,So‘x tumani,UZB.004.015,Sokh,auto,1.0,1605.0
-fergana,1730227,Tashlak district,Toshloq tumani,UZB.004.016,Tashlak,auto,1.0,1689.7
-fergana,1730230,Uzbekistan district,O‘zbekiston tumani,UZB.004.018,Uzbekistan,auto,1.0,6767.7
-fergana,1730233,Fergana district,Farg‘ona tumani,UZB.004.006,Fergana,auto,1.0,5499.3
-fergana,1730236,Dangara district,Dang‘ara tumani,UZB.004.005,Dangara,auto,1.0,1150.6
-fergana,1730238,Furkat district,Furqat tumani,UZB.004.008,Furkat,auto,1.0,374.1
-fergana,1730242,Yazyavan district,Yozyovon tumani,UZB.004.019,Yazyavan,auto,1.0,724.6
-fergana,1730401,Fergana city,Farg‘ona shahri,UZB.004.007,Fergana City,auto,1.0,1301.6
-fergana,1730405,Kokand city,Qo‘qon shahri,UZB.004.009,Kokand City,auto,1.0,49.1
-fergana,1730408,Kuvasay city,Quvasoy shahri,UZB.004.012,Kuvasay City,auto,1.0,6418.1
-fergana,1730412,Margilan city,Marg‘ilon shahri,UZB.004.013,Margilan City,auto,1.0,406.9
-jizzakh,1708201,Arnasay district,Arnasoy tumani,UZB.003.001,Arnasay,auto,1.0,257.9
-jizzakh,1708204,Bakhmal district,Baxmal tumani,UZB.003.002,Bakhmal,auto,1.0,6181.4
-jizzakh,1708209,Gallaaral district,G‘allaorol tumani,UZB.003.006,Gallyaaral,auto,1.0,2677.9
-jizzakh,1708212,Sharof Rashidov district,Sharof Rashidov tumani,UZB.003.009,Sharof Rashidov,auto,1.0,1635.3
-jizzakh,1708215,Dustlik district,Do‘stlik tumani,UZB.003.003,Dustlik,auto,1.0,286.3
-jizzakh,1708218,Zomin district,Zomin tumani,UZB.003.011,Zaamin,auto,0.88,1790.1
-jizzakh,1708220,Zarbdar district,Zarbdor tumani,UZB.003.013,Zarbdar,auto,1.0,647.1
-jizzakh,1708223,Mirzachul district,Mirzacho‘l tumani,UZB.003.007,Mirzachul,auto,1.0,610.3
-jizzakh,1708225,Zafarabad district,Zafarobod tumani,UZB.003.012,Zafarabad,auto,1.0,447.7
-jizzakh,1708228,Pakhtakor district,Paxtakor tumani,UZB.003.008,Paxtakor,auto,1.0,124.4
-jizzakh,1708235,Farish district,Forish tumani,UZB.003.005,Farish,auto,1.0,982.0
-jizzakh,1708237,Yangiabad district,Yangiobod tumani,UZB.003.010,Yangiabad,auto,1.0,1466.7
-jizzakh,1708401,Jizzakh city,Jizzax shahri,UZB.003.004,Dzhizak City,auto,0.747,285.1
-karakalpakstan,1735204,Amudarya district,Amudaryo tumani,UZB.009.001,Amudarya,auto,1.0,1290.1
-karakalpakstan,1735207,Beruniy district,Beruniy tumani,UZB.009.002,Beruniy,auto,1.0,874.7
-karakalpakstan,1735209,Bozatau district,Bo‘zatov tumani,,,unmatched,,21.7
-karakalpakstan,1735211,Karauzak district,Qorao‘zak tumani,UZB.009.006,Karauzyak,auto,1.0,140.6
-karakalpakstan,1735212,Kegeyli district,Kegeyli tumani,UZB.009.007,Kegeyli,auto,1.0,205.7
-karakalpakstan,1735215,Kungrad district,Qo‘ng‘irot tumani,UZB.009.009,Kungrad,auto,1.0,188.9
-karakalpakstan,1735218,Kanlykul district,Qanliko‘l tumani,UZB.009.005,Kanlikul,auto,1.0,167.6
-karakalpakstan,1735222,Muynak district,Mo‘ynoq tumani,UZB.009.010,Muynak,auto,1.0,72.3
-karakalpakstan,1735225,Nukus district,Nukus tumani,UZB.009.011,Nukus,auto,1.0,217.7
-karakalpakstan,1735228,Takhiatash district,Taxiatosh tumani,,,unmatched,,78.1
-karakalpakstan,1735230,Takhtakupyr district,Taxtako‘pir tumani,UZB.009.014,Takhtakupir,auto,1.0,82.1
-karakalpakstan,1735233,Turtkul district,To‘rtko‘l tumani,UZB.009.015,Turtkul,auto,1.0,748.4
-karakalpakstan,1735236,Khojeyli district,Xo‘jayli tumani,UZB.009.008,Khojeyli,auto,1.0,308.6
-karakalpakstan,1735240,Chimbay district,Chimboy tumani,UZB.009.003,Chimbay,auto,1.0,311.4
-karakalpakstan,1735243,Shumanai district,Shumanay tumani,UZB.009.013,Shumanay,auto,1.0,193.9
-karakalpakstan,1735250,Ellikkala district,Ellikkala tumani,UZB.009.004,Ellikkala,auto,1.0,935.3
-karakalpakstan,1735401,Nukus city,Nukus shahri,UZB.009.012,Nukus City,auto,1.0,64.4
-kashkadarya,1710207,Gissar district,G‘uzor tumani,UZB.005.003,Guzar,auto,0.88,814.9
-kashkadarya,1710212,Dehkanabad district,Dehqonobod tumani,UZB.005.002,Dehkanabad,auto,1.0,869.4
-kashkadarya,1710220,Kamashi district,Qamashi tumani,UZB.005.004,Kamashi,auto,1.0,1136.7
-kashkadarya,1710224,Karshi district,Qarshi tumani,UZB.005.005,Karshi,auto,1.0,1955.9
-kashkadarya,1710229,Kasan district,Koson tumani,UZB.005.007,Kasan,auto,1.0,1054.4
-kashkadarya,1710232,Kitab district,Kitob tumani,UZB.005.009,Kitab,auto,1.0,3535.0
-kashkadarya,1710233,Mirishkor district,Mirishkor tumani,UZB.005.010,Mirishkar,auto,0.925,1148.6
-kashkadarya,1710234,Mubarek district,Muborak tumani,UZB.005.011,Mubarek,auto,1.0,425.0
-kashkadarya,1710235,Nishon district,Nishon tumani,UZB.005.012,Nishan,auto,0.88,780.9
-kashkadarya,1710237,Kasbi district,Kasbi tumani,UZB.005.008,Kasbi,auto,1.0,1587.3
+region_key,district_soato,siat_name_en,siat_name_uz,codab_adm2_pcode,codab_adm2_name,match,score,cotton_area_ha_2015_2021
+andijan,1703202,Altynkul district,Oltinko‘l tumani,UZB.001.001,Altinkul,auto,1.0,5466.7
+andijan,1703203,Andijan district,Andijon tumani,UZB.001.002,Andijan,auto,1.0,4969.4
+andijan,1703206,Balykchi district,Baliqchi tumani,UZB.001.005,Balikchi,auto,1.0,10314.1
+andijan,1703209,Bustan district,Bo‘ston tumani,UZB.001.006,Boz,override,,5643.3
+andijan,1703210,Bulakbashi district,Buloqboshi tumani,UZB.001.007,Bulakbashi,auto,1.0,2996.9
+andijan,1703211,Jalаquduk district,Jalaquduq tumani,UZB.001.008,Djalalkuduk,auto,0.932,6878.1
+andijan,1703214,Izbaskan district,Izboskan tumani,UZB.001.009,Izboskan,auto,1.0,8087.4
+andijan,1703217,Ulugnor district,Ulug‘nor tumani,UZB.001.016,Ulugnar,auto,0.914,9556.1
+andijan,1703220,Kurgantepa district,Qo‘rg‘ontepa tumani,UZB.001.012,Kurgantepa,auto,1.0,8644.7
+andijan,1703224,Asaka district,Asaka tumani,UZB.001.004,Asaka,auto,1.0,0.0
+andijan,1703227,Markhamat district,Marxamat tumani,UZB.001.013,Markhamat,auto,1.0,5369.4
+andijan,1703230,Shakhrikhan district,Shaxrixon tumani,UZB.001.015,Shakhrixan,auto,1.0,7106.0
+andijan,1703232,Pakhtaabad district,Paxtaobod tumani,UZB.001.014,Paxtaabad,auto,1.0,6689.3
+andijan,1703236,Khojaabad district,Xo‘jaobod tumani,UZB.001.010,Khadjaabad,auto,0.914,2095.0
+andijan,1703401,Andijan city,Andijon shahri,UZB.001.003,Andijan City,auto,1.0,0.0
+andijan,1703408,Khanabadcity,Xonobod shahri,UZB.001.011,Khanabad City,auto,0.743,3.6
+bukhara,1706204,Alat district,Olot tumani,UZB.002.001,Alat,auto,1.0,8702.7
+bukhara,1706207,Bukhara district,Buxoro tumani,UZB.002.002,Bukhara,auto,1.0,9279.4
+bukhara,1706212,Vobkent district,Vobkent tumani,UZB.002.013,Vabkent,auto,0.914,10348.3
+bukhara,1706215,Gijduvan district,G‘ijduvon tumani,UZB.002.004,Gijduvan,auto,1.0,10132.3
+bukhara,1706219,Kagan district,Kogon tumani,UZB.002.006,Kagan,auto,1.0,7263.7
+bukhara,1706230,Karakul district,Qorako‘l tumani,UZB.002.008,Karakul,auto,1.0,9886.4
+bukhara,1706232,Qorovulbozor district,Qorovulbozor tumani,UZB.002.009,Karaulbazar,auto,0.734,5419.0
+bukhara,1706240,Peshkun district,Peshku tumani,UZB.002.010,Peshku,auto,1.0,9540.7
+bukhara,1706242,Romitan district,Romitan tumani,UZB.002.011,Romitan,auto,1.0,11840.4
+bukhara,1706246,Jondor district,Jondor tumani,UZB.002.005,Jondor,auto,1.0,13471.3
+bukhara,1706258,Shafirkan district,Shofirkon tumani,UZB.002.012,Shafirkan,auto,1.0,9684.0
+bukhara,1706401,Bukhara city,Buxoro shahri,UZB.002.003,Bukhara City,auto,1.0,250.7
+bukhara,1706403,Kagan city,Kogon shahri,UZB.002.007,Kagan City,auto,1.0,3.1
+fergana,1730203,Altyaryk district,Oltiariq tumani,UZB.004.001,Altiarik,auto,0.96,6816.2
+fergana,1730206,Kushtepa district,Qo‘shtepa tumani,UZB.004.010,Kushtepa,auto,1.0,7980.4
+fergana,1730209,Baghdad district,Bog‘dod tumani,UZB.004.002,Bagdad,auto,0.909,5954.1
+fergana,1730212,Buvayda district,Buvayda tumani,UZB.004.004,Buvayda,auto,1.0,6482.9
+fergana,1730215,Besharik district,Beshariq tumani,UZB.004.003,Besharik,auto,1.0,8620.1
+fergana,1730218,Kuva district,Quva tumani,UZB.004.011,Kuva,auto,1.0,6855.4
+fergana,1730221,Uchkuprik district,Uchko‘prik tumani,UZB.004.017,Uchkuprik,auto,1.0,5990.1
+fergana,1730224,Rishtan district,Rishton tumani,UZB.004.014,Rishtan,auto,1.0,6931.2
+fergana,1730226,Sokh district,So‘x tumani,UZB.004.015,Sokh,auto,1.0,0.0
+fergana,1730227,Tashlak district,Toshloq tumani,UZB.004.016,Tashlak,auto,1.0,5552.8
+fergana,1730230,Uzbekistan district,O‘zbekiston tumani,UZB.004.018,Uzbekistan,auto,1.0,4767.7
+fergana,1730233,Fergana district,Farg‘ona tumani,UZB.004.006,Fergana,auto,1.0,5411.0
+fergana,1730236,Dangara district,Dang‘ara tumani,UZB.004.005,Dangara,auto,1.0,6835.8
+fergana,1730238,Furkat district,Furqat tumani,UZB.004.008,Furkat,auto,1.0,5770.3
+fergana,1730242,Yazyavan district,Yozyovon tumani,UZB.004.019,Yazyavan,auto,1.0,5980.4
+fergana,1730401,Fergana city,Farg‘ona shahri,UZB.004.007,Fergana City,auto,1.0,0.0
+fergana,1730405,Kokand city,Qo‘qon shahri,UZB.004.009,Kokand City,auto,1.0,0.0
+fergana,1730408,Kuvasay city,Quvasoy shahri,UZB.004.012,Kuvasay City,auto,1.0,0.0
+fergana,1730412,Margilan city,Marg‘ilon shahri,UZB.004.013,Margilan City,auto,1.0,0.0
+jizzakh,1708201,Arnasay district,Arnasoy tumani,UZB.003.001,Arnasay,auto,1.0,9659.6
+jizzakh,1708204,Bakhmal district,Baxmal tumani,UZB.003.002,Bakhmal,auto,1.0,0.0
+jizzakh,1708209,Gallaaral district,G‘allaorol tumani,UZB.003.006,Gallyaaral,auto,1.0,0.0
+jizzakh,1708212,Sharof Rashidov district,Sharof Rashidov tumani,UZB.003.009,Sharof Rashidov,auto,1.0,10182.0
+jizzakh,1708215,Dustlik district,Do‘stlik tumani,UZB.003.003,Dustlik,auto,1.0,18444.1
+jizzakh,1708218,Zomin district,Zomin tumani,UZB.003.011,Zaamin,auto,0.88,3865.0
+jizzakh,1708220,Zarbdar district,Zarbdor tumani,UZB.003.013,Zarbdar,auto,1.0,12139.1
+jizzakh,1708223,Mirzachul district,Mirzacho‘l tumani,UZB.003.007,Mirzachul,auto,1.0,12558.1
+jizzakh,1708225,Zafarabad district,Zafarobod tumani,UZB.003.012,Zafarabad,auto,1.0,9654.6
+jizzakh,1708228,Pakhtakor district,Paxtakor tumani,UZB.003.008,Paxtakor,auto,1.0,11918.1
+jizzakh,1708235,Farish district,Forish tumani,UZB.003.005,Farish,auto,1.0,0.0
+jizzakh,1708237,Yangiabad district,Yangiobod tumani,UZB.003.010,Yangiabad,auto,1.0,0.0
+jizzakh,1708401,Jizzakh city,Jizzax shahri,UZB.003.004,Dzhizak City,auto,0.747,4.1
+karakalpakstan,1735204,Amudarya district,Amudaryo tumani,UZB.009.001,Amudarya,auto,1.0,15555.3
+karakalpakstan,1735207,Beruniy district,Beruniy tumani,UZB.009.002,Beruniy,auto,1.0,12113.3
+karakalpakstan,1735209,Bozatau district,Bo‘zatov tumani,,,unmatched,,0.0
+karakalpakstan,1735211,Karauzak district,Qorao‘zak tumani,UZB.009.006,Karauzyak,auto,1.0,3871.1
+karakalpakstan,1735212,Kegeyli district,Kegeyli tumani,UZB.009.007,Kegeyli,auto,1.0,6283.9
+karakalpakstan,1735215,Kungrad district,Qo‘ng‘irot tumani,UZB.009.009,Kungrad,auto,1.0,3554.9
+karakalpakstan,1735218,Kanlykul district,Qanliko‘l tumani,UZB.009.005,Kanlikul,auto,1.0,4275.3
+karakalpakstan,1735222,Muynak district,Mo‘ynoq tumani,UZB.009.010,Muynak,auto,1.0,0.0
+karakalpakstan,1735225,Nukus district,Nukus tumani,UZB.009.011,Nukus,auto,1.0,1093.3
+karakalpakstan,1735228,Takhiatash district,Taxiatosh tumani,,,unmatched,,2019.0
+karakalpakstan,1735230,Takhtakupyr district,Taxtako‘pir tumani,UZB.009.014,Takhtakupir,auto,1.0,3354.4
+karakalpakstan,1735233,Turtkul district,To‘rtko‘l tumani,UZB.009.015,Turtkul,auto,1.0,10964.3
+karakalpakstan,1735236,Khojeyli district,Xo‘jayli tumani,UZB.009.008,Khojeyli,auto,1.0,6901.0
+karakalpakstan,1735240,Chimbay district,Chimboy tumani,UZB.009.003,Chimbay,auto,1.0,5247.6
+karakalpakstan,1735243,Shumanai district,Shumanay tumani,UZB.009.013,Shumanay,auto,1.0,5488.1
+karakalpakstan,1735250,Ellikkala district,Ellikkala tumani,UZB.009.004,Ellikkala,auto,1.0,11187.4
+karakalpakstan,1735401,Nukus city,Nukus shahri,UZB.009.012,Nukus City,auto,1.0,0.7
+kashkadarya,1710207,Gissar district,G‘uzor tumani,UZB.005.003,Guzar,auto,0.88,7947.1
+kashkadarya,1710212,Dehkanabad district,Dehqonobod tumani,UZB.005.002,Dehkanabad,auto,1.0,0.0
+kashkadarya,1710220,Kamashi district,Qamashi tumani,UZB.005.004,Kamashi,auto,1.0,9176.0
+kashkadarya,1710224,Karshi district,Qarshi tumani,UZB.005.005,Karshi,auto,1.0,15539.4
+kashkadarya,1710229,Kasan district,Koson tumani,UZB.005.007,Kasan,auto,1.0,23269.0
+kashkadarya,1710232,Kitab district,Kitob tumani,UZB.005.009,Kitab,auto,1.0,0.0
+kashkadarya,1710233,Mirishkor district,Mirishkor tumani,UZB.005.010,Mirishkar,auto,0.925,20907.4
+kashkadarya,1710234,Mubarek district,Muborak tumani,UZB.005.011,Mubarek,auto,1.0,9309.3
+kashkadarya,1710235,Nishon district,Nishon tumani,UZB.005.012,Nishan,auto,0.88,19097.3
+kashkadarya,1710237,Kasbi district,Kasbi tumani,UZB.005.008,Kasbi,auto,1.0,20562.7
 kashkadarya,1710240,Kukdala district,Ko‘kdala tumani,,,unmatched,,0.0
-kashkadarya,1710242,Chirakchi district,Chiroqchi tumani,UZB.005.001,Chirakchi,auto,1.0,1104.4
-kashkadarya,1710245,Shakhrisabz district,Shahrisabz tumani,UZB.005.013,Shakhrisabz,auto,1.0,2685.6
-kashkadarya,1710250,Yakkabag district,Yakkabog‘ tumani,UZB.005.015,Yakkabag,auto,1.0,3137.0
-kashkadarya,1710401,Karshi city,Qarshi shahri,UZB.005.006,Karshi City,auto,1.0,195.1
-kashkadarya,1710405,Shakhrisabz city,Shahrisabz shahri,UZB.005.014,Shakhrisabz City,auto,1.0,100.0
-khorezm,1733204,Bagat district,Bog‘ot tumani,UZB.006.001,Bagat,auto,1.0,1160.0
-khorezm,1733208,Gurlan district,Gurlan tumani,UZB.006.002,Gurlen,auto,0.9,871.7
-khorezm,1733212,Kushkupyr district,Qo‘shko‘pir tumani,UZB.006.007,Koshkupir,auto,0.925,1254.7
-khorezm,1733217,Urgench district,Urganch tumani,UZB.006.009,Urgench,auto,1.0,1552.3
-khorezm,1733220,Khazarasp district,Xazorasp tumani,UZB.006.004,Khazarasp,auto,1.0,1262.6
-khorezm,1733221,Tuprakkala district,Tuproqqal’a tumani,,,unmatched,,119.0
-khorezm,1733223,Khanka district,Xonqa tumani,UZB.006.003,Khanka,auto,1.0,1118.7
-khorezm,1733226,Khiva district,Xiva tumani,UZB.006.005,Khiva,auto,1.0,1463.1
-khorezm,1733230,Shavat district,Shovot tumani,UZB.006.008,Shavat,auto,1.0,1703.1
-khorezm,1733233,Yangiaryk district,Yangiariq tumani,UZB.006.011,Yangiarik,auto,1.0,1212.0
-khorezm,1733236,Yangibazar district,Yangibozor tumani,UZB.006.012,Yangibazar,auto,1.0,1215.4
-khorezm,1733401,Urgench city,Urganch shahri,UZB.006.010,Urgench City,auto,1.0,49.3
-khorezm,1733406,Khiva city,Xiva shahri,UZB.006.006,Khiva City,auto,1.0,11.6
-namangan,1714204,Mingbulak district,Mingbuloq tumani,UZB.007.004,Mingbulak,auto,1.0,741.4
-namangan,1714207,Kasansay district,Kosonsoy tumani,UZB.007.003,Kasansay,auto,1.0,2478.9
-namangan,1714212,Namangan district,Namangan tumani,UZB.007.005,Namangan,auto,1.0,1447.0
-namangan,1714216,Naryn district,Norin tumani,UZB.007.007,Narin,auto,1.0,805.4
-namangan,1714219,Pop district,Pop tumani,UZB.007.008,Pap,auto,0.8,2248.0
-namangan,1714224,Turakurgan district,To‘raqo‘rg‘on tumani,UZB.007.009,Turakurgan,auto,1.0,2609.7
-namangan,1714229,Uychi district,Uychi tumani,UZB.007.011,Uychi,auto,1.0,1872.0
-namangan,1714234,Uchkurgan district,Uchqo‘rg‘on tumani,UZB.007.010,Uchkurgan,auto,1.0,961.4
-namangan,1714236,Chartak district,Chortoq tumani,UZB.007.001,Chartak,auto,1.0,3970.6
-namangan,1714237,Chust district,Chust tumani,UZB.007.002,Chust,auto,1.0,3830.1
-namangan,1714242,Yangikurgan district,Yangiqo‘rg‘on tumani,UZB.007.012,Yangikurgan,auto,1.0,7573.9
-namangan,1714401,Namangan city,Namangan shahri,UZB.007.006,Namangan City,auto,1.0,1168.9
-navoi,1712211,Kanimekh district,Konimex tumani,UZB.008.001,Kanimekh,auto,1.0,115.1
-navoi,1712216,Kyzyltepa district,Qiziltepa tumani,UZB.008.004,Kiziltepa,auto,1.0,1338.1
-navoi,1712230,Navbahor district,Navbahor tumani,UZB.008.005,Navbakhor,auto,0.845,1416.4
-navoi,1712234,Karmana district,Karmana tumani,UZB.008.002,Karmana,auto,1.0,732.3
-navoi,1712238,Nurota district,Nurota tumani,UZB.008.007,Nurata,auto,0.9,2966.3
+kashkadarya,1710242,Chirakchi district,Chiroqchi tumani,UZB.005.001,Chirakchi,auto,1.0,9030.9
+kashkadarya,1710245,Shakhrisabz district,Shahrisabz tumani,UZB.005.013,Shakhrisabz,auto,1.0,4899.1
+kashkadarya,1710250,Yakkabag district,Yakkabog‘ tumani,UZB.005.015,Yakkabag,auto,1.0,7137.1
+kashkadarya,1710401,Karshi city,Qarshi shahri,UZB.005.006,Karshi City,auto,1.0,0.0
+kashkadarya,1710405,Shakhrisabz city,Shahrisabz shahri,UZB.005.014,Shakhrisabz City,auto,1.0,0.0
+khorezm,1733204,Bagat district,Bog‘ot tumani,UZB.006.001,Bagat,auto,1.0,7615.2
+khorezm,1733208,Gurlan district,Gurlan tumani,UZB.006.002,Gurlen,auto,0.9,12942.7
+khorezm,1733212,Kushkupyr district,Qo‘shko‘pir tumani,UZB.006.007,Koshkupir,auto,0.925,12164.4
+khorezm,1733217,Urgench district,Urganch tumani,UZB.006.009,Urgench,auto,1.0,9837.6
+khorezm,1733220,Khazarasp district,Xazorasp tumani,UZB.006.004,Khazarasp,auto,1.0,9084.2
+khorezm,1733221,Tuprakkala district,Tuproqqal’a tumani,,,unmatched,,1008.3
+khorezm,1733223,Khanka district,Xonqa tumani,UZB.006.003,Khanka,auto,1.0,11079.1
+khorezm,1733226,Khiva district,Xiva tumani,UZB.006.005,Khiva,auto,1.0,6314.6
+khorezm,1733230,Shavat district,Shovot tumani,UZB.006.008,Shavat,auto,1.0,10034.3
+khorezm,1733233,Yangiaryk district,Yangiariq tumani,UZB.006.011,Yangiarik,auto,1.0,5686.9
+khorezm,1733236,Yangibazar district,Yangibozor tumani,UZB.006.012,Yangibazar,auto,1.0,9707.7
+khorezm,1733401,Urgench city,Urganch shahri,UZB.006.010,Urgench City,auto,1.0,25.5
+khorezm,1733406,Khiva city,Xiva shahri,UZB.006.006,Khiva City,auto,1.0,3.8
+namangan,1714204,Mingbulak district,Mingbuloq tumani,UZB.007.004,Mingbulak,auto,1.0,15265.1
+namangan,1714207,Kasansay district,Kosonsoy tumani,UZB.007.003,Kasansay,auto,1.0,4481.3
+namangan,1714212,Namangan district,Namangan tumani,UZB.007.005,Namangan,auto,1.0,5824.9
+namangan,1714216,Naryn district,Norin tumani,UZB.007.007,Narin,auto,1.0,6376.1
+namangan,1714219,Pop district,Pop tumani,UZB.007.008,Pap,auto,0.8,12093.7
+namangan,1714224,Turakurgan district,To‘raqo‘rg‘on tumani,UZB.007.009,Turakurgan,auto,1.0,4948.6
+namangan,1714229,Uychi district,Uychi tumani,UZB.007.011,Uychi,auto,1.0,6349.9
+namangan,1714234,Uchkurgan district,Uchqo‘rg‘on tumani,UZB.007.010,Uchkurgan,auto,1.0,9884.7
+namangan,1714236,Chartak district,Chortoq tumani,UZB.007.001,Chartak,auto,1.0,1456.6
+namangan,1714237,Chust district,Chust tumani,UZB.007.002,Chust,auto,1.0,5501.3
+namangan,1714242,Yangikurgan district,Yangiqo‘rg‘on tumani,UZB.007.012,Yangikurgan,auto,1.0,0.6
+namangan,1714401,Namangan city,Namangan shahri,UZB.007.006,Namangan City,auto,1.0,0.0
+navoi,1712211,Kanimekh district,Konimex tumani,UZB.008.001,Kanimekh,auto,1.0,562.6
+navoi,1712216,Kyzyltepa district,Qiziltepa tumani,UZB.008.004,Kiziltepa,auto,1.0,8667.4
+navoi,1712230,Navbahor district,Navbahor tumani,UZB.008.005,Navbakhor,auto,0.845,7774.0
+navoi,1712234,Karmana district,Karmana tumani,UZB.008.002,Karmana,auto,1.0,5776.4
+navoi,1712238,Nurota district,Nurota tumani,UZB.008.007,Nurata,auto,0.9,1.0
 navoi,1712244,Tomdy district,Tomdi tumani,UZB.008.008,Tamdi,auto,0.88,0.0
 navoi,1712248,Uchkuduk district,Uchquduq tumani,UZB.008.009,Uchkuduk,auto,1.0,0.0
-navoi,1712251,Khatyrchi district,Xatirchi tumani,UZB.008.003,Khatirchi,auto,1.0,1751.3
-navoi,1712401,Navoi city,Navoiy shahri,UZB.008.006,Navoi City,auto,1.0,69.1
-navoi,1712408,Zarafshan city,Zarafshon shahri,UZB.008.010,Zarafshan City,auto,1.0,1.1
-navoi,1712412,Gazgan city,G‘ozg‘on shahri,,,unmatched,,3.7
-samarkand,1718203,Akdarya district,Oqdaryo tumani,UZB.010.001,Akdarya,auto,1.0,2293.9
-samarkand,1718206,Bulungur district,Bulung‘ur tumani,UZB.010.002,Bulungur,auto,1.0,6001.3
-samarkand,1718209,Jomboy district,Jomboy tumani,UZB.010.003,Dzhambay,auto,0.8,4189.3
-samarkand,1718212,Ishtykhan district,Ishtixon tumani,UZB.010.004,Ishtikhan,auto,1.0,1389.4
-samarkand,1718215,Kattakurgan district,Kattaqo‘rg‘on tumani,UZB.010.005,Kattakurgan,auto,1.0,1837.3
-samarkand,1718216,Koshrabad district,Qo‘shrabot tumani,UZB.010.007,Koshrabad,auto,1.0,1696.7
-samarkand,1718218,Narpai district,Narpay tumani,UZB.010.008,Narpay,auto,1.0,1369.7
-samarkand,1718224,Payaryk district,Payariq tumani,UZB.010.012,Payarik,auto,1.0,2410.6
-samarkand,1718227,Pastdargom district,Pastdarg‘om tumani,UZB.010.011,Pastdargom,auto,1.0,3160.4
-samarkand,1718230,Pakhtachi district,Paxtachi tumani,UZB.010.010,Pakhtachi,auto,1.0,769.3
-samarkand,1718233,Samarkand district,Samarqand tumani,UZB.010.013,Samarkand,auto,1.0,5092.7
-samarkand,1718235,Nurabad district,Nurobod tumani,UZB.010.009,Nurabad,auto,1.0,4487.6
-samarkand,1718236,Urgut district,Urgut tumani,UZB.010.016,Urgut,auto,1.0,2472.3
-samarkand,1718238,Tailak district,Tayloq tumani,UZB.010.015,Taylak,auto,1.0,1615.9
-samarkand,1718401,Samarkand city,Samarqand shahri,UZB.010.014,Samarkand City,auto,1.0,262.7
-samarkand,1718406,Kattaqo'rg'on city,Kattaqo'rg'on shahar,UZB.010.006,Kattakurgan City,auto,0.88,98.7
-surkhandarya,1722201,Altynsay district,Oltinsoy tumani,UZB.011.001,Altinsay,auto,1.0,1659.1
-surkhandarya,1722202,Angor district,Angor tumani,UZB.011.002,Angor,auto,1.0,964.3
-surkhandarya,1722203,Bandykhan district,Bandixon tumani,UZB.011.015,Bandikhan,auto,1.0,262.7
-surkhandarya,1722204,Baysun district,Boysun tumani,UZB.011.003,Baysun,auto,1.0,1672.1
-surkhandarya,1722207,Muzrabad district,Muzrabot tumani,UZB.011.007,Muzrabad,auto,1.0,810.7
-surkhandarya,1722210,Denau district,Denov tumani,UZB.011.004,Denau,auto,1.0,1673.0
-surkhandarya,1722212,Jarkurgan district,Jarqo‘rg‘on tumani,UZB.011.005,Dzharkurgan,auto,1.0,1511.3
-surkhandarya,1722214,Kumkurgan district,Qumqo‘rg‘on tumani,UZB.011.006,Kumkurgan,auto,1.0,1324.4
-surkhandarya,1722215,Kizirik district,Qiziriq tumani,UZB.011.014,Kizirik,auto,1.0,997.1
-surkhandarya,1722217,Sariosia district,Sariosiyo tumani,UZB.011.008,Sariasiya,auto,0.925,3079.0
-surkhandarya,1722220,Termiz district,Termiz tumani,UZB.011.011,Termez,auto,1.0,938.3
-surkhandarya,1722221,Uzun district,Uzun tumani,UZB.011.013,Uzun,auto,1.0,16888.4
-surkhandarya,1722223,Sherabad district,Sherobod tumani,UZB.011.009,Sherabad,auto,1.0,2512.3
-surkhandarya,1722226,Shurchi district,Sho‘rchi tumani,UZB.011.010,Shurchi,auto,1.0,1022.1
-surkhandarya,1722401,Termiz city,Termiz shahri,UZB.011.012,Termez City,auto,1.0,70.3
-syrdarya,1724206,Akaltyn district,Oqoltin tumani,UZB.012.001,Akaltin,auto,1.0,462.9
-syrdarya,1724212,Bayaut district,Boyovut tumani,UZB.012.002,Bayaut,auto,1.0,1025.6
-syrdarya,1724216,Saykhunabad district,Sayxunobod tumani,UZB.012.008,Saykhunabad,auto,1.0,562.4
-syrdarya,1724220,Gulistan district,Guliston tumani,UZB.012.003,Gulistan,auto,1.0,601.4
-syrdarya,1724226,Sardoba district,Sardoba tumani,UZB.012.007,Sardoba,auto,1.0,584.0
-syrdarya,1724228,Mirzaabad district,Mirzaobod tumani,UZB.012.006,Mirzaabad,auto,1.0,766.1
-syrdarya,1724231,Syrdarya district,Sirdaryo tumani,UZB.012.009,Sirdarya,auto,1.0,1337.0
-syrdarya,1724235,Khovos district,Xovos tumani,UZB.012.005,Khavas,auto,0.76,1392.3
-syrdarya,1724401,Gulistan city,Guliston shahri,UZB.012.004,Gulistan City,auto,1.0,125.0
-syrdarya,1724410,Shirin city,Shirin shahri,,,unmatched,,0.9
-syrdarya,1724413,Yangier city,Yangiyer shahri,UZB.012.010,Yangiyer City,auto,1.0,25.3
-tashkent_region,1727206,Akkurgan district,Oqqo‘rg‘on tumani,UZB.013.003,Akkurgan,auto,1.0,910.4
-tashkent_region,1727212,Akhangaran district,Ohangaron tumani,UZB.013.001,Akhangaran,auto,1.0,2317.7
-tashkent_region,1727220,Bekabad district,Bekobod tumani,UZB.013.006,Bekabad,auto,1.0,716.0
-tashkent_region,1727224,Bostanlyk district,Bo‘stonliq tumani,UZB.013.008,Bostanlik,auto,1.0,6333.6
-tashkent_region,1727228,Buka district,Bo‘ka tumani,UZB.013.009,Buka,auto,1.0,1119.3
-tashkent_region,1727233,Kuyichirchik district,Quyichirchiq tumani,UZB.013.013,Kuyichirchik,auto,1.0,1320.6
-tashkent_region,1727237,Zangiata district,Zangiota tumani,UZB.013.022,Zangiata,auto,1.0,2276.1
-tashkent_region,1727239,Yukorichirchik district,Yuqorichirchiq tumani,UZB.013.021,Yukarichirchik,auto,0.945,2371.0
-tashkent_region,1727248,Kibray district,Qibray tumani,UZB.013.012,Kibray,auto,1.0,3722.9
-tashkent_region,1727249,Parkent district,Parkent tumani,UZB.013.015,Parkent,auto,1.0,5366.7
-tashkent_region,1727250,Piskent district,Piskent tumani,UZB.013.016,Pskent,auto,0.954,922.9
-tashkent_region,1727253,Urtachirchik district,O‘rtachirchiq tumani,UZB.013.018,Urtachirchik,auto,1.0,1750.4
-tashkent_region,1727256,Chinaz district,Chinoz tumani,UZB.013.010,Chinaz,auto,1.0,1097.0
-tashkent_region,1727259,Yangiyul district,Yangiyo‘l tumani,UZB.013.019,Yangiyul,auto,1.0,3078.7
-tashkent_region,1727265,Tashkent district,Toshkent tumani,UZB.013.017,Tashkent,auto,1.0,938.3
-tashkent_region,1727401,Nurafshan city,Nurafshon shahri,UZB.013.014,Nurafshon City,auto,1.0,86.9
-tashkent_region,1727404,Almalyk city,Olmaliq shahri,UZB.013.004,Almalik City,auto,1.0,106.3
-tashkent_region,1727407,Angren city,Angren shahri,UZB.013.005,Angren City,auto,1.0,1409.1
-tashkent_region,1727413,Bekabad city,Bekobod shahri,UZB.013.007,Bekabad City,auto,1.0,120.6
-tashkent_region,1727415,Akhangaran city,Ohangaron shahri,UZB.013.002,Akhangaran City,auto,1.0,21.7
-tashkent_region,1727419,Chirchik city,Chirchiq shahri,UZB.013.011,Chirchik City,auto,1.0,186.1
-tashkent_region,1727424,Yangiyul city,Yangiyo‘lshahri,UZB.013.020,Yangiyul City,auto,1.0,17.0
+navoi,1712251,Khatyrchi district,Xatirchi tumani,UZB.008.003,Khatirchi,auto,1.0,10946.6
+navoi,1712401,Navoi city,Navoiy shahri,UZB.008.006,Navoi City,auto,1.0,0.0
+navoi,1712408,Zarafshan city,Zarafshon shahri,UZB.008.010,Zarafshan City,auto,1.0,0.0
+navoi,1712412,Gazgan city,G‘ozg‘on shahri,,,unmatched,,0.0
+samarkand,1718203,Akdarya district,Oqdaryo tumani,UZB.010.001,Akdarya,auto,1.0,7107.3
+samarkand,1718206,Bulungur district,Bulung‘ur tumani,UZB.010.002,Bulungur,auto,1.0,142.9
+samarkand,1718209,Jomboy district,Jomboy tumani,UZB.010.003,Dzhambay,auto,0.8,2441.9
+samarkand,1718212,Ishtykhan district,Ishtixon tumani,UZB.010.004,Ishtikhan,auto,1.0,9492.3
+samarkand,1718215,Kattakurgan district,Kattaqo‘rg‘on tumani,UZB.010.005,Kattakurgan,auto,1.0,10111.1
+samarkand,1718216,Koshrabad district,Qo‘shrabot tumani,UZB.010.007,Koshrabad,auto,1.0,0.0
+samarkand,1718218,Narpai district,Narpay tumani,UZB.010.008,Narpay,auto,1.0,11483.6
+samarkand,1718224,Payaryk district,Payariq tumani,UZB.010.012,Payarik,auto,1.0,13027.3
+samarkand,1718227,Pastdargom district,Pastdarg‘om tumani,UZB.010.011,Pastdargom,auto,1.0,17867.0
+samarkand,1718230,Pakhtachi district,Paxtachi tumani,UZB.010.010,Pakhtachi,auto,1.0,8697.4
+samarkand,1718233,Samarkand district,Samarqand tumani,UZB.010.013,Samarkand,auto,1.0,0.0
+samarkand,1718235,Nurabad district,Nurobod tumani,UZB.010.009,Nurabad,auto,1.0,956.6
+samarkand,1718236,Urgut district,Urgut tumani,UZB.010.016,Urgut,auto,1.0,0.3
+samarkand,1718238,Tailak district,Tayloq tumani,UZB.010.015,Taylak,auto,1.0,0.0
+samarkand,1718401,Samarkand city,Samarqand shahri,UZB.010.014,Samarkand City,auto,1.0,1.1
+samarkand,1718406,Kattaqo'rg'on city,Kattaqo'rg'on shahar,UZB.010.006,Kattakurgan City,auto,0.88,0.0
+surkhandarya,1722201,Altynsay district,Oltinsoy tumani,UZB.011.001,Altinsay,auto,1.0,3455.4
+surkhandarya,1722202,Angor district,Angor tumani,UZB.011.002,Angor,auto,1.0,6338.4
+surkhandarya,1722203,Bandykhan district,Bandixon tumani,UZB.011.015,Bandikhan,auto,1.0,882.0
+surkhandarya,1722204,Baysun district,Boysun tumani,UZB.011.003,Baysun,auto,1.0,176.7
+surkhandarya,1722207,Muzrabad district,Muzrabot tumani,UZB.011.007,Muzrabad,auto,1.0,10242.1
+surkhandarya,1722210,Denau district,Denov tumani,UZB.011.004,Denau,auto,1.0,11127.6
+surkhandarya,1722212,Jarkurgan district,Jarqo‘rg‘on tumani,UZB.011.005,Dzharkurgan,auto,1.0,7710.3
+surkhandarya,1722214,Kumkurgan district,Qumqo‘rg‘on tumani,UZB.011.006,Kumkurgan,auto,1.0,10453.3
+surkhandarya,1722215,Kizirik district,Qiziriq tumani,UZB.011.014,Kizirik,auto,1.0,11633.7
+surkhandarya,1722217,Sariosia district,Sariosiyo tumani,UZB.011.008,Sariasiya,auto,0.925,3384.9
+surkhandarya,1722220,Termiz district,Termiz tumani,UZB.011.011,Termez,auto,1.0,3219.7
+surkhandarya,1722221,Uzun district,Uzun tumani,UZB.011.013,Uzun,auto,1.0,3972.6
+surkhandarya,1722223,Sherabad district,Sherobod tumani,UZB.011.009,Sherabad,auto,1.0,11385.4
+surkhandarya,1722226,Shurchi district,Sho‘rchi tumani,UZB.011.010,Shurchi,auto,1.0,7122.6
+surkhandarya,1722401,Termiz city,Termiz shahri,UZB.011.012,Termez City,auto,1.0,0.0
+syrdarya,1724206,Akaltyn district,Oqoltin tumani,UZB.012.001,Akaltin,auto,1.0,15375.3
+syrdarya,1724212,Bayaut district,Boyovut tumani,UZB.012.002,Bayaut,auto,1.0,13053.1
+syrdarya,1724216,Saykhunabad district,Sayxunobod tumani,UZB.012.008,Saykhunabad,auto,1.0,10593.7
+syrdarya,1724220,Gulistan district,Guliston tumani,UZB.012.003,Gulistan,auto,1.0,8109.3
+syrdarya,1724226,Sardoba district,Sardoba tumani,UZB.012.007,Sardoba,auto,1.0,11489.0
+syrdarya,1724228,Mirzaabad district,Mirzaobod tumani,UZB.012.006,Mirzaabad,auto,1.0,9261.7
+syrdarya,1724231,Syrdarya district,Sirdaryo tumani,UZB.012.009,Sirdarya,auto,1.0,9083.0
+syrdarya,1724235,Khovos district,Xovos tumani,UZB.012.005,Khavas,auto,0.76,5596.9
+syrdarya,1724401,Gulistan city,Guliston shahri,UZB.012.004,Gulistan City,auto,1.0,0.0
+syrdarya,1724410,Shirin city,Shirin shahri,,,unmatched,,0.0
+syrdarya,1724413,Yangier city,Yangiyer shahri,UZB.012.010,Yangiyer City,auto,1.0,0.0
+tashkent_region,1727206,Akkurgan district,Oqqo‘rg‘on tumani,UZB.013.003,Akkurgan,auto,1.0,12857.4
+tashkent_region,1727212,Akhangaran district,Ohangaron tumani,UZB.013.001,Akhangaran,auto,1.0,0.1
+tashkent_region,1727220,Bekabad district,Bekobod tumani,UZB.013.006,Bekabad,auto,1.0,13842.6
+tashkent_region,1727224,Bostanlyk district,Bo‘stonliq tumani,UZB.013.008,Bostanlik,auto,1.0,0.6
+tashkent_region,1727228,Buka district,Bo‘ka tumani,UZB.013.009,Buka,auto,1.0,13357.6
+tashkent_region,1727233,Kuyichirchik district,Quyichirchiq tumani,UZB.013.013,Kuyichirchik,auto,1.0,11806.6
+tashkent_region,1727237,Zangiata district,Zangiota tumani,UZB.013.022,Zangiata,auto,1.0,0.0
+tashkent_region,1727239,Yukorichirchik district,Yuqorichirchiq tumani,UZB.013.021,Yukarichirchik,auto,0.945,4558.6
+tashkent_region,1727248,Kibray district,Qibray tumani,UZB.013.012,Kibray,auto,1.0,69.9
+tashkent_region,1727249,Parkent district,Parkent tumani,UZB.013.015,Parkent,auto,1.0,0.0
+tashkent_region,1727250,Piskent district,Piskent tumani,UZB.013.016,Pskent,auto,0.954,8690.4
+tashkent_region,1727253,Urtachirchik district,O‘rtachirchiq tumani,UZB.013.018,Urtachirchik,auto,1.0,8850.9
+tashkent_region,1727256,Chinaz district,Chinoz tumani,UZB.013.010,Chinaz,auto,1.0,6781.1
+tashkent_region,1727259,Yangiyul district,Yangiyo‘l tumani,UZB.013.019,Yangiyul,auto,1.0,778.0
+tashkent_region,1727265,Tashkent district,Toshkent tumani,UZB.013.017,Tashkent,auto,1.0,0.0
+tashkent_region,1727401,Nurafshan city,Nurafshon shahri,UZB.013.014,Nurafshon City,auto,1.0,12.4
+tashkent_region,1727404,Almalyk city,Olmaliq shahri,UZB.013.004,Almalik City,auto,1.0,0.0
+tashkent_region,1727407,Angren city,Angren shahri,UZB.013.005,Angren City,auto,1.0,0.0
+tashkent_region,1727413,Bekabad city,Bekobod shahri,UZB.013.007,Bekabad City,auto,1.0,0.0
+tashkent_region,1727415,Akhangaran city,Ohangaron shahri,UZB.013.002,Akhangaran City,auto,1.0,0.0
+tashkent_region,1727419,Chirchik city,Chirchiq shahri,UZB.013.011,Chirchik City,auto,1.0,0.0
+tashkent_region,1727424,Yangiyul city,Yangiyo‘lshahri,UZB.013.020,Yangiyul City,auto,1.0,6.6

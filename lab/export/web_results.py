@@ -203,27 +203,28 @@ def _best_model(ev: dict) -> dict:
     return min(models, key=lambda m: m["mse"])
 
 
-WINDOWS = ("winter_dormancy", "bloom", "fruit_development", "harvest_preharvest", "previous_summer")
+WINDOWS = (
+    "winter_recharge",
+    "sowing_emergence",
+    "squaring",
+    "flowering_boll_set",
+    "boll_opening_harvest",
+    "growing_season",
+)
 
 
 def facts(panel: pd.DataFrame) -> dict:
     """Figures quoted in the app's text, so no number is typed into a translation string."""
     agro = config.load("agro_thresholds")
-    frost = agro["frost_day_thresholds"]["bloom_frost_day"]
-    heat = agro["heat"]["heat_day"]
+    entries = (
+        ("sowing_cold_night", agro["cold"]["sowing_cold_night"]),
+        ("heat_day", agro["heat"]["heat_day"]),
+        ("autumn_frost_day", agro["frost_day_thresholds"]["autumn_frost_day"]),
+        ("dd_base", agro["growing_degree_days"]["base_temperature"]),
+    )
     thresholds = [
-        {
-            "key": "bloom_frost_day",
-            "value": frost["value"],
-            "status": frost["status"],
-            "source": frost["source"],
-        },
-        {
-            "key": "heat_day",
-            "value": heat["value"],
-            "status": heat["status"],
-            "source": heat["source"],
-        },
+        {"key": key, "value": e["value"], "status": e["status"], "source": e["source"]}
+        for key, e in entries
     ]
     windows = []
     for key in WINDOWS:
@@ -236,17 +237,14 @@ def facts(panel: pd.DataFrame) -> dict:
                 "status": w["status"],
             }
         )
-
-    shock = export_facts.shock(panel)
-    gap = export_facts.source_gap(panel)
-    chill = agro["chilling"]["accumulation_period"]["value"]
     return {
-        "normal_period": [int(y) for y in config.load("analysis")["panel"]["normal_period"]],
-        "chill_period": {"start": chill["start"], "end": chill["end"]},
+        "normal_period": export_facts.normal_period(),
+        "dd_base": float(agro["growing_degree_days"]["base_temperature"]["value"]),
         "thresholds": thresholds,
         "windows": windows,
-        "shock": shock,
-        "source_gap": gap,
+        "shock": export_facts.shock(panel),
+        "source_gap": export_facts.source_gap(panel),
+        "area_change": export_facts.area_change(panel),
     }
 
 
@@ -269,7 +267,7 @@ def overview_artifact() -> dict | None:
             "regions": int(panel["region_key"].nunique()),
             "years": [int(panel["year"].min()), int(panel["year"].max())],
             "rows": len(panel),
-            "climate_years": [1991, int(hist["year"].max())],
+            "climate_years": [int(hist["year"].min()), int(hist["year"].max())],
             "features_full": len(sets["full"]),
             "features_core": len(sets["core"]),
             "models": len(specs()),

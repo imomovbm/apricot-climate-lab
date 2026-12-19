@@ -1,77 +1,72 @@
-# Machine-readable counterpart of docs/ANALYSIS_PLAN.md (v1.0, frozen 2026-12-16).
+# Machine-readable counterpart of docs/ANALYSIS_PLAN.md (v2.0 for cotton, frozen 2026-12-19).
 # Thresholds and windows live in config/agro_thresholds.yaml and are referenced by key.
 # Changing this file after the plan is frozen requires an entry in the plan's deviations log.
 
-plan_version: "1.0"
-seed: 20261216
+plan_version: "2.0"
+crop: cotton
+seed: 20261219
 
 panel:
-  source: siat_apricot
-  years: [2017, 2024]
+  source: siat_cotton_production
+  area_source: siat_cotton_area
+  years: [2010, 2024]
   exclude_soato: [1700]          # national total duplicates the regions
+  exclude_regions: [tashkent_city]  # no cotton (SIAT reports 0 every year)
   normal_period: [1991, 2020]
 
 outcomes:
-  primary: log_production
-  co_reported: [detrended_log_production]
-  optional_if_available: [log_yield]
+  primary: log_yield
+  co_reported: [detrended_log_yield]
+  companion_regional: log_production
   complementary_national: national_log_yield_faostat
 
 features:
   core:
-    - bloom_frost_days
-    - bloom_mean_t_anomaly
-    - winter_chill_portions
-    - mar_may_precip_anomaly_chirps
-    - fruitdev_heat_days
-    - prev_summer_t_anomaly
-  core_monthly_fallbacks:
-    bloom_frost_days: era5m_bloom_min_monthly_mean_t
-    winter_chill_portions: era5m_winter_mean_t
-    fruitdev_heat_days: era5m_fruitdev_mean_t
-  # Full set F: ML models, penalised regressions and the correlation suite. Lags only for the
-  # six core features, to keep the number of features well below the number of rows.
-  full:
-    - bloom_frost_days
-    - bloom_min_tmin
-    - bloom_mean_t_anomaly
-    - gdd0_to_bloom_end
-    - winter_mean_t_anomaly
-    - winter_chill_portions
-    - fruitdev_heat_days
-    - fruitdev_mean_t_anomaly
-    - preharvest_heat_days
-    - prev_summer_t_anomaly
-    - prev_summer_heat_days
-    - mar_may_precip_anomaly_chirps
+    - sowing_cold_days
+    - season_dd60_anomaly
+    - flowering_heat_days
+    - autumn_frost_days
+    - sowing_precip_anomaly_chirps
     - winter_precip_anomaly_chirps
-    - era5m_mar_may_precip_anomaly
+  # Full set F: ML models, penalised regressions and the correlation suite. Cotton is an annual
+  # crop, so lagged features are not in F; they are added in sensitivity S05.
+  full:
+    - sowing_cold_days
+    - sowing_frost_days
+    - sowing_mean_t_anomaly
+    - squaring_mean_t_anomaly
+    - season_dd60_anomaly
+    - flowering_heat_days
+    - flowering_mean_t_anomaly
+    - flowering_max_tmax
+    - harvest_mean_t_anomaly
+    - autumn_frost_days
+    - sowing_precip_anomaly_chirps
+    - harvest_precip_anomaly_chirps
+    - winter_precip_anomaly_chirps
+    - era5m_sowing_precip_anomaly
     - era5m_winter_precip_anomaly
-    - era5m_bloom_rh
-    - bloom_frost_days_lag1
-    - bloom_mean_t_anomaly_lag1
-    - winter_chill_portions_lag1
-    - mar_may_precip_anomaly_chirps_lag1
-    - fruitdev_heat_days_lag1
-    - prev_summer_t_anomaly_lag1
+    - era5m_flowering_rh
   # ERA5 monthly + CHIRPS only (sensitivity "era5_only_vs_era5_plus_daily").
   era5_only_core:
-    - era5m_bloom_min_monthly_mean_t
-    - era5m_bloom_mean_t_anomaly
-    - era5m_winter_mean_t
-    - mar_may_precip_anomaly_chirps
-    - era5m_fruitdev_mean_t
-    - era5m_prev_summer_t_anomaly
+    - era5m_sowing_mean_t_anomaly
+    - era5m_season_mean_t_anomaly
+    - era5m_flowering_mean_t
+    - era5m_harvest_mean_t
+    - sowing_precip_anomaly_chirps
+    - winter_precip_anomaly_chirps
   era5_only_full:
-    - era5m_bloom_min_monthly_mean_t
-    - era5m_bloom_mean_t_anomaly
-    - era5m_winter_mean_t_anomaly
-    - era5m_fruitdev_mean_t_anomaly
-    - era5m_prev_summer_t_anomaly
-    - era5m_mar_may_precip_anomaly
+    - era5m_sowing_mean_t_anomaly
+    - era5m_squaring_mean_t_anomaly
+    - era5m_season_mean_t_anomaly
+    - era5m_flowering_mean_t_anomaly
+    - era5m_harvest_mean_t_anomaly
+    - era5m_sowing_precip_anomaly
+    - era5m_harvest_precip_anomaly
     - era5m_winter_precip_anomaly
-    - era5m_bloom_rh
-    - mar_may_precip_anomaly_chirps
+    - era5m_flowering_rh
+    - sowing_precip_anomaly_chirps
+    - harvest_precip_anomaly_chirps
     - winter_precip_anomaly_chirps
   lags: [0, 1]
 
@@ -96,8 +91,8 @@ models:
 validation:
   primary: loyo_nested
   secondary: [loro_nested, forward_chaining]
-  forward_chaining_test_years: [2020, 2024]
-  min_train_years: 3
+  forward_chaining_test_years: [2015, 2024]
+  min_train_years: 5
   # Inner loop of leave-one-region-out: 5 folds of whole regions (compute budget, plan v1.0).
   loro_inner_k: 5
 
@@ -130,13 +125,14 @@ explain:
   partial_dependence_top: 3
 
 companions:
-  c1_stone_fruit:
-    panel: panel_c1_stone_fruit
-    outcome: log_stone_fruit
+  c1_production:
+    panel: panel
+    outcome: log_production
     scheme: loyo
     permutation: {model: ridge, n: 199}
   c2_national:
     panel: panel_c2_national
+    first_year: 1992
     outcome: log_yield
     co_reported: [log_production]
     scheme: forward
@@ -149,16 +145,17 @@ decision_rule:
   permutation_significant_under: [loyo, loro]
 
 sensitivity:
-  - drop_regions: [tashkent_city, karakalpakstan]
+  - drop_regions: [karakalpakstan, khorezm]
   - drop_each_year
-  - drop_region_year: {region: bukhara, year: 2021}
+  - drop_largest_shock      # the region-year farthest from its region's linear trend in log yield
   - outcome_raw_vs_detrended
-  - with_without_lags
+  - with_lagged_core_features
   - era5_only_vs_era5_plus_daily
   - precip_era5_vs_chirps
   - daily_source_primary_vs_secondary
-  - frost_threshold_grid
+  - cold_threshold_grid
   - heat_threshold_grid
-  - bloom_window_shift: {start: "02-15", end: "04-30"}
-  - fruit_area_covariate
+  - frost_threshold_grid
+  - sowing_window_shift: {start: "04-15", end: "05-31"}
+  - cotton_area_covariate
   - masked_vs_unmasked_aggregation

@@ -1,5 +1,40 @@
 {
   "$defs": {
+    "AreaChange": {
+      "additionalProperties": false,
+      "description": "Total cotton sown area of the panel regions, first and last panel year (SIAT).",
+      "properties": {
+        "first_year": {
+          "title": "First Year",
+          "type": "integer"
+        },
+        "last_year": {
+          "title": "Last Year",
+          "type": "integer"
+        },
+        "first_ha": {
+          "title": "First Ha",
+          "type": "number"
+        },
+        "last_ha": {
+          "title": "Last Ha",
+          "type": "number"
+        },
+        "change": {
+          "title": "Change",
+          "type": "number"
+        }
+      },
+      "required": [
+        "first_year",
+        "last_year",
+        "first_ha",
+        "last_ha",
+        "change"
+      ],
+      "title": "AreaChange",
+      "type": "object"
+    },
     "Coverage": {
       "additionalProperties": false,
       "properties": {
@@ -65,8 +100,9 @@
           "title": "Normal Period",
           "type": "array"
         },
-        "chill_period": {
-          "$ref": "#/$defs/Period"
+        "dd_base": {
+          "title": "Dd Base",
+          "type": "number"
         },
         "thresholds": {
           "items": {
@@ -87,42 +123,26 @@
         },
         "source_gap": {
           "$ref": "#/$defs/SourceGap"
+        },
+        "area_change": {
+          "$ref": "#/$defs/AreaChange"
         }
       },
       "required": [
         "normal_period",
-        "chill_period",
+        "dd_base",
         "thresholds",
         "windows",
         "shock",
-        "source_gap"
+        "source_gap",
+        "area_change"
       ],
       "title": "Facts",
       "type": "object"
     },
-    "Period": {
-      "additionalProperties": false,
-      "description": "Day-of-year span written MM-DD; `start` falls in the previous year when after `end`.",
-      "properties": {
-        "start": {
-          "title": "Start",
-          "type": "string"
-        },
-        "end": {
-          "title": "End",
-          "type": "string"
-        }
-      },
-      "required": [
-        "start",
-        "end"
-      ],
-      "title": "Period",
-      "type": "object"
-    },
     "Shock": {
       "additionalProperties": false,
-      "description": "The region-year the plan treats as a known shock (sensitivity case drop_region_year).",
+      "description": "The region-year farthest from its region's log-yield trend (sensitivity S03).",
       "properties": {
         "region_key": {
           "title": "Region Key",
@@ -132,12 +152,23 @@
           "title": "Year",
           "type": "integer"
         },
-        "production_kt": {
-          "title": "Production Kt",
+        "yield_t_ha": {
+          "title": "Yield T Ha",
           "type": "number"
         },
         "change": {
-          "title": "Change",
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Change"
+        },
+        "vs_trend": {
+          "title": "Vs Trend",
           "type": "number"
         },
         "largest_fall": {
@@ -148,8 +179,9 @@
       "required": [
         "region_key",
         "year",
-        "production_kt",
+        "yield_t_ha",
         "change",
+        "vs_trend",
         "largest_fall"
       ],
       "title": "Shock",
@@ -163,24 +195,39 @@
           "title": "N",
           "type": "integer"
         },
-        "bloom_min_tmin_median_abs_diff": {
-          "title": "Bloom Min Tmin Median Abs Diff",
+        "max_tmax_median_abs_diff": {
+          "title": "Max Tmax Median Abs Diff",
           "type": "number"
         },
-        "bloom_min_tmin_mean_diff": {
-          "title": "Bloom Min Tmin Mean Diff",
+        "max_tmax_mean_diff": {
+          "title": "Max Tmax Mean Diff",
           "type": "number"
         },
-        "bloom_frost_days_ratio": {
-          "title": "Bloom Frost Days Ratio",
+        "cold_days_ratio": {
+          "title": "Cold Days Ratio",
+          "type": "number"
+        },
+        "heat_days_ratio": {
+          "title": "Heat Days Ratio",
+          "type": "number"
+        },
+        "cold_days_spearman": {
+          "title": "Cold Days Spearman",
+          "type": "number"
+        },
+        "heat_days_spearman": {
+          "title": "Heat Days Spearman",
           "type": "number"
         }
       },
       "required": [
         "n",
-        "bloom_min_tmin_median_abs_diff",
-        "bloom_min_tmin_mean_diff",
-        "bloom_frost_days_ratio"
+        "max_tmax_median_abs_diff",
+        "max_tmax_mean_diff",
+        "cold_days_ratio",
+        "heat_days_ratio",
+        "cold_days_spearman",
+        "heat_days_spearman"
       ],
       "title": "SourceGap",
       "type": "object"

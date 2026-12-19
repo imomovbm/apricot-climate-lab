@@ -1,135 +1,112 @@
-# Agronomic thresholds and phenological windows for apricot (Prunus armeniaca).
+# Agronomic thresholds and growth-stage windows for cotton (Gossypium hirsutum), Uzbekistan.
 #
 # Rule (brief, section 3.2): nothing here is hard-coded elsewhere. Every entry has
 #   value, unit, source, status (provisional | verified), note.
 # Everything starts PROVISIONAL. Only Bekzod (or a cited Uzbek source he provides) can mark an
-# entry verified. Sources were looked up on 2026-12-16; where no apricot-specific source was
+# entry verified. Sources were looked up on 2026-12-19; where no Uzbekistan-specific source was
 # found, `source` says so explicitly instead of inventing one.
 #
+# Cotton is an annual crop: every window of harvest year t lies in calendar year t, except the
+# winter recharge window (November-December of year t-1 to March of year t).
 # Temperatures are deg C. Conversions from deg F use (F - 32) * 5/9, rounded to 0.1.
 
-schema_version: 1
+schema_version: 2
+crop: cotton
 
 phenological_windows:
   # Month ranges are inclusive. `year_offset: -1` means the months belong to the calendar year
-  # before the harvest year (e.g. December of year t-1 for harvest year t).
-  winter_dormancy:
-    value: {start_month: 12, end_month: 2, year_offset_start: -1}
-    source: "Project brief default (section 5). No Uzbekistan-specific phenology source yet."
+  # before the harvest year.
+  winter_recharge:
+    value: {start_month: 11, end_month: 3, year_offset_start: -1}
+    source: "Claude's choice: the cool-season months before sowing, when rain and snow refill the soil profile and the rivers that feed irrigation. No Uzbekistan-specific source checked."
     status: provisional
-    note: "Chill accumulation is computed over a longer season (see chilling.accumulation_period)."
-  bloom:
-    value: {start_month: 3, end_month: 4}
-    source: "Project brief default. Press reports describe apricots in bloom by late February in warm years (EastFruit, 18 Feb 2021), so early bloom can fall outside this window."
+    note: "Irrigation water in Uzbekistan comes mostly from mountain snowmelt outside the cotton districts, so rainfall over the districts is only a weak proxy of the water supply."
+  sowing_emergence:
+    value: {start_month: 4, end_month: 5}
+    source: "USDA FAS GAIN, Uzbekistan: Cotton and Products Annual (MY2015/16): mass sowing expected to start in early April and run to the end of the month. Montanaro et al. (2021), Int J Agric & Biol Eng 14(6):137-144, doi:10.25165/j.ijabe.20211406.4803: the current planting date (15 April) is optimal. Emergence takes 4-9 days (Oklahoma State Extension, 'Utilizing Heat Units in Oklahoma Cotton Production', Table 1 after Oosterhuis et al. 1990)."
     status: provisional
-    note: "Region-specific bloom dates (south earlier than Fergana valley) would improve this. A sensitivity window Feb 15 - Apr 30 is planned."
-  fruit_development:
-    value: {start_month: 5, end_month: 6}
-    source: "Project brief default."
+    note: "May is included for late and repeated sowings (re-sowing after cold spells or crusting rain) and the seedling stage."
+  squaring:
+    value: {start_month: 6, end_month: 6}
+    source: "Derived from the stage durations in Oklahoma State Extension, Table 1 (emergence to first square 27-38 days, square to flower 20-25 days) applied to a mid-April sowing. Not an Uzbek phenology record."
     status: provisional
-  harvest_preharvest:
-    value: {start_month: 6, end_month: 7}
-    source: "Project brief default."
+  flowering_boll_set:
+    value: {start_month: 7, end_month: 8}
+    source: "Same derivation: first flowers about 55-70 days after a mid-April sowing; flowering and boll set run through July and August. Not an Uzbek phenology record."
     status: provisional
-    note: "Overlaps fruit_development in June by design of the brief; features are computed per window, so June counts in both."
-  lag_previous_season:
-    value: {use_previous_year: true}
-    source: "Project brief (flower-bud formation in the previous summer)."
+  boll_opening_harvest:
+    value: {start_month: 9, end_month: 10}
+    source: "Same derivation: flower to open boll 45-65 days (Oklahoma State Extension, Table 1), so bolls open from late August and picking runs through September-October."
     status: provisional
-  previous_summer:
-    value: {start_month: 6, end_month: 8, year_offset_start: -1, year_offset_end: -1}
-    source: "Project brief (flower-bud formation in the previous summer). The June-August span was chosen by Claude as the summer of the previous calendar year; no apricot-specific source checked."
+  growing_season:
+    value: {start_month: 4, end_month: 10}
+    source: "Union of the windows above (sowing to the end of picking)."
     status: provisional
 
-# Critical temperatures for spring frost injury by bud stage, apricot.
-# 10% / 90% kill = temperature (held ~30 min) expected to kill 10% / 90% of buds at that stage.
-frost_critical_temperatures:
-  source: "Longstroth, M. (MSU Extension), 'Critical Spring Temperatures for Tree Fruit Bud Development Stages', compiled from WSU Extension Bulletin EB1240 for apricot. https://www.canr.msu.edu/uploads/396/36740/TreeFruitCriticalTemperatures.pdf (accessed 2026-12-16). Original values in deg F."
-  status: provisional
-  note: "US cultivars and conditions; the column layout of the source PDF had to be read from a flattened text extract, so check against WSU EB1240 itself before marking verified. Uzbek cultivars may differ."
-  stages:
-    bud_swell:      {kill_10pct: -9.4, kill_90pct: null}   # 15 F / -
-    bud_burst:      {kill_10pct: -6.7, kill_90pct: -17.8}  # 20 F / 0 F
-    red_calyx:      {kill_10pct: -5.6, kill_90pct: -12.8}  # 22 F / 9 F
-    first_white:    {kill_10pct: -4.4, kill_90pct: -10.0}  # 24 F / 14 F
-    first_bloom:    {kill_10pct: -3.9, kill_90pct: -7.2}   # 25 F / 19 F
-    full_bloom:     {kill_10pct: -2.8, kill_90pct: -5.6}   # 27 F / 22 F
-    in_the_shuck:   {kill_10pct: -2.8, kill_90pct: -4.4}   # 27 F / 24 F
-    green_fruit:    {kill_10pct: -2.2, kill_90pct: -3.9}   # 28 F / 25 F
-
-frost_day_thresholds:
-  bloom_frost_day:
-    value: -2.8
-    unit: "deg C, daily minimum 2 m temperature below this during the bloom window"
-    source: "Full-bloom 10% kill temperature from frost_critical_temperatures (MSU/WSU EB1240)."
+# Spring cold during sowing and emergence.
+cold:
+  sowing_cold_night:
+    value: 10.0
+    unit: "deg C, daily minimum 2 m temperature below this during sowing and emergence"
+    source: "Bayer Crop Science, 'Chilling injury in cotton': chilling injury can result when imbibed water is below 50 F (10.0 C); seedling death can occur at 41 F (5.0 C)."
     status: provisional
-    note: "Reanalysis Tmin at 0.1-0.5 deg grids is not orchard-canopy temperature; Phase 0 probes showed sources differ by ~3 deg C on the same night. Sensitivity thresholds below."
+    note: "Applied to air minimum temperature, not soil temperature; a cold night is a proxy for cold seed-zone conditions."
   sensitivity_values:
-    value: [0.0, -2.2, -2.8, -4.4]
+    value: [5.0, 10.0]
     unit: "deg C"
-    source: "0 deg C: plain frost day (ETCCDI-style 'FD'); others from frost_critical_temperatures."
+    source: "5.0 deg C: seedling death threshold from the same source."
+    status: provisional
+
+# Early autumn frost, which ends boll development and damages open cotton.
+frost_day_thresholds:
+  autumn_frost_day:
+    value: 0.0
+    unit: "deg C, daily minimum 2 m temperature below this during boll opening and harvest"
+    source: "Plain frost day (ETCCDI 'FD' convention). NC State Extension (Collins and Edmisten, 30 Oct 2020) describes light frost around freezing and a severe frost at 28 F (-2.2 C) or below."
+    status: provisional
+    note: "Reanalysis Tmin at 0.1 deg is not canopy temperature; ERA5-Land and NASA POWER can differ by several degrees on frost nights."
+  sensitivity_values:
+    value: [0.0, -2.2]
+    unit: "deg C"
+    source: "-2.2 deg C (28 F): severe frost, NC State Extension (Collins and Edmisten 2020)."
     status: provisional
 
 heat:
   heat_day:
     value: 35.0
-    unit: "deg C, daily maximum 2 m temperature above this during fruit development / pre-harvest"
-    source: "NONE FOUND YET for apricot specifically. Placeholder convention only; needs a citable source or Bekzod's agronomic judgement."
+    unit: "deg C, daily maximum 2 m temperature above this during flowering and boll set"
+    source: "Oosterhuis and Snider, 'High temperature stress on floral development and yield of cotton' (Stress Physiology in Cotton, National Cotton Council, chapter 1): photosynthesis in cotton is highly sensitive to temperatures above 35 C; Balls (1919) found prolonged temperatures above 35 C harmful; Hodges et al. (1993) report near-zero boll retention at 40 C."
     status: provisional
+    note: "Southern regions (Surkhandarya, Kashkadarya, Bukhara) exceed 35 C on most July-August days, so the count saturates there; the 38 and 40 C variants are run as sensitivity cases."
   sensitivity_values:
-    value: [32.0, 35.0, 38.0]
+    value: [32.0, 35.0, 38.0, 40.0]
     unit: "deg C"
-    source: "Placeholder grid around heat_day; no apricot-specific source."
+    source: "32 C: Oosterhuis (unpublished, cited in the same chapter): yields fell when the mean July maximum exceeded 32 C. 40 C: Hodges et al. (1993), as cited there."
     status: provisional
 
 growing_degree_days:
-  base_temperature_bloom:
-    value: 0.0
+  base_temperature:
+    value: 15.6
     unit: "deg C"
-    source: "Ruml, Vukovic & Milatovic (2010), Evaluation of different methods for determining growing degree-day thresholds in apricot cultivars, Int J Biometeorol 54:411-422, doi:10.1007/s00484-009-0292-6. A 0 deg C base ('Null' method) gave very good bloom predictions; best-fit bases ranged -5.6 to -1.7 deg C by cultivar (Serbia)."
+    source: "Cotton heat units (DD60): base 60 F = 15.6 C, daily value ((Tmax + Tmin) / 2) - 60 F, no upper cutoff (Oklahoma State Extension, 'Utilizing Heat Units in Oklahoma Cotton Production'; stage requirements from Oosterhuis et al. 1990)."
     status: provisional
-  base_temperature_harvest:
-    value: 3.0
-    unit: "deg C"
-    source: "Same study: fixed ~3 deg C base for harvest gave very good results; best-fit bases -0.5 to 6.6 deg C by cultivar."
-    status: provisional
-  start_of_accumulation:
-    value: {month: 1, day: 1}
-    source: "Common convention; no apricot-specific source checked yet."
-    status: provisional
-
-chilling:
-  model:
-    value: dynamic
-    source: "Dynamic Model: Fishman, Erez & Couvillon (1987) J Theor Biol 124(4):473-483 and 126(3):309-321; Erez et al. (1990) Acta Hortic 276:165-174 (as cited by the chillR R package documentation, Dynamic_Model). Needs HOURLY temperatures."
-    status: provisional
-    note: "Hourly ERA5-Land from the Open-Meteo AWS open data makes the Dynamic Model feasible without interpolating daily Tmin/Tmax."
-  requirement_chill_portions:
-    value: {low: 52, high: 72}
-    unit: "chill portions"
-    source: "Fadon, Herrera, Gheban & Rodrigo (2023), Chilling Requirements of Apricot (Prunus armeniaca L.) Cultivars Using Male Meiosis as a Dormancy Biomarker, Plants 12:3025, doi:10.3390/plants12173025 (cultivars grown in Aragon, Spain; abstract reports 51.9-70.9 CP)."
-    status: provisional
-    note: "Spanish collection, not Uzbek cultivars. Used only to label 'low chill' years descriptively, not as a model constraint."
-  alternative_models:
-    value: [chilling_hours, utah]
-    source: "Chilling Hours (hours between 0 and 7.2 deg C) and Utah model (Richardson, Seeley & Walker 1974, HortScience; Utah chill units with optimum near 6 deg C) as implemented in chillR / ChillModels. Volume and pages to be checked."
-    status: provisional
-  accumulation_period:
-    value: {start: "11-01", end: "02-28", year_offset_start: -1}
-    source: "Common convention for northern-hemisphere stone fruit; no Uzbekistan-specific source checked yet."
+    note: "Uzbek and Soviet agroclimatology also uses the sum of active temperatures above 10 C; no citable Uzbek source for the cotton requirement was checked, so the international DD60 base is used."
+  method:
+    value: "daily ((tmax + tmin) / 2 - base), negative values set to 0, summed over the growing season"
+    source: "Same as base_temperature."
     status: provisional
 
 dryness:
   dry_spell_day:
     value: 1.0
     unit: "mm/day; a day with less precipitation counts as dry"
-    source: "ETCCDI convention (CDD index uses RR < 1 mm). Not apricot-specific."
+    source: "ETCCDI convention (CDD index uses RR < 1 mm). Not cotton-specific."
     status: provisional
 
 humidity_proxy:
   method:
     value: "relative humidity from monthly mean temperature and dewpoint (Magnus formula)"
-    source: "Standard meteorological approximation; non-linear, so monthly-mean inputs bias RH. Disease-risk use requires daily/hourly data and verified thresholds (brief section 11)."
+    source: "Standard meteorological approximation; non-linear, so monthly-mean inputs bias RH. Disease- and pest-risk use requires daily/hourly data and verified thresholds (brief section 11)."
     status: provisional
   magnus_constants:
     value: {a: 17.625, b_deg_c: 243.04}

@@ -7,7 +7,8 @@ leave-one-year-out folds, as in the explanations). Nothing here feeds back into 
 Two-feature views are illustrations: they refit a method on two features, the first two core
 features of the analysis plan, so that its geometry can be drawn. The app labels them as such
 and states how many features the full model uses. Where a view needs one held-out example, it
-is the region-year in ``EXAMPLE`` (the 2021 frost shock kept in the panel, ADR 0011).
+is the region-year farthest from its region's yield trend (the shock that sensitivity S03
+drops), found by rule in ``lab.export.facts.shock``.
 """
 
 from __future__ import annotations
@@ -31,7 +32,6 @@ from lab.paths import PROCESSED, RESULTS
 from lab.validation.cv import Design, ModelRun, _base, prepare
 from lab.validation.splits import Fold, loyo
 
-EXAMPLE = ("bukhara", 2021)
 K_MAX = 30  # largest K shown by the KNN slider
 SHOW_TREES = 12  # trees drawn one by one in the forest animation
 GRID = 40  # resolution of the forest's prediction surface
@@ -55,11 +55,18 @@ def two_d() -> list[str]:
     return analysis.feature_sets()["core"][:2]
 
 
+def example(panel: pd.DataFrame | None = None) -> tuple[str, int]:
+    from lab.export.facts import shock
+
+    s = shock(load_panel() if panel is None else panel)
+    return s["region_key"], int(s["year"])
+
+
 def example_row(panel: pd.DataFrame) -> int:
-    unit, year = EXAMPLE
+    unit, year = example(panel)
     hit = np.flatnonzero((panel["region_key"] == unit).to_numpy() & (panel["year"] == year))
     if len(hit) != 1:
-        raise ValueError(f"example {EXAMPLE} not found once in the panel")
+        raise ValueError(f"example {(unit, year)} not found once in the panel")
     return int(hit[0])
 
 
@@ -67,7 +74,11 @@ def meta(panel: pd.DataFrame) -> dict:
     return {
         "seed": analysis.seed(),
         "versions": provenance.versions(),
-        "example": {"unit": EXAMPLE[0], "year": EXAMPLE[1], "row": example_row(panel)},
+        "example": {
+            "unit": example(panel)[0],
+            "year": example(panel)[1],
+            "row": example_row(panel),
+        },
         "illustrative_features": two_d(),
         "n_features_full": len(analysis.feature_sets()["full"]),
         "n_features_core": len(analysis.feature_sets()["core"]),
@@ -346,7 +357,7 @@ def knn_artifact(panel: pd.DataFrame) -> dict:
     d = analysis.design(panel, "loyo")
     spec = specs()["knn"]
     ex = example_row(panel)
-    _, fold = _fold(d, str(EXAMPLE[1]))
+    _, fold = _fold(d, str(example(panel)[1]))
     test_rows = np.flatnonzero(fold.test)
     q = int(np.flatnonzero(test_rows == ex)[0])
     train_rows = np.flatnonzero(fold.train)
@@ -513,8 +524,13 @@ def xgboost_artifact(panel: pd.DataFrame) -> dict:
     d = analysis.design(panel, "loyo")
     spec = specs()["xgboost"]
     params = modal("xgboost")
-    k, outer = _fold(d, str(EXAMPLE[1]))
-    inner = next(f for f in d.inner(outer.train, k) if f.name == str(EXAMPLE[1] - 1))
+    year = example(panel)[1]
+    k, outer = _fold(d, str(year))
+    inner_folds = list(d.inner(outer.train, k))
+    names = [f.name for f in inner_folds]
+    # the year before the example as validation year; the next one when that is the first year
+    target = str(year - 1) if str(year - 1) in names else str(year + 1)
+    inner = next(f for f in inner_folds if f.name == target)
     xtr, ytr, xva, _ = prepare(d, spec, inner.train, inner.test)
     yva = (d.y - _base(d, inner.train))[inner.test]
     patience = int(spec.extra["early_stopping_rounds"])

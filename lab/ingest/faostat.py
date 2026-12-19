@@ -1,4 +1,4 @@
-"""FAOSTAT QCL (crops and livestock products): national apricot series for Uzbekistan."""
+"""FAOSTAT QCL (crops and livestock products): national seed-cotton series for Uzbekistan."""
 
 from __future__ import annotations
 
@@ -10,16 +10,16 @@ from lab import config
 from lab.paths import ROOT
 
 UZBEKISTAN_AREA_CODE = 235
-APRICOT_ITEM_CODE = 526
+SEED_COTTON_ITEM_CODE = 328  # "Seed cotton, unginned"
 CSV_NAME = "Production_Crops_Livestock_E_Asia.csv"
 
 
-def apricot_uzbekistan() -> pd.DataFrame:
+def cotton_uzbekistan() -> pd.DataFrame:
     """Long table: year, element (Area harvested / Yield / Production), unit, value, flag."""
     path = ROOT / config.source("faostat_qcl_asia")["dest"]
     with zipfile.ZipFile(path) as zf, zf.open(CSV_NAME) as fh:
         df = pd.read_csv(fh, encoding="latin-1", low_memory=False)
-    sel = df[(df["Area Code"] == UZBEKISTAN_AREA_CODE) & (df["Item Code"] == APRICOT_ITEM_CODE)]
+    sel = df[(df["Area Code"] == UZBEKISTAN_AREA_CODE) & (df["Item Code"] == SEED_COTTON_ITEM_CODE)]
     years = [c for c in sel.columns if c.startswith("Y") and c[1:].isdigit()]
     rows = []
     for _, r in sel.iterrows():
