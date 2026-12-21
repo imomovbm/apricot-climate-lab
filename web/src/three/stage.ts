@@ -18,9 +18,23 @@ import {
 } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { FrameLoop, type Motion } from "./frameloop";
 
 /** Called every frame while it returns true; return false once its animation has settled. */
 export type Ticker = (dt: number, elapsed: number) => boolean;
+
+export interface TickerOptions {
+  /**
+   * Decoration that runs on its own (the cotton boll's slow spin): drawn at a lower frame rate
+   * so an idle page does not keep the graphics card busy. Tweens the user waits for stay smooth.
+   */
+  ambient?: boolean;
+}
+
+/** Highest pixel ratio drawn: sharper than this costs far more than it shows. */
+const MAX_PIXEL_RATIO = 1.5;
+/** After the user lets go, damping keeps the camera moving for about this long (ms). */
+const SETTLE_MS = 1500;
 
 export interface StageOptions {
   canvas: HTMLCanvasElement;
@@ -58,7 +72,9 @@ export interface ScreenPoint {
 /**
  * One WebGL scene in a page: renderer, camera, orbit controls and an on-demand render loop.
  * It draws only when something changed (an animation, a drag, a resize) and pauses while the
- * canvas is off screen or the tab is hidden, so an idle page costs no GPU time.
+ * canvas is off screen or the tab is hidden, so an idle page costs no GPU time. Decoration
+ * (a slow spin, auto-rotation) is drawn at 30 frames a second, and when the device still cannot
+ * keep up the scene is drawn with fewer pixels.
  */
 export class Stage {
   readonly renderer: WebGLRenderer;
@@ -69,38 +85,49 @@ export class Stage {
   width = 1;
   height = 1;
 
-  private readonly tickers = new Set<Ticker>();
+  private readonly tickers = new Map<Ticker, boolean>();
   private readonly afterRender = new Set<() => void>();
+  private readonly loop: FrameLoop;
   private readonly raycaster = new Raycaster();
   private readonly pointer = new Vector2();
+  private readonly projected = new Vector3();
   private readonly home: { position: Vector3; target: Vector3 };
   private readonly observers: { disconnect(): void }[] = [];
   private envTexture: Texture | null = null;
   private fitBox: Box3 | null = null;
   private fitPad: FitPadding = {};
   private userMoved = false;
-  private raf = 0;
-  private dirty = true;
+  private settleUntil = 0;
+  private pixelRatio: number;
   private onScreen = true;
-  private last = 0;
-  private readonly start = performance.now();
-  private disposed = false;
 
   constructor(opts: StageOptions) {
     this.reducedMotion = opts.reducedMotion;
+    // First, because the controls below already ask for frames while they are set up.
+    this.loop = new FrameLoop({
+      update: (dt, elapsed) => this.update(dt, elapsed),
+      draw: () => this.draw(),
+      canRun: () => this.onScreen && !document.hidden,
+      onSlow: () => this.lighten(),
+    });
     this.renderer = new WebGLRenderer({
       canvas: opts.canvas,
       antialias: true,
       alpha: true,
       powerPreference: "low-power",
     });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
+    this.renderer.setPixelRatio(this.pixelRatio);
     this.renderer.outputColorSpace = SRGBColorSpace;
     this.renderer.toneMapping = NeutralToneMapping;
     this.renderer.setClearColor(0x000000, 0);
     if (opts.shadows) {
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = PCFShadowMap;
+      // The light never moves, so turning the camera needs no new shadows: the shadow map is
+      // drawn again only when the scene says something moved (see shadowsChanged).
+      this.renderer.shadowMap.autoUpdate = false;
+      this.renderer.shadowMap.needsUpdate = true;
     }
 
     this.camera = new PerspectiveCamera(opts.camera.fov ?? 35, 1, 0.1, 200);
@@ -136,6 +163,9 @@ export class Stage {
     controls.addEventListener("start", () => {
       this.userMoved = true;
     });
+    controls.addEventListener("end", () => {
+      this.settleUntil = performance.now() + SETTLE_MS;
+    });
     controls.update();
     this.controls = controls;
     // On touch screens a drag must scroll the page, not turn the scene: rotation is then
@@ -165,14 +195,13 @@ export class Stage {
 
   /** Schedules a frame. Cheap to call often: frames are coalesced. */
   readonly request = (): void => {
-    this.dirty = true;
-    this.schedule();
+    this.loop.request();
   };
 
   /** Adds a per-frame callback; the loop keeps running while any callback returns true. */
-  addTicker(t: Ticker): () => void {
-    this.tickers.add(t);
-    this.schedule();
+  addTicker(t: Ticker, opts: TickerOptions = {}): () => void {
+    this.tickers.set(t, opts.ambient ?? false);
+    this.loop.kick();
     return () => this.tickers.delete(t);
   }
 
@@ -180,6 +209,11 @@ export class Stage {
   onAfterRender(f: () => void): () => void {
     this.afterRender.add(f);
     return () => this.afterRender.delete(f);
+  }
+
+  /** Objects that cast shadows moved: draw the shadow map again with the next frame. */
+  shadowsChanged(): void {
+    this.renderer.shadowMap.needsUpdate = true;
   }
 
   setAutoRotate(on: boolean): void {
@@ -301,7 +335,7 @@ export class Stage {
 
   /** Canvas pixel position of a world point. */
   toScreen(world: Vector3, out: ScreenPoint): ScreenPoint {
-    const p = world.clone().project(this.camera);
+    const p = this.projected.copy(world).project(this.camera);
     out.x = ((p.x + 1) / 2) * this.width;
     out.y = ((1 - p.y) / 2) * this.height;
     out.front = p.z < 1;
@@ -309,9 +343,7 @@ export class Stage {
   }
 
   dispose(): void {
-    this.disposed = true;
-    cancelAnimationFrame(this.raf);
-    this.raf = 0;
+    this.loop.dispose();
     this.observers.forEach((o) => o.disconnect());
     document.removeEventListener("visibilitychange", this.request);
     this.controls.removeEventListener("change", this.request);
@@ -338,29 +370,57 @@ export class Stage {
     this.renderer.dispose();
   }
 
-  private schedule(): void {
-    if (this.disposed || this.raf || !this.onScreen || document.hidden) return;
-    this.last = performance.now();
-    this.raf = requestAnimationFrame(this.loop);
+  /** One frame of animation: tickers, then the camera. Says how soon the next frame is due. */
+  private update(dt: number, elapsed: number): Motion {
+    let busy = false;
+    let ambient = false;
+    for (const [t, isAmbient] of this.tickers) {
+      if (!t(dt, elapsed)) continue;
+      if (isAmbient) ambient = true;
+      else busy = true;
+    }
+    // A drag needs nothing here: every pointer move asks for a frame, and requested frames are
+    // never held back.
+    const moved = this.controls.update(dt);
+    if (this.controls.autoRotate) {
+      ambient = true;
+      this.bounceAutoRotate();
+      // The camera always moves now, so damping after a drag cannot be told apart from the
+      // rotation: full rate for a moment after the user lets go.
+      if (performance.now() < this.settleUntil) busy = true;
+    } else if (moved) {
+      busy = true; // damping after a drag
+    }
+    return busy ? "busy" : ambient ? "ambient" : "settled";
   }
 
-  private readonly loop = (): void => {
-    this.raf = 0;
-    if (this.disposed || !this.onScreen || document.hidden) return;
-    const now = performance.now();
-    const dt = Math.min(0.05, Math.max(0, (now - this.last) / 1000));
-    this.last = now;
-    let active = false;
-    for (const t of this.tickers) if (t(dt, (now - this.start) / 1000)) active = true;
-    if (this.controls.update(dt)) active = true;
-    if (this.controls.autoRotate) active = true;
-    if (active || this.dirty) {
-      this.renderer.render(this.scene, this.camera);
-      this.dirty = false;
-      for (const f of this.afterRender) f();
-    }
-    if (active) this.raf = requestAnimationFrame(this.loop);
-  };
+  private draw(): void {
+    this.renderer.render(this.scene, this.camera);
+    for (const f of this.afterRender) f();
+  }
+
+  /**
+   * Auto-rotation between azimuth limits swings back and forth: left alone it would stop at
+   * the first limit and keep drawing the same picture.
+   */
+  private bounceAutoRotate(): void {
+    const c = this.controls;
+    if (!Number.isFinite(c.minAzimuthAngle) || !Number.isFinite(c.maxAzimuthAngle)) return;
+    const a = c.getAzimuthalAngle();
+    const speed = Math.abs(c.autoRotateSpeed);
+    // A positive speed turns the camera toward the lower limit.
+    if (a <= c.minAzimuthAngle + 1e-3) c.autoRotateSpeed = -speed;
+    else if (a >= c.maxAzimuthAngle - 1e-3) c.autoRotateSpeed = speed;
+  }
+
+  /** The device cannot keep up: draw with fewer pixels, a quarter step at a time, down to 1. */
+  private lighten(): void {
+    const next = Math.max(1, this.pixelRatio - 0.25);
+    if (next >= this.pixelRatio) return;
+    this.pixelRatio = next;
+    this.renderer.setPixelRatio(next);
+    this.request();
+  }
 }
 
 /** Exponential approach toward a target; frame-rate independent. */

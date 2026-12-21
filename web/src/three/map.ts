@@ -241,22 +241,25 @@ export function createMap(
     }
   }
 
-  // Labels: projected anchors, placed greedily so they never overlap (selected first).
+  // Labels: projected anchors, placed greedily so they never overlap (selected first). All sizes
+  // are read before any label moves: reading a size after a style change forces the browser to
+  // recompute styles, once per label and frame.
   function placeLabels(): void {
     if (labels.size === 0) return;
-    const placed: { x0: number; y0: number; x1: number; y1: number }[] = [];
     const order = [...regions.values()].sort((a, b) => {
       const pa = a.key === props.selected || a.key === hovered ? 1 : 0;
       const pb = b.key === props.selected || b.key === hovered ? 1 : 0;
       return pb - pa || b.target - a.target;
     });
+    const items: { el: HTMLElement; r: Region; w: number; h: number }[] = [];
     for (const r of order) {
       const el = labels.get(r.key);
-      if (!el) continue;
+      if (el) items.push({ el, r, w: el.offsetWidth, h: el.offsetHeight });
+    }
+    const placed: { x0: number; y0: number; x1: number; y1: number }[] = [];
+    for (const { el, r, w, h } of items) {
       tmp.set(r.anchor.x, r.height + r.lift + 0.05, r.anchor.z);
       stage.toScreen(tmp, point);
-      const w = el.offsetWidth;
-      const h = el.offsetHeight;
       const box = {
         x0: point.x - w / 2,
         y0: point.y - h - 4,
@@ -283,6 +286,7 @@ export function createMap(
 
   stage.addTicker((dt) => {
     let moving = false;
+    let changed = false;
     for (const r of regions.values()) {
       const lift = r.key === hovered ? 0.1 : r.key === props.selected ? 0.06 : 0;
       const h = reducedMotion ? r.target : approach(r.height, r.target, dt, 5.5);
@@ -292,9 +296,14 @@ export function createMap(
       if (h !== r.target || l !== lift) moving = true;
       r.height = h;
       r.lift = l;
-      r.mesh.scale.z = Math.max(0.001, h);
+      const depth = Math.max(0.001, h);
+      // Compared with the mesh, not the tween: with reduced motion the tween jumps at once.
+      if (r.mesh.scale.z !== depth || r.mesh.position.z !== l) changed = true;
+      r.mesh.scale.z = depth;
       r.mesh.position.z = l;
     }
+    // Blocks grew or lifted: their shadows move too. Turning the camera alone keeps them.
+    if (changed) stage.shadowsChanged();
     return moving;
   });
   stage.onAfterRender(placeLabels);

@@ -315,10 +315,18 @@ export function createBars(
     h: number;
     ok: boolean;
   }
+  // Label sizes, all read before any label moves: reading a size after a style change forces
+  // the browser to recompute styles, once per label and frame.
+  const sizes = new Map<HTMLElement, [number, number]>();
+  function measure(): void {
+    sizes.clear();
+    for (const el of [...labels.rows, ...labels.cols, ...labels.ticks]) {
+      sizes.set(el, [el.offsetWidth, el.offsetHeight]);
+    }
+  }
   function spot(el: HTMLElement, at: Vector3, align: "right" | "center" | "left"): Spot {
     stage.toScreen(at, pt);
-    const w = el.offsetWidth;
-    const h = el.offsetHeight;
+    const [w, h] = sizes.get(el) ?? [el.offsetWidth, el.offsetHeight];
     const left = align === "right" ? pt.x - w : align === "center" ? pt.x - w / 2 : pt.x;
     const top = pt.y - h / 2;
     const inside =
@@ -335,6 +343,7 @@ export function createBars(
     a.top < b.top + b.h - 1 &&
     b.top < a.top + a.h - 1;
   function placeLabels(): void {
+    measure();
     // Row labels: the highlighted row first, then from the front row back; a label that would
     // overlap one already placed is hidden (the tooltip and the table still name every row).
     const hiRow = props.highlightRow ? props.rows.indexOf(props.highlightRow) : -1;
