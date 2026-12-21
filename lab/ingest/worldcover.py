@@ -3,7 +3,7 @@
 WorldCover maps annual crops such as cotton as cropland (Product User Manual, class
 definitions). Inside a district, the cropland share tells where the farmed land is; ADR 0009 uses
 it to spread a district's cotton area over its grid cells instead of spreading it evenly over
-mountains and desert. Tree cover and shrubland shares are kept for the audit.
+mountains and desert.
 
 Tiles are 3 x 3 deg Cloud-Optimised GeoTIFFs on AWS (s3://esa-worldcover, CC BY 4.0). Only the
 32x overview (about 300 m pixels) is read, which is enough for cell fractions at 0.1 deg. Each
@@ -30,8 +30,7 @@ from lab.paths import INTERIM, RAW, ROOT
 BASE_URL = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/"
 OVERVIEW = 32
 OUT_DIR = RAW / "worldcover"
-TREE_COVER, SHRUBLAND, CROPLAND = 10, 20, 40
-AGRICULTURAL = (TREE_COVER, CROPLAND)
+CROPLAND = 40
 
 
 def tile_name(lat0: int, lon0: int) -> str:
@@ -74,11 +73,11 @@ def fetch_tile(lat0: int, lon0: int) -> Path:
 
 
 def fractions(res: float) -> pd.DataFrame:
-    """Share of tree cover, cropland and shrubland per grid box of size ``res`` (deg).
+    """Share of cropland per grid box of size ``res`` (deg).
 
     Boxes are centred on multiples of ``res`` (the ERA5-Land and ERA5 grid cell centres).
     """
-    counts: dict[str, np.ndarray] = {}
+    crop: list[np.ndarray] = []
     keys: list[np.ndarray] = []
     for lat0, lon0 in tiles():
         with np.load(output_path(lat0, lon0)) as z:
@@ -93,8 +92,7 @@ def fractions(res: float) -> pd.DataFrame:
         flat = c.ravel()
         valid = flat != 0
         keys.append(key[valid])
-        for name, cls in (("tree", TREE_COVER), ("crop", CROPLAND), ("shrub", SHRUBLAND)):
-            counts.setdefault(name, []).append((flat[valid] == cls).astype(np.int64))
+        crop.append((flat[valid] == CROPLAND).astype(np.int64))
     allkeys = np.concatenate(keys)
     uniq, inv = np.unique(allkeys, return_inverse=True)
     n = np.bincount(inv)
@@ -102,9 +100,7 @@ def fractions(res: float) -> pd.DataFrame:
         {"lat": np.round((uniq // 100000) * res, 4), "lon": np.round((uniq % 100000) * res, 4)}
     )
     out["n_px"] = n
-    for name, parts in counts.items():
-        out[f"frac_{name}"] = np.bincount(inv, weights=np.concatenate(parts)) / n
-    out["frac_agricultural"] = out["frac_tree"] + out["frac_crop"]
+    out["frac_crop"] = np.bincount(inv, weights=np.concatenate(crop)) / n
     return out
 
 
@@ -115,8 +111,8 @@ def main() -> None:
     for res, tag in ((0.1, "0p1"), (0.25, "0p25")):
         df = fractions(res)
         df.to_parquet(INTERIM / f"worldcover_fractions_{tag}.parquet", index=False)
-        share = round(df["frac_agricultural"].median(), 3)
-        print(tag, len(df), "boxes; median agricultural share", share)
+        share = round(df["frac_crop"].median(), 3)
+        print(tag, len(df), "boxes; median cropland share", share)
 
 
 if __name__ == "__main__":

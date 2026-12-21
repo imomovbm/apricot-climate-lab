@@ -1,6 +1,6 @@
 """Climate models compared in the methods lab, with their hyperparameter grids.
 
-Design (ANALYSIS_PLAN v1.0, section 5): every model explains what region effects and trends
+Design (ANALYSIS_PLAN v2.0, section 5): every model explains what region effects and trends
 leave over. Under leave-one-year-out and forward chaining, each region's mean and linear trend
 (B2) are fitted on the training years and the model predicts the residual; the prediction is
 B2 + model. Linear statistical models also remove each region's mean and trend from the

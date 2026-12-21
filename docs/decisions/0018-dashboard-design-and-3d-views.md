@@ -7,7 +7,7 @@
 After the first release on GitHub Pages, Bekzod asked for a different look: a white design with
 blue buttons, set in Times New Roman, laid out like an admin dashboard he had seen on
 bootstrapmade.com; 3D animations or graphs where they suit the results, a 3D map of Uzbekistan
-in different colours and a 3D apricot (a 3D cotton boll since the switch to cotton, ADR 0019); a page that says what information is still needed to
+in different colours and a 3D model of the crop (a cotton boll, ADR 0019); a page that says what information is still needed to
 show that the research matters; better Uzbek names for technical terms. He also reported that
 choosing another model on the Model comparison page seemed to do nothing, and that the Style
 guide said some files could not be loaded.

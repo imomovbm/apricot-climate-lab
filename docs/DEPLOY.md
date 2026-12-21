@@ -69,8 +69,7 @@ docker compose down
 ## GitHub Pages
 
 The `pages` workflow builds the site and publishes it on every push to `main` (and on demand
-from the Actions tab). The address is `https://imomovbm.github.io/cotton-climate-lab/`
-(until 2026-12-19 the repository was `apricot-climate-lab`; Pages does not redirect the old path).
+from the Actions tab). The address is `https://imomovbm.github.io/cotton-climate-lab/`.
 
 1. Pages is free for public repositories; a private one needs a paid plan. Making the repository
    public shows all code, docs and committed result data (SIAT, FAOSTAT figures included) to

@@ -1,11 +1,12 @@
 # Analysis plan (pre-registration), cotton
 
 Status: **v2.0 for cotton, frozen 2026-12-19**, before any association between climate and
-cotton yield was computed. On 2026-12-19 Bekzod changed the lab's crop from apricot to cotton
-(ADR 0019); this plan replaces the apricot plan v1.0, which stays in the git history. The design
-(validation, metrics, decision rule) is carried over unchanged; outcomes, windows, features,
-weights, companions and sensitivity analyses are new and listed in section 13. From now on every
-change is logged in section 14 with its date and reason.
+cotton yield was computed. It replaces plan v1.0, which was written for the lab's first crop and
+stays in the git history (ADR 0019). The design (validation, metrics, decision rule) is carried
+over unchanged; outcomes, windows, features, weights, companions and sensitivity analyses are new
+and listed in section 13. From now on every change is logged in section 14 with its date and
+reason. On 2026-12-21 the wording of the status, the transparency note and section 13 was edited
+to drop the first crop's name; nothing in the design changed.
 
 Machine-readable counterpart: `config/analysis.yaml`. If the two disagree, this document wins and
 the YAML is fixed.
@@ -13,9 +14,9 @@ the YAML is fixed.
 **Transparency note.** Before freezing, the analyst saw the SIAT cotton production and sown-area
 series (regional and national, 2010-2025), the data audit's list of year-on-year yield changes of
 25% or more (`docs/DATA_AUDIT.md`), the FAOSTAT national series, and summary statistics of the
-climate data. The analyst also ran the apricot version of this design on the same climate data
-(result: no signal detected). No correlation, regression or model between any climate variable
-and cotton yield or production was computed or plotted. Windows and thresholds come from the
+climate data. The analyst also ran plan v1.0 (this design for the first crop) on the same
+climate data (result: no signal detected). No correlation, regression or model between any
+climate variable and cotton yield or production was computed or plotted. Windows and thresholds come from the
 sources cited in `config/agro_thresholds.yaml`, not from the data.
 
 ## 1. Question
@@ -197,18 +198,18 @@ primary analysis.
   (P = 999, climate rows shuffled across years). A sensitivity keeps only official (flag A)
   years.
 
-## 13. Changes from the apricot plan v1.0 (made when freezing v2.0, before any association was computed)
+## 13. Changes from plan v1.0 (made when freezing v2.0, before any association was computed)
 
 | Change | Reason |
 |---|---|
-| Crop changed from apricot to cotton | Bekzod's request, 2026-12-19 (ADR 0019) |
+| Crop is raw cotton | Bekzod's request, 2026-12-19 (ADR 0019) |
 | Primary outcome log yield instead of log production | SIAT publishes cotton sown area by region, so yield can be formed; yield is the more climate-sensitive outcome |
-| Panel 13 regions x 2010-2024 (195 region-years) instead of 14 x 2017-2024 | Cotton production and area by region exist from 2010; Tashkent city grows no cotton |
+| Panel 13 regions x 2010-2024 (195 region-years) | Cotton production and area by region exist from 2010; Tashkent city grows no cotton |
 | Cotton growth-stage windows and thresholds (sowing cold nights, heat units, flowering heat, autumn frost, sowing and winter rainfall) | Cotton biology; sources in config/agro_thresholds.yaml |
-| No lagged features in the full set | Annual crop: no carry-over through buds or wood; lags kept as sensitivity S05 |
-| Weights from district cotton area on WorldCover cropland (not fruit area on tree cover + cropland) | ADR 0019 |
-| C1 is regional log production (was stone fruit); C2 is FAOSTAT seed cotton (was apricot) | Closest available companions for cotton |
-| Forward chaining tests 2015-2024 with at least 5 training years (was 2020-2024, 3) | Longer panel |
+| No lagged features in the full set | Annual crop: little carry-over from one season to the next; lags kept as sensitivity S05 |
+| Weights from district cotton area on WorldCover cropland | ADR 0009 as revised in ADR 0019 |
+| C1 is regional log production; C2 is FAOSTAT seed cotton | Closest available companions for cotton |
+| Forward chaining tests 2015-2024 with at least 5 training years | Longer panel |
 | Sensitivities 1, 3, 9, 10, 11 redefined for cotton | Different regions at risk, shock found by rule, cotton thresholds and windows |
 
 ## 14. Deviations log (after freezing)

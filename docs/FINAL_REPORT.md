@@ -2,9 +2,8 @@
 
 Date: 2026-12-19. Analysis plan v2.0 (frozen before any climate-yield association was
 computed). Every number below comes from `results/v1/` and is listed in full in
-[`RESULTS_V1.md`](RESULTS_V1.md). All results are associational, not causal. The lab was first
-built for apricot; on 2026-12-19 the crop changed to raw cotton (ADR 0019) and everything was
-recomputed.
+[`RESULTS_V1.md`](RESULTS_V1.md). All results are associational, not causal. The crop is raw
+cotton (ADR 0019).
 
 ## 1. Answer
 
@@ -193,7 +192,7 @@ Each is stated on the app's Methods and limitations page, with its figure where 
 | 3 | Uzbek + English now, Russian later | Decided: Uzbek default and English shipped; Russian scaffolded and hidden. |
 | 4 | Research only or commercial | Decided: may become commercial (ADR 0007). Remaining step: SIAT's written confirmation before a commercial launch. |
 | 5 | Hosting | GitHub Pages now; own server or shared hosting later (ADR 0008, ADR 0017, `DEPLOY.md`). |
-| 6 | Repository name | Decided: renamed from `apricot-climate-lab` to `cotton-climate-lab` on 2026-12-19 (Bekzod); the site is at https://imomovbm.github.io/cotton-climate-lab/. |
+| 6 | Repository name | Decided: `cotton-climate-lab` since 2026-12-19 (Bekzod); the site is at https://imomovbm.github.io/cotton-climate-lab/. |
 
 ## 7. What would most improve power
 
