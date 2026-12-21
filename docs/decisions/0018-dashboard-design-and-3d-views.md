@@ -42,6 +42,12 @@ template code, markup, icons or images are copied.
   - rendering is on demand and pauses off screen; the mouse wheel scrolls the page (no zoom); on
     touch screens a drag scrolls the page and the Rotate button turns the view; with reduced
     motion nothing animates;
+  - (added 2026-12-21) each view has exactly one frame loop (`web/src/three/frameloop.ts`, with
+    unit tests); decoration and auto-rotation draw at 30 frames a second, drags and tweens at
+    the display rate; drawing is capped at 1.5 device pixels per CSS pixel and drops a quarter
+    step at a time, down to 1, when the browser delivers fewer than 25 frames a second; the map's
+    shadows are redrawn only when blocks move; auto-rotation between azimuth limits swings back
+    and forth;
   - figures, colours and heights come from the artifacts, as everywhere else (ADR 0013).
 - **Region colours.** Fourteen distinct hues (`regionColors` in `web/src/design/tokens.ts`) are
   used only to tell regions apart in the 3D map, always next to name labels and a ranked list,
@@ -74,3 +80,9 @@ about 85 ms. To look at the 3D views in such a browser (screenshots, checks), se
 are no longer bundled for text, so the look depends on Times New Roman or a metric twin being
 installed, which is the case on Windows, macOS and most Linux desktops. A new 3D view must ship
 with its 2D twin and pass the same rules.
+
+Before the frame-loop fix of 2026-12-21, a redraw requested from inside a frame (the camera
+controls do this on every move) started a second loop. The loops then doubled every frame, so
+pressing Rotate on the map, or dragging the cotton boll, froze the browser within seconds
+(headless Chrome: 236 draws per frame and 2.9 s per frame six seconds after Rotate; now 1 draw
+per frame).

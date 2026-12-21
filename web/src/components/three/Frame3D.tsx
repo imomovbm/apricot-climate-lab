@@ -48,7 +48,7 @@ export function Frame3D({
     );
   }
   const button =
-    "rounded-md border border-line bg-surface/90 px-2.5 py-1 text-xs font-medium text-ink-2 shadow-card backdrop-blur-sm hover:border-accent hover:text-accent";
+    "rounded-md border border-line bg-surface/90 px-2.5 py-1 text-xs font-medium text-ink-2 shadow-card hover:border-accent hover:text-accent";
   return (
     <div className={className}>
       <div

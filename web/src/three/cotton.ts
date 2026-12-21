@@ -396,15 +396,19 @@ export function createCotton(canvas: HTMLCanvasElement, reducedMotion: boolean):
   scene.add(shadow);
 
   let spin = !reducedMotion;
-  stage.addTicker((dt, t) => {
-    if (reducedMotion) return false;
-    if (spin) boll.rotation.y += dt * 0.3;
-    const lift = Math.sin(t * 1.3) * 0.04;
-    boll.position.y = lift;
-    const s = 1 - lift * 0.9;
-    shadow.scale.set(s, s, s);
-    return true;
-  });
+  // The slow spin and float are decoration: drawn at the stage's lower ambient frame rate.
+  stage.addTicker(
+    (dt, t) => {
+      if (reducedMotion) return false;
+      if (spin) boll.rotation.y += dt * 0.3;
+      const lift = Math.sin(t * 1.3) * 0.04;
+      boll.position.y = lift;
+      const s = 1 - lift * 0.9;
+      shadow.scale.set(s, s, s);
+      return true;
+    },
+    { ambient: true },
+  );
   stage.request();
 
   return {
