@@ -2,8 +2,8 @@
 
 Research code for the PhD project *"Iqlim o'zgarishining qishloq xo'jaligi mahsulotlariga ta'sirini
 sun'iy intellekt yordamida aniqlash"* (detecting the impact of climate change on agricultural
-products with AI), with **raw cotton in Uzbekistan** as the crop (switched from apricot on
-2026-12-19, [ADR 0019](docs/decisions/0019-switch-crop-to-cotton.md)).
+products with AI), with **raw cotton in Uzbekistan** as the crop
+([ADR 0019](docs/decisions/0019-switch-crop-to-cotton.md)).
 
 The lab **tests** whether year-to-year climate variability is associated with raw-cotton yield
 across Uzbekistan's 13 cotton-growing regions, compares statistical and machine-learning methods against simple
